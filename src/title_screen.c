@@ -424,6 +424,7 @@ static void SpriteCB_PressStartCopyrightBanner(struct Sprite *sprite)
 
 static void CreatePressStartBanner(s16 x, s16 y)
 {
+    return;
     u8 i;
     u8 spriteId;
 
