@@ -567,110 +567,107 @@ static void VBlankCB(void)
     SetGpuReg(REG_OFFSET_BG1VOFS, gBattle_BG1_Y);
 }
 
+
+// Robomon sunset title screen: 240x160, GBA Mode 4 (8-bit indexed bitmap).
+// Keep the image and palette binaries in graphics/title_screen/.
+static const u16 sRobomonTitleImage[] = INCBIN_U16("graphics/title_screen/robomon_title.bin");
+static const u16 sRobomonTitlePalette[] = INCBIN_U16("graphics/title_screen/robomon_title_pal.bin");
+static u16 sRobomonTitleFrameCounter;
+
+// Quiet forest ambience: 8-second 8192 Hz signed 8-bit mono PCM.
+// Direct Sound A uses DMA1 and Timer0 only while the title screen is open.
+static const u32 sRobomonForestAudio[] = INCBIN_U32("graphics/title_screen/robomon_forest_pcm.bin");
+#define ROBOMON_AUDIO_LOOP_FRAMES 480
+#define ROBOMON_REG16(addr) (*(volatile u16 *)(addr))
+#define ROBOMON_REG32(addr) (*(volatile u32 *)(addr))
+
+static void RobomonTitleStopAudio(void)
+{
+    ROBOMON_REG16(0x040000C6) = 0; // DMA1 control
+    ROBOMON_REG16(0x04000102) = 0; // Timer0 control
+    ROBOMON_REG16(0x04000082) = 0; // Sound control high
+}
+
+static void RobomonTitleStartAudio(void)
+{
+    // Stop before changing the source; FIFO A is fed by DMA1.
+    ROBOMON_REG16(0x040000C6) = 0;
+    ROBOMON_REG16(0x04000102) = 0;
+    ROBOMON_REG16(0x04000084) = 0x0080; // Master sound on
+    ROBOMON_REG16(0x04000088) = 0x0200; // Default sound bias
+    ROBOMON_REG16(0x04000082) = 0x0B04; // FIFO A, both speakers, Timer0, reset FIFO
+    ROBOMON_REG32(0x040000BC) = (u32)sRobomonForestAudio; // DMA1 source
+    ROBOMON_REG32(0x040000C0) = 0x040000A0; // FIFO A
+    ROBOMON_REG32(0x040000C4) = 0xB6400000; // DMA1: 32-bit, repeat, FIFO request
+    ROBOMON_REG16(0x04000100) = 0xF800; // Timer0 8192 Hz (16777216 / 2048)
+    ROBOMON_REG16(0x04000102) = 0x0080; // Timer0 on
+}
+
+
+static void RobomonTitleMain(void)
+{
+    u16 ink;
+
+    // Retain Emerald's special button combinations.
+    if (JOY_HELD(CLEAR_SAVE_BUTTON_COMBO) == CLEAR_SAVE_BUTTON_COMBO)
+    {
+        RobomonTitleStopAudio();
+        SetMainCallback2(CB2_InitClearSaveDataScreen);
+        return;
+    }
+    if (JOY_HELD(RESET_RTC_BUTTON_COMBO) == RESET_RTC_BUTTON_COMBO && CanResetRTC())
+    {
+        RobomonTitleStopAudio();
+        SetMainCallback2(CB2_InitResetRtcScreen);
+        return;
+    }
+    if (JOY_HELD(BERRY_UPDATE_BUTTON_COMBO) == BERRY_UPDATE_BUTTON_COMBO)
+    {
+        RobomonTitleStopAudio();
+        SetMainCallback2(CB2_InitBerryFixProgram);
+        return;
+    }
+    if (JOY_NEW(A_BUTTON) || JOY_NEW(START_BUTTON))
+    {
+        RobomonTitleStopAudio();
+        SetMainCallback2(CB2_InitMainMenu);
+        return;
+    }
+
+    // Only the PRESS START letters blink; the sunset stays visible.
+    sRobomonTitleFrameCounter++;
+    if (sRobomonTitleFrameCounter >= ROBOMON_AUDIO_LOOP_FRAMES - 2)
+    {
+        sRobomonTitleFrameCounter = 0;
+        RobomonTitleStartAudio();
+    }
+    ink = (sRobomonTitleFrameCounter & 32) ? RGB(31, 30, 29) : RGB(2, 1, 5);
+    ((vu16 *)PLTT)[255] = ink;
+}
+
 void CB2_InitTitleScreen(void)
 {
-    switch (gMain.state)
-    {
-    default:
-    case 0:
-        SetVBlankCallback(NULL);
-        SetGpuReg(REG_OFFSET_BLDCNT, 0);
-        SetGpuReg(REG_OFFSET_BLDALPHA, 0);
-        SetGpuReg(REG_OFFSET_BLDY, 0);
-        *((u16 *)PLTT) = RGB_WHITE;
-        SetGpuReg(REG_OFFSET_DISPCNT, 0);
-        SetGpuReg(REG_OFFSET_BG2CNT, 0);
-        SetGpuReg(REG_OFFSET_BG1CNT, 0);
-        SetGpuReg(REG_OFFSET_BG0CNT, 0);
-        SetGpuReg(REG_OFFSET_BG2HOFS, 0);
-        SetGpuReg(REG_OFFSET_BG2VOFS, 0);
-        SetGpuReg(REG_OFFSET_BG1HOFS, 0);
-        SetGpuReg(REG_OFFSET_BG1VOFS, 0);
-        SetGpuReg(REG_OFFSET_BG0HOFS, 0);
-        SetGpuReg(REG_OFFSET_BG0VOFS, 0);
-        DmaFill16(3, 0, (void *)VRAM, VRAM_SIZE);
-        DmaFill32(3, 0, (void *)OAM, OAM_SIZE);
-        DmaFill16(3, 0, (void *)(PLTT + 2), PLTT_SIZE - 2);
-        ResetPaletteFade();
-        gMain.state = 1;
-        break;
-    case 1:
-        // bg2
-        LZ77UnCompVram(gTitleScreenPokemonLogoGfx, (void *)(BG_CHAR_ADDR(0)));
-        LZ77UnCompVram(gTitleScreenPokemonLogoTilemap, (void *)(BG_SCREEN_ADDR(9)));
-        LoadPalette(gTitleScreenBgPalettes, BG_PLTT_ID(0), 15 * PLTT_SIZE_4BPP);
-        // bg3
-        LZ77UnCompVram(sTitleScreenRayquazaGfx, (void *)(BG_CHAR_ADDR(2)));
-        LZ77UnCompVram(sTitleScreenRayquazaTilemap, (void *)(BG_SCREEN_ADDR(26)));
-        // bg1
-        LZ77UnCompVram(sTitleScreenCloudsGfx, (void *)(BG_CHAR_ADDR(3)));
-        LZ77UnCompVram(gTitleScreenCloudsTilemap, (void *)(BG_SCREEN_ADDR(27)));
-        ScanlineEffect_Stop();
-        ResetTasks();
-        ResetSpriteData();
-        FreeAllSpritePalettes();
-        gReservedSpritePaletteCount = 9;
-        LoadCompressedSpriteSheet(&sSpriteSheet_EmeraldVersion[0]);
-        LoadCompressedSpriteSheet(&sSpriteSheet_PressStart[0]);
-        LoadCompressedSpriteSheet(&sPokemonLogoShineSpriteSheet[0]);
-        LoadPalette(gTitleScreenEmeraldVersionPal, OBJ_PLTT_ID(0), PLTT_SIZE_4BPP);
-        LoadSpritePalette(&sSpritePalette_PressStart[0]);
-        gMain.state = 2;
-        break;
-    case 2:
-    {
-        u8 taskId = CreateTask(Task_TitleScreenPhase1, 0);
-
-        gTasks[taskId].tCounter = 256;
-        gTasks[taskId].tSkipToNext = FALSE;
-        gTasks[taskId].tPointless = -16;
-        gTasks[taskId].tBg2Y = -32;
-        gMain.state = 3;
-        break;
-    }
-    case 3:
-        BeginNormalPaletteFade(PALETTES_ALL, 1, 16, 0, RGB_WHITEALPHA);
-        SetVBlankCallback(VBlankCB);
-        gMain.state = 4;
-        break;
-    case 4:
-        PanFadeAndZoomScreen(DISPLAY_WIDTH / 2, DISPLAY_HEIGHT / 2, 0x100, 0);
-        SetGpuReg(REG_OFFSET_BG2X_L, -29 * 256);
-        SetGpuReg(REG_OFFSET_BG2X_H, -1);
-        SetGpuReg(REG_OFFSET_BG2Y_L, -32 * 256);
-        SetGpuReg(REG_OFFSET_BG2Y_H, -1);
-        SetGpuReg(REG_OFFSET_WIN0H, 0);
-        SetGpuReg(REG_OFFSET_WIN0V, 0);
-        SetGpuReg(REG_OFFSET_WIN1H, 0);
-        SetGpuReg(REG_OFFSET_WIN1V, 0);
-        SetGpuReg(REG_OFFSET_WININ, WININ_WIN0_BG_ALL | WININ_WIN0_OBJ | WININ_WIN1_BG_ALL | WININ_WIN1_OBJ);
-        SetGpuReg(REG_OFFSET_WINOUT, WINOUT_WIN01_BG_ALL | WINOUT_WIN01_OBJ | WINOUT_WINOBJ_ALL);
-        SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT1_BG2 | BLDCNT_EFFECT_LIGHTEN);
-        SetGpuReg(REG_OFFSET_BLDALPHA, 0);
-        SetGpuReg(REG_OFFSET_BLDY, 12);
-        SetGpuReg(REG_OFFSET_BG0CNT, BGCNT_PRIORITY(3) | BGCNT_CHARBASE(2) | BGCNT_SCREENBASE(26) | BGCNT_16COLOR | BGCNT_TXT256x256);
-        SetGpuReg(REG_OFFSET_BG1CNT, BGCNT_PRIORITY(2) | BGCNT_CHARBASE(3) | BGCNT_SCREENBASE(27) | BGCNT_16COLOR | BGCNT_TXT256x256);
-        SetGpuReg(REG_OFFSET_BG2CNT, BGCNT_PRIORITY(1) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(9) | BGCNT_256COLOR | BGCNT_AFF256x256);
-        EnableInterrupts(INTR_FLAG_VBLANK);
-        SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_1
-                                    | DISPCNT_OBJ_1D_MAP
-                                    | DISPCNT_BG2_ON
-                                    | DISPCNT_OBJ_ON
-                                    | DISPCNT_WIN0_ON
-                                    | DISPCNT_OBJWIN_ON);
-        m4aSongNumStart(MUS_TITLE);
-        gMain.state = 5;
-        break;
-    case 5:
-        if (!UpdatePaletteFade())
-        {
-            StartPokemonLogoShine(SHINE_MODE_SINGLE_NO_BG_COLOR);
-            ScanlineEffect_InitWave(0, DISPLAY_HEIGHT, 4, 4, 0, SCANLINE_EFFECT_REG_BG1HOFS, TRUE);
-            SetMainCallback2(MainCB2);
-        }
-        break;
-    }
+    SetVBlankCallback(NULL);
+    m4aMPlayAllStop(); // No music in Robomon.
+    SetGpuReg(REG_OFFSET_DISPCNT, 0);
+    SetGpuReg(REG_OFFSET_BLDCNT, 0);
+    SetGpuReg(REG_OFFSET_BG2CNT, BGCNT_PRIORITY(0));
+    SetGpuReg(REG_OFFSET_BG2PA, 256);
+    SetGpuReg(REG_OFFSET_BG2PB, 0);
+    SetGpuReg(REG_OFFSET_BG2PC, 0);
+    SetGpuReg(REG_OFFSET_BG2PD, 256);
+    SetGpuReg(REG_OFFSET_BG2X_L, 0);
+    SetGpuReg(REG_OFFSET_BG2X_H, 0);
+    SetGpuReg(REG_OFFSET_BG2Y_L, 0);
+    SetGpuReg(REG_OFFSET_BG2Y_H, 0);
+    DmaCopy16(3, sRobomonTitleImage, (void *)VRAM, 240 * 160);
+    DmaCopy16(3, sRobomonTitlePalette, (void *)PLTT, 256 * sizeof(u16));
+    sRobomonTitleFrameCounter = 0;
+    RobomonTitleStartAudio();
+    SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_4 | DISPCNT_BG2_ON);
+    SetMainCallback2(RobomonTitleMain);
 }
+
 
 static void MainCB2(void)
 {
