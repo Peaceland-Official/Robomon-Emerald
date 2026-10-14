@@ -596,7 +596,7 @@ static void RobomonTitleStartAudio(void)
     ROBOMON_REG16(0x04000102) = 0;
     ROBOMON_REG16(0x04000084) = 0x0080; // Master sound on
     ROBOMON_REG16(0x04000088) = 0x0200; // Default sound bias
-    ROBOMON_REG16(0x04000082) = 0x0B04; // FIFO A, both speakers, Timer0, reset FIFO
+    ROBOMON_REG16(0x04000082) = 0x0B04 | 0x0300;
     ROBOMON_REG32(0x040000BC) = (u32)sRobomonForestAudio; // DMA1 source
     ROBOMON_REG32(0x040000C0) = 0x040000A0; // FIFO A
     ROBOMON_REG32(0x040000C4) = 0xB6400000; // DMA1: 32-bit, repeat, FIFO request
