@@ -587,6 +587,7 @@ static void RobomonTitleStopAudio(void)
     ROBOMON_REG16(0x040000C6) = 0; // DMA1 control
     ROBOMON_REG16(0x04000102) = 0; // Timer0 control
     ROBOMON_REG16(0x04000082) = 0; // Sound control high
+    m4aSoundVSyncOn(); // Restore Emerald's sound engine on exit.
 }
 
 static void RobomonTitleStartAudio(void)
@@ -596,7 +597,7 @@ static void RobomonTitleStartAudio(void)
     ROBOMON_REG16(0x04000102) = 0;
     ROBOMON_REG16(0x04000084) = 0x0080; // Master sound on
     ROBOMON_REG16(0x04000088) = 0x0200; // Default sound bias
-    ROBOMON_REG16(0x04000082) = 0x0B04 | 0x0300;
+    ROBOMON_REG16(0x04000082) = 0x0B04; // FIFO A to both speakers.
     ROBOMON_REG32(0x040000BC) = (u32)sRobomonForestAudio; // DMA1 source
     ROBOMON_REG32(0x040000C0) = 0x040000A0; // FIFO A
     ROBOMON_REG32(0x040000C4) = 0xB6400000; // DMA1: 32-bit, repeat, FIFO request
@@ -650,6 +651,7 @@ void CB2_InitTitleScreen(void)
 {
     SetVBlankCallback(NULL);
     m4aMPlayAllStop(); // No music in Robomon.
+    m4aSoundVSyncOff(); // Keep m4a from reclaiming DMA1/FIFO A during ambience.
     SetGpuReg(REG_OFFSET_DISPCNT, 0);
     SetGpuReg(REG_OFFSET_BLDCNT, 0);
     SetGpuReg(REG_OFFSET_BG2CNT, BGCNT_PRIORITY(0));
