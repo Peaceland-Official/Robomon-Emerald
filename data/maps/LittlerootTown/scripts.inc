@@ -183,25 +183,25 @@ Etty_Movement_PlayerEscortFemale:
 	step_end
 
 Etty_Text_WemComeWithMe:
-	.string "PROF. WEM: {PLAYER}!\\n"
+	.string "PROF. WEM: {PLAYER}!\n"
 	.string "Come with me!$"
 
 Etty_Text_WemHouseMale:
-	.string "PROF. WEM: Check out your house\\n"
-	.string "and speak to your mother inside!\\p"
+	.string "PROF. WEM: Check out your house\n"
+	.string "and speak to your mother inside!\p"
 	.string "Then head to my lab over there.$"
 
 Etty_Text_WemHouseFemale:
-	.string "PROF. WEM: Check out your house\\n"
-	.string "and speak to your mother inside!\\p"
+	.string "PROF. WEM: Check out your house\n"
+	.string "and speak to your mother inside!\p"
 	.string "Then head to my lab over there.$"
 
 Etty_Text_WemLabYuna:
-	.string "I need to talk to you and Yuna\\n"
+	.string "I need to talk to you and Yuna\n"
 	.string "about something!$"
 
 Etty_Text_WemLabYuto:
-	.string "I need to talk to you and Yuto\\n"
+	.string "I need to talk to you and Yuto\n"
 	.string "about something!$"
 
 LittlerootTown_Movement_MomExitHouse:
