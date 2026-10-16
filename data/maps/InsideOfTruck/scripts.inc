@@ -1,6 +1,7 @@
 InsideOfTruck_MapScripts::
 	map_script MAP_SCRIPT_ON_LOAD, InsideOfTruck_OnLoad
 	map_script MAP_SCRIPT_ON_RESUME, InsideOfTruck_OnResume
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, Robomon_Airplane_OnFrame
 	.byte 0
 
 InsideOfTruck_OnLoad:
@@ -10,8 +11,12 @@ InsideOfTruck_OnLoad:
 	end
 
 InsideOfTruck_OnResume:
-	setstepcallback STEP_CB_TRUCK
+	@ No truck shake during the airplane arrival.
 	end
+
+Robomon_Airplane_OnFrame:
+	map_script_2 VAR_LITTLEROOT_INTRO_STATE, 0, InsideOfTruck_EventScript_SetIntroFlags
+	.2byte 0
 
 InsideOfTruck_EventScript_SetIntroFlags::
 	lockall
@@ -31,8 +36,7 @@ InsideOfTruck_EventScript_SetIntroFlagsMale::
 	setflag FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F_POKE_BALL
 	setvar VAR_LITTLEROOT_HOUSES_STATE_BRENDAN, 1
 	setdynamicwarp MAP_LITTLEROOT_TOWN, 3, 10
-	releaseall
-	end
+	goto Robomon_Airplane_Arrival
 
 InsideOfTruck_EventScript_SetIntroFlagsFemale::
 	setrespawn HEAL_LOCATION_LITTLEROOT_TOWN_MAYS_HOUSE_2F
@@ -44,8 +48,7 @@ InsideOfTruck_EventScript_SetIntroFlagsFemale::
 	setflag FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_2F_POKE_BALL
 	setvar VAR_LITTLEROOT_HOUSES_STATE_MAY, 1
 	setdynamicwarp MAP_LITTLEROOT_TOWN, 12, 10
-	releaseall
-	end
+	goto Robomon_Airplane_Arrival
 
 InsideOfTruck_EventScript_MovingBox::
 	msgbox InsideOfTruck_Text_BoxPrintedWithMonLogo, MSGBOX_SIGN
@@ -56,3 +59,15 @@ InsideOfTruck_Text_BoxPrintedWithMonLogo:
 	.string "It's a POKéMON brand moving and\n"
 	.string "delivery service.$"
 
+
+@ Automatic arrival: no aisle walking and no airplane object in Etty.
+Robomon_Airplane_Arrival::
+	msgbox Robomon_Airplane_Text_Arrived, MSGBOX_DEFAULT
+	fadescreen FADE_TO_BLACK
+	warp MAP_DYNAMIC
+	waitstate
+	end
+
+Robomon_Airplane_Text_Arrived:
+	.string "Attention, passengers!\\n"
+	.string "We have arrived in Etty!$"
