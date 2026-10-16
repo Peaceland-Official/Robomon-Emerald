@@ -122,7 +122,7 @@ LittlerootTown_EventScript_StepOffTruckMale::
 	applymovement LOCALID_PLAYER, Etty_Movement_PlayerEscortMale
 	waitmovement 0
 	msgbox Etty_Text_WemHouseMale, MSGBOX_DEFAULT
-	msgbox Etty_Text_WemLabYuna, MSGBOX_DEFAULT
+	msgbox Etty_Text_WemLabYuto, MSGBOX_DEFAULT
 	setvar VAR_LITTLEROOT_INTRO_STATE, 7
 	setflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCH
 	removeobject LOCALID_LITTLEROOT_BIRCH
@@ -144,7 +144,7 @@ LittlerootTown_EventScript_StepOffTruckFemale::
 	applymovement LOCALID_PLAYER, Etty_Movement_PlayerEscortFemale
 	waitmovement 0
 	msgbox Etty_Text_WemHouseFemale, MSGBOX_DEFAULT
-	msgbox Etty_Text_WemLabYuto, MSGBOX_DEFAULT
+	msgbox Etty_Text_WemLabYuna, MSGBOX_DEFAULT
 	setvar VAR_LITTLEROOT_INTRO_STATE, 7
 	setflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCH
 	removeobject LOCALID_LITTLEROOT_BIRCH
