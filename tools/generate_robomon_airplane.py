@@ -48,7 +48,7 @@ def chunk(tag, data):
     return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag + data) & 0xffffffff)
 
 scanlines = b"".join(b"\x00" + bytes(channel for pixel in row for channel in pixel) for row in pixels)
-png = (b"\x89PNG\\r\\n\\x1a\\n"
+png = (b"\x89PNG\r\n\x1a\n"
        + chunk(b"IHDR", struct.pack(">IIBBBBB", W, H, 8, 6, 0, 0, 0))
        + chunk(b"IDAT", zlib.compress(scanlines, 9))
        + chunk(b"IEND", b""))
