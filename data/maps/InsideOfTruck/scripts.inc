@@ -35,8 +35,7 @@ InsideOfTruck_EventScript_SetIntroFlagsMale::
 	setflag FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_RIVAL_SIBLING
 	setflag FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F_POKE_BALL
 	setvar VAR_LITTLEROOT_HOUSES_STATE_BRENDAN, 1
-	setdynamicwarp MAP_LITTLEROOT_TOWN, 3, 10
-	goto Robomon_Airplane_Arrival
+	goto Robomon_Airplane_ArrivalMale
 
 InsideOfTruck_EventScript_SetIntroFlagsFemale::
 	setrespawn HEAL_LOCATION_LITTLEROOT_TOWN_MAYS_HOUSE_2F
@@ -47,8 +46,7 @@ InsideOfTruck_EventScript_SetIntroFlagsFemale::
 	setflag FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_RIVAL_SIBLING
 	setflag FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_2F_POKE_BALL
 	setvar VAR_LITTLEROOT_HOUSES_STATE_MAY, 1
-	setdynamicwarp MAP_LITTLEROOT_TOWN, 12, 10
-	goto Robomon_Airplane_Arrival
+	goto Robomon_Airplane_ArrivalFemale
 
 InsideOfTruck_EventScript_MovingBox::
 	msgbox InsideOfTruck_Text_BoxPrintedWithMonLogo, MSGBOX_SIGN
@@ -60,11 +58,18 @@ InsideOfTruck_Text_BoxPrintedWithMonLogo:
 	.string "delivery service.$"
 
 
-@ Automatic arrival: no aisle walking and no airplane object in Etty.
-Robomon_Airplane_Arrival::
+@ Automatic arrival: the plane is never shown outside Etty.
+Robomon_Airplane_ArrivalMale::
 	msgbox Robomon_Airplane_Text_Arrived, MSGBOX_DEFAULT
 	fadescreen FADE_TO_BLACK
-	warp MAP_DYNAMIC
+	warp MAP_LITTLEROOT_TOWN, 3, 10
+	waitstate
+	end
+
+Robomon_Airplane_ArrivalFemale::
+	msgbox Robomon_Airplane_Text_Arrived, MSGBOX_DEFAULT
+	fadescreen FADE_TO_BLACK
+	warp MAP_LITTLEROOT_TOWN, 12, 10
 	waitstate
 	end
 
