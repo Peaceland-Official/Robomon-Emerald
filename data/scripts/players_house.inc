@@ -280,7 +280,8 @@ PlayersHouse_1F_EventScript_Mom::
 	goto_if_set FLAG_HAS_MATCH_CALL, PlayersHouse_1F_EventScript_TryRegisterMom
 	goto_if_set FLAG_RESCUED_BIRCH, PlayersHouse_1F_EventScript_MomHealsParty
 	goto_if_eq VAR_TEMP_1, 1, PlayersHouse_1F_EventScript_SeeYouHoney
-	goto_if_eq VAR_LITTLEROOT_INTRO_STATE, 7, PlayersHouse_1F_EventScript_DidYouMeetProfBirch
+	goto_if_eq VAR_LITTLEROOT_INTRO_STATE, 7, Robomon_EventScript_MomFirstRobomon
+	goto_if_eq VAR_LITTLEROOT_INTRO_STATE, 8, Robomon_EventScript_MomChickenCooking
 	msgbox PlayersHouse_1F_Text_IsntItNiceInHere, MSGBOX_DEFAULT
 	release
 	end
@@ -622,3 +623,49 @@ PlayersHouse_1F_Movement_PlayerApproachTVForLatiFemale:
 EventScript_RunningShoesManual::
 	msgbox PlayersHouse_1F_Text_RunningShoesManual, MSGBOX_SIGN
 	end
+
+@ Robomon opening: dialogue agreed for the player's mother.
+Robomon_EventScript_MomFirstRobomon::
+	checkplayergender
+	goto_if_eq VAR_RESULT, MALE, Robomon_EventScript_MomFirstRobomonSon
+	msgbox Robomon_Text_MomFirstRobomonDaughter, MSGBOX_DEFAULT
+	goto Robomon_EventScript_MomGiveJourneyAdvice
+
+Robomon_EventScript_MomFirstRobomonSon::
+	msgbox Robomon_Text_MomFirstRobomonSon, MSGBOX_DEFAULT
+
+Robomon_EventScript_MomGiveJourneyAdvice::
+	msgbox Robomon_Text_MomStaySafe, MSGBOX_DEFAULT
+	setvar VAR_LITTLEROOT_INTRO_STATE, 8
+	release
+	end
+
+Robomon_EventScript_MomChickenCooking::
+	msgbox Robomon_Text_MomChickenCooking, MSGBOX_DEFAULT
+	release
+	end
+
+Robomon_Text_MomFirstRobomonSon:
+	.string "Awww, I can't believe my son is\n"
+	.string "going to get his first Robomon\l"
+	.string "today!\p"
+	.string "Here, take this, {PLAYER}!\n"
+	.string "It will help you on your journey\l"
+	.string "to become the ultimate\l"
+	.string "Robomon Trainer!$"
+
+Robomon_Text_MomFirstRobomonDaughter:
+	.string "Awww, I can't believe my daughter\n"
+	.string "is going to get her first Robomon\l"
+	.string "today!\p"
+	.string "Here, take this, {PLAYER}!\n"
+	.string "It will help you on your journey\l"
+	.string "to become the ultimate\l"
+	.string "Robomon Trainer!$"
+
+Robomon_Text_MomStaySafe:
+	.string "Stay safe, {PLAYER}!$"
+
+Robomon_Text_MomChickenCooking:
+	.string "This chicken will take long to\n"
+	.string "cook...$"
