@@ -635,8 +635,15 @@ Robomon_EventScript_MomFirstRobomonSon::
 	msgbox Robomon_Text_MomFirstRobomonSon, MSGBOX_DEFAULT
 
 Robomon_EventScript_MomGiveJourneyAdvice::
+	giveitem ITEM_TOWN_MAP
+	goto_if_eq VAR_RESULT, FALSE, Robomon_EventScript_MomMapBagFull
 	msgbox Robomon_Text_MomStaySafe, MSGBOX_DEFAULT
 	setvar VAR_LITTLEROOT_INTRO_STATE, 8
+	release
+	end
+
+Robomon_EventScript_MomMapBagFull::
+	msgbox Robomon_Text_MomBagFull, MSGBOX_DEFAULT
 	release
 	end
 
@@ -669,3 +676,7 @@ Robomon_Text_MomStaySafe:
 Robomon_Text_MomChickenCooking:
 	.string "This chicken will take long to\n"
 	.string "cook...$"
+
+Robomon_Text_MomBagFull:
+	.string "Your Bag is full! Make some room\n"
+	.string "and come back for the Town Map.$"
