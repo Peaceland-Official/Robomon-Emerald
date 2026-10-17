@@ -1079,8 +1079,8 @@ Robomon_Lab_BoardBilly::
 	goto_if_eq VAR_RESULT, NO, Robomon_Lab_CancelBoard
 	hidemonpic
 	givemon SPECIES_ARON, 5
-	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, Robomon_Lab_StarterChosen
-	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, Robomon_Lab_StarterChosen
+	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, Robomon_Lab_ChosenBilly
+	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, Robomon_Lab_ChosenBilly
 	goto Robomon_Lab_StarterNoRoom
 
 Robomon_Lab_BoardBob::
@@ -1091,8 +1091,8 @@ Robomon_Lab_BoardBob::
 	goto_if_eq VAR_RESULT, NO, Robomon_Lab_CancelBoard
 	hidemonpic
 	givemon SPECIES_ZIGZAGOON, 5
-	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, Robomon_Lab_StarterChosen
-	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, Robomon_Lab_StarterChosen
+	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, Robomon_Lab_ChosenBob
+	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, Robomon_Lab_ChosenBob
 	goto Robomon_Lab_StarterNoRoom
 
 Robomon_Lab_BoardSapling::
@@ -1103,8 +1103,8 @@ Robomon_Lab_BoardSapling::
 	goto_if_eq VAR_RESULT, NO, Robomon_Lab_CancelBoard
 	hidemonpic
 	givemon SPECIES_TREECKO, 5
-	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, Robomon_Lab_StarterChosen
-	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, Robomon_Lab_StarterChosen
+	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, Robomon_Lab_ChosenSapling
+	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, Robomon_Lab_ChosenSapling
 	goto Robomon_Lab_StarterNoRoom
 
 Robomon_Lab_CancelBoard::
@@ -1112,9 +1112,84 @@ Robomon_Lab_CancelBoard::
 	release
 	end
 
+@ Store the player's choice in VAR_0x8005 while selecting a rival board.
+Robomon_Lab_ChosenBilly::
+	setvar VAR_0x8005, 0
+	goto Robomon_Lab_StarterChosen
+
+Robomon_Lab_ChosenBob::
+	setvar VAR_0x8005, 1
+	goto Robomon_Lab_StarterChosen
+
+Robomon_Lab_ChosenSapling::
+	setvar VAR_0x8005, 2
+	goto Robomon_Lab_StarterChosen
+
 Robomon_Lab_StarterChosen::
 	setvar VAR_LITTLEROOT_INTRO_STATE, 10
 	msgbox Robomon_Lab_ChosenText, MSGBOX_DEFAULT
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_BIRCHS_LAB_CYNDAQUIL_BALL
+	removeobject LOCALID_BIRCHS_LAB_TOTODILE_BALL
+	removeobject LOCALID_BIRCHS_LAB_CHIKORITA_BALL
+	random 2
+	goto_if_eq VAR_0x8005, 0, Robomon_Lab_RivalFromBilly
+	goto_if_eq VAR_0x8005, 1, Robomon_Lab_RivalFromBob
+	goto Robomon_Lab_RivalFromSapling
+
+Robomon_Lab_RivalFromBilly::
+	goto_if_eq VAR_RESULT, 0, Robomon_Lab_RivalBoardBob
+	goto Robomon_Lab_RivalBoardSapling
+
+Robomon_Lab_RivalFromBob::
+	goto_if_eq VAR_RESULT, 0, Robomon_Lab_RivalBoardBilly
+	goto Robomon_Lab_RivalBoardSapling
+
+Robomon_Lab_RivalFromSapling::
+	goto_if_eq VAR_RESULT, 0, Robomon_Lab_RivalBoardBilly
+	goto Robomon_Lab_RivalBoardBob
+
+Robomon_Lab_RivalBoardBilly::
+	addobject LOCALID_BIRCHS_LAB_CYNDAQUIL_BALL
+	setvar VAR_0x8006, 0
+	goto Robomon_Lab_RivalClaimsBoard
+
+Robomon_Lab_RivalBoardBob::
+	addobject LOCALID_BIRCHS_LAB_TOTODILE_BALL
+	setvar VAR_0x8006, 1
+	goto Robomon_Lab_RivalClaimsBoard
+
+Robomon_Lab_RivalBoardSapling::
+	addobject LOCALID_BIRCHS_LAB_CHIKORITA_BALL
+	setvar VAR_0x8006, 2
+	goto Robomon_Lab_RivalClaimsBoard
+
+Robomon_Lab_RivalClaimsBoard::
+	fadescreen FADE_FROM_BLACK
+	checkplayergender
+	goto_if_eq VAR_RESULT, MALE, Robomon_Lab_YutoClaimsBoard
+	msgbox Robomon_Lab_YunaClaimsText, MSGBOX_DEFAULT
+	goto Robomon_Lab_RemoveRivalBoard
+
+Robomon_Lab_YutoClaimsBoard::
+	msgbox Robomon_Lab_YutoClaimsText, MSGBOX_DEFAULT
+
+Robomon_Lab_RemoveRivalBoard::
+	fadescreen FADE_TO_BLACK
+	goto_if_eq VAR_0x8006, 0, Robomon_Lab_RemoveBillyBoard
+	goto_if_eq VAR_0x8006, 1, Robomon_Lab_RemoveBobBoard
+	removeobject LOCALID_BIRCHS_LAB_CHIKORITA_BALL
+	goto Robomon_Lab_FinishRivalClaim
+
+Robomon_Lab_RemoveBillyBoard::
+	removeobject LOCALID_BIRCHS_LAB_CYNDAQUIL_BALL
+	goto Robomon_Lab_FinishRivalClaim
+
+Robomon_Lab_RemoveBobBoard::
+	removeobject LOCALID_BIRCHS_LAB_TOTODILE_BALL
+
+Robomon_Lab_FinishRivalClaim::
+	fadescreen FADE_FROM_BLACK
 	release
 	end
 
@@ -1159,3 +1234,9 @@ Robomon_Lab_Text_AideWonder:
 	.string "ROBOMON are such wonderful\n"
 	.string "creatures! It's a shame we\l"
 	.string "know almost nothing about them...$"
+
+Robomon_Lab_YutoClaimsText:
+	.string "YUTO: I'll take this ROBOMON!$"
+
+Robomon_Lab_YunaClaimsText:
+	.string "YUNA: I'll take this ROBOMON!$"
