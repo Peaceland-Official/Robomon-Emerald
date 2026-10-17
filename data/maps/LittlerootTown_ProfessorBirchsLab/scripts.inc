@@ -1016,8 +1016,7 @@ Robomon_Lab_WemReply::
 	msgbox Robomon_Lab_Text_WemTooOld, MSGBOX_DEFAULT
 	msgbox Robomon_Lab_Text_WemYourTurn, MSGBOX_DEFAULT
 	msgbox Robomon_Lab_Text_WemStarters, MSGBOX_DEFAULT
-	@ The Roboboard sprites and starter selection will be added when
-	@ the user supplies Baby Billy, Baby Bob and Sapling artwork.
+	@ The three starter boards can now be interacted with.
 	releaseall
 	end
 
@@ -1068,3 +1067,90 @@ Robomon_Lab_Text_WemStarters:
 	.string "as your starter!\p"
 	.string "BABY BILLY, BABY BOB,\n"
 	.string "or SAPLING!$"
+
+
+@ Temporary species stand-ins until original Robomon battle graphics are wired in.
+@ The UI names/types below are the user's canonical starter definitions.
+Robomon_Lab_BoardBilly::
+	lock
+	goto_if_ge VAR_LITTLEROOT_INTRO_STATE, 10, Robomon_Lab_AlreadySelected
+	showmonpic SPECIES_ARON, 10, 3
+	msgbox Robomon_Lab_BillyPrompt, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Robomon_Lab_CancelBoard
+	hidemonpic
+	givemon SPECIES_ARON, 5
+	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, Robomon_Lab_StarterChosen
+	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, Robomon_Lab_StarterChosen
+	goto Robomon_Lab_StarterNoRoom
+
+Robomon_Lab_BoardBob::
+	lock
+	goto_if_ge VAR_LITTLEROOT_INTRO_STATE, 10, Robomon_Lab_AlreadySelected
+	showmonpic SPECIES_ZIGZAGOON, 10, 3
+	msgbox Robomon_Lab_BobPrompt, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Robomon_Lab_CancelBoard
+	hidemonpic
+	givemon SPECIES_ZIGZAGOON, 5
+	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, Robomon_Lab_StarterChosen
+	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, Robomon_Lab_StarterChosen
+	goto Robomon_Lab_StarterNoRoom
+
+Robomon_Lab_BoardSapling::
+	lock
+	goto_if_ge VAR_LITTLEROOT_INTRO_STATE, 10, Robomon_Lab_AlreadySelected
+	showmonpic SPECIES_TREECKO, 10, 3
+	msgbox Robomon_Lab_SaplingPrompt, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Robomon_Lab_CancelBoard
+	hidemonpic
+	givemon SPECIES_TREECKO, 5
+	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, Robomon_Lab_StarterChosen
+	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, Robomon_Lab_StarterChosen
+	goto Robomon_Lab_StarterNoRoom
+
+Robomon_Lab_CancelBoard::
+	hidemonpic
+	release
+	end
+
+Robomon_Lab_StarterChosen::
+	setvar VAR_LITTLEROOT_INTRO_STATE, 10
+	msgbox Robomon_Lab_ChosenText, MSGBOX_DEFAULT
+	release
+	end
+
+Robomon_Lab_StarterNoRoom::
+	msgbox Robomon_Lab_NoRoomText, MSGBOX_DEFAULT
+	release
+	end
+
+Robomon_Lab_AlreadySelected::
+	msgbox Robomon_Lab_AlreadyChosenText, MSGBOX_DEFAULT
+	release
+	end
+
+Robomon_Lab_BillyPrompt:
+	.string "BABY BILLY\\n"
+	.string "TYPE: STEEL\\p"
+	.string "Choose BABY BILLY?$"
+
+Robomon_Lab_BobPrompt:
+	.string "BABY BOB\\n"
+	.string "TYPE: NORMAL\\p"
+	.string "Choose BABY BOB?$"
+
+Robomon_Lab_SaplingPrompt:
+	.string "SAPLING\\n"
+	.string "TYPE: GRASS\\p"
+	.string "Choose SAPLING?$"
+
+Robomon_Lab_ChosenText:
+	.string "PROF. WEM: Excellent choice!\\n"
+	.string "Take good care of your ROBOMON!$"
+
+Robomon_Lab_NoRoomText:
+	.string "There's no room for another\\n"
+	.string "ROBOMON right now.$"
+
+Robomon_Lab_AlreadyChosenText:
+	.string "You've already chosen your\\n"
+	.string "first ROBOMON!$"
