@@ -1029,21 +1029,21 @@ Robomon_Lab_StarterReminder::
 	end
 
 Robomon_Lab_Text_WemWelcome:
-	.string "PROF. WEM: Ahh, {PLAYER}!\\n"
+	.string "PROF. WEM: Ahh, {PLAYER}!\n"
 	.string "You're here!$"
 
 Robomon_Lab_Text_WemPotential:
-	.string "Both of you have high potential,\\n"
-	.string "and I believe one of you could\\l"
-	.string "be the ultimate ROBOMON Master\\l"
+	.string "Both of you have high potential,\n"
+	.string "and I believe one of you could\l"
+	.string "be the ultimate ROBOMON Master\l"
 	.string "and overthrow Lee!$"
 
 Robomon_Lab_Text_WemLee:
-	.string "As of now, most information\\n"
-	.string "about these wonderful ROBOMON\\l"
-	.string "is very hard to find...\\p"
-	.string "Either that, or the information\\n"
-	.string "is hidden away by Lee and his\\l"
+	.string "As of now, most information\n"
+	.string "about these wonderful ROBOMON\l"
+	.string "is very hard to find...\p"
+	.string "Either that, or the information\n"
+	.string "is hidden away by Lee and his\l"
 	.string "guards!$"
 
 Robomon_Lab_Text_YutoQuestion:
@@ -1053,18 +1053,18 @@ Robomon_Lab_Text_YunaQuestion:
 	.string "YUNA: Can't you?$"
 
 Robomon_Lab_Text_WemTooOld:
-	.string "PROF. WEM: Hahaha!\\n"
-	.string "I am far too old for such a job!\\p"
-	.string "I wouldn't be able to complete\\n"
+	.string "PROF. WEM: Hahaha!\n"
+	.string "I am far too old for such a job!\p"
+	.string "I wouldn't be able to complete\n"
 	.string "it in my lifetime!$"
 
 Robomon_Lab_Text_WemYourTurn:
-	.string "But you--both of you!\\n"
-	.string "You are young and have\\l"
+	.string "But you--both of you!\n"
+	.string "You are young and have\l"
 	.string "great potential!$"
 
 Robomon_Lab_Text_WemStarters:
-	.string "Choose one of these ROBOMON\\n"
-	.string "as your starter!\\p"
-	.string "BABY BILLY, BABY BOB,\\n"
+	.string "Choose one of these ROBOMON\n"
+	.string "as your starter!\p"
+	.string "BABY BILLY, BABY BOB,\n"
 	.string "or SAPLING!$"
