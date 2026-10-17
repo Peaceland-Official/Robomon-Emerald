@@ -113,9 +113,9 @@ LittlerootTown_EventScript_StepOffTruckMale::
 	lockall
 	setflag FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_TRUCK
 	setflag FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_TRUCK
-	setobjectxy LOCALID_LITTLEROOT_BIRCH, 6, 11
 	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCH
 	addobject LOCALID_LITTLEROOT_BIRCH
+	setobjectxy LOCALID_LITTLEROOT_BIRCH, 7, 12
 	applywaitmovement LOCALID_LITTLEROOT_BIRCH, Etty_Movement_WemRunUp
 	msgbox Etty_Text_WemComeWithMe, MSGBOX_DEFAULT
 	applymovement LOCALID_LITTLEROOT_BIRCH, Etty_Movement_WemEscortMale
@@ -136,9 +136,9 @@ LittlerootTown_EventScript_StepOffTruckFemale::
 	lockall
 	setflag FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_TRUCK
 	setflag FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_TRUCK
-	setobjectxy LOCALID_LITTLEROOT_BIRCH, 15, 11
 	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCH
 	addobject LOCALID_LITTLEROOT_BIRCH
+	setobjectxy LOCALID_LITTLEROOT_BIRCH, 16, 12
 	applywaitmovement LOCALID_LITTLEROOT_BIRCH, Etty_Movement_WemRunUp
 	msgbox Etty_Text_WemComeWithMe, MSGBOX_DEFAULT
 	applymovement LOCALID_LITTLEROOT_BIRCH, Etty_Movement_WemEscortFemale
@@ -156,6 +156,7 @@ LittlerootTown_EventScript_StepOffTruckFemale::
 	end
 
 Etty_Movement_WemRunUp:
+	walk_fast_up
 	walk_fast_up
 	face_left
 	step_end
