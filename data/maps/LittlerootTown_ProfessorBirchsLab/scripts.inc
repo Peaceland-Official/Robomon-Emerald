@@ -269,18 +269,18 @@ LittlerootTown_ProfessorBirchsLab_EventScript_Aide::
 	faceplayer
 	goto_if_ge VAR_BIRCH_LAB_STATE, 3, LittlerootTown_ProfessorBirchsLab_EventScript_AideReceivedStarter
 	goto_if_set FLAG_BIRCH_AIDE_MET, LittlerootTown_ProfessorBirchsLab_EventScript_AideAlreadyMet
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_BirchAwayOnFieldwork, MSGBOX_DEFAULT
+	msgbox Robomon_Lab_Text_AideWonder, MSGBOX_DEFAULT
 	setflag FLAG_BIRCH_AIDE_MET
 	release
 	end
 
 LittlerootTown_ProfessorBirchsLab_EventScript_AideAlreadyMet::
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_BirchIsntOneForDeskWork, MSGBOX_DEFAULT
+	msgbox Robomon_Lab_Text_AideWonder, MSGBOX_DEFAULT
 	release
 	end
 
 LittlerootTown_ProfessorBirchsLab_EventScript_AideReceivedStarter::
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_BirchEnjoysRivalsHelpToo, MSGBOX_DEFAULT
+	msgbox Robomon_Lab_Text_AideWonder, MSGBOX_DEFAULT
 	release
 	end
 
@@ -1154,3 +1154,8 @@ Robomon_Lab_NoRoomText:
 Robomon_Lab_AlreadyChosenText:
 	.string "You've already chosen your\n"
 	.string "first ROBOMON!$"
+
+Robomon_Lab_Text_AideWonder:
+	.string "ROBOMON are such wonderful\n"
+	.string "creatures! It's a shame we\l"
+	.string "know almost nothing about them...$"
