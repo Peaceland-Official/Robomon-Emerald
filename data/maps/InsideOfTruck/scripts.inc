@@ -1,14 +1,7 @@
 InsideOfTruck_MapScripts::
-	map_script MAP_SCRIPT_ON_LOAD, InsideOfTruck_OnLoad
 	map_script MAP_SCRIPT_ON_RESUME, InsideOfTruck_OnResume
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, Robomon_Airplane_OnFrame
 	.byte 0
-
-InsideOfTruck_OnLoad:
-	setmetatile 4, 1, METATILE_InsideOfTruck_ExitLight_Top, FALSE
-	setmetatile 4, 2, METATILE_InsideOfTruck_ExitLight_Mid, FALSE
-	setmetatile 4, 3, METATILE_InsideOfTruck_ExitLight_Bottom, FALSE
-	end
 
 InsideOfTruck_OnResume:
 	@ No truck shake during the airplane arrival.
@@ -74,5 +67,5 @@ Robomon_Airplane_ArrivalFemale::
 	end
 
 Robomon_Airplane_Text_Arrived:
-	.string "Attention, passengers!\\n"
+	.string "Attention, passengers!\n"
 	.string "We have arrived in Etty!$"
