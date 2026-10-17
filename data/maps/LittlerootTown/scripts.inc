@@ -122,6 +122,7 @@ LittlerootTown_EventScript_StepOffTruckMale::
 	applymovement LOCALID_PLAYER, Etty_Movement_PlayerEscortMale
 	waitmovement 0
 	msgbox Etty_Text_WemHouseMale, MSGBOX_DEFAULT
+	call Etty_EventScript_PanToLab
 	msgbox Etty_Text_WemLabYuto, MSGBOX_DEFAULT
 	setvar VAR_LITTLEROOT_INTRO_STATE, 7
 	setflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCH
@@ -144,6 +145,7 @@ LittlerootTown_EventScript_StepOffTruckFemale::
 	applymovement LOCALID_PLAYER, Etty_Movement_PlayerEscortFemale
 	waitmovement 0
 	msgbox Etty_Text_WemHouseFemale, MSGBOX_DEFAULT
+	call Etty_EventScript_PanToLab
 	msgbox Etty_Text_WemLabYuna, MSGBOX_DEFAULT
 	setvar VAR_LITTLEROOT_INTRO_STATE, 7
 	setflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCH
@@ -1004,3 +1006,28 @@ LittlerootTown_Text_BirchSomethingToShowYouAtLab:
 	.string "I have something to show you.\n"
 	.string "Let's go to my LAB.$"
 
+
+@ Point the camera south to Wem's lab and back before restoring control.
+Etty_EventScript_PanToLab::
+	special SpawnCameraObject
+	applywaitmovement LOCALID_CAMERA, Etty_Movement_CameraToLab
+	delay 20
+	applywaitmovement LOCALID_CAMERA, Etty_Movement_CameraBackFromLab
+	special RemoveCameraObject
+	return
+
+Etty_Movement_CameraToLab:
+	walk_slow_down
+	walk_slow_down
+	walk_slow_down
+	walk_slow_down
+	walk_slow_down
+	step_end
+
+Etty_Movement_CameraBackFromLab:
+	walk_slow_up
+	walk_slow_up
+	walk_slow_up
+	walk_slow_up
+	walk_slow_up
+	step_end
