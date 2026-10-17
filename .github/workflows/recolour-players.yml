@@ -22,5 +22,20 @@ jobs:
           git add graphics/object_events/pics/people/brendan/walking.png graphics/object_events/pics/people/brendan/running.png graphics/object_events/pics/people/may/walking.png graphics/object_events/pics/people/may/running.png
           if ! git diff --cached --quiet; then
             git commit -m "Apply Riku and Mei overworld sprite recolours"
-            git push
+            # The branch may receive another commit while sprites are generated.
+            # Rebase our sprite commit on the latest remote tip before pushing.
+            for attempt in 1 2 3 4 5; do
+              git fetch origin fix/robomon-title-audio-wem-background
+              git rebase origin/fix/robomon-title-audio-wem-background || {
+                git rebase --abort
+                echo "Sprite changes conflict with newer commits; stopping safely."
+                exit 1
+              }
+              if git push origin HEAD:fix/robomon-title-audio-wem-background; then
+                exit 0
+              fi
+              sleep 2
+            done
+            echo "Could not push after five attempts."
+            exit 1
           fi
