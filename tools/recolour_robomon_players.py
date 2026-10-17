@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Safely recolour Robomon overworld sprites from pristine Git source.
+"""Recolour player outfits without quantizing or damaging original sprite palettes.
 
-Never process the previously recoloured PNGs: doing so compounds palette
-damage and corrupts the transparency colour.
+Always use the original Git revision as source, so repeat runs are idempotent.
+Keep the original indexed pixel data and edit only suitable garment palette
+entries; never quantize skin, hair, outlines or transparency.
 """
 from pathlib import Path
 import io
@@ -15,75 +16,52 @@ ROOT_COMMIT = subprocess.check_output(
     ["git", "rev-list", "--max-parents=0", "HEAD"], cwd=ROOT, text=True
 ).splitlines()[0]
 
-# Preserve original face, hair, outlines and shading. Modify only the
-# original garment palette, not colours inferred from arbitrary pixel hues.
-# The 16x32 walking/running cells have their upper body around y=12..23.
-TARGETS = {
-    "brendan": {
-        "red": (55, 48, 210),       # Riku: royal-blue outfit
-        "accent": (245, 210, 35),  # Riku: yellow trim
-    },
-    "may": {
-        "red": (139, 56, 206),     # Mei: purple outfit
-        "accent": (211, 47, 69),  # Mei: red heart accents
-    },
+# Original red garment shades are mapped to a consistent outfit palette.
+# Original pixel indices, shading boundaries and animation frames stay intact.
+OUTFIT = {
+    "brendan": (48, 58, 203),  # Riku: royal blue
+    "may": (133, 54, 185),     # Mei: purple
 }
+
+def is_red_garment(r, g, b):
+    # Avoid pink skin, brown hair, pale highlights and dark outlines.
+    return r >= 110 and r > g * 1.65 and r > b * 1.45 and g < 120 and b < 125
 
 def recolour(person, animation):
     rel = BASE / person / (animation + ".png")
     source = subprocess.check_output(
         ["git", "show", f"{ROOT_COMMIT}:{rel.as_posix()}"], cwd=ROOT
     )
-    original = Image.open(io.BytesIO(source)).convert("RGBA")
-    pixels = original.load()
-    width, height = original.size
-    # Pixel-level edits only on clothing areas. Do not touch faces, hair,
-    # footwear or outlines. Transparent pixels remain transparent.
-    for y in range(height):
-        local_y = y % 32
-        for x in range(width):
-            r, g, b, a = pixels[x, y]
-            if a < 128 or not (14 <= local_y <= 26):
-                continue
-            # Target strongly red cloth only, excluding brown hair and skin.
-            if r > 105 and r > g * 1.65 and r > b * 1.35 and g < 115:
-                base = TARGETS[person]["red"]
-                brightness = max(0.56, min(1.13, (r + g + b) / 310))
-                pixels[x, y] = (*[min(255, round(v * brightness)) for v in base], a)
-    # Reserve transparency at index zero. Palette is built from sprite pixels
-    # only; preserve RGB rather than allowing a magenta backdrop to be merged.
-    opaque_colors = {}
-    for r, g, b, a in original.getdata():
-        if a >= 128:
-            opaque_colors[(r, g, b)] = opaque_colors.get((r, g, b), 0) + 1
-    # GBA sprites support 15 visible colours. Quantize only when required,
-    # using the most frequent colours and never the transparent backdrop.
-    if len(opaque_colors) > 15:
-        from collections import Counter
-        common = [rgb for rgb, _ in Counter(opaque_colors).most_common(15)]
-        def nearest(rgb):
-            return min(range(len(common)), key=lambda i: sum(
-                (rgb[k] - common[i][k]) ** 2 for k in range(3)
-            ))
-        colors = common
-    else:
-        colors = list(opaque_colors)
-        def nearest(rgb):
-            return colors.index(rgb)
-    out = Image.new("P", original.size)
-    palette = [255, 0, 255]
-    for rgb in colors:
-        palette.extend(rgb)
-    palette.extend([0] * (768 - len(palette)))
-    out.putpalette(palette)
-    out.putdata([
-        0 if a < 128 else nearest((r, g, b)) + 1
-        for r, g, b, a in original.getdata()
-    ])
-    out.info["transparency"] = 0
-    target = ROOT / rel
-    out.save(target)
-    print(f"Restored and recoloured {rel}: {len(colors)} opaque colours")
+    original = Image.open(io.BytesIO(source))
+    if original.mode != "P":
+        raise ValueError(f"{rel}: expected indexed PNG, got {original.mode}")
+    original.load()
+    palette = original.getpalette()
+    if palette is None:
+        raise ValueError(f"{rel}: missing palette")
+    used = set(original.getdata())
+    transparency = original.info.get("transparency")
+    if isinstance(transparency, int):
+        used.discard(transparency)
+    # Never add colours or remap pixels. Only replace selected existing
+    # palette entries, preserving all 16 indexed slots and transparency.
+    replacements = 0
+    base = OUTFIT[person]
+    for index in sorted(used):
+        if index * 3 + 2 >= len(palette):
+            continue
+        r, g, b = palette[index * 3:index * 3 + 3]
+        if not is_red_garment(r, g, b):
+            continue
+        # Relative luminance keeps existing dark and light garment shades.
+        intensity = max(0.55, min(1.25, (r + g + b) / 330.0))
+        new_rgb = [min(255, round(channel * intensity)) for channel in base]
+        palette[index * 3:index * 3 + 3] = new_rgb
+        replacements += 1
+    result = original.copy()
+    result.putpalette(palette)
+    result.save(ROOT / rel, transparency=transparency)
+    print(f"{rel}: recoloured {replacements} palette entries; original indices preserved")
 
 for person in ("brendan", "may"):
     for animation in ("walking", "running"):
