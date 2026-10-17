@@ -37,7 +37,7 @@ for my in range(10):
         ids = []
         for dy in (0,8):
             for dx in (0,8):
-                block = bytes(screen[(my*16+dy+y)*240+mx*16+dx:][:8] for y in ()) if False else bytes(
+                block = bytes(
                     screen[(my*16+dy+y)*240+mx*16+dx+x] for y in range(8) for x in range(8))
                 if block not in tile_ids:
                     tile_ids[block] = len(tiles)
