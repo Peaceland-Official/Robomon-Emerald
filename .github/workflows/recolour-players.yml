@@ -1,9 +1,6 @@
 name: Apply Riku and Mei Sprite Recolours
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - tools/recolour_robomon_players.py
 jobs:
   recolour:
     runs-on: ubuntu-latest
