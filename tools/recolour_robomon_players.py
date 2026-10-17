@@ -63,8 +63,21 @@ def recolour(path, character):
                     rr, gg, bb, aa = p[xx, yy]
                     p[xx, yy] = (220, 48, 72, aa)
 
-    im.save(path)
-    print("Updated", path.relative_to(ROOT), im.size)
+    # agb graphics converter requires indexed (palette) PNGs, not RGBA.
+    # Keep transparency as palette index 0 and cap the sheet at 16 colours.
+    alpha = im.getchannel("A")
+    rgb = Image.new("RGB", im.size, (0, 0, 0))
+    rgb.paste(im, mask=alpha)
+    indexed = rgb.quantize(colors=15, method=Image.Quantize.MEDIANCUT)
+    palette = indexed.getpalette()
+    # Reserve palette index 0 for transparent pixels; shift opaque indices by 1.
+    pixels = list(indexed.getdata())
+    alphas = list(alpha.getdata())
+    indexed.putdata([0 if a < 32 else v + 1 for v, a in zip(pixels, alphas)])
+    indexed.putpalette([0, 0, 0] + palette[:45] + [0] * (768 - 48))
+    indexed.info["transparency"] = 0
+    indexed.save(path)
+    print("Updated", path.relative_to(ROOT), im.size, "indexed PNG")
 
 for character, original in (("riku", "brendan"), ("mei", "may")):
     for animation in ("walking", "running"):
