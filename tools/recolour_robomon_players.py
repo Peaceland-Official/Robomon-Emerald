@@ -63,21 +63,48 @@ def recolour(path, character):
                     rr, gg, bb, aa = p[xx, yy]
                     p[xx, yy] = (220, 48, 72, aa)
 
-    # agb graphics converter requires indexed (palette) PNGs, not RGBA.
-    # Keep transparency as palette index 0 and cap the sheet at 16 colours.
-    alpha = im.getchannel("A")
-    rgb = Image.new("RGB", im.size, (0, 0, 0))
-    rgb.paste(im, mask=alpha)
-    indexed = rgb.quantize(colors=15, method=Image.Quantize.MEDIANCUT)
-    palette = indexed.getpalette()
-    # Reserve palette index 0 for transparent pixels; shift opaque indices by 1.
+    # GBA object graphics treat palette entry zero as transparent. PNG alpha
+    # alone is not sufficient: preserve the source sheet's background as index 0.
+    # In older generated sheets, the transparent region was accidentally made
+    # opaque. Recover it by flood-filling the edge-connected corner colour.
+    from collections import deque
+    width, height = im.size
+    corner = im.getpixel((0, 0))[:3]
+    transparent = bytearray(width * height)
+    queue = deque()
+    for x in range(width):
+        queue.extend(((x, 0), (x, height - 1)))
+    for y in range(height):
+        queue.extend(((0, y), (width - 1, y)))
+    while queue:
+        x, y = queue.popleft()
+        idx = y * width + x
+        if transparent[idx]:
+            continue
+        r, g, b, a = im.getpixel((x, y))
+        if a >= 32 and (r, g, b) != corner:
+            continue
+        transparent[idx] = 1
+        if x: queue.append((x - 1, y))
+        if x + 1 < width: queue.append((x + 1, y))
+        if y: queue.append((x, y - 1))
+        if y + 1 < height: queue.append((x, y + 1))
+
+    # Quantize ONLY opaque character pixels to 15 colours. The transparent
+    # background must not consume a colour slot or get merged with the sprite.
+    opaque = Image.new("RGB", im.size, (255, 0, 255))
+    mask = Image.new("L", im.size, 0)
+    mask.putdata([0 if transparent[i] else 255 for i in range(width * height)])
+    opaque.paste(im.convert("RGB"), (0, 0), mask)
+    indexed = opaque.quantize(colors=15, method=Image.Quantize.MEDIANCUT)
+    palette = indexed.getpalette()[:45]
     pixels = list(indexed.getdata())
-    alphas = list(alpha.getdata())
-    indexed.putdata([0 if a < 32 else v + 1 for v, a in zip(pixels, alphas)])
-    indexed.putpalette([0, 0, 0] + palette[:45] + [0] * (768 - 48))
-    indexed.info["transparency"] = 0
-    indexed.save(path)
-    print("Updated", path.relative_to(ROOT), im.size, "indexed PNG")
+    out = Image.new("P", im.size)
+    out.putpalette([255, 0, 255] + palette + [0] * (768 - 48))
+    out.putdata([0 if transparent[i] else pixels[i] + 1 for i in range(width * height)])
+    out.info["transparency"] = 0
+    out.save(path)
+    print("Updated", path.relative_to(ROOT), im.size, "indexed PNG; transparent background index 0")
 
 for character, original in (("riku", "brendan"), ("mei", "may")):
     for animation in ("walking", "running"):
