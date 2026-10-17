@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Recolour the original walking/running sheets, preserving every animation frame."""
+"""Recolour walking/running sheets, preserving animation frames and transparency."""
 from pathlib import Path
 from PIL import Image
 import colorsys
