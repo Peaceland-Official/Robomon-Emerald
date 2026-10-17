@@ -1,111 +1,90 @@
 #!/usr/bin/env python3
-"""Recolour walking/running sheets, preserving animation frames and transparency."""
+"""Safely recolour Robomon overworld sprites from pristine Git source.
+
+Never process the previously recoloured PNGs: doing so compounds palette
+damage and corrupts the transparency colour.
+"""
 from pathlib import Path
+import io
+import subprocess
 from PIL import Image
-import colorsys
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = ROOT / "graphics/object_events/pics/people"
+BASE = Path("graphics/object_events/pics/people")
+ROOT_COMMIT = subprocess.check_output(
+    ["git", "rev-list", "--max-parents=0", "HEAD"], cwd=ROOT, text=True
+).splitlines()[0]
 
-def hsv(rgb):
-    return colorsys.rgb_to_hsv(*(c / 255 for c in rgb))
+# Preserve original face, hair, outlines and shading. Modify only the
+# original garment palette, not colours inferred from arbitrary pixel hues.
+# The 16x32 walking/running cells have their upper body around y=12..23.
+TARGETS = {
+    "brendan": {
+        "red": (55, 48, 210),       # Riku: royal-blue outfit
+        "accent": (245, 210, 35),  # Riku: yellow trim
+    },
+    "may": {
+        "red": (139, 56, 206),     # Mei: purple outfit
+        "accent": (211, 47, 69),  # Mei: red heart accents
+    },
+}
 
-def new_colour(rgb, hue, saturation):
-    _, _, v = hsv(rgb)
-    return tuple(round(c * 255) for c in colorsys.hsv_to_rgb(hue, saturation, v))
-
-def recolour(path, character):
-    im = Image.open(path).convert("RGBA")
-    p = im.load()
-    for y in range(im.height):
-        for x in range(im.width):
-            r, g, b, a = p[x, y]
-            if a < 32:
-                continue
-            h, s, v = hsv((r, g, b))
-            result = (r, g, b)
-            if character == "riku":
-                if (h < .07 or h > .94) and s > .32:
-                    result = new_colour((r,g,b), .69, .91)  # blue clothing
-                elif .07 <= h < .19 and s > .40:
-                    result = new_colour((r,g,b), .15, .92)  # yellow accents
-            else:
-                if (h < .07 or h > .94) and s > .32:
-                    result = new_colour((r,g,b), .77, .88)  # purple clothing
-                elif .07 <= h < .19 and s > .45:
-                    result = new_colour((r,g,b), .01, .90)  # red accents
-            p[x, y] = (*result, a)
-
-    if character == "mei":
-        # Add tiny red heart motifs only over purple fabric, never skin or hair.
-        # Emerald's overworld animation sheets are arranged in 16x32 frames.
-        fw, fh = 16, 32
-        for top in range(0, im.height - fh + 1, fh):
-            for left in range(0, im.width - fw + 1, fw):
-                # Find purple fabric near the torso; avoid guessing the frame's facing.
-                candidates = []
-                for yy in range(top + 11, min(top + 23, im.height)):
-                    for xx in range(left + 3, min(left + 13, im.width)):
-                        rr, gg, bb, aa = p[xx, yy]
-                        hh, ss, vv = hsv((rr, gg, bb))
-                        if aa > 200 and .70 < hh < .87 and ss > .4:
-                            candidates.append((xx, yy))
-                if len(candidates) < 7:
-                    continue
-                # Choose a fabric pixel near the upper torso; all heart pixels
-                # must already belong to the purple clothing mask.
-                cx = sorted(x for x, y in candidates)[len(candidates)//2]
-                cy = min(y for x, y in candidates) + 2
-                for dx, dy in ((-1,0),(1,0),(0,1)):
-                    xx, yy = cx + dx, cy + dy
-                    if (xx, yy) not in candidates:
-                        continue
-                    rr, gg, bb, aa = p[xx, yy]
-                    p[xx, yy] = (220, 48, 72, aa)
-
-    # GBA object graphics treat palette entry zero as transparent. PNG alpha
-    # alone is not sufficient: preserve the source sheet's background as index 0.
-    # In older generated sheets, the transparent region was accidentally made
-    # opaque. Recover it by flood-filling the edge-connected corner colour.
-    from collections import deque
-    width, height = im.size
-    corner = im.getpixel((0, 0))[:3]
-    transparent = bytearray(width * height)
-    queue = deque()
-    for x in range(width):
-        queue.extend(((x, 0), (x, height - 1)))
+def recolour(person, animation):
+    rel = BASE / person / (animation + ".png")
+    source = subprocess.check_output(
+        ["git", "show", f"{ROOT_COMMIT}:{rel.as_posix()}"], cwd=ROOT
+    )
+    original = Image.open(io.BytesIO(source)).convert("RGBA")
+    pixels = original.load()
+    width, height = original.size
+    # Pixel-level edits only on clothing areas. Do not touch faces, hair,
+    # footwear or outlines. Transparent pixels remain transparent.
     for y in range(height):
-        queue.extend(((0, y), (width - 1, y)))
-    while queue:
-        x, y = queue.popleft()
-        idx = y * width + x
-        if transparent[idx]:
-            continue
-        r, g, b, a = im.getpixel((x, y))
-        if a >= 32 and (r, g, b) != corner:
-            continue
-        transparent[idx] = 1
-        if x: queue.append((x - 1, y))
-        if x + 1 < width: queue.append((x + 1, y))
-        if y: queue.append((x, y - 1))
-        if y + 1 < height: queue.append((x, y + 1))
-
-    # Quantize ONLY opaque character pixels to 15 colours. The transparent
-    # background must not consume a colour slot or get merged with the sprite.
-    opaque = Image.new("RGB", im.size, (255, 0, 255))
-    mask = Image.new("L", im.size, 0)
-    mask.putdata([0 if transparent[i] else 255 for i in range(width * height)])
-    opaque.paste(im.convert("RGB"), (0, 0), mask)
-    indexed = opaque.quantize(colors=15, method=Image.Quantize.MEDIANCUT)
-    palette = indexed.getpalette()[:45]
-    pixels = list(indexed.getdata())
-    out = Image.new("P", im.size)
-    out.putpalette([255, 0, 255] + palette + [0] * (768 - 48))
-    out.putdata([0 if transparent[i] else pixels[i] + 1 for i in range(width * height)])
+        local_y = y % 32
+        for x in range(width):
+            r, g, b, a = pixels[x, y]
+            if a < 128 or not (14 <= local_y <= 26):
+                continue
+            # Target strongly red cloth only, excluding brown hair and skin.
+            if r > 105 and r > g * 1.65 and r > b * 1.35 and g < 115:
+                base = TARGETS[person]["red"]
+                brightness = max(0.56, min(1.13, (r + g + b) / 310))
+                pixels[x, y] = (*[min(255, round(v * brightness)) for v in base], a)
+    # Reserve transparency at index zero. Palette is built from sprite pixels
+    # only; preserve RGB rather than allowing a magenta backdrop to be merged.
+    opaque_colors = {}
+    for r, g, b, a in original.getdata():
+        if a >= 128:
+            opaque_colors[(r, g, b)] = opaque_colors.get((r, g, b), 0) + 1
+    # GBA sprites support 15 visible colours. Quantize only when required,
+    # using the most frequent colours and never the transparent backdrop.
+    if len(opaque_colors) > 15:
+        from collections import Counter
+        common = [rgb for rgb, _ in Counter(opaque_colors).most_common(15)]
+        def nearest(rgb):
+            return min(range(len(common)), key=lambda i: sum(
+                (rgb[k] - common[i][k]) ** 2 for k in range(3)
+            ))
+        colors = common
+    else:
+        colors = list(opaque_colors)
+        def nearest(rgb):
+            return colors.index(rgb)
+    out = Image.new("P", original.size)
+    palette = [255, 0, 255]
+    for rgb in colors:
+        palette.extend(rgb)
+    palette.extend([0] * (768 - len(palette)))
+    out.putpalette(palette)
+    out.putdata([
+        0 if a < 128 else nearest((r, g, b)) + 1
+        for r, g, b, a in original.getdata()
+    ])
     out.info["transparency"] = 0
-    out.save(path)
-    print("Updated", path.relative_to(ROOT), im.size, "indexed PNG; transparent background index 0")
+    target = ROOT / rel
+    out.save(target)
+    print(f"Restored and recoloured {rel}: {len(colors)} opaque colours")
 
-for character, original in (("riku", "brendan"), ("mei", "may")):
+for person in ("brendan", "may"):
     for animation in ("walking", "running"):
-        recolour(BASE / original / (animation + ".png"), character)
+        recolour(person, animation)
