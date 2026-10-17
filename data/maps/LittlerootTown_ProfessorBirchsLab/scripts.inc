@@ -1129,28 +1129,28 @@ Robomon_Lab_AlreadySelected::
 	end
 
 Robomon_Lab_BillyPrompt:
-	.string "BABY BILLY\\n"
-	.string "TYPE: STEEL\\p"
+	.string "BABY BILLY\n"
+	.string "TYPE: STEEL\p"
 	.string "Choose BABY BILLY?$"
 
 Robomon_Lab_BobPrompt:
-	.string "BABY BOB\\n"
-	.string "TYPE: NORMAL\\p"
+	.string "BABY BOB\n"
+	.string "TYPE: NORMAL\p"
 	.string "Choose BABY BOB?$"
 
 Robomon_Lab_SaplingPrompt:
-	.string "SAPLING\\n"
-	.string "TYPE: GRASS\\p"
+	.string "SAPLING\n"
+	.string "TYPE: GRASS\p"
 	.string "Choose SAPLING?$"
 
 Robomon_Lab_ChosenText:
-	.string "PROF. WEM: Excellent choice!\\n"
+	.string "PROF. WEM: Excellent choice!\n"
 	.string "Take good care of your ROBOMON!$"
 
 Robomon_Lab_NoRoomText:
-	.string "There's no room for another\\n"
+	.string "There's no room for another\n"
 	.string "ROBOMON right now.$"
 
 Robomon_Lab_AlreadyChosenText:
-	.string "You've already chosen your\\n"
+	.string "You've already chosen your\n"
 	.string "first ROBOMON!$"
