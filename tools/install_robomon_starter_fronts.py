@@ -2,7 +2,7 @@
 """Install the user's original starter art as GBA-compatible front sprites.
 
 Existing starter selection uses Aron, Zigzagoon and Treecko as internal slots.
-No artwork is generated. The original high-resolution PNGs are left untouched.
+No artwork is generated. The original high-resolution PNGs are left untouched.\nThis script is also the automatic workflow trigger.
 """
 from pathlib import Path
 from collections import deque
