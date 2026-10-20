@@ -1,11 +1,48 @@
-name: Apply Riku and Mei Sprite Recolours
+name: Install Approved Riku Walking Sprite
 on:
+  push:
+    branches:
+      - fix/robomon-title-audio-wem-background
+    paths:
+      - tools/assets/Riku_walking_approved.png.b64
   workflow_dispatch:
 jobs:
-  recolour:
+  install:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
-      - name: Disabled to protect original player artwork
+      - uses: actions/checkout@v4
+        with:
+          ref: fix/robomon-title-audio-wem-background
+      - name: Install user's approved Riku pixel art without generating artwork
         run: |
-          echo "Automatic generated sprite replacements are disabled."
-          echo "Riku and Mei must be restored from approved original pixel artwork."
+          base64 --decode tools/assets/Riku_walking_approved.png.b64 > graphics/object_events/pics/people/brendan/walking.png
+          echo 'dfe785722e8275e6b24dfd259c55cd1202a1e7ec544c859b76cb04d666fc4fae  graphics/object_events/pics/people/brendan/walking.png' | sha256sum -c -
+          cat > graphics/object_events/palettes/brendan.pal <<'PALETTE'
+          JASC-PAL
+          0100
+          16
+          0 0 0
+          51 20 0
+          123 65 65
+          173 124 93
+          0 0 0
+          0 35 113
+          0 78 255
+          222 148 115
+          255 213 180
+          255 197 148
+          16 32 57
+          255 247 0
+          68 0 255
+          0 0 0
+          0 0 0
+          0 0 0
+          PALETTE
+      - name: Commit approved walking sprite and matching palette
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add graphics/object_events/pics/people/brendan/walking.png graphics/object_events/palettes/brendan.pal
+          git diff --cached --quiet || (git commit -m "Install user-approved Riku walking pixel art and palette" && git push)
