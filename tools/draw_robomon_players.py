@@ -78,7 +78,7 @@ def frame(name,direction,step,run=False):
 def main():
     for name,colors in PALETTES.items():
         palfile=ROOT/f"graphics/object_events/palettes/{name}.pal"
-        palfile.write_text("JASC-PAL\\n0100\\n16\\n"+"\\n".join(" ".join(map(str,c)) for c in colors)+"\\n")
+        palfile.write_text("JASC-PAL\n0100\n16\n"+"\n".join(" ".join(map(str,c)) for c in colors)+"\n")
         for action in ("walking","running"):
             sheet=Image.new("P",(144,32),0)
             sheet.putpalette([v for rgb in colors for v in rgb]+[0]*(256*3-48))
