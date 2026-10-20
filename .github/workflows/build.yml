@@ -18,6 +18,19 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y build-essential gcc-arm-none-eabi binutils-arm-none-eabi libpng-dev zlib1g-dev
 
+      - name: Install sprite inspection dependency
+        run: python3 -m pip install --user pillow
+
+      - name: Inspect Riku and Mei sprite palettes
+        run: python3 tools/inspect_robomon_players.py
+
+      - name: Upload sprite preview images
+        uses: actions/upload-artifact@v4
+        with:
+          name: Riku-Mei-Sprite-Previews
+          path: sprite-diagnostics/*.png
+          if-no-files-found: error
+
       - name: Build Robomon
         run: make -j2 modern
 

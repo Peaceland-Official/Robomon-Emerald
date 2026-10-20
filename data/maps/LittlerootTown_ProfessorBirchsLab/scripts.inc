@@ -20,6 +20,7 @@ LittlerootTown_ProfessorBirchsLab_MapScripts::
 	@ 5: Received pokedex
 
 LittlerootTown_ProfessorBirchsLab_OnTransition:
+	call_if_eq VAR_LITTLEROOT_INTRO_STATE, 8, Robomon_Lab_PrepareRival
 	call Common_EventScript_SetupRivalGfxId
 	call ProfBirch_EventScript_UpdateLocation
 	goto_if_ge VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 6, LittlerootTown_ProfessorBirchsLab_EventScript_SetAfterJohtoStarterLayout
@@ -96,6 +97,7 @@ LittlerootTown_ProfessorBirchsLab_EventScript_SetObjectPosForJohtoStarters::
 	end
 
 LittlerootTown_ProfessorBirchsLab_OnFrame:
+	map_script_2 VAR_LITTLEROOT_INTRO_STATE, 8, Robomon_Lab_FirstMeeting
 	map_script_2 VAR_BIRCH_LAB_STATE, 2, LittlerootTown_ProfessorBirchsLab_EventScript_GiveStarterEvent
 	map_script_2 VAR_BIRCH_LAB_STATE, 4, LittlerootTown_ProfessorBirchsLab_EventScript_GivePokedexEvent
 	map_script_2 VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 1, LittlerootTown_ProfessorBirchsLab_EventScript_UpgradeToNationalDex
@@ -267,18 +269,18 @@ LittlerootTown_ProfessorBirchsLab_EventScript_Aide::
 	faceplayer
 	goto_if_ge VAR_BIRCH_LAB_STATE, 3, LittlerootTown_ProfessorBirchsLab_EventScript_AideReceivedStarter
 	goto_if_set FLAG_BIRCH_AIDE_MET, LittlerootTown_ProfessorBirchsLab_EventScript_AideAlreadyMet
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_BirchAwayOnFieldwork, MSGBOX_DEFAULT
+	msgbox Robomon_Lab_Text_AideWonder, MSGBOX_DEFAULT
 	setflag FLAG_BIRCH_AIDE_MET
 	release
 	end
 
 LittlerootTown_ProfessorBirchsLab_EventScript_AideAlreadyMet::
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_BirchIsntOneForDeskWork, MSGBOX_DEFAULT
+	msgbox Robomon_Lab_Text_AideWonder, MSGBOX_DEFAULT
 	release
 	end
 
 LittlerootTown_ProfessorBirchsLab_EventScript_AideReceivedStarter::
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_BirchEnjoysRivalsHelpToo, MSGBOX_DEFAULT
+	msgbox Robomon_Lab_Text_AideWonder, MSGBOX_DEFAULT
 	release
 	end
 
@@ -454,6 +456,7 @@ LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedJohtoStarter::
 	return
 
 LittlerootTown_ProfessorBirchsLab_EventScript_Birch::
+	goto_if_eq VAR_LITTLEROOT_INTRO_STATE, 9, Robomon_Lab_StarterReminder
 	lock
 	faceplayer
 	goto_if_eq VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 5, LittlerootTown_ProfessorBirchsLab_EventScript_CanHaveAnyOneOfRarePokemon
@@ -983,3 +986,257 @@ LittlerootTown_ProfessorBirchsLab_Text_ScottAboardSSTidalCall:
 	.string "we meet. I'll be waiting!\p"
 	.string "… … … … … …\n"
 	.string "… … … … … Click!$"
+
+
+@ First visit after speaking to Mom. Same-gender rival is already waiting.
+Robomon_Lab_PrepareRival::
+	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_RIVAL
+	return
+
+Robomon_Lab_FirstMeeting::
+	lockall
+	setvar VAR_LITTLEROOT_INTRO_STATE, 9
+	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_RIVAL
+	addobject LOCALID_BIRCHS_LAB_RIVAL
+	setobjectxy LOCALID_BIRCHS_LAB_RIVAL, 7, 5
+	turnobject LOCALID_BIRCHS_LAB_BIRCH, DIR_SOUTH
+	turnobject LOCALID_BIRCHS_LAB_RIVAL, DIR_SOUTH
+	msgbox Robomon_Lab_Text_WemWelcome, MSGBOX_DEFAULT
+	msgbox Robomon_Lab_Text_WemPotential, MSGBOX_DEFAULT
+	msgbox Robomon_Lab_Text_WemLee, MSGBOX_DEFAULT
+	checkplayergender
+	goto_if_eq VAR_RESULT, MALE, Robomon_Lab_RivalYuto
+	msgbox Robomon_Lab_Text_YunaQuestion, MSGBOX_DEFAULT
+	goto Robomon_Lab_WemReply
+
+Robomon_Lab_RivalYuto::
+	msgbox Robomon_Lab_Text_YutoQuestion, MSGBOX_DEFAULT
+
+Robomon_Lab_WemReply::
+	msgbox Robomon_Lab_Text_WemTooOld, MSGBOX_DEFAULT
+	msgbox Robomon_Lab_Text_WemYourTurn, MSGBOX_DEFAULT
+	msgbox Robomon_Lab_Text_WemStarters, MSGBOX_DEFAULT
+	@ The three starter boards can now be interacted with.
+	releaseall
+	end
+
+Robomon_Lab_StarterReminder::
+	lock
+	faceplayer
+	msgbox Robomon_Lab_Text_WemStarters, MSGBOX_DEFAULT
+	release
+	end
+
+Robomon_Lab_Text_WemWelcome:
+	.string "PROF. WEM: Ahh, {PLAYER}!\n"
+	.string "You're here!$"
+
+Robomon_Lab_Text_WemPotential:
+	.string "Both of you have high potential,\n"
+	.string "and I believe one of you could\l"
+	.string "be the ultimate ROBOMON Master\l"
+	.string "and overthrow Lee!$"
+
+Robomon_Lab_Text_WemLee:
+	.string "As of now, most information\n"
+	.string "about these wonderful ROBOMON\l"
+	.string "is very hard to find...\p"
+	.string "Either that, or the information\n"
+	.string "is hidden away by Lee and his\l"
+	.string "guards!$"
+
+Robomon_Lab_Text_YutoQuestion:
+	.string "YUTO: Can't you?$"
+
+Robomon_Lab_Text_YunaQuestion:
+	.string "YUNA: Can't you?$"
+
+Robomon_Lab_Text_WemTooOld:
+	.string "PROF. WEM: Hahaha!\n"
+	.string "I am far too old for such a job!\p"
+	.string "I wouldn't be able to complete\n"
+	.string "it in my lifetime!$"
+
+Robomon_Lab_Text_WemYourTurn:
+	.string "But you--both of you!\n"
+	.string "You are young and have\l"
+	.string "great potential!$"
+
+Robomon_Lab_Text_WemStarters:
+	.string "Choose one of these ROBOMON\n"
+	.string "as your starter!\p"
+	.string "BABY BILLY, BABY BOB,\n"
+	.string "or SAPLING!$"
+
+
+@ Temporary species stand-ins until original Robomon battle graphics are wired in.
+@ The UI names/types below are the user's canonical starter definitions.
+Robomon_Lab_BoardBilly::
+	lock
+	goto_if_ge VAR_LITTLEROOT_INTRO_STATE, 10, Robomon_Lab_AlreadySelected
+	showmonpic SPECIES_ARON, 10, 3
+	msgbox Robomon_Lab_BillyPrompt, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Robomon_Lab_CancelBoard
+	hidemonpic
+	givemon SPECIES_ARON, 5
+	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, Robomon_Lab_ChosenBilly
+	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, Robomon_Lab_ChosenBilly
+	goto Robomon_Lab_StarterNoRoom
+
+Robomon_Lab_BoardBob::
+	lock
+	goto_if_ge VAR_LITTLEROOT_INTRO_STATE, 10, Robomon_Lab_AlreadySelected
+	showmonpic SPECIES_ZIGZAGOON, 10, 3
+	msgbox Robomon_Lab_BobPrompt, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Robomon_Lab_CancelBoard
+	hidemonpic
+	givemon SPECIES_ZIGZAGOON, 5
+	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, Robomon_Lab_ChosenBob
+	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, Robomon_Lab_ChosenBob
+	goto Robomon_Lab_StarterNoRoom
+
+Robomon_Lab_BoardSapling::
+	lock
+	goto_if_ge VAR_LITTLEROOT_INTRO_STATE, 10, Robomon_Lab_AlreadySelected
+	showmonpic SPECIES_TREECKO, 10, 3
+	msgbox Robomon_Lab_SaplingPrompt, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Robomon_Lab_CancelBoard
+	hidemonpic
+	givemon SPECIES_TREECKO, 5
+	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PARTY, Robomon_Lab_ChosenSapling
+	goto_if_eq VAR_RESULT, MON_GIVEN_TO_PC, Robomon_Lab_ChosenSapling
+	goto Robomon_Lab_StarterNoRoom
+
+Robomon_Lab_CancelBoard::
+	hidemonpic
+	release
+	end
+
+@ Store the player's choice in VAR_0x8005 while selecting a rival board.
+Robomon_Lab_ChosenBilly::
+	setvar VAR_0x8005, 0
+	goto Robomon_Lab_StarterChosen
+
+Robomon_Lab_ChosenBob::
+	setvar VAR_0x8005, 1
+	goto Robomon_Lab_StarterChosen
+
+Robomon_Lab_ChosenSapling::
+	setvar VAR_0x8005, 2
+	goto Robomon_Lab_StarterChosen
+
+Robomon_Lab_StarterChosen::
+	setvar VAR_LITTLEROOT_INTRO_STATE, 10
+	msgbox Robomon_Lab_ChosenText, MSGBOX_DEFAULT
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_BIRCHS_LAB_CYNDAQUIL_BALL
+	removeobject LOCALID_BIRCHS_LAB_TOTODILE_BALL
+	removeobject LOCALID_BIRCHS_LAB_CHIKORITA_BALL
+	random 2
+	goto_if_eq VAR_0x8005, 0, Robomon_Lab_RivalFromBilly
+	goto_if_eq VAR_0x8005, 1, Robomon_Lab_RivalFromBob
+	goto Robomon_Lab_RivalFromSapling
+
+Robomon_Lab_RivalFromBilly::
+	goto_if_eq VAR_RESULT, 0, Robomon_Lab_RivalBoardBob
+	goto Robomon_Lab_RivalBoardSapling
+
+Robomon_Lab_RivalFromBob::
+	goto_if_eq VAR_RESULT, 0, Robomon_Lab_RivalBoardBilly
+	goto Robomon_Lab_RivalBoardSapling
+
+Robomon_Lab_RivalFromSapling::
+	goto_if_eq VAR_RESULT, 0, Robomon_Lab_RivalBoardBilly
+	goto Robomon_Lab_RivalBoardBob
+
+Robomon_Lab_RivalBoardBilly::
+	addobject LOCALID_BIRCHS_LAB_CYNDAQUIL_BALL
+	setvar VAR_0x8006, 0
+	goto Robomon_Lab_RivalClaimsBoard
+
+Robomon_Lab_RivalBoardBob::
+	addobject LOCALID_BIRCHS_LAB_TOTODILE_BALL
+	setvar VAR_0x8006, 1
+	goto Robomon_Lab_RivalClaimsBoard
+
+Robomon_Lab_RivalBoardSapling::
+	addobject LOCALID_BIRCHS_LAB_CHIKORITA_BALL
+	setvar VAR_0x8006, 2
+	goto Robomon_Lab_RivalClaimsBoard
+
+Robomon_Lab_RivalClaimsBoard::
+	fadescreen FADE_FROM_BLACK
+	checkplayergender
+	goto_if_eq VAR_RESULT, MALE, Robomon_Lab_YutoClaimsBoard
+	msgbox Robomon_Lab_YunaClaimsText, MSGBOX_DEFAULT
+	goto Robomon_Lab_RemoveRivalBoard
+
+Robomon_Lab_YutoClaimsBoard::
+	msgbox Robomon_Lab_YutoClaimsText, MSGBOX_DEFAULT
+
+Robomon_Lab_RemoveRivalBoard::
+	fadescreen FADE_TO_BLACK
+	goto_if_eq VAR_0x8006, 0, Robomon_Lab_RemoveBillyBoard
+	goto_if_eq VAR_0x8006, 1, Robomon_Lab_RemoveBobBoard
+	removeobject LOCALID_BIRCHS_LAB_CHIKORITA_BALL
+	goto Robomon_Lab_FinishRivalClaim
+
+Robomon_Lab_RemoveBillyBoard::
+	removeobject LOCALID_BIRCHS_LAB_CYNDAQUIL_BALL
+	goto Robomon_Lab_FinishRivalClaim
+
+Robomon_Lab_RemoveBobBoard::
+	removeobject LOCALID_BIRCHS_LAB_TOTODILE_BALL
+
+Robomon_Lab_FinishRivalClaim::
+	fadescreen FADE_FROM_BLACK
+	release
+	end
+
+Robomon_Lab_StarterNoRoom::
+	msgbox Robomon_Lab_NoRoomText, MSGBOX_DEFAULT
+	release
+	end
+
+Robomon_Lab_AlreadySelected::
+	msgbox Robomon_Lab_AlreadyChosenText, MSGBOX_DEFAULT
+	release
+	end
+
+Robomon_Lab_BillyPrompt:
+	.string "BABY BILLY\n"
+	.string "TYPE: STEEL\p"
+	.string "Choose BABY BILLY?$"
+
+Robomon_Lab_BobPrompt:
+	.string "BABY BOB\n"
+	.string "TYPE: NORMAL\p"
+	.string "Choose BABY BOB?$"
+
+Robomon_Lab_SaplingPrompt:
+	.string "SAPLING\n"
+	.string "TYPE: GRASS\p"
+	.string "Choose SAPLING?$"
+
+Robomon_Lab_ChosenText:
+	.string "PROF. WEM: Excellent choice!\n"
+	.string "Take good care of your ROBOMON!$"
+
+Robomon_Lab_NoRoomText:
+	.string "There's no room for another\n"
+	.string "ROBOMON right now.$"
+
+Robomon_Lab_AlreadyChosenText:
+	.string "You've already chosen your\n"
+	.string "first ROBOMON!$"
+
+Robomon_Lab_Text_AideWonder:
+	.string "ROBOMON are such wonderful\n"
+	.string "creatures! It's a shame we\l"
+	.string "know almost nothing about them...$"
+
+Robomon_Lab_YutoClaimsText:
+	.string "YUTO: I'll take this ROBOMON!$"
+
+Robomon_Lab_YunaClaimsText:
+	.string "YUNA: I'll take this ROBOMON!$"

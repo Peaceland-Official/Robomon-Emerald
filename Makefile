@@ -6,6 +6,10 @@ REVISION    := 0
 MODERN      ?= 0
 KEEP_TEMPS  ?= 0
 
+# Generate the fixed airplane-cabin tileset before Make scans graphics dependencies.
+AIRPLANE_ASSET_BUILD := $(shell python3 tools/build_airplane_interior.py)
+
+
 # `File name`.gba ('_modern' will be appended to the modern builds)
 FILE_NAME := pokeemerald
 BUILD_DIR := build

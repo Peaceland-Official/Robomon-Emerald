@@ -107,58 +107,104 @@ LittlerootTown_OnFrame:
 	map_script_2 VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 1, LittlerootTown_EventScript_BeginDexUpgradeScene
 	.2byte 0
 
+@ Robomon arrival prototype: the airplane artwork and lab camera pan will be added separately.
+@ Keep the original map and its house entrances functional while testing the escort.
 LittlerootTown_EventScript_StepOffTruckMale::
 	lockall
-	setvar VAR_0x8004, 5
-	setvar VAR_0x8005, 8
-	call LittlerootTown_EventScript_GoInsideWithMom
 	setflag FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_TRUCK
-	warpsilent MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F, 8, 8
-	waitstate
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_TRUCK
+	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCH
+	addobject LOCALID_LITTLEROOT_BIRCH
+	setobjectxy LOCALID_LITTLEROOT_BIRCH, 6, 11
+	applywaitmovement LOCALID_LITTLEROOT_BIRCH, Etty_Movement_WemRunUp
+	msgbox Etty_Text_WemComeWithMe, MSGBOX_DEFAULT
+	applymovement LOCALID_LITTLEROOT_BIRCH, Etty_Movement_WemEscortMale
+	applymovement LOCALID_PLAYER, Etty_Movement_PlayerEscortMale
+	waitmovement 0
+	msgbox Etty_Text_WemHouseMale, MSGBOX_DEFAULT
+	call Etty_EventScript_PanToLab
+	msgbox Etty_Text_WemLabYuto, MSGBOX_DEFAULT
+	setvar VAR_LITTLEROOT_INTRO_STATE, 7
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCH
+	removeobject LOCALID_LITTLEROOT_BIRCH
+	clearflag FLAG_HIDE_LITTLEROOT_TOWN_FAT_MAN
+	clearflag FLAG_HIDE_MAP_NAME_POPUP
 	releaseall
 	end
 
 LittlerootTown_EventScript_StepOffTruckFemale::
 	lockall
-	setvar VAR_0x8004, 14
-	setvar VAR_0x8005, 8
-	call LittlerootTown_EventScript_GoInsideWithMom
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_TRUCK
 	setflag FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_TRUCK
-	warpsilent MAP_LITTLEROOT_TOWN_MAYS_HOUSE_1F, 2, 8
-	waitstate
+	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCH
+	addobject LOCALID_LITTLEROOT_BIRCH
+	setobjectxy LOCALID_LITTLEROOT_BIRCH, 15, 11
+	applywaitmovement LOCALID_LITTLEROOT_BIRCH, Etty_Movement_WemRunUp
+	msgbox Etty_Text_WemComeWithMe, MSGBOX_DEFAULT
+	applymovement LOCALID_LITTLEROOT_BIRCH, Etty_Movement_WemEscortFemale
+	applymovement LOCALID_PLAYER, Etty_Movement_PlayerEscortFemale
+	waitmovement 0
+	msgbox Etty_Text_WemHouseFemale, MSGBOX_DEFAULT
+	call Etty_EventScript_PanToLab
+	msgbox Etty_Text_WemLabYuna, MSGBOX_DEFAULT
+	setvar VAR_LITTLEROOT_INTRO_STATE, 7
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCH
+	removeobject LOCALID_LITTLEROOT_BIRCH
+	clearflag FLAG_HIDE_LITTLEROOT_TOWN_FAT_MAN
+	clearflag FLAG_HIDE_MAP_NAME_POPUP
 	releaseall
 	end
 
-LittlerootTown_EventScript_GoInsideWithMom::
-	delay 15
-	playse SE_LEDGE
-	applywaitmovement LOCALID_PLAYER, LittlerootTown_Movement_PlayerStepOffTruck
-	opendoor VAR_0x8004, VAR_0x8005
-	waitdooranim
-	addobject LOCALID_LITTLEROOT_MOM
-	applywaitmovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomExitHouse
-	closedoor VAR_0x8004, VAR_0x8005
-	waitdooranim
-	delay 10
-	applywaitmovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomApproachPlayerAtTruck
-	msgbox LittlerootTown_Text_OurNewHomeLetsGoInside, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomApproachDoor
-	applymovement LOCALID_PLAYER, LittlerootTown_Movement_PlayerApproachDoor
-	waitmovement 0
-	opendoor VAR_0x8004, VAR_0x8005
-	waitdooranim
-	applymovement LOCALID_LITTLEROOT_MOM, LittlerootTown_Movement_MomEnterHouse
-	applymovement LOCALID_PLAYER, LittlerootTown_Movement_PlayerEnterHouse
-	waitmovement 0
-	setflag FLAG_HIDE_LITTLEROOT_TOWN_MOM_OUTSIDE
-	setvar VAR_LITTLEROOT_INTRO_STATE, 3
-	hideplayer
-	closedoor VAR_0x8004, VAR_0x8005
-	waitdooranim
-	clearflag FLAG_HIDE_LITTLEROOT_TOWN_FAT_MAN
-	clearflag FLAG_HIDE_MAP_NAME_POPUP
-	return
+Etty_Movement_WemRunUp:
+	walk_fast_up
+	face_left
+	step_end
+
+Etty_Movement_WemEscortMale:
+	walk_up
+	face_left
+	step_end
+
+Etty_Movement_PlayerEscortMale:
+	walk_right
+	walk_right
+	walk_up
+	face_up
+	step_end
+
+Etty_Movement_WemEscortFemale:
+	walk_up
+	face_left
+	step_end
+
+Etty_Movement_PlayerEscortFemale:
+	walk_right
+	walk_right
+	walk_up
+	face_up
+	step_end
+
+Etty_Text_WemComeWithMe:
+	.string "PROF. WEM: {PLAYER}!\n"
+	.string "Come with me!$"
+
+Etty_Text_WemHouseMale:
+	.string "PROF. WEM: Check out your house\n"
+	.string "and speak to your mother inside!\p"
+	.string "Then head to my lab over there.$"
+
+Etty_Text_WemHouseFemale:
+	.string "PROF. WEM: Check out your house\n"
+	.string "and speak to your mother inside!\p"
+	.string "Then head to my lab over there.$"
+
+Etty_Text_WemLabYuna:
+	.string "I need to talk to you and Yuna\n"
+	.string "about something!$"
+
+Etty_Text_WemLabYuto:
+	.string "I need to talk to you and Yuto\n"
+	.string "about something!$"
 
 LittlerootTown_Movement_MomExitHouse:
 	walk_down
@@ -937,11 +983,11 @@ LittlerootTown_Text_GoodLuckCatchingPokemon:
 	.string "Good luck!$"
 
 LittlerootTown_Text_TownSign:
-	.string "LITTLEROOT TOWN\n"
-	.string "“A town that can't be shaded any hue.”$"
+	.string "ETTY\n"
+	.string "Welcome to Etty!$"
 
 LittlerootTown_Text_ProfBirchsLab:
-	.string "PROF. BIRCH'S POKéMON LAB$"
+	.string "PROF. WEM'S LAB$"
 
 LittlerootTown_Text_PlayersHouse:
 	.string "{PLAYER}'s HOUSE$"
@@ -960,3 +1006,28 @@ LittlerootTown_Text_BirchSomethingToShowYouAtLab:
 	.string "I have something to show you.\n"
 	.string "Let's go to my LAB.$"
 
+
+@ Point the camera south to Wem's lab and back before restoring control.
+Etty_EventScript_PanToLab::
+	special SpawnCameraObject
+	applywaitmovement LOCALID_CAMERA, Etty_Movement_CameraToLab
+	delay 20
+	applywaitmovement LOCALID_CAMERA, Etty_Movement_CameraBackFromLab
+	special RemoveCameraObject
+	return
+
+Etty_Movement_CameraToLab:
+	walk_slow_down
+	walk_slow_down
+	walk_slow_down
+	walk_slow_down
+	walk_slow_down
+	step_end
+
+Etty_Movement_CameraBackFromLab:
+	walk_slow_up
+	walk_slow_up
+	walk_slow_up
+	walk_slow_up
+	walk_slow_up
+	step_end

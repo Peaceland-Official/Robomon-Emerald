@@ -199,25 +199,8 @@ void ItemUseOutOfBattle_Mail(u8 taskId)
 
 void ItemUseOutOfBattle_Bike(u8 taskId)
 {
-    s16 *data = gTasks[taskId].data;
-    s16 coordsY;
-    s16 coordsX;
-    u8 behavior;
-    PlayerGetDestCoords(&coordsX, &coordsY);
-    behavior = MapGridGetMetatileBehaviorAt(coordsX, coordsY);
-    if (FlagGet(FLAG_SYS_CYCLING_ROAD) == TRUE || MetatileBehavior_IsVerticalRail(behavior) == TRUE || MetatileBehavior_IsHorizontalRail(behavior) == TRUE || MetatileBehavior_IsIsolatedVerticalRail(behavior) == TRUE || MetatileBehavior_IsIsolatedHorizontalRail(behavior) == TRUE)
-    {
-        DisplayCannotDismountBikeMessage(taskId, tUsingRegisteredKeyItem);
-    }
-    else if (Overworld_IsBikingAllowed() == TRUE && IsBikingDisallowedByPlayer() == 0)
-    {
-        sItemUseOnFieldCB = ItemUseOnFieldCB_Bike;
-        SetUpItemUseOnFieldCallback(taskId);
-    }
-    else
-    {
-        DisplayDadsAdviceCannotUseItemMessage(taskId, tUsingRegisteredKeyItem);
-    }
+    // Robomon: cycling is unavailable while only walking/running sprites exist.
+    DisplayDadsAdviceCannotUseItemMessage(taskId, gTasks[taskId].tUsingRegisteredKeyItem);
 }
 
 static void ItemUseOnFieldCB_Bike(u8 taskId)
@@ -263,15 +246,8 @@ static bool32 CanFish(void)
 
 void ItemUseOutOfBattle_Rod(u8 taskId)
 {
-    if (CanFish() == TRUE)
-    {
-        sItemUseOnFieldCB = ItemUseOnFieldCB_Rod;
-        SetUpItemUseOnFieldCallback(taskId);
-    }
-    else
-    {
-        DisplayDadsAdviceCannotUseItemMessage(taskId, gTasks[taskId].tUsingRegisteredKeyItem);
-    }
+    // Robomon: fishing animations are temporarily disabled.
+    DisplayDadsAdviceCannotUseItemMessage(taskId, gTasks[taskId].tUsingRegisteredKeyItem);
 }
 
 static void ItemUseOnFieldCB_Rod(u8 taskId)
