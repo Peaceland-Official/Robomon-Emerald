@@ -1,0 +1,28 @@
+{
+  "id": "MAP_ETTY_PLAYER_HOUSE_2F",
+  "name": "Etty_PlayerHouse_2F",
+  "layout": "LAYOUT_ETTY_PLAYER_HOUSE_2F",
+  "music": "MUS_DUMMY",
+  "region_map_section": "MAPSEC_LITTLEROOT_TOWN",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [],
+  "coord_events": [],
+  "bg_events": [],
+  "map_type": "MAP_TYPE_INDOOR",
+  "warp_events": [
+    {
+      "x": 1,
+      "y": 1,
+      "elevation": 0,
+      "dest_map": "MAP_ETTY_PLAYER_HOUSE_1F",
+      "dest_warp_id": "0"
+    }
+  ]
+}
