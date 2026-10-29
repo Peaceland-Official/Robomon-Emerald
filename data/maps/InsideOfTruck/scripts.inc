@@ -21,7 +21,7 @@ InsideOfTruck_EventScript_SetIntroFlags::
 
 InsideOfTruck_EventScript_SetIntroFlagsMale::
 	setrespawn HEAL_LOCATION_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F
-	setvar VAR_LITTLEROOT_INTRO_STATE, 1
+	setvar VAR_LITTLEROOT_INTRO_STATE, 7
 	setflag FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_MOM
 	setflag FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_TRUCK
 	setflag FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_RIVAL_MOM
@@ -32,7 +32,7 @@ InsideOfTruck_EventScript_SetIntroFlagsMale::
 
 InsideOfTruck_EventScript_SetIntroFlagsFemale::
 	setrespawn HEAL_LOCATION_LITTLEROOT_TOWN_MAYS_HOUSE_2F
-	setvar VAR_LITTLEROOT_INTRO_STATE, 2
+	setvar VAR_LITTLEROOT_INTRO_STATE, 7
 	setflag FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_MOM
 	setflag FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_TRUCK
 	setflag FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_RIVAL_MOM
@@ -55,14 +55,14 @@ InsideOfTruck_Text_BoxPrintedWithMonLogo:
 Robomon_Airplane_ArrivalMale::
 	msgbox Robomon_Airplane_Text_Arrived, MSGBOX_DEFAULT
 	fadescreen FADE_TO_BLACK
-	warp MAP_LITTLEROOT_TOWN, 3, 10
+	warp MAP_ETTY, 5, 8
 	waitstate
 	end
 
 Robomon_Airplane_ArrivalFemale::
 	msgbox Robomon_Airplane_Text_Arrived, MSGBOX_DEFAULT
 	fadescreen FADE_TO_BLACK
-	warp MAP_LITTLEROOT_TOWN, 12, 10
+	warp MAP_ETTY, 5, 8
 	waitstate
 	end
 
