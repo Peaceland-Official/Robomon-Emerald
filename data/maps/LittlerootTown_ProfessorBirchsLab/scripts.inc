@@ -456,6 +456,8 @@ LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedJohtoStarter::
 	return
 
 LittlerootTown_ProfessorBirchsLab_EventScript_Birch::
+	goto_if_eq VAR_LITTLEROOT_INTRO_STATE, 7, Robomon_Lab_WemAskMom
+	goto_if_eq VAR_LITTLEROOT_INTRO_STATE, 8, Robomon_Lab_WemReady
 	goto_if_eq VAR_LITTLEROOT_INTRO_STATE, 9, Robomon_Lab_StarterReminder
 	lock
 	faceplayer
@@ -1073,6 +1075,7 @@ Robomon_Lab_Text_WemStarters:
 @ The UI names/types below are the user's canonical starter definitions.
 Robomon_Lab_BoardBilly::
 	lock
+	goto_if_lt VAR_LITTLEROOT_INTRO_STATE, 9, Robomon_Lab_WaitForMom
 	goto_if_ge VAR_LITTLEROOT_INTRO_STATE, 10, Robomon_Lab_AlreadySelected
 	showmonpic SPECIES_ARON, 10, 3
 	msgbox Robomon_Lab_BillyPrompt, MSGBOX_YESNO
@@ -1085,6 +1088,7 @@ Robomon_Lab_BoardBilly::
 
 Robomon_Lab_BoardBob::
 	lock
+	goto_if_lt VAR_LITTLEROOT_INTRO_STATE, 9, Robomon_Lab_WaitForMom
 	goto_if_ge VAR_LITTLEROOT_INTRO_STATE, 10, Robomon_Lab_AlreadySelected
 	showmonpic SPECIES_ZIGZAGOON, 10, 3
 	msgbox Robomon_Lab_BobPrompt, MSGBOX_YESNO
@@ -1097,6 +1101,7 @@ Robomon_Lab_BoardBob::
 
 Robomon_Lab_BoardSapling::
 	lock
+	goto_if_lt VAR_LITTLEROOT_INTRO_STATE, 9, Robomon_Lab_WaitForMom
 	goto_if_ge VAR_LITTLEROOT_INTRO_STATE, 10, Robomon_Lab_AlreadySelected
 	showmonpic SPECIES_TREECKO, 10, 3
 	msgbox Robomon_Lab_SaplingPrompt, MSGBOX_YESNO
@@ -1299,3 +1304,30 @@ Robomon_Lab_YutoClaimsText:
 
 Robomon_Lab_YunaClaimsText:
 	.string "YUNA: I'll take this ROBOMON!$"
+
+Robomon_Lab_WaitForMom::
+	msgbox Robomon_Lab_Text_SeeMomFirst, MSGBOX_DEFAULT
+	release
+	end
+
+Robomon_Lab_WemAskMom::
+	lock
+	faceplayer
+	msgbox Robomon_Lab_Text_SeeMomFirst, MSGBOX_DEFAULT
+	release
+	end
+
+Robomon_Lab_WemReady::
+	lock
+	faceplayer
+	msgbox Robomon_Lab_Text_ReadyForMeeting, MSGBOX_DEFAULT
+	release
+	end
+
+Robomon_Lab_Text_SeeMomFirst:
+	.string "PROF. WEM: Go speak to your\\n"
+	.string "mother first, {PLAYER}!$"
+
+Robomon_Lab_Text_ReadyForMeeting:
+	.string "PROF. WEM: I'm glad you're here!\\n"
+	.string "Let's talk about ROBOMON.$"
