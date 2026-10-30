@@ -466,30 +466,30 @@ Robomon_LittlerootTown_BrendansHouse_1F_Mom_AfterMap::
 	end
 
 Robomon_LittlerootTown_BrendansHouse_1F_Mom_SonText:
-	.string "MOM: Awww, I can't believe\\n"
-	.string "my son is getting his first\\l"
-	.string "ROBOMON today!\\p"
-	.string "Here, take this, {PLAYER}!\\n"
-	.string "It'll help you become the\\l"
+	.string "MOM: Awww, I can't believe\n"
+	.string "my son is getting his first\l"
+	.string "ROBOMON today!\p"
+	.string "Here, take this, {PLAYER}!\n"
+	.string "It'll help you become the\l"
 	.string "ultimate ROBOMON Trainer!$"
 
 Robomon_LittlerootTown_BrendansHouse_1F_Mom_DaughterText:
-	.string "MOM: Awww, I can't believe\\n"
-	.string "my daughter is getting her\\l"
-	.string "first ROBOMON today!\\p"
-	.string "Here, take this, {PLAYER}!\\n"
-	.string "It'll help you become the\\l"
+	.string "MOM: Awww, I can't believe\n"
+	.string "my daughter is getting her\l"
+	.string "first ROBOMON today!\p"
+	.string "Here, take this, {PLAYER}!\n"
+	.string "It'll help you become the\l"
 	.string "ultimate ROBOMON Trainer!$"
 
 Robomon_LittlerootTown_BrendansHouse_1F_Mom_StaySafeText:
 	.string "MOM: Stay safe, {PLAYER}!$"
 
 Robomon_LittlerootTown_BrendansHouse_1F_Mom_CookingText:
-	.string "MOM: This chicken will take\\n"
+	.string "MOM: This chicken will take\n"
 	.string "long to cook...$"
 
 Robomon_LittlerootTown_BrendansHouse_1F_Mom_BagFullText:
-	.string "MOM: Make some room in your\\n"
+	.string "MOM: Make some room in your\n"
 	.string "BAG for the TOWN MAP!$"
 
 Robomon_LittlerootTown_BrendansHouse_1F_ShowMom::
