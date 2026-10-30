@@ -1190,8 +1190,67 @@ Robomon_Lab_RemoveBobBoard::
 
 Robomon_Lab_FinishRivalClaim::
 	fadescreen FADE_FROM_BLACK
+	@ Display the selected pair using the existing starter choice indices.
+	goto_if_eq VAR_0x8005, 0, Robomon_Lab_BufferPlayerBilly
+	goto_if_eq VAR_0x8005, 1, Robomon_Lab_BufferPlayerBob
+	bufferstring STR_VAR_1, Robomon_Lab_NameSapling
+	goto Robomon_Lab_BufferRival
+
+Robomon_Lab_BufferPlayerBilly::
+	bufferstring STR_VAR_1, Robomon_Lab_NameBilly
+	goto Robomon_Lab_BufferRival
+
+Robomon_Lab_BufferPlayerBob::
+	bufferstring STR_VAR_1, Robomon_Lab_NameBob
+
+Robomon_Lab_BufferRival::
+	goto_if_eq VAR_0x8006, 0, Robomon_Lab_BufferRivalBilly
+	goto_if_eq VAR_0x8006, 1, Robomon_Lab_BufferRivalBob
+	bufferstring STR_VAR_2, Robomon_Lab_NameSapling
+	goto Robomon_Lab_WemFinalSpeech
+
+Robomon_Lab_BufferRivalBilly::
+	bufferstring STR_VAR_2, Robomon_Lab_NameBilly
+	goto Robomon_Lab_WemFinalSpeech
+
+Robomon_Lab_BufferRivalBob::
+	bufferstring STR_VAR_2, Robomon_Lab_NameBob
+
+Robomon_Lab_WemFinalSpeech::
+	checkplayergender
+	goto_if_eq VAR_RESULT, MALE, Robomon_Lab_WemFinalYuto
+	msgbox Robomon_Lab_Text_WemFinalYuna, MSGBOX_DEFAULT
+	goto Robomon_Lab_EndSelection
+
+Robomon_Lab_WemFinalYuto::
+	msgbox Robomon_Lab_Text_WemFinalYuto, MSGBOX_DEFAULT
+
+Robomon_Lab_EndSelection::
 	release
 	end
+
+Robomon_Lab_NameBilly:
+	.string "BABY BILLY$"
+
+Robomon_Lab_NameBob:
+	.string "BABY BOB$"
+
+Robomon_Lab_NameSapling:
+	.string "SAPLING$"
+
+Robomon_Lab_Text_WemFinalYuto:
+	.string "PROF. WEM: Well, it is decided!\\p"
+	.string "{PLAYER} gets {STR_VAR_1},\\n"
+	.string "and YUTO gets {STR_VAR_2}!\\p"
+	.string "Enjoy your very own\\n"
+	.string "ROBOMON adventure!$"
+
+Robomon_Lab_Text_WemFinalYuna:
+	.string "PROF. WEM: Well, it is decided!\\p"
+	.string "{PLAYER} gets {STR_VAR_1},\\n"
+	.string "and YUNA gets {STR_VAR_2}!\\p"
+	.string "Enjoy your very own\\n"
+	.string "ROBOMON adventure!$"
 
 Robomon_Lab_StarterNoRoom::
 	msgbox Robomon_Lab_NoRoomText, MSGBOX_DEFAULT
