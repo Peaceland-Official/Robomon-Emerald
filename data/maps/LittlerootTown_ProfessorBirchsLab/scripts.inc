@@ -1244,17 +1244,17 @@ Robomon_Lab_NameSapling:
 	.string "SAPLING$"
 
 Robomon_Lab_Text_WemFinalYuto:
-	.string "PROF. WEM: Well, it is decided!\\p"
-	.string "{PLAYER} gets {STR_VAR_1},\\n"
-	.string "and YUTO gets {STR_VAR_2}!\\p"
-	.string "Enjoy your very own\\n"
+	.string "PROF. WEM: Well, it is decided!\p"
+	.string "{PLAYER} gets {STR_VAR_1},\n"
+	.string "and YUTO gets {STR_VAR_2}!\p"
+	.string "Enjoy your very own\n"
 	.string "ROBOMON adventure!$"
 
 Robomon_Lab_Text_WemFinalYuna:
-	.string "PROF. WEM: Well, it is decided!\\p"
-	.string "{PLAYER} gets {STR_VAR_1},\\n"
-	.string "and YUNA gets {STR_VAR_2}!\\p"
-	.string "Enjoy your very own\\n"
+	.string "PROF. WEM: Well, it is decided!\p"
+	.string "{PLAYER} gets {STR_VAR_1},\n"
+	.string "and YUNA gets {STR_VAR_2}!\p"
+	.string "Enjoy your very own\n"
 	.string "ROBOMON adventure!$"
 
 Robomon_Lab_StarterNoRoom::
@@ -1325,9 +1325,9 @@ Robomon_Lab_WemReady::
 	end
 
 Robomon_Lab_Text_SeeMomFirst:
-	.string "PROF. WEM: Go speak to your\\n"
+	.string "PROF. WEM: Go speak to your\n"
 	.string "mother first, {PLAYER}!$"
 
 Robomon_Lab_Text_ReadyForMeeting:
-	.string "PROF. WEM: I'm glad you're here!\\n"
+	.string "PROF. WEM: I'm glad you're here!\n"
 	.string "Let's talk about ROBOMON.$"
