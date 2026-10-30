@@ -394,3 +394,68 @@ RivalsHouse_1F_Text_DoYouHavePokemon:
 	.string "Hi, neighbor!\p"
 	.string "Do you already have your\n"
 	.string "own POKéMON?$"
+
+
+@ Robomon story: Mom gives the Town Map before Professor Wem's meeting.
+Robomon_LittlerootTown_MaysHouse_1F_Mom_Intro::
+	lock
+	faceplayer
+	goto_if_ge VAR_LITTLEROOT_INTRO_STATE, 8, Robomon_LittlerootTown_MaysHouse_1F_Mom_AfterMap
+	goto_if_ne VAR_LITTLEROOT_INTRO_STATE, 7, Robomon_LittlerootTown_MaysHouse_1F_Mom_BeforeIntro
+	checkplayergender
+	goto_if_eq VAR_RESULT, MALE, Robomon_LittlerootTown_MaysHouse_1F_Mom_Son
+	msgbox Robomon_LittlerootTown_MaysHouse_1F_Mom_DaughterText, MSGBOX_DEFAULT
+	goto Robomon_LittlerootTown_MaysHouse_1F_Mom_GiveMap
+
+Robomon_LittlerootTown_MaysHouse_1F_Mom_Son::
+	msgbox Robomon_LittlerootTown_MaysHouse_1F_Mom_SonText, MSGBOX_DEFAULT
+
+Robomon_LittlerootTown_MaysHouse_1F_Mom_GiveMap::
+	giveitem ITEM_TOWN_MAP, 1
+	goto_if_eq VAR_RESULT, FALSE, Robomon_LittlerootTown_MaysHouse_1F_Mom_BagFull
+	setvar VAR_LITTLEROOT_INTRO_STATE, 8
+	msgbox Robomon_LittlerootTown_MaysHouse_1F_Mom_StaySafeText, MSGBOX_DEFAULT
+	release
+	end
+
+Robomon_LittlerootTown_MaysHouse_1F_Mom_BagFull::
+	msgbox Robomon_LittlerootTown_MaysHouse_1F_Mom_BagFullText, MSGBOX_DEFAULT
+	release
+	end
+
+Robomon_LittlerootTown_MaysHouse_1F_Mom_BeforeIntro::
+	msgbox Robomon_LittlerootTown_MaysHouse_1F_Mom_StaySafeText, MSGBOX_DEFAULT
+	release
+	end
+
+Robomon_LittlerootTown_MaysHouse_1F_Mom_AfterMap::
+	msgbox Robomon_LittlerootTown_MaysHouse_1F_Mom_CookingText, MSGBOX_DEFAULT
+	release
+	end
+
+Robomon_LittlerootTown_MaysHouse_1F_Mom_SonText:
+	.string "MOM: Awww, I can't believe\\n"
+	.string "my son is getting his first\\l"
+	.string "ROBOMON today!\\p"
+	.string "Here, take this, {PLAYER}!\\n"
+	.string "It'll help you become the\\l"
+	.string "ultimate ROBOMON Trainer!$"
+
+Robomon_LittlerootTown_MaysHouse_1F_Mom_DaughterText:
+	.string "MOM: Awww, I can't believe\\n"
+	.string "my daughter is getting her\\l"
+	.string "first ROBOMON today!\\p"
+	.string "Here, take this, {PLAYER}!\\n"
+	.string "It'll help you become the\\l"
+	.string "ultimate ROBOMON Trainer!$"
+
+Robomon_LittlerootTown_MaysHouse_1F_Mom_StaySafeText:
+	.string "MOM: Stay safe, {PLAYER}!$"
+
+Robomon_LittlerootTown_MaysHouse_1F_Mom_CookingText:
+	.string "MOM: This chicken will take\\n"
+	.string "long to cook...$"
+
+Robomon_LittlerootTown_MaysHouse_1F_Mom_BagFullText:
+	.string "MOM: Make some room in your\\n"
+	.string "BAG for the TOWN MAP!$"
