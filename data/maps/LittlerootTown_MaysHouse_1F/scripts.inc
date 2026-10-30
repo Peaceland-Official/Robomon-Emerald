@@ -24,6 +24,7 @@ LittlerootTown_MaysHouse_1F_EventScript_ShowRunningShoesManual::
 	return
 
 LittlerootTown_MaysHouse_1F_OnTransition:
+	call_if_ge VAR_LITTLEROOT_INTRO_STATE, 7, Robomon_LittlerootTown_MaysHouse_1F_ShowMom
 	call_if_eq VAR_LITTLEROOT_INTRO_STATE, 3, LittlerootTown_MaysHouse_1F_EventScript_MoveMomToDoor
 	call_if_eq VAR_LITTLEROOT_INTRO_STATE, 5, LittlerootTown_MaysHouse_1F_EventScript_MoveMomToStairs
 	call_if_eq VAR_LITTLEROOT_INTRO_STATE, 6, LittlerootTown_MaysHouse_1F_EventScript_MoveMomToTV
@@ -459,3 +460,7 @@ Robomon_LittlerootTown_MaysHouse_1F_Mom_CookingText:
 Robomon_LittlerootTown_MaysHouse_1F_Mom_BagFullText:
 	.string "MOM: Make some room in your\\n"
 	.string "BAG for the TOWN MAP!$"
+
+Robomon_LittlerootTown_MaysHouse_1F_ShowMom::
+	clearflag FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_MOM
+	return
