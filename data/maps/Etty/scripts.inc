@@ -18,8 +18,8 @@ Etty_PlayersHouseSign_Text:
 Etty_EventScript_WemWelcome::
 	lockall
 	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCH
-	addobject 1
-	applywaitmovement 1, Etty_WemApproach
+	addobject LOCALID_ETTY_WEM
+	applywaitmovement LOCALID_ETTY_WEM, Etty_WemApproach
 	msgbox Etty_WemWelcomeText, MSGBOX_DEFAULT
 	msgbox Etty_WemHouseText, MSGBOX_DEFAULT
 	checkplayergender
@@ -33,7 +33,7 @@ Etty_WemRivalMale::
 Etty_WemWelcomeDone::
 	setvar VAR_LITTLEROOT_INTRO_STATE, 7
 	setflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCH
-	removeobject 1
+	removeobject LOCALID_ETTY_WEM
 	releaseall
 	end
 
