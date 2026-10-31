@@ -43,11 +43,13 @@ Etty_WemApproach:
 
 Etty_WemWelcomeText:
 	.string "PROF. WEM: {PLAYER}!\n"
-	.string "Come with me!$"
+	.string "Welcome to Etty!$"
 
 Etty_WemHouseText:
-	.string "PROF. WEM: This is your new home!\n"
-	.string "Go inside and speak to Mom.\p"
+	.string "PROF. WEM: Your house is to\n"
+	.string "the northwest of here.\p"
+	.string "Look for the sign outside!\n"
+	.string "Go in and speak to Mom.\p"
 	.string "Then visit my ROBOMON laboratory.$"
 
 Etty_WemRivalMaleText:
