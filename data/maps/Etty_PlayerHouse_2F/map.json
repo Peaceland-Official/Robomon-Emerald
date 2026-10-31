@@ -18,7 +18,7 @@
   "map_type": "MAP_TYPE_INDOOR",
   "warp_events": [
     {
-      "x": 1,
+      "x": 7,
       "y": 1,
       "elevation": 0,
       "dest_map": "MAP_ETTY_PLAYER_HOUSE_1F",
