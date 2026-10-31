@@ -164,3 +164,22 @@ Etty_EreeDroppedItemText:
 
 Etty_EreeFireStoneText:
     .string "You got a Fire Stone!$"
+
+@ Rouse: separate from Eree's Lair. The exterior sign can be assigned
+@ to the Rouse door once its custom map and warp are installed.
+Etty_RouseSign::
+    msgbox Etty_RouseSignText, MSGBOX_DEFAULT
+    end
+
+Etty_RouseSignText:
+    .string "The Rouse$"
+
+Etty_RouseRequiresRobomonText:
+    .string "You must have at least one\\n"
+    .string "ROBOMON to enter The Rouse!$"
+
+@ Wild encounters planned for The Rouse:
+@ SCIENTIST, LILY, RITTY, CONTROLLER.
+@ The supplied front/back artwork must be converted into native
+@ 64x64 GBA battle graphics and species must be registered before
+@ encounter tables can reference them.
