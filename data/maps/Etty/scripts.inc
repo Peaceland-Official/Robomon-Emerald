@@ -42,18 +42,18 @@ Etty_WemApproach:
 	step_end
 
 Etty_WemWelcomeText:
-	.string "PROF. WEM: {PLAYER}!\\n"
+	.string "PROF. WEM: {PLAYER}!\n"
 	.string "Come with me!$"
 
 Etty_WemHouseText:
-	.string "PROF. WEM: This is your new home!\\n"
-	.string "Go inside and speak to Mom.\\p"
+	.string "PROF. WEM: This is your new home!\n"
+	.string "Go inside and speak to Mom.\p"
 	.string "Then visit my ROBOMON laboratory.$"
 
 Etty_WemRivalMaleText:
-	.string "I need to talk to you and Yuto\\n"
+	.string "I need to talk to you and Yuto\n"
 	.string "about something!$"
 
 Etty_WemRivalFemaleText:
-	.string "I need to talk to you and Yuna\\n"
+	.string "I need to talk to you and Yuna\n"
 	.string "about something!$"
