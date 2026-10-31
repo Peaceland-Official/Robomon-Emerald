@@ -175,7 +175,7 @@ Etty_RouseSignText:
     .string "The Rouse$"
 
 Etty_RouseRequiresRobomonText:
-    .string "You must have at least one\\n"
+    .string "You must have at least one\n"
     .string "ROBOMON to enter The Rouse!$"
 
 @ Wild encounters planned for The Rouse:
