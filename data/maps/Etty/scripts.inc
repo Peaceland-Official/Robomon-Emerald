@@ -133,31 +133,31 @@ Etty_EreesLairText:
 
 @ Guard dialogue, ready to be connected to the entrance event.
 Etty_EreeGuardNoStarterText:
-    .string "DO NOT. DO NOT. DO NOT GO IN\\n"
-    .string "THERE WITHOUT A ROBOMON!\\p"
+    .string "DO NOT. DO NOT. DO NOT GO IN\n"
+    .string "THERE WITHOUT A ROBOMON!\p"
     .string "It's wayyy too dangerous!$"
 
 Etty_EreeGuardOfferOilText:
-    .string "Uhh, please be careful...\\p"
-    .string "Take this Normal Oil to heal\\n"
-    .string "your Robomon if they get low\\n"
+    .string "Uhh, please be careful...\p"
+    .string "Take this Normal Oil to heal\n"
+    .string "your Robomon if they get low\n"
     .string "on health!$"
 
 Etty_EreeGuardAfterOilText:
-    .string "Please be careful, I want\\n"
+    .string "Please be careful, I want\n"
     .string "you to stay safe.$"
 
 @ Eree's boss dialogue, awaiting battle trainer and NPC events.
 Etty_EreeStartBattleText:
-    .string "ARGH! YOU STARTLED ME!\\p"
-    .string "NO ONE STARTLES ME!\\p"
+    .string "ARGH! YOU STARTLED ME!\p"
+    .string "NO ONE STARTLES ME!\p"
     .string "YOU'LL PAY FOR THAT!$"
 
 Etty_EreeDefeatedText:
     .string "NO! HOW DID I LOSE?!$"
 
 Etty_EreeDroppedItemText:
-    .string "Eree ran away. He seems to\\n"
+    .string "Eree ran away. He seems to\n"
     .string "have dropped something...$"
 
 Etty_EreeFireStoneText:
