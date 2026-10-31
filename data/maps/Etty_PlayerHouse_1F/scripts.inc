@@ -28,30 +28,30 @@ Etty_PlayerHouse_1F_EventScript_MomRepeat::
 	end
 
 Etty_PlayerHouse_1F_Text_MomSon:
-	.string "Awww, I can't believe my son\\n"
-	.string "is getting his first ROBOMON!\\p"
-	.string "Take this, {PLAYER}! It'll help\\n"
-	.string "you become the ultimate\\n"
+	.string "Awww, I can't believe my son\n"
+	.string "is getting his first ROBOMON!\p"
+	.string "Take this, {PLAYER}! It'll help\n"
+	.string "you become the ultimate\n"
 	.string "ROBOMON Trainer!$"
 
 Etty_PlayerHouse_1F_Text_MomDaughter:
-	.string "Awww, I can't believe my\\n"
-	.string "daughter is getting her first\\n"
-	.string "ROBOMON!\\p"
-	.string "Take this, {PLAYER}! It'll help\\n"
-	.string "you become the ultimate\\n"
+	.string "Awww, I can't believe my\n"
+	.string "daughter is getting her first\n"
+	.string "ROBOMON!\p"
+	.string "Take this, {PLAYER}! It'll help\n"
+	.string "you become the ultimate\n"
 	.string "ROBOMON Trainer!$"
 
 Etty_PlayerHouse_1F_Text_MomStaySafe:
 	.string "Stay safe, {PLAYER}!$"
 
 Etty_PlayerHouse_1F_Text_MomChickenCooking:
-	.string "This chicken will take long\\n"
+	.string "This chicken will take long\n"
 	.string "to cook...$"
 
 @ Future quest dialogue (not activated until guard + chicken state exist).
 Etty_PlayerHouse_1F_Text_MomChickenReady:
-	.string "Just in time! I cooked\\n"
+	.string "Just in time! I cooked\n"
 	.string "something for you!$"
 
 Etty_PlayerHouse_1F_Text_MomChickenAfter:
