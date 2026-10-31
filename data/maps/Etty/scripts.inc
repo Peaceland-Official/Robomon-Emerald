@@ -57,3 +57,108 @@ Etty_WemRivalMaleText:
 Etty_WemRivalFemaleText:
 	.string "I need to talk to you and Yuna\n"
 	.string "about something!$"
+
+
+@ Etty expansion: these scripts are prepared for placement once the
+@ corresponding sign and NPC coordinates have been mapped.
+Etty_RandomPersonsHouseSign::
+    msgbox Etty_RandomPersonsHouseText, MSGBOX_DEFAULT
+    end
+
+Etty_OldLadysHouseSign::
+    msgbox Etty_OldLadysHouseText, MSGBOX_DEFAULT
+    end
+
+Etty_ProfessionalNappersHouseSign::
+    msgbox Etty_ProfessionalNappersHouseText, MSGBOX_DEFAULT
+    end
+
+Etty_BreadEnthusiastsHouseSign::
+    msgbox Etty_BreadEnthusiastsHouseText, MSGBOX_DEFAULT
+    end
+
+Etty_RetiredRobotsHouseSign::
+    msgbox Etty_RetiredRobotsHouseText, MSGBOX_DEFAULT
+    end
+
+Etty_MissingSockCollectorsHouseSign::
+    msgbox Etty_MissingSockCollectorsHouseText, MSGBOX_DEFAULT
+    end
+
+Etty_WemsLabSign::
+    msgbox Etty_WemsLabText, MSGBOX_DEFAULT
+    end
+
+Etty_RoboMartSign::
+    msgbox Etty_RoboMartText, MSGBOX_DEFAULT
+    end
+
+Etty_FactorySign::
+    msgbox Etty_FactoryText, MSGBOX_DEFAULT
+    end
+
+Etty_EreesLairSign::
+    msgbox Etty_EreesLairText, MSGBOX_DEFAULT
+    end
+
+Etty_RandomPersonsHouseText:
+    .string "Random Person's House$"
+
+Etty_OldLadysHouseText:
+    .string "Old Lady's House$"
+
+Etty_ProfessionalNappersHouseText:
+    .string "Professional Napper's House$"
+
+Etty_BreadEnthusiastsHouseText:
+    .string "Bread Enthusiast's House$"
+
+Etty_RetiredRobotsHouseText:
+    .string "Retired Robot's House$"
+
+Etty_MissingSockCollectorsHouseText:
+    .string "Missing Sock Collector's House$"
+
+Etty_WemsLabText:
+    .string "PROF. WEM's Laboratory$"
+
+Etty_RoboMartText:
+    .string "RoboMart$"
+
+Etty_FactoryText:
+    .string "The Factory$"
+
+Etty_EreesLairText:
+    .string "Definitely NOT Eree's Lair$"
+
+@ Guard dialogue, ready to be connected to the entrance event.
+Etty_EreeGuardNoStarterText:
+    .string "DO NOT. DO NOT. DO NOT GO IN\\n"
+    .string "THERE WITHOUT A ROBOMON!\\p"
+    .string "It's wayyy too dangerous!$"
+
+Etty_EreeGuardOfferOilText:
+    .string "Uhh, please be careful...\\p"
+    .string "Take this Normal Oil to heal\\n"
+    .string "your Robomon if they get low\\n"
+    .string "on health!$"
+
+Etty_EreeGuardAfterOilText:
+    .string "Please be careful, I want\\n"
+    .string "you to stay safe.$"
+
+@ Eree's boss dialogue, awaiting battle trainer and NPC events.
+Etty_EreeStartBattleText:
+    .string "ARGH! YOU STARTLED ME!\\p"
+    .string "NO ONE STARTLES ME!\\p"
+    .string "YOU'LL PAY FOR THAT!$"
+
+Etty_EreeDefeatedText:
+    .string "NO! HOW DID I LOSE?!$"
+
+Etty_EreeDroppedItemText:
+    .string "Eree ran away. He seems to\\n"
+    .string "have dropped something...$"
+
+Etty_EreeFireStoneText:
+    .string "You got a Fire Stone!$"
