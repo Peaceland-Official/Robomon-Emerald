@@ -55,14 +55,14 @@ InsideOfTruck_Text_BoxPrintedWithMonLogo:
 Robomon_Airplane_ArrivalMale::
 	msgbox Robomon_Airplane_Text_Arrived, MSGBOX_DEFAULT
 	fadescreen FADE_TO_BLACK
-	warp MAP_ETTY, 5, 8
+	warp MAP_ETTY, 8, 11
 	waitstate
 	end
 
 Robomon_Airplane_ArrivalFemale::
 	msgbox Robomon_Airplane_Text_Arrived, MSGBOX_DEFAULT
 	fadescreen FADE_TO_BLACK
-	warp MAP_ETTY, 5, 8
+	warp MAP_ETTY, 8, 11
 	waitstate
 	end
 
