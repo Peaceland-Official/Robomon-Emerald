@@ -109,6 +109,23 @@ def main():
                  "Etty_Rouse_1F", "Etty_Rouse_2F"):
         check(name in registered, f"{name}: not registered in map_groups.json")
 
+    # The map generator emits references to event script labels. A script can
+    # exist and pass label checks yet still cause undefined references at link
+    # time if its .inc file was never assembled by data/event_scripts.s.
+    event_scripts_path = ROOT / "data/event_scripts.s"
+    event_scripts = event_scripts_path.read_text(encoding="utf-8") if event_scripts_path.is_file() else ""
+    check(bool(event_scripts), "data/event_scripts.s is missing or empty")
+    for name in ("Etty", "Etty_PlayerHouse_1F", "Etty_PlayerHouse_2F",
+                 "Etty_Rouse_1F", "Etty_Rouse_2F"):
+        include = f'.include "data/maps/{name}/scripts.inc"'
+        check(include in event_scripts,
+              f"{name}: scripts.inc is not assembled by data/event_scripts.s (linker will report undefined references)")
+        script_path = MAPS / name / "scripts.inc"
+        if script_path.is_file():
+            source = script_path.read_text(encoding="utf-8")
+            check(re.search(rf"(?m)^{re.escape(name)}_MapScripts::[ \\t]*$", source) is not None,
+                  f"{name}: missing global map-script header {name}_MapScripts::")
+
     # Guard against blocked map transitions and invalid interaction coordinates.
     for mid in ("MAP_ETTY", "MAP_ETTY_ROUSE_1F", "MAP_ETTY_ROUSE_2F"):
         if mid not in maps:
