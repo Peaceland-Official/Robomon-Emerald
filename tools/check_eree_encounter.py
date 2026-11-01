@@ -64,6 +64,12 @@ for exit_x in (6, 7):
             f"Eree lab exit {exit_x},12 is blocked")
 require(not (lab_tiles[11*13+6] & 0x400), "Eree lab entrance landing is blocked")
 require(not (lab_tiles[5*13+6] & 0x400), "Eree NPC stands on blocked floor")
+# Eree must have a clear, unblocked path to flee in either direction.
+for side_x in (5, 7):
+    for y in (5, 6, 7, 8):
+        require(not (lab_tiles[y*13+side_x] & 0x400),
+                f"Eree flee animation blocked at {side_x},{y}")
+
 # The workbench must be a complete 2x2 shape, not a single half-table.
 for y in (3, 4):
     for x in (0, 1):
@@ -105,4 +111,17 @@ for path, dims in (
         require(im.size == dims and im.mode == "P", f"{path} wrong image format")
         require(max(im.getdata()) < 16, f"{path} uses >16-color palette")
         require(len(set(im.getdata())) > 2, f"{path} is blank or placeholder")
+# Map-level MUS_DUMMY does not silence trainer-battle music or fanfares.
+# Verify that the shared sound engine disables BGM while preserving SFX.
+sound = read("src/sound.c")
+require("COMMON_DATA bool8 gDisableMusic = TRUE;" in sound,
+        "Music must be disabled from startup")
+require("void InitMapMusic(void)\\n{\\n    // Never re-enable BGM after resetting the map music state.\\n    gDisableMusic = TRUE;" in sound,
+        "Map initialization re-enables music")
+require("sFanfareCounter = gDisableMusic ? 0 :" in sound,
+        "Item/battle fanfare can play a melody")
+require("if (!gDisableMusic)\\n        m4aSongNumStart(songNum);" in sound,
+        "Fanfare playback bypasses music-free setting")
+require("void PlaySE(u16 songNum)" in sound and "m4aSongNumStart(songNum);" in sound.split("void PlaySE(u16 songNum)", 1)[1][:100],
+        "Sound effects must remain enabled")
 print("PASS: Eree lab, exterior, boss moves, original-art sprites and Fire Stone wiring")
