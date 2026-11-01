@@ -3,6 +3,8 @@ Etty_EreeLab_MapScripts::
 	.byte 0
 
 Etty_EreeLab_OnTransition::
+	@ Exit floor triggers use VAR_TEMP_0 == 0; reset on every entry.
+	setvar VAR_TEMP_0, 0
 	call_if_unset FLAG_ETTY_EREE_DEFEATED, Etty_EreeLab_HideReward
 	call_if_set FLAG_ETTY_EREE_DEFEATED, Etty_EreeLab_ShowReward
 	call_if_set FLAG_ETTY_EREE_FIRE_STONE_TAKEN, Etty_EreeLab_HideReward
