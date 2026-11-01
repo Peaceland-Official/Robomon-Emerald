@@ -92,7 +92,7 @@
         "item": "Thunder Stone",
         "to": "The Controller"
       },
-      "encounter": "Unique upstairs Rouse console interaction, level 7; never random; consumed on any battle result; Time Machine replay later"
+      "encounter": "Only obtainable later by using Time Machine to revisit past Rouse; not present-day Etty encounter"
     },
     {
       "dex": 96,
@@ -100,7 +100,8 @@
       "types": [
         "Thunder",
         "Dark"
-      ]
+      ],
+      "encounter": "Unique Rouse gaming-console encounter in present timeline; time machine later permits normal Controller (#95) in past"
     }
   ],
   "sprites": [
@@ -132,5 +133,21 @@
     "Mad Scientist",
     "Riark",
     "Right"
-  ]
+  ],
+  "etty_obtainable_roster": [
+    "Chosen starter (Baby Billy, Baby Bob, or Sapling)",
+    "Ritty",
+    "Lily",
+    "The Controller",
+    "Scientist"
+  ],
+  "etty_encounter_rules": {
+    "random_in_rouse": [
+      "Ritty",
+      "Lily",
+      "Scientist"
+    ],
+    "unique_in_rouse": "The Controller appears through the upstairs gaming-console interaction, not random encounters.",
+    "time_machine": "Later, the player can return to an earlier time to obtain the normal Controller (#95). Normal Controller is not among the initial five Etty obtainable Robomon."
+  }
 }
