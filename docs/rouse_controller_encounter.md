@@ -1,37 +1,35 @@
-# The Rouse — Controller special encounter (approved design)
+# The Rouse — The Controller encounter (current approved design)
 
-## Location
-- Upstairs in the Rouse kids' bedroom, on the table beside the gaming console.
-- A visible controller object is interacted with by facing it and pressing A.
-- Controller (#95) is Thunder-type and never appears in random encounters.
+## Present-day Rouse
+- Upstairs, beside the gaming console, interact with **The Controller (#96)**.
+- The Controller is **Thunder/Dark**, not the ordinary Controller (#95).
+- It is a **single special encounter**, never a random wild encounter.
+- The console currently has *dialogue only*; the battle is NOT implemented.
+- Its supplied original battle art is for **The Controller (#96)**.
 
-## Interaction
-Display exactly:
-> There is a controller on the table. It seems to be alive.
+## Unique battle requirements (pending)
+- Register The Controller's real species, type, original front/back graphics and battle data first.
+- Use a persistent per-save flag to prevent replay after the encounter is resolved.
+- Define and test behaviour for capture, defeat and running away.
+- Never substitute a different species or unapproved sprite to make a test battle work.
 
-Advance dialogue and begin a wild battle against Controller (#95), level 7 (proposed level).
-The encounter must use the actual registered Controller species and approved artwork, not a placeholder species in the shipped game.
+## Past Rouse (future Time Machine feature)
+- The ordinary **Controller (#95)** is found in the **past**, accessed later via the Time Machine.
+- Controller (#95) is Thunder-type and evolves into The Controller (#96) with a Thunder Stone.
+- Original battle artwork for ordinary Controller (#95) has **not** been supplied.
+- Do not place Controller (#95) in present-day Rouse or its random encounter tables.
 
-## Persistent state
-- Use a persistent per-save encounter-completed flag; never a temporary map flag.
-- The first interaction consumes the unique encounter regardless of capture, defeat or running away.
-- If Controller is caught, hide/remove the visible controller object immediately; it must remain absent on revisiting the Rouse.
-- If Controller is defeated or the player runs away, the normal encounter is also spent. The Time Machine is the only later replay route.
-- The encounter must not restart by leaving/re-entering the room, resetting the game, or interacting with the empty table.
-- The later-game Time Machine may reopen this encounter without removing or overwriting any Controller previously captured. Its unlock and replay system are future work.
+## Present-day random encounters (future)
+Only Ritty (#18), Lily (#14), and Scientist (#16) are random Rouse encounters.
+The Controller (#96) is unique and must not appear randomly.
 
-## Evolution
-- Controller (#95, Thunder) evolves to The Controller (#96, Thunder/Dark) only by using a Thunder Stone.
-- No level-based evolution; no level requirement.
+## Implementation status
+- [x] Two provisional Rouse maps and staircase links registered.
+- [x] Upstairs console inspection dialogue.
+- [ ] Register actual species, types, sprites and encounters.
+- [ ] Add unique The Controller battle and persistent flag.
+- [ ] Add Time Machine access to past Rouse and ordinary Controller.
+- [ ] Build and test in emulator.
 
-## Implementation checklist (not yet implemented)
-- [ ] Register Controller and The Controller species, graphics, types and evolution.
-- [ ] Create the upstairs Rouse map and gaming-console/table event coordinates.
-- [ ] Add a persistent flag and object visibility tied to it.
-- [ ] Wire A-button script, exact dialogue, and battle with capture support.
-- [ ] Consume encounter on battle end (catch/defeat/run), remove object on capture.
-- [ ] Ensure Controller absent from all random encounter tables.
-- [ ] Implement late-game Time Machine replay separately.
-- [ ] Build ROM and test all three outcomes, persistence and evolution in Delta.
-
-This file records approved behaviour. It is not a claim that the ROM already implements it.
+This document supersedes the earlier, incorrect plan that placed Controller (#95)
+upstairs in the present-day Rouse.
