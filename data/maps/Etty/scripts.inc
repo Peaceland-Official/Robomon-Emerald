@@ -165,8 +165,8 @@ Etty_EreeDroppedItemText:
 Etty_EreeFireStoneText:
     .string "You got a Fire Stone!$"
 
-@ Rouse: separate from Eree's Lair. The exterior sign can be assigned
-@ to the Rouse door once its custom map and warp are installed.
+@ Rouse: separate from Eree's Lair. A-button entrance checks the party
+@ for any ROBOMON before entering; no unconditional door warp.
 Etty_RouseSign::
     msgbox Etty_RouseSignText, MSGBOX_DEFAULT
     end
@@ -193,7 +193,7 @@ Etty_RouseRequiresRobomonText:
     .string "ROBOMON to enter The Rouse!$"
 
 @ Random encounters planned for The Rouse: SCIENTIST, LILY, RITTY.
-@ CONTROLLER is a unique A-button interaction beside the upstairs game console,
+@ THE CONTROLLER (#96) is a unique A-button interaction beside the upstairs game console,
 @ never a random encounter; see docs/rouse_controller_encounter.md.
 @ The supplied front/back artwork must be converted into native
 @ 64x64 GBA battle graphics and species must be registered before
