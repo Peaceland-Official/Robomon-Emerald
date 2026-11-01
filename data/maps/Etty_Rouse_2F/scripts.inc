@@ -14,13 +14,13 @@ Rouse_ChildrensBedroom::
 	end
 
 Rouse_GameConsole_Text:
-	.string "A gaming console!\\p"
-	.string "THE CONTROLLER seems alive...\\p"
+	.string "A gaming console!\p"
+	.string "THE CONTROLLER seems alive...\p"
 	.string "It is watching you!$"
 
 Rouse_MasterBedroom_Text:
 	.string "This is the master bedroom.$"
 
 Rouse_ChildrensBedroom_Text:
-	.string "Two beds: grey and red,\\n"
+	.string "Two beds: grey and red,\n"
 	.string "yellow and orange.$"
