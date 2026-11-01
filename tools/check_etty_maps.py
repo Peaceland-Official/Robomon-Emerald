@@ -75,10 +75,12 @@ def main():
         town = maps["MAP_ETTY"][0]
         lower = maps["MAP_ETTY_ROUSE_1F"][0]
         upper = maps["MAP_ETTY_ROUSE_2F"][0]
-        for origin, dest in ((lower, "MAP_ETTY_ROUSE_2F"),
-                             (upper, "MAP_ETTY_ROUSE_1F")):
-            check(any(w["dest_map"] == dest for w in origin["warp_events"]),
-                  f"{origin['id']} has no warp to {dest}")
+        check(any(bg.get("script") == "Rouse_StairsUp" for bg in lower.get("bg_events", [])),
+              "Rouse ground floor lacks a scripted upstairs interaction")
+        check(any(bg.get("script") == "Rouse_StairsDown" for bg in upper.get("bg_events", [])),
+              "Rouse upper floor lacks a scripted downstairs interaction")
+        check(not lower.get("warp_events") and not upper.get("warp_events"),
+              "Rouse automatic stair warps may cause a bounce loop")
         check(any(bg.get("script") == "Rouse_Exit" for bg in lower.get("bg_events", [])),
               "Rouse has no scripted exit back to Etty")
         check(any(bg.get("script") == "Etty_RouseDoor" for bg in town.get("bg_events", [])),
