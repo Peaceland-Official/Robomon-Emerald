@@ -1,9 +1,23 @@
 Etty_EreeLab_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Etty_EreeLab_OnTransition
 	.byte 0
 
-@ Eree faces his workbench until the player confronts him.
-@ The normal trainer-battle whiteout returns to the player's house because
-@ the home respawn is set immediately before this mandatory battle.
+Etty_EreeLab_OnTransition::
+	call_if_unset FLAG_ETTY_EREE_DEFEATED, Etty_EreeLab_HideReward
+	call_if_set FLAG_ETTY_EREE_DEFEATED, Etty_EreeLab_ShowReward
+	call_if_set FLAG_ETTY_EREE_FIRE_STONE_TAKEN, Etty_EreeLab_HideReward
+	end
+
+Etty_EreeLab_HideReward::
+	setflag FLAG_ETTY_EREE_REWARD_HIDDEN
+	return
+
+Etty_EreeLab_ShowReward::
+	clearflag FLAG_ETTY_EREE_REWARD_HIDDEN
+	return
+
+@ Eree is working at the table. The normal battle whiteout returns home,
+@ because the player's own house is set as the heal location beforehand.
 Etty_EreeLab_EventScript_Eree::
 	lock
 	faceplayer
@@ -28,6 +42,8 @@ Etty_EreeLab_EventScript_Victory::
 	waitmovement 0
 	setflag FLAG_ETTY_EREE_DEFEATED
 	removeobject LOCALID_ETTY_EREE
+	clearflag FLAG_ETTY_EREE_REWARD_HIDDEN
+	addobject LOCALID_ETTY_EREE_REWARD
 	msgbox Etty_EreeDroppedItemText, MSGBOX_DEFAULT
 	release
 	end
@@ -39,32 +55,27 @@ Etty_EreeLab_Movement_Flee:
 	walk_fast_down
 	step_end
 
-@ The Fire Stone remains on the table until collected, including if the
-@ player's bag was full on the first attempt. No duplicate reward.
-Etty_EreeLab_EventScript_Workbench::
-	lockall
-	goto_if_unset FLAG_ETTY_EREE_DEFEATED, Etty_EreeLab_EventScript_BeforeVictory
-	goto_if_set FLAG_ETTY_EREE_FIRE_STONE_TAKEN, Etty_EreeLab_EventScript_EmptyTable
+@ Eree's Fire Stone is a visible object, not an invisible floor interaction.
+@ If the bag is full it stays there; if taken it cannot be duplicated.
+Etty_EreeLab_EventScript_FireStone::
+	lock
+	faceplayer
 	msgbox Etty_EreeLab_Text_ShinyObject, MSGBOX_DEFAULT
 	giveitem ITEM_FIRE_STONE
 	goto_if_eq VAR_RESULT, FALSE, Etty_EreeLab_EventScript_BagFull
 	setflag FLAG_ETTY_EREE_FIRE_STONE_TAKEN
-	releaseall
-	end
-
-Etty_EreeLab_EventScript_BeforeVictory::
-	msgbox Etty_EreeLab_Text_Experiment, MSGBOX_DEFAULT
-	releaseall
-	end
-
-Etty_EreeLab_EventScript_EmptyTable::
-	msgbox Etty_EreeLab_Text_EmptyTable, MSGBOX_DEFAULT
-	releaseall
+	setflag FLAG_ETTY_EREE_REWARD_HIDDEN
+	removeobject LOCALID_ETTY_EREE_REWARD
+	release
 	end
 
 Etty_EreeLab_EventScript_BagFull::
 	msgbox Etty_EreeLab_Text_BagFull, MSGBOX_DEFAULT
-	releaseall
+	release
+	end
+
+Etty_EreeLab_EventScript_Workbench::
+	msgbox Etty_EreeLab_Text_Experiment, MSGBOX_NPC
 	end
 
 Etty_EreeLab_EventScript_Exit::
@@ -79,11 +90,7 @@ Etty_EreeLab_Text_Experiment:
 	.string "cover this workbench...$"
 
 Etty_EreeLab_Text_ShinyObject:
-	.string "Something shiny is lying on\n"
-	.string "Eree's workbench!$"
-
-Etty_EreeLab_Text_EmptyTable:
-	.string "Eree's workbench is empty.$"
+	.string "Eree dropped a shiny stone!$"
 
 Etty_EreeLab_Text_BagFull:
 	.string "Your BAG is full!\n"
