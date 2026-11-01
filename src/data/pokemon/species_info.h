@@ -7566,7 +7566,36 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .noFlip = FALSE,
     },
 
-    [SPECIES_OLD_UNOWN_B] = OLD_UNOWN_SPECIES_INFO,
+    [SPECIES_OLD_UNOWN_B] =
+    {
+        // Watcheree: Eree's aggressive plant-powered robot.
+        .baseHP = 70,
+        .baseAttack = 85,
+        .baseDefense = 65,
+        .baseSpeed = 65,
+        .baseSpAttack = 90,
+        .baseSpDefense = 70,
+        .types = { TYPE_GRASS, TYPE_DARK },
+        .catchRate = 45,
+        .expYield = 120,
+        .evYield_HP = 0,
+        .evYield_Attack = 0,
+        .evYield_Defense = 0,
+        .evYield_Speed = 0,
+        .evYield_SpAttack = 2,
+        .evYield_SpDefense = 0,
+        .itemCommon = ITEM_NONE,
+        .itemRare = ITEM_NONE,
+        .genderRatio = MON_GENDERLESS,
+        .eggCycles = 120,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_SLOW,
+        .eggGroups = { EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED },
+        .abilities = { ABILITY_OVERGROW, ABILITY_NONE },
+        .safariZoneFleeRate = 0,
+        .bodyColor = BODY_COLOR_BROWN,
+        .noFlip = FALSE,
+    },
 
     [SPECIES_OLD_UNOWN_C] = OLD_UNOWN_SPECIES_INFO,
 
