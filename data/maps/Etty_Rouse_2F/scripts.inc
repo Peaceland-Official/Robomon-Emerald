@@ -23,9 +23,17 @@ Rouse_ChildrensBedroom::
 	end
 
 Rouse_GameConsole_Text:
-	.string "A gaming console!\p"
-	.string "THE CONTROLLER seems alive...\p"
-	.string "It is watching you!$"
+    .string "A gaming console is glowing...\p"
+    .string "Investigate THE CONTROLLER?$"
+
+Rouse_GameConsole_ApproachText:
+    .string "THE CONTROLLER crackles with\n"
+    .string "dark electricity!\p"
+    .string "It watches your every move...$"
+
+Rouse_GameConsole_LeaveText:
+    .string "You leave the strange console\n"
+    .string "alone for now.$"
 
 Rouse_MasterBedroom_Text:
 	.string "This is the master bedroom.$"
