@@ -1043,3 +1043,30 @@ Etty_Movement_CameraBackFromLab:
 	walk_slow_up
 	walk_slow_up
 	step_end
+
+
+@ Eree's first appearance. Do not trigger before the player has a starter.
+Etty_EventScript_Eree::
+	lock
+	faceplayer
+	goto_if_lt VAR_LITTLEROOT_INTRO_STATE, 10, Etty_EventScript_EreeBeforeStarter
+	msgbox Etty_Text_EreeConfrontation, MSGBOX_DEFAULT
+	release
+	end
+
+Etty_EventScript_EreeBeforeStarter::
+	msgbox Etty_Text_EreeBeforeStarter, MSGBOX_DEFAULT
+	release
+	end
+
+Etty_Text_EreeBeforeStarter:
+	.string "EREE: You don't even have a\n"
+	.string "ROBOMON yet? Come back later!$"
+
+Etty_Text_EreeConfrontation:
+	.string "EREE: So, you're the new\n"
+	.string "ROBOMON Trainer...\p"
+	.string "You found me! But you'll\n"
+	.string "never stop my experiments!\p"
+	.string "WatchEree, prepare yourself!\n"
+	.string "Our battle is coming!$"
