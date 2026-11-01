@@ -176,7 +176,7 @@ Etty_RouseSignText:
 
 Etty_RouseDoor::
     lockall
-    countpokemon
+    getpartysize
     goto_if_eq VAR_RESULT, 0, Etty_RouseDoor_NoRobomon
     releaseall
     warp MAP_ETTY_ROUSE_1F, 8, 7
