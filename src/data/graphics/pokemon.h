@@ -1754,6 +1754,13 @@ const u32 gMonShinyPalette_Celebi[] = INCGFX_U32("graphics/pokemon/celebi/shiny.
 const u8 gMonIcon_Celebi[] = INCGFX_U8("graphics/pokemon/celebi/icon.png", ".4bpp");
 const u8 gMonFootprint_Celebi[] = INCGFX_U8("graphics/pokemon/celebi/footprint.png", ".1bpp");
 
+// Original Robodex Watcheree artwork, installed by tools/install_robomon_eree.py.
+const u32 gMonStillFrontPic_WatchEree[] = INCGFX_U32("graphics/pokemon/watcheree/front.png", ".4bpp.lz");
+const u32 gMonPalette_WatchEree[] = INCGFX_U32("graphics/pokemon/watcheree/normal.pal", ".gbapal.lz");
+const u32 gMonBackPic_WatchEree[] = INCGFX_U32("graphics/pokemon/watcheree/back.png", ".4bpp.lz");
+const u32 gMonShinyPalette_WatchEree[] = INCGFX_U32("graphics/pokemon/watcheree/shiny.pal", ".gbapal.lz");
+const u8 gMonIcon_WatchEree[] = INCGFX_U8("graphics/pokemon/watcheree/icon.png", ".4bpp");
+
 const u32 gMonStillFrontPic_DoubleQuestionMark[] = INCGFX_U32("graphics/pokemon/question_mark/double/front.png", ".4bpp.lz");
 const u32 gMonPalette_DoubleQuestionMark[] = INCGFX_U32("graphics/pokemon/question_mark/double/normal.pal", ".gbapal.lz");
 const u32 gMonBackPic_DoubleQuestionMark[] = INCGFX_U32("graphics/pokemon/question_mark/double/back.png", ".4bpp.lz");
