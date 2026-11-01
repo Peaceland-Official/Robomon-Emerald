@@ -288,8 +288,20 @@ LittlerootTown_EventScript_FatMan::
 	end
 
 LittlerootTown_EventScript_Boy::
+	goto_if_ge VAR_LITTLEROOT_INTRO_STATE, 10, Etty_EventScript_EreeRumour
 	msgbox LittlerootTown_Text_BirchSpendsDaysInLab, MSGBOX_NPC
 	end
+
+@ Eree story lead, unlocked only after the player chooses a starter.
+Etty_EventScript_EreeRumour::
+	msgbox Etty_Text_EreeRumour, MSGBOX_NPC
+	end
+
+Etty_Text_EreeRumour:
+	.string "Have you heard of EREE?\\p"
+	.string "There is a strange lab nearby.\\n"
+	.string "Its sign says it is DEFINITELY\\l"
+	.string "NOT EREE\'S LAIR...$"
 
 LittlerootTown_EventScript_Twin::
 	lock
