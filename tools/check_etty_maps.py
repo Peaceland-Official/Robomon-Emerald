@@ -57,6 +57,55 @@ def main():
                 check(0 <= idx < count,
                       f"{mid} warp {i}: {target} warp index {idx} invalid (count {count})")
 
+    # Diagnostic-only: report the generated blockdata, rather than inferring
+    # whether signs or doors are accessible from their JSON coordinates.
+    # The Etty installer regenerates map.bin before this check runs.
+    etty_layout = layouts.get("LAYOUT_ETTY")
+    if etty_layout:
+        import struct
+        block_path = ROOT / etty_layout["blockdata_filepath"]
+        w, h = etty_layout["width"], etty_layout["height"]
+        if block_path.is_file() and block_path.stat().st_size == 2 * w * h:
+            raw = block_path.read_bytes()
+            cells = struct.unpack("<" + "H" * (w * h), raw)
+            def blocked(x, y):
+                return bool(cells[y * w + x] & 0x400)
+            def inside(x, y):
+                return 0 <= x < w and 0 <= y < h
+            town_events = maps["MAP_ETTY"][0] if "MAP_ETTY" in maps else {}
+            signs = town_events.get("bg_events", [])
+            warps = town_events.get("warp_events", [])
+            objects = town_events.get("object_events", [])
+            print(f"ETTY GENERATED BLOCKDATA {w}x{h}: X=collision, .=free, S=sign, W=warp, N=NPC")
+            overlay = {(e["x"], e["y"]): "S" for e in signs}
+            overlay.update({(e["x"], e["y"]): "W" for e in warps})
+            overlay.update({(e["x"], e["y"]): "N" for e in objects})
+            for y in range(h):
+                print(f"ETTY y={y:02d}: " + "".join(
+                    overlay.get((x, y), "X" if blocked(x, y) else ".")
+                    for x in range(w)))
+            print("ETTY TILE IDS (hex, collision bit included):")
+            for y in range(h):
+                print(f"ETTY tiles y={y:02d}: " + " ".join(
+                    f"{cells[y * w + x]:04x}" for x in range(w)))
+            for e in signs:
+                x, y = e["x"], e["y"]
+                if not inside(x, y):
+                    continue
+                neighbors = [(nx, ny) for nx, ny in
+                             ((x-1,y), (x+1,y), (x,y-1), (x,y+1))
+                             if inside(nx, ny) and not blocked(nx, ny)]
+                print(f"ETTY SIGN {e['script']} ({x},{y}) "
+                      f"tile={cells[y*w+x]:04x} walkable_neighbors={neighbors}")
+                if not neighbors:
+                    warnings.append(f"Etty sign {e['script']} at ({x},{y}) "
+                                    "has no adjacent non-collision tile")
+            for e in objects:
+                x, y = e["x"], e["y"]
+                if inside(x, y):
+                    print(f"ETTY NPC {e['local_id']} ({x},{y}) "
+                          f"tile={cells[y*w+x]:04x} blocked={blocked(x,y)}")
+
     etty = maps.get("MAP_ETTY")
     if etty:
         town = etty[0]
