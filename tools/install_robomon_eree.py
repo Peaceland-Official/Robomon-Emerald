@@ -86,10 +86,12 @@ shutil.copyfile(ROOT / "data/layouts/LittlerootTown/border.bin",
                 ROOT / "data/layouts/Etty/border.bin")
 # Lab has its own workbench layout, leaving Professor Wem's lab untouched.
 lab = read_map(ROOT / "data/layouts/LittlerootTown_ProfessorBirchsLab/map.bin", 13, 13)
-for y in (3,4):
-    for x in (5,6):
-        lab[y*13+x] = lab[y*13+x+4]
-        lab[y*13+x+4] = 0x202
+# Move the COMPLETE two-tile-wide, two-row workbench. The previous
+# version copied only its left half, leaving a broken-looking table.
+for y in (3, 4):
+    for x in (0, 1):
+        lab[y*13 + 6 + x] = lab[y*13 + 10 + x]
+        lab[y*13 + 10 + x] = 0x3202
 write_map(ROOT / "data/layouts/Etty_EreeLab/map.bin", lab)
 shutil.copyfile(ROOT / "data/layouts/LittlerootTown_ProfessorBirchsLab/border.bin",
                 ROOT / "data/layouts/Etty_EreeLab/border.bin")
