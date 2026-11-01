@@ -129,7 +129,7 @@ def main():
                         seen.add(xy)
                         queue.append(xy)
             signs_required = {
-                "Etty_PlayersHouseSign": (4, 9),
+                "Etty_PlayersHouseSign": (7, 8),
                 "Etty_RouseSign": (12, 8),
                 "Etty_WemsLabSign": (6, 17),
                 "Etty_EreesLairSign": (11, 17),
@@ -146,6 +146,11 @@ def main():
                     x, y = matching[0]["x"], matching[0]["y"]
                     check((x, y) == position,
                           f"{label} is misplaced at ({x},{y}), expected {position}")
+                    # Reachability alone is insufficient: invisible sign
+                    # events on grass do not look like actual signposts.
+                    check((tiles[y*w+x] & 0x3ff) == 0x003
+                          and bool(tiles[y*w+x] & 0x400),
+                          f"{label} has no visible signpost metatile at ({x},{y})")
                     neighbors = ((x-1,y), (x+1,y), (x,y-1), (x,y+1))
                     check((x, y) in seen or any(p in seen for p in neighbors),
                           f"{label} cannot be read from the walkable town")
