@@ -31,6 +31,9 @@ jobs:
           path: sprite-diagnostics/*.png
           if-no-files-found: error
 
+      - name: Validate Etty and Rouse maps
+        run: python3 tools/check_etty_maps.py
+
       - name: Build Robomon
         run: make -j2 modern
 
