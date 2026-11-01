@@ -69,6 +69,56 @@ require(not (lab_tiles[5*13+6] & 0x400), "Eree NPC stands on blocked floor")
 for name, x, y in (("Assistant", 3, 8), ("Technician", 9, 8)):
     require(not (lab_tiles[y*13+x] & 0x400),
             f"Eree's {name} NPC stands on a blocked furniture tile")
+
+# An NPC being on a non-collision tile is not enough: the player must be
+# able to approach and talk to them from the laboratory's actual entrance.
+# Treat NPC-occupied tiles as obstacles, as the engine does for stationary
+# objects. Check Eree before the battle and the Fire Stone after Eree flees.
+from collections import deque
+lab_objects = lab["object_events"]
+for local_id, xy, script_label in (
+    ("LOCALID_ETTY_EREE", (6, 5), "Etty_EreeLab_EventScript_Eree"),
+    ("LOCALID_ETTY_EREE_REWARD", (6, 5), "Etty_EreeLab_EventScript_FireStone"),
+    ("LOCALID_ETTY_EREE_ASSISTANT", (3, 8), "Etty_EreeLab_EventScript_Assistant"),
+    ("LOCALID_ETTY_EREE_TECHNICIAN", (9, 8), "Etty_EreeLab_EventScript_Technician"),
+):
+    matching = [o for o in lab_objects if o["local_id"] == local_id]
+    require(len(matching) == 1, f"{local_id}: expected exactly one lab NPC")
+    obj = matching[0]
+    require((obj["x"], obj["y"]) == xy, f"{local_id}: unexpected NPC position")
+    require(obj["script"] == script_label, f"{local_id}: incorrect interaction script")
+    require(script_label + "::" in read("data/maps/Etty_EreeLab/scripts.inc"),
+            f"{local_id}: referenced dialogue/event is undefined")
+
+def lab_walkable(x, y):
+    return 0 <= x < 13 and 0 <= y < 13 and not (lab_tiles[y * 13 + x] & 0x400)
+
+def reachable_from_door(occupied):
+    start = (6, 11)
+    require(lab_walkable(*start) and start not in occupied,
+            "Lab arrival tile is inaccessible")
+    seen, pending = {start}, deque([start])
+    while pending:
+        x, y = pending.popleft()
+        for next_xy in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)):
+            if next_xy not in seen and next_xy not in occupied and lab_walkable(*next_xy):
+                seen.add(next_xy)
+                pending.append(next_xy)
+    return seen
+
+staff = {(3, 8), (9, 8)}
+for stage, target, occupied in (
+    ("Eree confrontation", (6, 5), staff | {(6, 5)}),
+    ("Fire Stone pickup", (6, 5), staff | {(6, 5)}),
+    ("Assistant dialogue", (3, 8), staff | {(6, 5)}),
+    ("Technician dialogue", (9, 8), staff | {(6, 5)}),
+):
+    reachable = reachable_from_door(occupied)
+    x, y = target
+    require(any(pos in reachable for pos in ((x - 1, y), (x + 1, y),
+                                              (x, y - 1), (x, y + 1))),
+            f"{stage} cannot be interacted with from the lab entrance")
+print("PASS: laboratory NPCs, boss and reward have reachable A-button approaches")
 # Eree must have a clear, unblocked path to flee in either direction.
 for side_x in (5, 7):
     for y in (5, 6, 7, 8):
