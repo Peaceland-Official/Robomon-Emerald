@@ -1,0 +1,96 @@
+#!/usr/bin/env python3
+"""Install Eree's approved Watcheree pixel art and two independent Etty layouts.
+
+Run before make; graphics are derived from the original Watcheree art in the
+Robodex_116_Original_Art_Recovered reference, not stock Pokemon graphics.
+"""
+from pathlib import Path
+import base64
+import shutil
+import struct
+import zlib
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[1]
+ART = ROOT / "graphics/pokemon/watcheree"
+ART.mkdir(parents=True, exist_ok=True)
+
+# Indexed 64x64 crop of the original Watcheree artwork (six colors).
+PIXELS = "eNrdlusOwyAIhevc3v+VF0PIQfDSFWiTnR+r4vmIVGl2HI/rdVkR/O9UKfE8Yju2yVafw8OLea05/CgDvOyqtcVK0bfHz8+9cu+kaJ5XZAYdA53JWzfHapU8Mnj5Juume8oR+e5sBZE8++nJv1Z5PJjRvu/g9d5HWfoTzOHHs1EF/8afUQ5fNsrn31Nl8fqsPhPZLqccfl6v7PaODvPz9NRrq5MjD7/DCP7K7b2Dn+1b3qEneHxZo3h5RqsR5pE8dYKtqc9v88Tx6OMVL/2y+328/BLxuM/K9XGEPRk8ovD1Tv3fIY7vK7Cjkfz8er6Tl39YX7a0GxU="
+colors = [
+    (0, 255, 0),   # transparent palette slot 0
+    (0, 0, 0),     # outline
+    (65, 175, 0),  # foliage
+    (104, 57, 1),  # body
+    (255, 255, 255),
+    (255, 0, 0),
+    (72, 35, 1),   # rear body detail
+] + [(0, 0, 0)] * 9
+pixels = zlib.decompress(base64.b64decode(PIXELS))
+assert len(pixels) == 64 * 64
+def indexed(pix, size):
+    im = Image.frombytes("P", size, bytes(pix))
+    im.putpalette([v for rgb in colors for v in rgb] + [0] * (256 * 3 - 16 * 3))
+    im.info["transparency"] = 0
+    return im
+front = indexed(pixels, (64, 64))
+front.save(ART / "front.png")
+Image.frombytes("P", (64, 128), bytes(pixels) * 2).copy()
+anim = indexed(bytes(pixels) * 2, (64, 128))
+anim.save(ART / "anim_front.png")
+back = bytearray(pixels)
+for y in range(20, 50):
+    for x in range(12, 54):
+        k = y * 64 + x
+        if back[k] in (4, 5) or (back[k] == 1 and 23 <= y <= 43):
+            back[k] = 3
+for y in range(29, 38):
+    for x in range(28, 37):
+        k = y * 64 + x
+        if back[k] == 3:
+            back[k] = 6
+indexed(back, (64, 64)).save(ART / "back.png")
+def pal_file(path, palette):
+    path.write_text("JASC-PAL\n0100\n16\n" +
+                    "\n".join(f"{r} {g} {b}" for r, g, b in palette) + "\n")
+pal_file(ART / "normal.pal", colors)
+pal_file(ART / "shiny.pal", colors)
+# The 32x64 icon uses the existing grass-oriented shared icon palette 1.
+icon_palette = [(98,156,131),(115,115,115),(189,189,189),(255,255,255),
+                (123,156,74),(156,205,74),(148,246,74),(238,115,156),
+                (246,148,246),(189,164,90),(246,230,41),(246,246,172),
+                (213,213,106),(230,74,41),(98,98,90),(65,65,65)]
+icon_src = front.resize((32,32), Image.Resampling.NEAREST)
+icon_pixels = []
+mapping = {0:0, 1:15, 2:4, 3:9, 4:3, 5:13, 6:14}
+for value in icon_src.getdata():
+    icon_pixels.append(mapping[value])
+icon = Image.frombytes("P", (32,64), bytes(icon_pixels) * 2)
+icon.putpalette([v for rgb in icon_palette for v in rgb] + [0] * (256*3 - 48))
+icon.save(ART / "icon.png")
+
+def read_map(path, width, height):
+    raw = bytearray(path.read_bytes())
+    assert len(raw) == width * height * 2, (path, len(raw))
+    return list(struct.unpack("<" + "H" * (width * height), raw))
+def write_map(path, cells):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(struct.pack("<" + "H" * len(cells), *cells))
+# Etty has its own exterior, leaving the original Littleroot map intact.
+town = read_map(ROOT / "data/layouts/LittlerootTown/map.bin", 20, 20)
+for y in range(12, 17):
+    for x in range(3, 10):
+        town[y * 20 + x + 8] = town[y * 20 + x]
+write_map(ROOT / "data/layouts/Etty/map.bin", town)
+shutil.copyfile(ROOT / "data/layouts/LittlerootTown/border.bin",
+                ROOT / "data/layouts/Etty/border.bin")
+# Lab has its own workbench layout, leaving Professor Wem's lab untouched.
+lab = read_map(ROOT / "data/layouts/LittlerootTown_ProfessorBirchsLab/map.bin", 13, 13)
+for y in (3,4):
+    for x in (5,6):
+        lab[y*13+x] = lab[y*13+x+4]
+        lab[y*13+x+4] = 0x202
+write_map(ROOT / "data/layouts/Etty_EreeLab/map.bin", lab)
+shutil.copyfile(ROOT / "data/layouts/LittlerootTown_ProfessorBirchsLab/border.bin",
+                ROOT / "data/layouts/Etty_EreeLab/border.bin")
+print("Installed Watcheree original-art sprites and Etty/EreeLab layouts.")
