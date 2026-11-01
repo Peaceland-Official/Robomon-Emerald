@@ -174,7 +174,7 @@ def main():
         if not script_file.is_file():
             continue
         for number, line in enumerate(script_file.read_text(encoding="utf-8").splitlines(), 1):
-            match = re.match(r"\\s*warp\\s+(MAP_[A-Z0-9_]+)\\s*,\\s*(\\d+)\\s*,\\s*(\\d+)", line)
+            match = re.match(r"\s*warp\s+(MAP_[A-Z0-9_]+)\s*,\s*(\d+)\s*,\s*(\d+)", line)
             if not match:
                 continue
             dest, x, y = match.group(1), int(match.group(2)), int(match.group(3))
