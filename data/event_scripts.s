@@ -119,6 +119,8 @@ gStdScripts_End::
 	.include "data/maps/Etty/scripts.inc"
 	.include "data/maps/Etty_PlayerHouse_1F/scripts.inc"
 	.include "data/maps/Etty_PlayerHouse_2F/scripts.inc"
+	.include "data/maps/Etty_Rouse_1F/scripts.inc"
+	.include "data/maps/Etty_Rouse_2F/scripts.inc"
 	.include "data/maps/LittlerootTown/scripts.inc"
 	.include "data/maps/OldaleTown/scripts.inc"
 	.include "data/maps/DewfordTown/scripts.inc"
