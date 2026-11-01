@@ -34,3 +34,8 @@ Rouse_Kitchen_Text:
 
 Rouse_Painting_Text:
 	.string "A colourful painting area!$"
+
+Rouse_StairsUp::
+    warp MAP_ETTY_ROUSE_2F, 7, 2
+    waitstate
+    end
