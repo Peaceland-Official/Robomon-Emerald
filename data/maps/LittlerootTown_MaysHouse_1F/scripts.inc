@@ -443,9 +443,8 @@ Robomon_LittlerootTown_MaysHouse_1F_Mom_SonText:
 	.string "ultimate ROBOMON Trainer!$"
 
 Robomon_LittlerootTown_MaysHouse_1F_Mom_DaughterText:
-	.string "MOM: Awww, I can't believe\n"
-	.string "my daughter is getting her\l"
-	.string "first ROBOMON today!\p"
+	.string "MOM: My daughter is getting\n"
+	.string "her first ROBOMON today!\p"
 	.string "Here, take this, {PLAYER}!\n"
 	.string "It'll help you become the\l"
 	.string "ultimate ROBOMON Trainer!$"
