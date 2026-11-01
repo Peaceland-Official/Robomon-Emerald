@@ -2861,6 +2861,13 @@ extern const u32 gMonShinyPalette_CircledQuestionMark[];
 extern const u32 gMonStillFrontPic_CircledQuestionMark[];
 extern const u8 gMonIcon_QuestionMark[];
 extern const u8 gMonFootprint_QuestionMark[];
+extern const u32 gMonFrontPic_WatchEree[];
+extern const u32 gMonStillFrontPic_WatchEree[];
+extern const u32 gMonBackPic_WatchEree[];
+extern const u32 gMonPalette_WatchEree[];
+extern const u32 gMonShinyPalette_WatchEree[];
+extern const u8 gMonIcon_WatchEree[];
+
 extern const u32 gMonFrontPic_DoubleQuestionMark[];
 extern const u32 gMonBackPic_DoubleQuestionMark[];
 extern const u32 gMonPalette_DoubleQuestionMark[];
