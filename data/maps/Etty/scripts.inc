@@ -178,8 +178,9 @@ Etty_RouseRequiresRobomonText:
     .string "You must have at least one\n"
     .string "ROBOMON to enter The Rouse!$"
 
-@ Wild encounters planned for The Rouse:
-@ SCIENTIST, LILY, RITTY, CONTROLLER.
+@ Random encounters planned for The Rouse: SCIENTIST, LILY, RITTY.
+@ CONTROLLER is a unique A-button interaction beside the upstairs game console,
+@ never a random encounter; see docs/rouse_controller_encounter.md.
 @ The supplied front/back artwork must be converted into native
 @ 64x64 GBA battle graphics and species must be registered before
 @ encounter tables can reference them.
