@@ -46,7 +46,17 @@ jobs:
           if-no-files-found: warn
 
       - name: Build Robomon
-        run: make -j2 modern
+        run: |
+          set -o pipefail
+          make -j2 modern 2>&1 | tee robomon-build.log
+
+      - name: Upload build diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Robomon-Build-Log
+          path: robomon-build.log
+          if-no-files-found: warn
 
       - name: Upload Robomon
         uses: actions/upload-artifact@v4
