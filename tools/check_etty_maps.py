@@ -89,7 +89,7 @@ def main():
               "Etty has an unguarded warp that bypasses the Rouse party check")
         etty_script = (MAPS / "Etty" / "scripts.inc").read_text(encoding="utf-8")
         gate = etty_script.split("Etty_RouseDoor::", 1)[-1].split("Etty_RouseDoor_NoRobomon:", 1)[0]
-        check("countpokemon" in gate,
+        check("getpartysize" in gate,
               "Rouse entrance must count all party Robomon (not require a specific starter)")
         check("goto_if_eq VAR_RESULT, 0, Etty_RouseDoor_NoRobomon" in gate,
               "Rouse entrance must reject an empty party")
