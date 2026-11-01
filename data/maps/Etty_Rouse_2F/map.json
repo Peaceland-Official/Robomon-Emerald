@@ -1,0 +1,28 @@
+{
+  "music": "MUS_DUMMY",
+  "region_map_section": "MAPSEC_LITTLEROOT_TOWN",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [],
+  "coord_events": [],
+  "bg_events": [],
+  "map_type": "MAP_TYPE_INDOOR",
+  "id": "MAP_ETTY_ROUSE_2F",
+  "name": "Etty_Rouse_2F",
+  "layout": "LAYOUT_ETTY_ROUSE_2F",
+  "warp_events": [
+    {
+      "x": 7,
+      "y": 1,
+      "elevation": 0,
+      "dest_map": "MAP_ETTY_ROUSE_1F",
+      "dest_warp_id": "2"
+    }
+  ]
+}
