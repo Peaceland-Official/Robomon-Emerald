@@ -50,12 +50,14 @@ require(any(e.get("graphics_id") == "OBJ_EVENT_GFX_EREE"
 require(any(e.get("graphics_id") == "OBJ_EVENT_GFX_ITEM_BALL"
             and e.get("flag") == "FLAG_ETTY_EREE_REWARD_HIDDEN"
             for e in lab["object_events"]), "Visible hidden-until-victory Fire Stone missing")
-town = cells(layouts[etty["layout"]]["blockdata_filepath"],20,20)
-require(town[16*20+15] == town[16*20+7], "Eree's copied lab door is not present")
-require(town[12*20+11] == town[12*20+3], "Eree's lab exterior roof is missing")
+town_width = layouts[etty["layout"]]["width"]
+town_height = layouts[etty["layout"]]["height"]
+town = cells(layouts[etty["layout"]]["blockdata_filepath"], town_width, town_height)
+require(town[16*town_width+15] == town[16*town_width+7], "Eree's copied lab door is not present")
+require(town[12*town_width+11] == town[12*town_width+3], "Eree's lab exterior roof is missing")
 # Eree's door is a solid door metatile, approached from walkable ground.
-require(town[16*20+15] & 0x400, "Eree exterior door should be a solid door")
-require(not (town[17*20+15] & 0x400), "Eree entrance approach is blocked")
+require(town[16*town_width+15] & 0x400, "Eree exterior door should be a solid door")
+require(not (town[17*town_width+15] & 0x400), "Eree entrance approach is blocked")
 lab_tiles = cells(layouts[lab["layout"]]["blockdata_filepath"],13,13)
 wem_tiles = cells("data/layouts/LittlerootTown_ProfessorBirchsLab/map.bin",13,13)
 require(lab_tiles != wem_tiles, "Eree's lab must not be identical to Wem's lab")

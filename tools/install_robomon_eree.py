@@ -77,11 +77,45 @@ def write_map(path, cells):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(struct.pack("<" + "H" * len(cells), *cells))
 # Etty has its own exterior, leaving the original Littleroot map intact.
+# Preserve every original Etty coordinate, then expand east and south to
+# make room for two additional houses and separate RoboMart/Factory exteriors.
+# Existing player house, Rouse, Wem's lab, and Eree's lab do not move.
 town = read_map(ROOT / "data/layouts/LittlerootTown/map.bin", 20, 20)
 for y in range(12, 17):
     for x in range(3, 10):
         town[y * 20 + x + 8] = town[y * 20 + x]
-write_map(ROOT / "data/layouts/Etty/map.bin", town)
+width, height = 36, 28
+expanded = [0x3001] * (width * height)  # proven walkable town ground
+for y in range(20):
+    for x in range(20):
+        expanded[y * width + x] = town[y * 20 + x]
+# The houses are copied as complete roof/wall/door structures, not drawn
+# with arbitrary metatile IDs. Their signs sit on walkable ground below.
+for dest_x, source_x in ((21, 2), (28, 13)):
+    for y in range(4, 9):
+        for dx in range(5):
+            expanded[y * width + dest_x + dx] = town[y * 20 + source_x + dx]
+# Carry the original entrance paving through to the new house doors.
+expanded[9 * width + 24] = town[9 * 20 + 5]
+expanded[9 * width + 29] = town[9 * 20 + 14]
+# Copy the complete lab building silhouette twice for the new town
+# facilities. They remain separate from Eree's original building.
+for dest_x in (21, 28):
+    for source_y in range(12, 17):
+        for dx in range(7):
+            expanded[(source_y + 5) * width + dest_x + dx] = town[source_y * 20 + 3 + dx]
+# Mark the outer boundary with existing collision-bearing tree metatiles;
+# leave clear walking routes east of the old town and south of its labs.
+boundary = town[2 * 20 + 0]
+assert boundary & 0x400
+for y in range(4):
+    for x in range(20, width):
+        expanded[y * width + x] = boundary
+for y in range(height):
+    expanded[y * width + width - 1] = boundary
+for x in range(width):
+    expanded[(height - 1) * width + x] = boundary
+write_map(ROOT / "data/layouts/Etty/map.bin", expanded)
 shutil.copyfile(ROOT / "data/layouts/LittlerootTown/border.bin",
                 ROOT / "data/layouts/Etty/border.bin")
 # Lab has its own workbench layout, leaving Professor Wem's lab untouched.

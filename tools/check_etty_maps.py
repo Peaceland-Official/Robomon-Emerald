@@ -106,6 +106,53 @@ def main():
                     print(f"ETTY NPC {e['local_id']} ({x},{y}) "
                           f"tile={cells[y*w+x]:04x} blocked={blocked(x,y)}")
 
+    # Require a separate, reachable sign for each real exterior. A label
+    # attached to somebody else's roof is not a valid building sign.
+    if "MAP_ETTY" in maps and "LAYOUT_ETTY" in layouts:
+        from collections import deque
+        import struct
+        town_map = maps["MAP_ETTY"][0]
+        layout = layouts["LAYOUT_ETTY"]
+        w, h = layout["width"], layout["height"]
+        raw = (ROOT / layout["blockdata_filepath"]).read_bytes()
+        if len(raw) == 2 * w * h:
+            tiles = struct.unpack("<" + "H" * (w * h), raw)
+            def free(x, y):
+                return 0 <= x < w and 0 <= y < h and not (tiles[y*w+x] & 0x400)
+            origin = (10, 11)
+            seen = {origin}
+            queue = deque([origin])
+            while queue:
+                x, y = queue.popleft()
+                for xy in ((x-1,y), (x+1,y), (x,y-1), (x,y+1)):
+                    if xy not in seen and free(*xy):
+                        seen.add(xy)
+                        queue.append(xy)
+            signs_required = {
+                "Etty_PlayersHouseSign": (4, 9),
+                "Etty_RouseSign": (12, 8),
+                "Etty_WemsLabSign": (6, 17),
+                "Etty_EreesLairSign": (11, 17),
+                "Etty_RandomPersonsHouseSign": (22, 9),
+                "Etty_OldLadysHouseSign": (30, 9),
+                "Etty_RoboMartSign": (22, 22),
+                "Etty_FactorySign": (29, 22),
+            }
+            for label, position in signs_required.items():
+                matching = [e for e in town_map["bg_events"]
+                            if e.get("script") == label]
+                check(len(matching) == 1, f"Etty needs exactly one {label}")
+                if matching:
+                    x, y = matching[0]["x"], matching[0]["y"]
+                    check((x, y) == position,
+                          f"{label} is misplaced at ({x},{y}), expected {position}")
+                    neighbors = ((x-1,y), (x+1,y), (x,y-1), (x,y+1))
+                    check((x, y) in seen or any(p in seen for p in neighbors),
+                          f"{label} cannot be read from the walkable town")
+            for x, y in ((15,17), (24,9), (29,9), (25,22), (32,22)):
+                check((x,y) in seen, f"Etty building approach ({x},{y}) is inaccessible")
+            print(f"ETTY REACHABILITY: {len(seen)} walkable tiles connected to central town")
+
     etty = maps.get("MAP_ETTY")
     if etty:
         town = etty[0]
