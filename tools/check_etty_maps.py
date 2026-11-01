@@ -82,6 +82,17 @@ def main():
                   f"{origin['id']} has no warp to {dest}")
         check(any(bg.get("script") == "Etty_RouseDoor" for bg in town.get("bg_events", [])),
               "Etty lacks a gated Rouse door interaction")
+        check(not any(w["dest_map"] == "MAP_ETTY_ROUSE_1F" for w in town["warp_events"]),
+              "Etty has an unguarded warp that bypasses the Rouse party check")
+        etty_script = (MAPS / "Etty" / "scripts.inc").read_text(encoding="utf-8")
+        gate = etty_script.split("Etty_RouseDoor::", 1)[-1].split("Etty_RouseDoor_NoRobomon:", 1)[0]
+        check("countpokemon" in gate,
+              "Rouse entrance must count all party Robomon (not require a specific starter)")
+        check("goto_if_eq VAR_RESULT, 0, Etty_RouseDoor_NoRobomon" in gate,
+              "Rouse entrance must reject an empty party")
+        check("warp MAP_ETTY_ROUSE_1F" in gate,
+              "Rouse entrance must permit entry with one or more Robomon")
+
         for m in (lower, upper):
             warp_tiles = {(w["x"], w["y"]) for w in m["warp_events"]}
             for bg in m.get("bg_events", []):
