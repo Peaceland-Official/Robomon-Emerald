@@ -53,9 +53,17 @@ require(any(e.get("graphics_id") == "OBJ_EVENT_GFX_ITEM_BALL"
 town = cells(layouts[etty["layout"]]["blockdata_filepath"],20,20)
 require(town[16*20+15] == town[16*20+7], "Eree's copied lab door is not present")
 require(town[12*20+11] == town[12*20+3], "Eree's lab exterior roof is missing")
+# Eree's door is a solid door metatile, approached from walkable ground.
+require(town[16*20+15] & 0x400, "Eree exterior door should be a solid door")
+require(not (town[17*20+15] & 0x400), "Eree entrance approach is blocked")
 lab_tiles = cells(layouts[lab["layout"]]["blockdata_filepath"],13,13)
 wem_tiles = cells("data/layouts/LittlerootTown_ProfessorBirchsLab/map.bin",13,13)
 require(lab_tiles != wem_tiles, "Eree's lab must not be identical to Wem's lab")
+for exit_x in (6, 7):
+    require(not (lab_tiles[12*13+exit_x] & 0x400),
+            f"Eree lab exit {exit_x},12 is blocked")
+require(not (lab_tiles[11*13+6] & 0x400), "Eree lab entrance landing is blocked")
+require(not (lab_tiles[5*13+6] & 0x400), "Eree NPC stands on blocked floor")
 # The workbench must be a complete 2x2 shape, not a single half-table.
 for y in (3, 4):
     for x in (0, 1):
