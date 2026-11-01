@@ -87,6 +87,27 @@ def main():
                 check((bg["x"], bg["y"]) not in warp_tiles,
                       f"{m['id']}: furniture marker overlaps a doorway/stair")
 
+    # Verify map interaction scripts actually exist, rather than just checking coordinates.
+    for mid in ("MAP_ETTY", "MAP_ETTY_ROUSE_1F", "MAP_ETTY_ROUSE_2F"):
+        if mid not in maps:
+            continue
+        m, path = maps[mid]
+        script_file = path.parent / "scripts.inc"
+        check(script_file.is_file(), f"{mid}: scripts.inc is missing")
+        if not script_file.is_file():
+            continue
+        script_text = script_file.read_text(encoding="utf-8")
+        for bg in m.get("bg_events", []):
+            label = bg.get("script", "")
+            if label and label != "0x0":
+                check((label + "::") in script_text or (label + ":") in script_text,
+                      f"{mid}: sign references missing script {label}")
+        for obj in m.get("object_events", []):
+            label = obj.get("script", "")
+            if label and label != "0x0" and label.startswith(("Rouse_", "Etty_")):
+                check((label + "::") in script_text or (label + ":") in script_text,
+                      f"{mid}: object references missing script {label}")
+
     for name in ("Etty", "Etty_PlayerHouse_1F", "LittlerootTown_ProfessorBirchsLab", "Etty_Rouse_1F", "Etty_Rouse_2F"):
         script = MAPS / name / "scripts.inc"
         if script.is_file():
