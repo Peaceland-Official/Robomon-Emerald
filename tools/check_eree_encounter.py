@@ -56,7 +56,13 @@ require(town[12*20+11] == town[12*20+3], "Eree's lab exterior roof is missing")
 lab_tiles = cells(layouts[lab["layout"]]["blockdata_filepath"],13,13)
 wem_tiles = cells("data/layouts/LittlerootTown_ProfessorBirchsLab/map.bin",13,13)
 require(lab_tiles != wem_tiles, "Eree's lab must not be identical to Wem's lab")
-require(lab_tiles[4*13+6] != wem_tiles[4*13+6], "Eree's workbench missing")
+# The workbench must be a complete 2x2 shape, not a single half-table.
+for y in (3, 4):
+    for x in (0, 1):
+        require(lab_tiles[y*13+6+x] == wem_tiles[y*13+10+x],
+                f"Eree workbench tile {6+x},{y} differs from original table")
+        require(lab_tiles[y*13+10+x] == 0x3202,
+                f"Eree lab has a leftover table fragment at {10+x},{y}")
 heals = json.loads(read("src/data/heal_locations.json"))["heal_locations"]
 require(any(h["id"] == "HEAL_LOCATION_ETTY_PLAYER_HOUSE_2F"
             and h["map"] == "MAP_ETTY_PLAYER_HOUSE_2F" for h in heals),
