@@ -149,6 +149,23 @@ for text in ("TRAINER_EREE", "Etty_EreeStartBattleText",
 for text in ("getpartysize", "Etty_EreeGuardNoStarterText", "ITEM_POTION",
              "FLAG_ETTY_EREE_GUARD_OIL_GIVEN", "warp MAP_ETTY_EREE_LAB, 6, 11"):
     require(text in town_script, f"Guard missing {text}")
+# Talking to the guard must be a functional alternative to using the door:
+# give the oil once, do not consume the one-time flag when the bag is full,
+# and do not tell a player with a starter that the gift was already given.
+guard = town_script.split("Etty_EreeGuard::", 1)[1].split("Etty_EreeLabDoor_BagFullText:", 1)[0]
+require("goto_if_set FLAG_ETTY_EREE_GUARD_OIL_GIVEN, Etty_EreeGuard_AfterOil" in guard,
+        "Guard repeats the Normal Oil gift or gives premature after-gift dialogue")
+require("giveitem ITEM_POTION" in guard and
+        "goto_if_eq VAR_RESULT, FALSE, Etty_EreeGuard_BagFull" in guard,
+        "Talking to Eree guard does not give oil or handle a full bag")
+require(guard.index("goto_if_eq VAR_RESULT, FALSE, Etty_EreeGuard_BagFull") <
+        guard.index("setflag FLAG_ETTY_EREE_GUARD_OIL_GIVEN"),
+        "Guard consumes its one-time oil gift even if the bag is full")
+require("Etty_EreeGuard_BeforeStarter::" in guard and
+        "Etty_EreeGuard_AfterOil::" in guard,
+        "Guard's before-starter and after-gift branches are missing")
+print("PASS: guard awards Normal Oil once via dialogue or the lab door")
+
 for move in ("MOVE_GIGA_DRAIN","MOVE_RAZOR_LEAF","MOVE_BRICK_BREAK","MOVE_SLEEP_POWDER"):
     require(move in party.split("sParty_Eree[]",1)[1].split("};",1)[0],
             f"Eree trainer party missing {move}")
