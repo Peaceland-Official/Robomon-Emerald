@@ -32,8 +32,8 @@ Rouse_ChildrensBedroom::
 	end
 
 Rouse_ControllerInspectText:
-    .string "There is a controller on\\n"
-    .string "the table.\\p"
+    .string "There is a controller on\n"
+    .string "the table.\p"
     .string "It seems to be alive.$"
 
 Rouse_GameConsole_Text:
