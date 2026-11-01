@@ -66,7 +66,26 @@ def main():
                 check(any(w["dest_map"] == "MAP_ETTY" for w in maps[dest][0]["warp_events"]),
                       f"{dest} has no return exit to Etty")
 
-    for name in ("Etty", "Etty_PlayerHouse_1F", "LittlerootTown_ProfessorBirchsLab"):
+    # Rouse safety: verify two-way access and no overlapping interaction tiles.
+    for mid in ("MAP_ETTY_ROUSE_1F", "MAP_ETTY_ROUSE_2F"):
+        check(mid in maps, f"Missing Rouse map: {mid}")
+    if all(mid in maps for mid in ("MAP_ETTY", "MAP_ETTY_ROUSE_1F", "MAP_ETTY_ROUSE_2F")):
+        town = maps["MAP_ETTY"][0]
+        lower = maps["MAP_ETTY_ROUSE_1F"][0]
+        upper = maps["MAP_ETTY_ROUSE_2F"][0]
+        for origin, dest in ((town, "MAP_ETTY_ROUSE_1F"),
+                             (lower, "MAP_ETTY"),
+                             (lower, "MAP_ETTY_ROUSE_2F"),
+                             (upper, "MAP_ETTY_ROUSE_1F")):
+            check(any(w["dest_map"] == dest for w in origin["warp_events"]),
+                  f"{origin['id']} has no warp to {dest}")
+        for m in (lower, upper):
+            warp_tiles = {(w["x"], w["y"]) for w in m["warp_events"]}
+            for bg in m.get("bg_events", []):
+                check((bg["x"], bg["y"]) not in warp_tiles,
+                      f"{m['id']}: furniture marker overlaps a doorway/stair")
+
+    for name in ("Etty", "Etty_PlayerHouse_1F", "LittlerootTown_ProfessorBirchsLab", "Etty_Rouse_1F", "Etty_Rouse_2F"):
         script = MAPS / name / "scripts.inc"
         if script.is_file():
             content = script.read_text(encoding="utf-8")
