@@ -116,11 +116,11 @@ for path, dims in (
 sound = read("src/sound.c")
 require("COMMON_DATA bool8 gDisableMusic = TRUE;" in sound,
         "Music must be disabled from startup")
-require("void InitMapMusic(void)\\n{\\n    // Never re-enable BGM after resetting the map music state.\\n    gDisableMusic = TRUE;" in sound,
+require("void InitMapMusic(void)\n{\n    // Never re-enable BGM after resetting the map music state.\n    gDisableMusic = TRUE;" in sound,
         "Map initialization re-enables music")
 require("sFanfareCounter = gDisableMusic ? 0 :" in sound,
         "Item/battle fanfare can play a melody")
-require("if (!gDisableMusic)\\n        m4aSongNumStart(songNum);" in sound,
+require("if (!gDisableMusic)\n        m4aSongNumStart(songNum);" in sound,
         "Fanfare playback bypasses music-free setting")
 require("void PlaySE(u16 songNum)" in sound and "m4aSongNumStart(songNum);" in sound.split("void PlaySE(u16 songNum)", 1)[1][:100],
         "Sound effects must remain enabled")
