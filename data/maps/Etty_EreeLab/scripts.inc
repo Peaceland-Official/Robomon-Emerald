@@ -29,11 +29,11 @@ Etty_EreeLab_EventScript_Eree::
 	end
 
 Etty_EreeLab_SetHomeMale::
-	setrespawn HEAL_LOCATION_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F
+	setrespawn HEAL_LOCATION_ETTY_PLAYER_HOUSE_2F
 	return
 
 Etty_EreeLab_SetHomeFemale::
-	setrespawn HEAL_LOCATION_LITTLEROOT_TOWN_MAYS_HOUSE_2F
+	setrespawn HEAL_LOCATION_ETTY_PLAYER_HOUSE_2F
 	return
 
 Etty_EreeLab_EventScript_Victory::
