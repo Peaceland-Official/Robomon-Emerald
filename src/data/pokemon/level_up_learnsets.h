@@ -3445,7 +3445,10 @@ static const u16 sCelebiLevelUpLearnset[] = {
 };
 
 static const u16 sSpecies252LevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_GIGA_DRAIN),
+    LEVEL_UP_MOVE( 1, MOVE_RAZOR_LEAF),
+    LEVEL_UP_MOVE( 1, MOVE_BRICK_BREAK),
+    LEVEL_UP_MOVE( 1, MOVE_SLEEP_POWDER),
     LEVEL_UP_END
 };
 
