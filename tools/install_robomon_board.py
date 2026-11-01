@@ -52,25 +52,34 @@ out.putdata([0 if a < 128 else i + 1
              for i, a in zip(mapped.getdata(), sheet.getchannel("A").getdata())])
 out.save(original_path, transparency=0, optimize=True)
 
-# Lab's three object-event item balls are 16x16 and use NPC_3's fixed palette.
-pal_lines = (ROOT / "graphics/object_events/palettes/npc_3.pal").read_text().splitlines()
-assert pal_lines[:3] == ["JASC-PAL", "0100", "16"]
-colors = [tuple(map(int, line.split())) for line in pal_lines[3:19]]
-small = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
-board = board_frame().crop((2, 6, 30, 26))
-board.thumbnail((14, 10), Image.Resampling.NEAREST)
-small.alpha_composite(board, ((16 - board.width) // 2, (16 - board.height) // 2))
+# The lab item-ball sprite uses the NPC_3 palette, which has no blue.
+# Keep the board's own exact palette and update the corresponding palette
+# entries used by this graphic.
+palette_path = ROOT / "graphics/object_events/palettes/npc_3.pal"
+lines = palette_path.read_text().splitlines()
+assert lines[:3] == ["JASC-PAL", "0100", "16"]
+colors = [tuple(map(int, line.split())) for line in lines[3:19]]
+colors[8] = (0, 165, 255)
+colors[11] = (255, 0, 0)
+lines[3:19] = ["{} {} {}".format(*rgb) for rgb in colors]
+palette_path.write_text(chr(10).join(lines) + chr(10))
+small = Image.new("RGBA", (16, 16))
+board = board_frame()
+board.thumbnail((14, 12), Image.Resampling.NEAREST)
+small.alpha_composite(board, (1, 2))
 indexed = Image.new("P", small.size, 0)
 indexed.putpalette([v for rgb in colors for v in rgb] + [0] * (768 - 48))
-px = small.load()
 for y in range(16):
     for x in range(16):
-        r, g, b, a = px[x, y]
+        r, g, b, a = small.getpixel((x, y))
         if a < 128:
             continue
-        idx = min(range(1, 16), key=lambda i:
-                  (r-colors[i][0])**2 + (g-colors[i][1])**2 + (b-colors[i][2])**2)
+        if r > 175 and r > g * 1.5 and r > b * 1.5:
+            idx = 11
+        elif b > 115 and b > r * 1.3:
+            idx = 8
+        else:
+            idx = min(range(1, 16), key=lambda i: sum((v - colors[i][k]) ** 2 for k, v in enumerate((r, g, b))))
         indexed.putpixel((x, y), idx)
-indexed.save(ROOT / "graphics/object_events/pics/misc/item_ball.png",
-             transparency=0, optimize=True)
-print("Converted supplied Roboboard artwork for lab objects and selection screen")
+indexed.save(ROOT / "graphics/object_events/pics/misc/item_ball.png", transparency=0, optimize=True)
+print("Installed flat red/blue Roboboards")
