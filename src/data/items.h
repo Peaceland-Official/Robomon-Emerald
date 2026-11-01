@@ -173,7 +173,7 @@ const struct Item gItems[] =
 
     [ITEM_POTION] =
     {
-        .name = _("POTION"),
+        .name = _("NORMAL OIL"),
         .itemId = ITEM_POTION,
         .price = 300,
         .holdEffectParam = 20,
