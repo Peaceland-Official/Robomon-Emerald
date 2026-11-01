@@ -209,6 +209,36 @@ def main():
                 check(match.group(1) in labels,
                       f"{name}:{number}: undefined text label {match.group(1)}")
 
+    # Validate local branches and ensure each scripted Rouse transition is reachable.
+    for name in ("Etty", "Etty_Rouse_1F", "Etty_Rouse_2F"):
+        script_file = MAPS / name / "scripts.inc"
+        if not script_file.is_file():
+            continue
+        source = script_file.read_text(encoding="utf-8")
+        labels = set(re.findall(r"(?m)^([A-Za-z_][A-Za-z_0-9]*):{1,2}[ \t]*$", source))
+        for number, line in enumerate(source.splitlines(), 1):
+            stripped = line.strip()
+            if stripped.startswith("goto "):
+                target = stripped[5:].strip()
+            elif stripped.startswith(("goto_if_eq ", "goto_if_ne ")):
+                target = stripped.rsplit(",", 1)[-1].strip()
+            else:
+                continue
+            if target.startswith(("Etty_", "Rouse_")):
+                check(target in labels,
+                      f"{name}:{number}: undefined branch destination {target}")
+
+    # The console must provide a player choice and handle both outcomes.
+    console_path = MAPS / "Etty_Rouse_2F" / "scripts.inc"
+    if console_path.is_file():
+        console = console_path.read_text(encoding="utf-8")
+        check("msgbox Rouse_GameConsole_Text, MSGBOX_YESNO" in console,
+              "Controller console must offer an investigate/leave choice")
+        check("goto_if_eq VAR_RESULT, NO, Rouse_GameConsole_Leave" in console,
+              "Controller console must handle the NO choice")
+        check("Rouse_GameConsole_ApproachText" in console and "Rouse_GameConsole_LeaveText" in console,
+              "Controller console must define both dialogue outcomes")
+
     # Validate scripted warp destinations as well as JSON warp events.
     for name in ("Etty", "Etty_Rouse_1F", "Etty_Rouse_2F"):
         script_file = MAPS / name / "scripts.inc"
