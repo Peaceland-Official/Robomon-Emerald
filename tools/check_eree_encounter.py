@@ -49,6 +49,10 @@ lab_tiles = cells(layouts[lab["layout"]]["blockdata_filepath"],13,13)
 wem_tiles = cells("data/layouts/LittlerootTown_ProfessorBirchsLab/map.bin",13,13)
 require(lab_tiles != wem_tiles, "Eree's lab must not be identical to Wem's lab")
 require(lab_tiles[4*13+6] != wem_tiles[4*13+6], "Eree's workbench missing")
+heals = json.loads(read("src/data/heal_locations.json"))["heal_locations"]
+require(any(h["id"] == "HEAL_LOCATION_ETTY_PLAYER_HOUSE_2F"
+            and h["map"] == "MAP_ETTY_PLAYER_HOUSE_2F" for h in heals),
+        "Eree defeat must respawn at the actual Etty house")
 script = read("data/maps/Etty_EreeLab/scripts.inc")
 town_script = read("data/maps/Etty/scripts.inc")
 party = read("src/data/trainer_parties.h")
