@@ -4,7 +4,7 @@ Etty_Rouse_2F_MapScripts::
 Rouse_GameConsole::
     lockall
     msgbox Rouse_GameConsole_Text, MSGBOX_YESNO
-    goto_if_eq VAR_RESULT, 0, Rouse_GameConsole_Leave
+    goto_if_eq VAR_RESULT, NO, Rouse_GameConsole_Leave
     msgbox Rouse_GameConsole_ApproachText, MSGBOX_DEFAULT
     releaseall
     end
