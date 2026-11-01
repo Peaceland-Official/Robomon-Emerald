@@ -52,7 +52,7 @@ def remove_edge_background(source):
     if bounds is None:
         raise ValueError(f"No artwork remains in {source}")
     im = im.crop(bounds)
-    im.thumbnail((58, 58), Image.Resampling.NEAREST)
+    im.thumbnail((58, 58), Image.Resampling.LANCZOS)
     canvas = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
     canvas.alpha_composite(im, ((64 - im.width) // 2, 64 - im.height))
     return canvas
@@ -92,11 +92,11 @@ def install_icon(front, outdir):
 
 
 def install(name, species):
-    # Use the original approved front drawings. The alternative auto-pixelated
+    # Use the original approved front drawings in the front slot, never the back.\n    # The alternative auto-pixelated
     # sources introduce unwanted facial details and noisy textures.
     front_source = ROOT / "graphics" / (name + "_front.png")
-    front = remove_edge_background(ROOT / "graphics" / (name + "_back.png"))
-    back = remove_edge_background(front_source)
+    front = remove_edge_background(front_source)
+    back = remove_edge_background(ROOT / "graphics" / (name + "_back.png"))
     combined = Image.new("RGBA", (128, 64))
     combined.alpha_composite(front, (0, 0))
     combined.alpha_composite(back, (64, 0))
