@@ -27,6 +27,14 @@ for m in (etty, lab):
     for event in m["object_events"] + m["bg_events"]:
         require(0 <= event["x"] < layout["width"] and 0 <= event["y"] < layout["height"],
                 f"{m['id']} invalid event coordinate")
+# Stepping on either lab doorway tile must exit automatically. A-button
+# background signs alone do not trigger when walking through the door.
+for exit_x in (6, 7):
+    require(any(e.get("type") == "trigger" and e["x"] == exit_x
+                and e["y"] == 12 and e.get("script") == "Etty_EreeLab_EventScript_Exit"
+                and e.get("var") == "VAR_TEMP_0" and str(e.get("var_value")) == "0"
+                for e in lab["coord_events"]),
+            f"Eree lab exit tile {exit_x},12 does not automatically warp")
 require(lab["id"] == "MAP_ETTY_EREE_LAB", "Wrong Eree lab map id")
 require(lab["music"] == "MUS_DUMMY", "Lab music must remain disabled")
 require(etty["music"] == "MUS_DUMMY", "Etty music must remain disabled")
@@ -54,6 +62,7 @@ require(any(h["id"] == "HEAL_LOCATION_ETTY_PLAYER_HOUSE_2F"
             and h["map"] == "MAP_ETTY_PLAYER_HOUSE_2F" for h in heals),
         "Eree defeat must respawn at the actual Etty house")
 script = read("data/maps/Etty_EreeLab/scripts.inc")
+require("setvar VAR_TEMP_0, 0" in script, "Eree lab doorway trigger variable not initialized")
 town_script = read("data/maps/Etty/scripts.inc")
 party = read("src/data/trainer_parties.h")
 trainer = read("src/data/trainers.h")
