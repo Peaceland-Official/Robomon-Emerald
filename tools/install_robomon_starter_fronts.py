@@ -94,9 +94,13 @@ def install_icon(front, outdir):
 def install(name, species):
     # Use the original approved front drawings in the front slot, never the back.\n    # The alternative auto-pixelated
     # sources introduce unwanted facial details and noisy textures.
-    front_source = ROOT / "graphics" / (name + "_front.png")
+    # Source labels in the recovered artwork are reversed relative to
+    # the GBA front/back slots. The front slot must show the character face,
+    # while the back slot must show the character from behind in battle.
+    front_source = ROOT / "graphics" / (name + "_back.png")
+    back_source = ROOT / "graphics" / (name + "_front.png")
     front = remove_edge_background(front_source)
-    back = remove_edge_background(ROOT / "graphics" / (name + "_back.png"))
+    back = remove_edge_background(back_source)
     combined = Image.new("RGBA", (128, 64))
     combined.alpha_composite(front, (0, 0))
     combined.alpha_composite(back, (64, 0))
