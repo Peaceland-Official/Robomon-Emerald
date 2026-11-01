@@ -43,7 +43,7 @@ Rouse_GameConsole_ChallengeText:
     .string "THE CONTROLLER challenges you!$"
 
 Rouse_GameConsole_NoRobomonText:
-    .string "THE CONTROLLER needs a ROBOMON\\n"
+    .string "THE CONTROLLER needs a ROBOMON\n"
     .string "to challenge! Come back later.$"
 
 Rouse_GameConsole_LeaveText:
