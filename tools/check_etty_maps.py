@@ -123,6 +123,23 @@ def main():
                 check((label + "::") in script_text or (label + ":") in script_text,
                       f"{mid}: object references missing script {label}")
 
+    # Validate scripted warp destinations as well as JSON warp events.
+    for name in ("Etty", "Etty_Rouse_1F", "Etty_Rouse_2F"):
+        script_file = MAPS / name / "scripts.inc"
+        if not script_file.is_file():
+            continue
+        for number, line in enumerate(script_file.read_text(encoding="utf-8").splitlines(), 1):
+            match = re.match(r"\\s*warp\\s+(MAP_[A-Z0-9_]+)\\s*,\\s*(\\d+)\\s*,\\s*(\\d+)", line)
+            if not match:
+                continue
+            dest, x, y = match.group(1), int(match.group(2)), int(match.group(3))
+            check(dest in maps, f"{name}:{number}: scripted warp target {dest} missing")
+            if dest in maps:
+                target_layout = layouts.get(maps[dest][0]["layout"])
+                if target_layout:
+                    check(0 <= x < target_layout["width"] and 0 <= y < target_layout["height"],
+                          f"{name}:{number}: scripted warp ({x},{y}) outside {dest} layout")
+
     for name in ("Etty", "Etty_PlayerHouse_1F", "LittlerootTown_ProfessorBirchsLab", "Etty_Rouse_1F", "Etty_Rouse_2F"):
         script = MAPS / name / "scripts.inc"
         if script.is_file():
