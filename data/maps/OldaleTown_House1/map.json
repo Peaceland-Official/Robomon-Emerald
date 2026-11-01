@@ -2,7 +2,7 @@
   "id": "MAP_OLDALE_TOWN_HOUSE1",
   "name": "OldaleTown_House1",
   "layout": "LAYOUT_HOUSE1",
-  "music": "MUS_OLDALE",
+  "music": "MUS_NONE",
   "region_map_section": "MAPSEC_OLDALE_TOWN",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -15,16 +15,16 @@
   "connections": null,
   "object_events": [
     {
-      "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
+      "graphics_id": "OBJ_EVENT_GFX_SCIENTIST_1",
       "x": 6,
-      "y": 4,
+      "y": 3,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
-      "movement_range_x": 1,
-      "movement_range_y": 1,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "OldaleTown_House1_EventScript_Woman",
+      "script": "Etty_EreeLab_EventScript_Eree",
       "flag": "0"
     }
   ],
@@ -45,5 +45,14 @@
     }
   ],
   "coord_events": [],
-  "bg_events": []
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 2,
+      "y": 5,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Etty_EreeLab_EventScript_Sign"
+    }
+  ]
 }
