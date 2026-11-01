@@ -8,6 +8,9 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      statuses: write
 
     steps:
       - name: Checkout Robomon
@@ -81,3 +84,34 @@ jobs:
           name: Robomon-GBA
           path: "*.gba"
           if-no-files-found: error
+
+      - name: Publish commit build status
+        if: always()
+        env:
+          BUILD_RESULT: ${{ job.status }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          result = os.environ["BUILD_RESULT"]
+          state = "success" if result == "success" else "failure"
+          description = ("Robomon ROM build and Eree static checks passed" if state == "success"
+                         else "Robomon build failed; inspect GitHub Actions logs")
+          url = "https://api.github.com/repos/" + os.environ["REPO"] + "/statuses/" + os.environ["SHA"]
+          payload = {"state": state, "context": "ROBOMON/Eree-build",
+                     "description": description,
+                     "target_url": "https://github.com/" + os.environ["REPO"] +
+                                   "/actions/runs/" + os.environ["RUN_ID"]}
+          req = urllib.request.Request(url, data=json.dumps(payload).encode(),
+              headers={"Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                       "Accept": "application/vnd.github+json",
+                       "Content-Type": "application/json"}, method="POST")
+          try:
+              with urllib.request.urlopen(req, timeout=20) as response:
+                  print("Build status posted:", state, response.status)
+          except Exception as exc:
+              print("Warning: unable to post build status:", exc)
+          PY
