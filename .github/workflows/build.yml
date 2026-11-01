@@ -43,6 +43,11 @@ jobs:
           python3 -m py_compile tools/install_robomon_eree.py
           python3 tools/install_robomon_eree.py
 
+      - name: Validate Eree encounter and original artwork
+        run: |
+          python3 -m py_compile tools/check_eree_encounter.py
+          python3 tools/check_eree_encounter.py
+
       - name: Validate Etty and Rouse maps
         run: |
           python3 -m py_compile tools/check_etty_maps.py
