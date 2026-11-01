@@ -2,7 +2,7 @@
 """Convert the supplied Baby Billy, Baby Bob and Sapling art into GBA sprites.
 
 Only scales and palette-quantizes existing user artwork; no new designs.
-The installer is deterministic and leaves the six supplied originals untouched.
+The installer is deterministic and leaves all supplied original PNGs untouched.\nPrefer the previously approved detailed pixel-art fronts when available.
 The same 16-colour palette is used for front and back, including the animated
 front sheet, so the battle view never falls back to the placeholder Pokemon.
 """
@@ -33,7 +33,11 @@ def remove_edge_background(source):
         if seen[pos]:
             continue
         r, g, b, a = px[x, y]
-        if a > 32 and not (min(r, g, b) >= 235 and max(r, g, b) - min(r, g, b) < 24):
+        # Some approved pixel sprites have a navy backdrop; remove only
+        # edge-connected background pixels, preserving enclosed black eyes.
+        light_bg = min(r, g, b) >= 235 and max(r, g, b) - min(r, g, b) < 24
+        navy_bg = b > r + 8 and b > g + 4 and r < 80 and g < 100 and b < 135
+        if a > 32 and not (light_bg or navy_bg):
             continue
         seen[pos] = 1
         if x: todo.append((x - 1, y))
@@ -54,7 +58,9 @@ def remove_edge_background(source):
     return canvas
 
 def install(name, species):
-    front = remove_edge_background(ROOT / "graphics" / (name + "_front.png"))
+    detailed_front = ROOT / "graphics" / (name + "_front_pixel.png")
+    front_source = detailed_front if detailed_front.is_file() else ROOT / "graphics" / (name + "_front.png")
+    front = remove_edge_background(front_source)
     back = remove_edge_background(ROOT / "graphics" / (name + "_back.png"))
     combined = Image.new("RGBA", (128, 64))
     combined.alpha_composite(front, (0, 0))
