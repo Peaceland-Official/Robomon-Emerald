@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Install the user's original starter art as GBA-compatible front sprites.
+"""Convert the supplied Baby Billy, Baby Bob and Sapling art into GBA sprites.
 
-Existing starter selection uses Aron, Zigzagoon and Treecko as internal slots.
-No artwork is generated. The original high-resolution PNGs are left untouched.\nThis script is also the automatic workflow trigger.
+Only scales and palette-quantizes existing user artwork; no new designs.
+The same 16-colour palette is used for front and back, including the animated
+front sheet, so the battle view never falls back to the placeholder Pokemon.
 """
 from pathlib import Path
 from collections import deque
@@ -10,72 +11,84 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 STARTERS = (
-    ("Baby_Billy_front.png", "aron"),
-    ("Baby_Bob_front.png", "zigzagoon"),
-    ("Sapling_front.png", "treecko"),
+    ("Baby_Billy", "aron"),
+    ("Baby_Bob", "zigzagoon"),
+    ("Sapling", "treecko"),
 )
-RESAMPLE = Image.Resampling.LANCZOS
 
-def prepare(source):
+def remove_edge_background(source):
     im = Image.open(source).convert("RGBA")
-    # Remove only light, edge-connected background. Do not erase white
-    # details enclosed within the character.
     w, h = im.size
-    pixels = im.load()
-    visited = bytearray(w * h)
-    queue = deque()
+    px = im.load()
+    seen = bytearray(w * h)
+    todo = deque()
     for x in range(w):
-        queue.extend(((x, 0), (x, h - 1)))
+        todo.extend(((x, 0), (x, h - 1)))
     for y in range(h):
-        queue.extend(((0, y), (w - 1, y)))
-    while queue:
-        x, y = queue.popleft()
-        idx = y * w + x
-        if visited[idx]:
+        todo.extend(((0, y), (w - 1, y)))
+    while todo:
+        x, y = todo.popleft()
+        pos = y * w + x
+        if seen[pos]:
             continue
-        r, g, b, a = pixels[x, y]
+        r, g, b, a = px[x, y]
         if a > 32 and not (min(r, g, b) >= 235 and max(r, g, b) - min(r, g, b) < 24):
             continue
-        visited[idx] = 1
-        if x: queue.append((x - 1, y))
-        if x + 1 < w: queue.append((x + 1, y))
-        if y: queue.append((x, y - 1))
-        if y + 1 < h: queue.append((x, y + 1))
+        seen[pos] = 1
+        if x: todo.append((x - 1, y))
+        if x + 1 < w: todo.append((x + 1, y))
+        if y: todo.append((x, y - 1))
+        if y + 1 < h: todo.append((x, y + 1))
     for y in range(h):
         for x in range(w):
-            if visited[y * w + x]:
-                pixels[x, y] = (0, 0, 0, 0)
-    box = im.getbbox()
-    if box is None:
+            if seen[y * w + x]:
+                px[x, y] = (0, 0, 0, 0)
+    bounds = im.getbbox()
+    if bounds is None:
         raise ValueError(f"No artwork remains in {source}")
-    im = im.crop(box)
-    im.thumbnail((58, 58), RESAMPLE)
+    im = im.crop(bounds)
+    im.thumbnail((58, 58), Image.Resampling.LANCZOS)
     canvas = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
     canvas.alpha_composite(im, ((64 - im.width) // 2, 64 - im.height))
-    # Quantize only the visible art to 15 colours; index 0 is transparent.
-    alpha = canvas.getchannel("A")
-    flattened = Image.new("RGB", canvas.size, (255, 255, 255))
-    flattened.paste(canvas.convert("RGB"), mask=alpha)
-    indexed = flattened.quantize(colors=15, method=Image.Quantize.MEDIANCUT)
-    rawpal = indexed.getpalette()
-    result = Image.new("P", (64, 64))
-    result.putpalette([0, 0, 0] + rawpal[:45] + [0] * (768 - 48))
-    result.putdata([0 if a < 128 else i + 1
-                    for i, a in zip(indexed.getdata(), alpha.getdata())])
-    result.info["transparency"] = 0
-    palette = result.getpalette()
+    return canvas
+
+def install(name, species):
+    front = remove_edge_background(ROOT / "graphics" / (name + "_front.png"))
+    back = remove_edge_background(ROOT / "graphics" / (name + "_back.png"))
+    combined = Image.new("RGBA", (128, 64))
+    combined.alpha_composite(front, (0, 0))
+    combined.alpha_composite(back, (64, 0))
+    flat = Image.new("RGB", combined.size, (255, 255, 255))
+    flat.paste(combined.convert("RGB"), mask=combined.getchannel("A"))
+    quantized = flat.quantize(colors=15, method=Image.Quantize.MEDIANCUT)
+    rgb_palette = quantized.getpalette()[:45]
+    mapping_palette = Image.new("P", (1, 1))
+    mapping_palette.putpalette(rgb_palette + [0] * (768 - len(rgb_palette)))
+    output_palette = [0, 0, 0] + rgb_palette + [0] * (768 - 3 - len(rgb_palette))
+    outdir = ROOT / "graphics" / "pokemon" / species
+    outdir.mkdir(parents=True, exist_ok=True)
+    indexed = []
+    for source, filename in ((front, "front.png"), (back, "back.png")):
+        mapped = source.convert("RGB").quantize(palette=mapping_palette, dither=Image.Dither.NONE)
+        image = Image.new("P", (64, 64), 0)
+        image.putpalette(output_palette)
+        image.putdata([0 if a < 128 else i + 1
+                       for i, a in zip(mapped.getdata(), source.getchannel("A").getdata())])
+        image.save(outdir / filename, transparency=0, optimize=True)
+        indexed.append(image)
+    animated = Image.new("P", (64, 128), 0)
+    animated.putpalette(output_palette)
+    animated.paste(indexed[0], (0, 0))
+    animated.paste(indexed[0], (0, 64))
+    animated.save(outdir / "anim_front.png", transparency=0, optimize=True)
     paltext = "JASC-PAL\n0100\n16\n" + "".join(
-        f"{palette[i*3]} {palette[i*3+1]} {palette[i*3+2]}\n"
+        f"{output_palette[3*i]} {output_palette[3*i+1]} {output_palette[3*i+2]}\n"
         for i in range(16)
     )
-    return result, paltext
+    (outdir / "normal.pal").write_text(paltext)
+    (outdir / "shiny.pal").write_text(paltext)
+    print(f"{name}: installed original front/back art for {species}, 64x64, shared 16-colour palette")
 
-for filename, species in STARTERS:
-    source = ROOT / "graphics" / filename
-    if not source.is_file():
-        raise FileNotFoundError(f"Missing user artwork: {source}")
-    sprite, palette = prepare(source)
-    destination = ROOT / "graphics" / "pokemon" / species
-    sprite.save(destination / "front.png")
-    (destination / "normal.pal").write_text(palette)
-    print(f"Installed {filename} -> {species}/front.png (64x64, 16 colours)")
+if __name__ == "__main__":
+    for name, species in STARTERS:
+        install(name, species)
