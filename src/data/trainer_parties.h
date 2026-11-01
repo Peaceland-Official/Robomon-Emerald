@@ -12419,6 +12419,15 @@ static const struct TrainerMonNoItemDefaultMoves sParty_Leaf[] = {
     }
 };
 
+static const struct TrainerMonNoItemCustomMoves sParty_Eree[] = {
+    {
+        .iv = 130,
+        .lvl = 15,
+        .species = SPECIES_WATCHEREE,
+        .moves = {MOVE_GIGA_DRAIN, MOVE_RAZOR_LEAF, MOVE_BRICK_BREAK, MOVE_SLEEP_POWDER}
+    }
+};
+
 static const struct TrainerMonNoItemDefaultMoves sParty_BrendanLinkPlaceholder[] = {
     {
     .iv = 0,
