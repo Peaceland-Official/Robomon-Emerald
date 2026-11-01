@@ -166,6 +166,30 @@ for path, dims in (
         require(im.size == dims and im.mode == "P", f"{path} wrong image format")
         require(max(im.getdata()) < 16, f"{path} uses >16-color palette")
         require(len(set(im.getdata())) > 2, f"{path} is blank or placeholder")
+# Reject the two art regressions reported during gameplay: blue foliage
+# and the recovered source's broad white/red smile. This checks the actual
+# generated indexed sprites, not merely palette declarations in the installer.
+with Image.open(ROOT / "graphics/pokemon/watcheree/front.png") as watch:
+    require(any(watch.getpixel((x, y)) == 2 for y in range(4, 20) for x in range(64)),
+            "Watcheree is missing its green foliage")
+    require(not any(watch.getpixel((x, y)) in (4, 5)
+                    for y in range(32, 42) for x in range(15, 45)),
+            "Watcheree has the rejected red/white smiling mouth")
+    require(all(watch.getpixel((x, y)) == 1
+                for y in (36, 37) for x in range(22, 40)),
+            "Watcheree serious mouth was altered")
+    palette = watch.getpalette()
+    require(tuple(palette[6:9]) == (65, 175, 0),
+            "Watcheree foliage palette must remain green, not blue")
+with Image.open(ROOT / "graphics/trainers/front_pics/eree.png") as portrait:
+    palette = portrait.getpalette()
+    require(tuple(palette[3:6]) == (135, 255, 0),
+            "Eree portrait foliage palette must remain green, not blue")
+    require(not any(palette[3 * idx + 2] > palette[3 * idx + 1]
+                    for idx in set(portrait.getdata()) if idx != 0),
+            "Eree portrait uses a blue-dominant nontransparent color")
+print("PASS: Watcheree and Eree retain green foliage and no rejected grin")
+
 # Map-level MUS_DUMMY does not silence trainer-battle music or fanfares.
 # Verify that the shared sound engine disables BGM while preserving SFX.
 sound = read("src/sound.c")
