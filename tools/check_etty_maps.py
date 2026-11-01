@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""Validate Etty map wiring and binary layout safety before a ROM build."""
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+MAPS = ROOT / "data/maps"
+LAYOUTS = ROOT / "data/layouts/layouts.json"
+errors = []
+warnings = []
+
+def load(path):
+    with path.open(encoding="utf-8") as f:
+        return json.load(f)
+
+def check(cond, message):
+    if not cond:
+        errors.append(message)
+
+def main():
+    layout_data = load(LAYOUTS)
+    layouts = {item["id"]: item for item in layout_data["layouts"]}
+    maps = {}
+    for path in MAPS.glob("*/map.json"):
+        m = load(path)
+        maps[m["id"]] = (m, path)
+
+    for mid, (m, path) in maps.items():
+        layout = layouts.get(m["layout"])
+        if layout is None:
+            errors.append(f"{mid}: missing layout {m['layout']}")
+            continue
+        width, height = layout["width"], layout["height"]
+        for field in ("border_filepath", "blockdata_filepath"):
+            fpath = ROOT / layout[field]
+            check(fpath.is_file(), f"{mid}: missing {field}: {fpath}")
+        block = ROOT / layout["blockdata_filepath"]
+        if block.is_file():
+            size = block.stat().st_size
+            check(size == width * height * 2,
+                  f"{mid}: tile data size {size} != {width}x{height}x2 ({width*height*2}); texture/collision corruption risk")
+        for i, warp in enumerate(m.get("warp_events", [])):
+            x, y = warp["x"], warp["y"]
+            check(0 <= x < width and 0 <= y < height,
+                  f"{mid} warp {i}: coordinate ({x},{y}) outside {width}x{height}")
+            target = warp["dest_map"]
+            if target not in maps and target != "MAP_DYNAMIC":
+                errors.append(f"{mid} warp {i}: missing destination {target}")
+                continue
+            if target in maps:
+                idx = int(warp["dest_warp_id"])
+                count = len(maps[target][0].get("warp_events", []))
+                check(0 <= idx < count,
+                      f"{mid} warp {i}: {target} warp index {idx} invalid (count {count})")
+
+    etty = maps.get("MAP_ETTY")
+    if etty:
+        town = etty[0]
+        for dest in ("MAP_ETTY_PLAYER_HOUSE_1F", "MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB"):
+            check(any(w["dest_map"] == dest for w in town["warp_events"]),
+                  f"Etty is missing an entrance to {dest}")
+        for dest in ("MAP_ETTY_PLAYER_HOUSE_1F", "MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB"):
+            if dest in maps:
+                check(any(w["dest_map"] == "MAP_ETTY" for w in maps[dest][0]["warp_events"]),
+                      f"{dest} has no return exit to Etty")
+
+    for name in ("Etty", "Etty_PlayerHouse_1F", "LittlerootTown_ProfessorBirchsLab"):
+        script = MAPS / name / "scripts.inc"
+        if script.is_file():
+            content = script.read_text(encoding="utf-8")
+            for line_no, line in enumerate(content.splitlines(), 1):
+                if ".string" in line and ("\\\\n" in line or "\\\\p" in line):
+                    errors.append(f"{script.relative_to(ROOT)}:{line_no}: doubled text escape")
+
+    for message in warnings:
+        print("WARNING:", message)
+    for message in errors:
+        print("ERROR:", message)
+    if errors:
+        print(f"FAILED: {len(errors)} error(s)")
+        return 1
+    print(f"PASS: {len(maps)} maps checked; layout dimensions, warp targets and dialogue escapes verified")
+    return 0
+
+if __name__ == "__main__":
+    sys.exit(main())
