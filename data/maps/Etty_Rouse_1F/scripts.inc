@@ -1,6 +1,12 @@
 Etty_Rouse_1F_MapScripts::
 	.byte 0
 
+@ Return to the outdoor tile in front of the Rouse.
+Rouse_Exit::
+    warp MAP_ETTY, 14, 9
+    waitstate
+    end
+
 Rouse_LivingRoom::
 	msgbox Rouse_LivingRoom_Text, MSGBOX_DEFAULT
 	end
