@@ -1,15 +1,24 @@
 OldaleTown_House1_MapScripts::
 	.byte 0
 
-OldaleTown_House1_EventScript_Woman::
-	msgbox OldaleTown_House1_Text_LeftPokemonGoesOutFirst, MSGBOX_NPC
+@ Eree's laboratory scene. Eree faces his workbench until approached.
+Etty_EreeLab_EventScript_Eree::
+	lock
+	faceplayer
+	msgbox Etty_EreeLab_Text_Confrontation, MSGBOX_DEFAULT
+	release
 	end
 
-OldaleTown_House1_Text_LeftPokemonGoesOutFirst:
-	.string "When a POKéMON battle starts, the one\n"
-	.string "at the left of the list goes out first.\p"
-	.string "So, when you get more POKéMON in your\n"
-	.string "party, try switching around the order\l"
-	.string "of your POKéMON.\p"
-	.string "It could give you an advantage.$"
+Etty_EreeLab_Text_Confrontation:
+	.string "EREE: How did you find my lab?!\p"
+	.string "I was working at my table!\p"
+	.string "You think you can stop me?\p"
+	.string "WATCHEREE! Get ready to battle!$"
+
+Etty_EreeLab_EventScript_Sign::
+	msgbox Etty_EreeLab_Text_Sign, MSGBOX_SIGN
+	end
+
+Etty_EreeLab_Text_Sign:
+	.string "DEFINITELY NOT EREE'S LAIR$"
 
