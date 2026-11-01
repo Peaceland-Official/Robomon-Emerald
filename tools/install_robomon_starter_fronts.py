@@ -2,6 +2,7 @@
 """Convert the supplied Baby Billy, Baby Bob and Sapling art into GBA sprites.
 
 Only scales and palette-quantizes existing user artwork; no new designs.
+The installer is deterministic and leaves the six supplied originals untouched.
 The same 16-colour palette is used for front and back, including the animated
 front sheet, so the battle view never falls back to the placeholder Pokemon.
 """
