@@ -60,6 +60,6 @@ Etty_PlayerHouse_1F_Text_MomChickenAfter:
 @ Repeat dialogue for the upcoming hungry-guard chicken quest.
 @ The handoff is not active until the guard, quest item, and state are wired.
 Etty_PlayerHouse_1F_Text_MomChickenGuard:
-	.string "I heard the guard is hungry!\\p"
-	.string "I'm cooking some chicken for\\n"
+	.string "I heard the guard is hungry!\p"
+	.string "I'm cooking some chicken for\n"
 	.string "him. Come back soon!$"
