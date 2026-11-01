@@ -94,3 +94,42 @@ write_map(ROOT / "data/layouts/Etty_EreeLab/map.bin", lab)
 shutil.copyfile(ROOT / "data/layouts/LittlerootTown_ProfessorBirchsLab/border.bin",
                 ROOT / "data/layouts/Etty_EreeLab/border.bin")
 print("Installed Watcheree original-art sprites and Etty/EreeLab layouts.")
+
+
+# Eree's overworld character is also based on the original Robodex art.
+# This uses an unused overworld graphics slot, not a scientist disguise.
+EREE_PIXELS = "eNrt0gEKgCAMQFE373/nGEPmmk5nYQV9qEgfYVZKdwaqFQGNIgK67RTg9k2BqA/7tn3BBk/ZL+cLikZzlrP9g/aJuucEr7CsdU3QDOftx0i8Yz9+oef5KjomZL6MR0V91zYzove8eXG9A90IBdE="
+eree_src = bytearray(zlib.decompress(base64.b64decode(EREE_PIXELS)))
+assert len(eree_src) == 34 * 54
+npc_palette = [(115,197,164),(255,213,180),(255,197,148),(222,148,115),
+               (123,65,65),(205,205,222),(156,156,189),(74,74,123),
+               (115,189,0),(65,123,0),(16,57,0),(205,98,74),
+               (148,57,41),(82,16,0),(255,255,255),(0,0,0)]
+eree_index = {0:0, 1:8, 2:12, 3:15}
+def eree_frame(data):
+    mapped = bytes(eree_index[v] for v in data)
+    frame = Image.frombytes("P", (34,54), mapped)
+    frame.putpalette([v for rgb in npc_palette for v in rgb] +
+                     [0] * (256*3 - 48))
+    return frame.resize((16,32), Image.Resampling.NEAREST)
+eree_front = eree_frame(eree_src)
+eree_back_data = eree_src.copy()
+for y in range(20, 40):
+    for x in range(11, 25):
+        k = y * 34 + x
+        if eree_back_data[k] == 3:
+            eree_back_data[k] = 2
+eree_back = eree_frame(eree_back_data)
+eree_side = eree_front.copy()
+frames = [eree_front, eree_back, eree_side,
+          eree_front, eree_front, eree_back, eree_back,
+          eree_side, eree_side]
+eree_sheet = Image.new("P", (16, 32 * len(frames)))
+eree_sheet.putpalette([v for rgb in npc_palette for v in rgb] +
+                      [0] * (256*3 - 48))
+for i, frame in enumerate(frames):
+    eree_sheet.paste(frame, (0, 32*i))
+eree_path = ROOT / "graphics/object_events/pics/people/eree.png"
+eree_path.parent.mkdir(parents=True, exist_ok=True)
+eree_sheet.save(eree_path)
+print("Installed Eree original-art overworld sprite.")
