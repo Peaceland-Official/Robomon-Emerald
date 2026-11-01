@@ -20,6 +20,7 @@ LittlerootTown_ProfessorBirchsLab_MapScripts::
 	@ 5: Received pokedex
 
 LittlerootTown_ProfessorBirchsLab_OnTransition:
+	call_if_ge VAR_LITTLEROOT_INTRO_STATE, 10, Robomon_Lab_HideChosenBoards
 	call_if_eq VAR_LITTLEROOT_INTRO_STATE, 8, Robomon_Lab_PrepareRival
 	call Common_EventScript_SetupRivalGfxId
 	call ProfBirch_EventScript_UpdateLocation
@@ -48,6 +49,12 @@ LittlerootTown_ProfessorBirchsLab_EventScript_SetAfterJohtoStarterLayout::
 	setobjectmovementtype LOCALID_BIRCHS_LAB_RIVAL, MOVEMENT_TYPE_WANDER_UP_AND_DOWN
 	setobjectxyperm LOCALID_BIRCHS_LAB_RIVAL, 5, 10
 	end
+
+Robomon_Lab_HideChosenBoards::
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_CYNDAQUIL_BALL
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_TOTODILE_BALL
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_CHIKORITA_BALL
+	return
 
 LittlerootTown_ProfessorBirchsLab_OnWarp:
 	map_script_2 VAR_BIRCH_LAB_STATE, 2, LittlerootTown_ProfessorBirchsLab_EventScript_SetPlayerPosForReceiveStarter
@@ -456,6 +463,7 @@ LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedJohtoStarter::
 	return
 
 LittlerootTown_ProfessorBirchsLab_EventScript_Birch::
+	goto_if_ge VAR_LITTLEROOT_INTRO_STATE, 10, Robomon_Lab_WemAfterStarter
 	goto_if_eq VAR_LITTLEROOT_INTRO_STATE, 7, Robomon_Lab_WemAskMom
 	goto_if_eq VAR_LITTLEROOT_INTRO_STATE, 8, Robomon_Lab_WemReady
 	goto_if_eq VAR_LITTLEROOT_INTRO_STATE, 9, Robomon_Lab_StarterReminder
@@ -568,6 +576,7 @@ LittlerootTown_ProfessorBirchsLab_EventScript_Machine::
 	end
 
 LittlerootTown_ProfessorBirchsLab_EventScript_Rival::
+	goto_if_ge VAR_LITTLEROOT_INTRO_STATE, 10, Robomon_Lab_RivalAfterStarter
 	lock
 	faceplayer
 	goto_if_eq VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 5, LittlerootTown_ProfessorBirchsLab_EventScript_RivalFuturePlans
@@ -1132,6 +1141,7 @@ Robomon_Lab_ChosenSapling::
 
 Robomon_Lab_StarterChosen::
 	setvar VAR_LITTLEROOT_INTRO_STATE, 10
+	call Robomon_Lab_HideChosenBoards
 	msgbox Robomon_Lab_ChosenText, MSGBOX_DEFAULT
 	fadescreen FADE_TO_BLACK
 	removeobject LOCALID_BIRCHS_LAB_CYNDAQUIL_BALL
@@ -1331,3 +1341,39 @@ Robomon_Lab_Text_SeeMomFirst:
 Robomon_Lab_Text_ReadyForMeeting:
 	.string "PROF. WEM: I'm glad you're here!\n"
 	.string "Let's talk about ROBOMON.$"
+
+Robomon_Lab_WemAfterStarter::
+	lock
+	faceplayer
+	msgbox Robomon_Lab_WemAfterStarterText, MSGBOX_DEFAULT
+	release
+	end
+
+Robomon_Lab_RivalAfterStarter::
+	lock
+	faceplayer
+	checkplayergender
+	goto_if_eq VAR_RESULT, MALE, Robomon_Lab_YutoAfterStarter
+	msgbox Robomon_Lab_YunaAfterStarterText, MSGBOX_DEFAULT
+	release
+	end
+
+Robomon_Lab_YutoAfterStarter::
+	msgbox Robomon_Lab_YutoAfterStarterText, MSGBOX_DEFAULT
+	release
+	end
+
+Robomon_Lab_WemAfterStarterText:
+	.string "PROF. WEM: Your first ROBOMON!\\p"
+	.string "Take good care of your new\\n"
+	.string "friend, {PLAYER}!$"
+
+Robomon_Lab_YutoAfterStarterText:
+	.string "YUTO: We've both got ROBOMON\\n"
+	.string "now! Let's see who gets\\l"
+	.string "stronger first!$"
+
+Robomon_Lab_YunaAfterStarterText:
+	.string "YUNA: We both have ROBOMON!\\p"
+	.string "I can't wait to discover\\n"
+	.string "what they can do!$"
