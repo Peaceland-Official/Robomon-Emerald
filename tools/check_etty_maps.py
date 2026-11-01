@@ -154,6 +154,19 @@ def main():
                     neighbors = ((x-1,y), (x+1,y), (x,y-1), (x,y+1))
                     check((x, y) in seen or any(p in seen for p in neighbors),
                           f"{label} cannot be read from the walkable town")
+            # Keep long laboratory names readable on the small text box.
+            town_text = (MAPS / "Etty" / "scripts.inc").read_text(encoding="utf-8")
+            for label, first, second in (
+                ("Etty_WemsLabText", "PROF. WEM's", "Laboratory"),
+                ("Etty_EreesLairText", "Definitely NOT", "Eree's Lair"),
+            ):
+                block = town_text.split(label + ":", 1)
+                check(len(block) == 2, f"{label}: missing readable sign text")
+                if len(block) == 2:
+                    body = block[1].split("\n\n", 1)[0]
+                    check(f'.string "{first}\\n"' in body and
+                          f'.string "{second}$"' in body,
+                          f"{label}: sign must display its full name across two lines")
             for x, y in ((15,17), (24,9), (29,9), (25,22), (32,22)):
                 check((x,y) in seen, f"Etty building approach ({x},{y}) is inaccessible")
             print(f"ETTY REACHABILITY: {len(seen)} walkable tiles connected to central town")
