@@ -57,6 +57,40 @@ def remove_edge_background(source):
     canvas.alpha_composite(im, ((64 - im.width) // 2, 64 - im.height))
     return canvas
 
+def install_icon(front, outdir):
+    """Recolour the supplied front art into the species' existing icon palette.
+
+    The engine shares a small set of fixed 16-colour icon palettes, so an
+    arbitrary new palette would make the icons display in incorrect colours.
+    Keep the original species palette and map the approved art to it.
+    """
+    path = outdir / "icon.png"
+    original = Image.open(path)
+    if original.mode != "P" or original.size != (32, 64):
+        raise ValueError(f"{path}: expected indexed 32x64 icon")
+    palette = original.getpalette()
+    if palette is None or len(palette) < 48:
+        raise ValueError(f"{path}: missing 16-colour icon palette")
+    colors = [tuple(palette[3 * i:3 * i + 3]) for i in range(16)]
+    subject = front.crop(front.getbbox())
+    subject.thumbnail((28, 28), Image.Resampling.LANCZOS)
+    output = Image.new("P", (32, 64), 0)
+    output.putpalette(palette)
+    x0, y0 = (32 - subject.width) // 2, 30 - subject.height
+    for y in range(subject.height):
+        for x in range(subject.width):
+            r, g, b, a = subject.getpixel((x, y))
+            if a < 128:
+                continue
+            index = min(range(1, 16), key=lambda i:
+                        (r - colors[i][0]) ** 2 +
+                        (g - colors[i][1]) ** 2 +
+                        (b - colors[i][2]) ** 2)
+            output.putpixel((x0 + x, y0 + y), index)
+            output.putpixel((x0 + x, 32 + y0 + y), index)
+    output.save(path, transparency=0, optimize=True)
+
+
 def install(name, species):
     detailed_front = ROOT / "graphics" / (name + "_front_pixel.png")
     front_source = detailed_front if detailed_front.is_file() else ROOT / "graphics" / (name + "_front.png")
@@ -94,6 +128,7 @@ def install(name, species):
     )
     (outdir / "normal.pal").write_text(paltext)
     (outdir / "shiny.pal").write_text(paltext)
+    install_icon(front, outdir)
     print(f"{name}: installed original front/back art for {species}, 64x64, shared 16-colour palette")
 
 if __name__ == "__main__":
