@@ -56,6 +56,11 @@ static u16 GetBattlerPokeballItemId(u8 battler);
 #define GFX_TAG_TIMER_BALL   55009
 #define GFX_TAG_LUXURY_BALL  55010
 #define GFX_TAG_PREMIER_BALL 55011
+#define GFX_TAG_INTRO_ROBOBOARD 55012
+
+// Only Professor Wem\'s opening release uses this artwork.
+static const u32 sIntroRoboboardGfx[] = INCGFX_U32("graphics/intro_roboboard.png", ".4bpp.lz");
+static const u16 sIntroRoboboardPal[] = INCGFX_U16("graphics/intro_roboboard.png", ".gbapal");
 
 const struct CompressedSpriteSheet gBallSpriteSheets[POKEBALL_COUNT] =
 {
@@ -1028,13 +1033,27 @@ static u8 LaunchBallFadeMonTaskForPokeball(bool8 unFadeLater, u8 spritePalNum, u
 #define sTrigIdx     data[7]
 
 // Poké Ball in Birch intro, and when receiving via trade
-void CreatePokeballSpriteToReleaseMon(u8 monSpriteId, u8 monPalNum, u8 x, u8 y, u8 oamPriority, u8 subpriority, u8 delay, u32 fadePalettes, u16 species)
+static void CreateIntroReleaseSprite(u8 monSpriteId, u8 monPalNum, u8 x, u8 y, u8 oamPriority, u8 subpriority, u8 delay, u32 fadePalettes, u16 species, bool8 useRoboboard)
 {
     u8 spriteId;
 
-    LoadCompressedSpriteSheetUsingHeap(&gBallSpriteSheets[BALL_POKE]);
-    LoadCompressedSpritePaletteUsingHeap(&gBallSpritePalettes[BALL_POKE]);
-    spriteId = CreateSprite(&gBallSpriteTemplates[BALL_POKE], x, y, subpriority);
+    if (useRoboboard)
+    {
+        const struct CompressedSpriteSheet sheet = {sIntroRoboboardGfx, 384, GFX_TAG_INTRO_ROBOBOARD};
+        const struct CompressedSpritePalette palette = {sIntroRoboboardPal, GFX_TAG_INTRO_ROBOBOARD};
+        struct SpriteTemplate spriteTemplate = gBallSpriteTemplates[BALL_POKE];
+        spriteTemplate.tileTag = GFX_TAG_INTRO_ROBOBOARD;
+        spriteTemplate.paletteTag = GFX_TAG_INTRO_ROBOBOARD;
+        LoadCompressedSpriteSheetUsingHeap(&sheet);
+        LoadCompressedSpritePaletteUsingHeap(&palette);
+        spriteId = CreateSprite(&spriteTemplate, x, y, subpriority);
+    }
+    else
+    {
+        LoadCompressedSpriteSheetUsingHeap(&gBallSpriteSheets[BALL_POKE]);
+        LoadCompressedSpritePaletteUsingHeap(&gBallSpritePalettes[BALL_POKE]);
+        spriteId = CreateSprite(&gBallSpriteTemplates[BALL_POKE], x, y, subpriority);
+    }
 
     gSprites[spriteId].sMonSpriteId = monSpriteId;
     gSprites[spriteId].sFinalMonX = gSprites[monSpriteId].x;
@@ -1052,6 +1071,16 @@ void CreatePokeballSpriteToReleaseMon(u8 monSpriteId, u8 monPalNum, u8 x, u8 y, 
     gSprites[spriteId].callback = SpriteCB_PokeballReleaseMon;
 
     gSprites[monSpriteId].invisible = TRUE;
+}
+
+void CreatePokeballSpriteToReleaseMon(u8 monSpriteId, u8 monPalNum, u8 x, u8 y, u8 oamPriority, u8 subpriority, u8 delay, u32 fadePalettes, u16 species)
+{
+    CreateIntroReleaseSprite(monSpriteId, monPalNum, x, y, oamPriority, subpriority, delay, fadePalettes, species, FALSE);
+}
+
+void CreateRoboboardSpriteToReleaseMon(u8 monSpriteId, u8 monPalNum, u8 x, u8 y, u8 oamPriority, u8 subpriority, u8 delay, u32 fadePalettes, u16 species)
+{
+    CreateIntroReleaseSprite(monSpriteId, monPalNum, x, y, oamPriority, subpriority, delay, fadePalettes, species, TRUE);
 }
 
 static void SpriteCB_PokeballReleaseMon(struct Sprite *sprite)
