@@ -75,11 +75,12 @@ def main():
         town = maps["MAP_ETTY"][0]
         lower = maps["MAP_ETTY_ROUSE_1F"][0]
         upper = maps["MAP_ETTY_ROUSE_2F"][0]
-        for origin, dest in ((lower, "MAP_ETTY"),
-                             (lower, "MAP_ETTY_ROUSE_2F"),
+        for origin, dest in ((lower, "MAP_ETTY_ROUSE_2F"),
                              (upper, "MAP_ETTY_ROUSE_1F")):
             check(any(w["dest_map"] == dest for w in origin["warp_events"]),
                   f"{origin['id']} has no warp to {dest}")
+        check(any(bg.get("script") == "Rouse_Exit" for bg in lower.get("bg_events", [])),
+              "Rouse has no scripted exit back to Etty")
         check(any(bg.get("script") == "Etty_RouseDoor" for bg in town.get("bg_events", [])),
               "Etty lacks a gated Rouse door interaction")
         check(not any(w["dest_map"] == "MAP_ETTY_ROUSE_1F" for w in town["warp_events"]),
