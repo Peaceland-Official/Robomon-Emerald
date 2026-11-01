@@ -45,6 +45,11 @@ jobs:
           python3 tools/install_robomon_board.py
           python3 tools/install_robomon_rivals.py
 
+      - name: Verify approved starter battle front/back orientation
+        run: |
+          python3 -m py_compile tools/check_starter_orientation.py
+          python3 tools/check_starter_orientation.py
+
       - name: Install Eree's lab and original Watcheree artwork
         run: |
           python3 -m py_compile tools/install_robomon_eree.py
