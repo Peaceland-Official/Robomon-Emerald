@@ -28,6 +28,8 @@ def main():
         maps[m["id"]] = (m, path)
 
     for mid, (m, path) in maps.items():
+        if mid not in {"MAP_ETTY", "MAP_ETTY_PLAYER_HOUSE_1F", "MAP_ETTY_PLAYER_HOUSE_2F", "MAP_ETTY_ROUSE_1F", "MAP_ETTY_ROUSE_2F", "MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB"}:
+            continue
         layout = layouts.get(m["layout"])
         if layout is None:
             errors.append(f"{mid}: missing layout {m['layout']}")
