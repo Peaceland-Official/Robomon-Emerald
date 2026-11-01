@@ -38,7 +38,15 @@ Etty_EreeLab_SetHomeFemale::
 
 Etty_EreeLab_EventScript_Victory::
 	lock
-	applymovement LOCALID_ETTY_EREE, Etty_EreeLab_Movement_Flee
+	@ If the player approached from Eree's right, flee left instead.
+	goto_if_eq VAR_FACING, DIR_WEST, Etty_EreeLab_EventScript_FleeLeft
+	applymovement LOCALID_ETTY_EREE, Etty_EreeLab_Movement_FleeRight
+	goto Etty_EreeLab_EventScript_FleeDone
+
+Etty_EreeLab_EventScript_FleeLeft::
+	applymovement LOCALID_ETTY_EREE, Etty_EreeLab_Movement_FleeLeft
+
+Etty_EreeLab_EventScript_FleeDone::
 	waitmovement 0
 	setflag FLAG_ETTY_EREE_DEFEATED
 	removeobject LOCALID_ETTY_EREE
@@ -48,8 +56,15 @@ Etty_EreeLab_EventScript_Victory::
 	release
 	end
 
-Etty_EreeLab_Movement_Flee:
+Etty_EreeLab_Movement_FleeRight:
 	walk_fast_right
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	step_end
+
+Etty_EreeLab_Movement_FleeLeft:
+	walk_fast_left
 	walk_fast_down
 	walk_fast_down
 	walk_fast_down
