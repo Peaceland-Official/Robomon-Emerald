@@ -130,7 +130,7 @@ for side_x in (5, 7):
 # original lab's complete equipment-table top and supporting lower row.
 for y in range(2):
     for x in range(4):
-        require(lab_tiles[(3+y)*13 + 5+x] == wem_tiles[(1+y)*13 + 6+x],
+        require(lab_tiles[(3+y)*13 + 5+x] == (wem_tiles[(1+y)*13 + 6+x] | 0x400),
                 f"Eree experiment workbench tile {5+x},{3+y} is incomplete")
 require(lab_tiles[4*13+9] == 0x3202,
         "Old yellow storage cabinet still obstructs Eree's experiment table")
