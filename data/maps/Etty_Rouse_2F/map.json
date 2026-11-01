@@ -35,19 +35,19 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Rouse_ChildrensBedroom"
+    },
+    {
+      "type": "sign",
+      "x": 7,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Rouse_StairsDown"
     }
   ],
   "map_type": "MAP_TYPE_INDOOR",
   "id": "MAP_ETTY_ROUSE_2F",
   "name": "Etty_Rouse_2F",
   "layout": "LAYOUT_ETTY_ROUSE_2F",
-  "warp_events": [
-    {
-      "x": 7,
-      "y": 1,
-      "elevation": 0,
-      "dest_map": "MAP_ETTY_ROUSE_1F",
-      "dest_warp_id": "0"
-    }
-  ]
+  "warp_events": []
 }
