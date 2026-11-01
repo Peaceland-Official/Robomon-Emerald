@@ -51,9 +51,7 @@ LittlerootTown_ProfessorBirchsLab_EventScript_SetAfterJohtoStarterLayout::
 	end
 
 Robomon_Lab_HideChosenBoards::
-	setflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_CYNDAQUIL_BALL
-	setflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_TOTODILE_BALL
-	setflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_CHIKORITA_BALL
+	setflag FLAG_ROBOMON_STARTER_BOARDS_TAKEN
 	return
 
 LittlerootTown_ProfessorBirchsLab_OnWarp:
