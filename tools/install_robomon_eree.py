@@ -139,12 +139,15 @@ shutil.copyfile(ROOT / "data/layouts/LittlerootTown/border.bin",
                 ROOT / "data/layouts/Etty/border.bin")
 # Lab has its own workbench layout, leaving Professor Wem's lab untouched.
 lab = read_map(ROOT / "data/layouts/LittlerootTown_ProfessorBirchsLab/map.bin", 13, 13)
-# Move the COMPLETE two-tile-wide, two-row workbench. The previous
-# version copied only its left half, leaving a broken-looking table.
-for y in (3, 4):
-    for x in (0, 1):
-        lab[y*13 + 6 + x] = lab[y*13 + 10 + x]
-        lab[y*13 + 10 + x] = 0x3202
+# Eree needs an actual experiment table, not the yellow storage cabinet
+# previously copied from (10,3). Reuse the existing four-wide laboratory
+# workbench with instruments, including its complete supporting lower row.
+# Place it directly north of Eree (6,5), preserving the side escape paths.
+for y in range(2):
+    for x in range(4):
+        lab[(3 + y)*13 + 5 + x] = lab[(1 + y)*13 + 6 + x]
+# Remove the unrelated cabinet left over beside the new workbench.
+lab[4*13 + 9] = 0x3202
 write_map(ROOT / "data/layouts/Etty_EreeLab/map.bin", lab)
 shutil.copyfile(ROOT / "data/layouts/LittlerootTown_ProfessorBirchsLab/border.bin",
                 ROOT / "data/layouts/Etty_EreeLab/border.bin")
