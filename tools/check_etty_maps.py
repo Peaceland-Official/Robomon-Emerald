@@ -102,6 +102,51 @@ def main():
                 check((bg["x"], bg["y"]) not in warp_tiles,
                       f"{m['id']}: furniture marker overlaps a doorway/stair")
 
+    # Verify every custom map is included in the map-group registry.
+    groups = load(MAPS / "map_groups.json")
+    registered = {name for members in groups.values() if isinstance(members, list) for name in members}
+    for name in ("Etty", "Etty_PlayerHouse_1F", "Etty_PlayerHouse_2F",
+                 "Etty_Rouse_1F", "Etty_Rouse_2F"):
+        check(name in registered, f"{name}: not registered in map_groups.json")
+
+    # Guard against blocked map transitions and invalid interaction coordinates.
+    for mid in ("MAP_ETTY", "MAP_ETTY_ROUSE_1F", "MAP_ETTY_ROUSE_2F"):
+        if mid not in maps:
+            continue
+        m, _ = maps[mid]
+        layout = layouts.get(m["layout"])
+        if not layout:
+            continue
+        width, height = layout["width"], layout["height"]
+        for i, bg in enumerate(m.get("bg_events", [])):
+            check(0 <= bg["x"] < width and 0 <= bg["y"] < height,
+                  f"{mid}: background event {i} outside {width}x{height}")
+        for i, obj in enumerate(m.get("object_events", [])):
+            check(0 <= obj["x"] < width and 0 <= obj["y"] < height,
+                  f"{mid}: object event {i} outside {width}x{height}")
+
+    # Scripted stair interactions must not land on the corresponding stair trigger.
+    expected = {
+        "Etty_RouseDoor": ("MAP_ETTY_ROUSE_1F", 8, 7),
+        "Rouse_Exit": ("MAP_ETTY", 14, 9),
+        "Rouse_StairsUp": ("MAP_ETTY_ROUSE_2F", 7, 2),
+        "Rouse_StairsDown": ("MAP_ETTY_ROUSE_1F", 8, 3),
+    }
+    for label, (dest, x, y) in expected.items():
+        script_name = "Etty" if label == "Etty_RouseDoor" else (
+            "Etty_Rouse_2F" if label == "Rouse_StairsDown" else "Etty_Rouse_1F")
+        script = (MAPS / script_name / "scripts.inc").read_text(encoding="utf-8")
+        body = script.split(label + "::", 1)
+        check(len(body) == 2, f"{script_name}: missing scripted transition {label}")
+        if len(body) == 2:
+            command = f"warp {dest}, {x}, {y}"
+            check(command in body[1].split("\\n\\n", 1)[0],
+                  f"{label}: expected safe transition {command}")
+        if dest in maps:
+            destination_signs = {(bg["x"], bg["y"]) for bg in maps[dest][0].get("bg_events", [])}
+            check((x, y) not in destination_signs,
+                  f"{label}: arrival tile ({x},{y}) overlaps a sign/trigger in {dest}")
+
     # Verify map interaction scripts actually exist, rather than just checking coordinates.
     for mid in ("MAP_ETTY", "MAP_ETTY_ROUSE_1F", "MAP_ETTY_ROUSE_2F"):
         if mid not in maps:
