@@ -659,7 +659,7 @@
 #define FLAG_ETTY_EREE_DEFEATED  0x264 // Unused Flag
 #define FLAG_ETTY_EREE_FIRE_STONE_TAKEN  0x265 // Unused Flag
 #define FLAG_ETTY_EREE_GUARD_OIL_GIVEN  0x266 // Unused Flag
-#define FLAG_UNUSED_0x267  0x267 // Unused Flag
+#define FLAG_ETTY_EREE_REWARD_HIDDEN  0x267 // Unused Flag
 #define FLAG_UNUSED_0x268  0x268 // Unused Flag
 #define FLAG_UNUSED_0x269  0x269 // Unused Flag
 #define FLAG_UNUSED_0x26A  0x26A // Unused Flag
