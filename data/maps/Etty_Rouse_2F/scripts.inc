@@ -24,3 +24,8 @@ Rouse_MasterBedroom_Text:
 Rouse_ChildrensBedroom_Text:
 	.string "Two beds: grey and red,\n"
 	.string "yellow and orange.$"
+
+Rouse_StairsDown::
+    warp MAP_ETTY_ROUSE_1F, 8, 3
+    waitstate
+    end
