@@ -298,10 +298,10 @@ Etty_EventScript_EreeRumour::
 	end
 
 Etty_Text_EreeRumour:
-	.string "Have you heard of EREE?\\p"
-	.string "There is a strange lab nearby.\\n"
-	.string "Its sign says it is DEFINITELY\\l"
-	.string "NOT EREE\'S LAIR...$"
+	.string "Have you heard of EREE?\p"
+	.string "There is a strange lab nearby.\n"
+	.string "Its sign says it is DEFINITELY\l"
+	.string "NOT EREE'S LAIR...$"
 
 LittlerootTown_EventScript_Twin::
 	lock
