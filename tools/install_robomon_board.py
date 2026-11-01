@@ -83,3 +83,27 @@ for y in range(16):
         indexed.putpixel((x, y), idx)
 indexed.save(ROOT / "graphics/object_events/pics/misc/item_ball.png", transparency=0, optimize=True)
 print("Installed flat red/blue Roboboards")
+
+# Intro-only release sprite: three 16x16 frames for the original release
+# animation (closed, opening, open). The board vanishes as before.
+intro_sheet = Image.new("RGBA", (16, 48), (0, 0, 0, 0))
+base = board_frame()
+base.thumbnail((14, 12), Image.Resampling.NEAREST)
+for frame in range(3):
+    # Keep the flat board visible in the first two animation frames.
+    # The third frame is a thinner opening board; the release effect is unchanged.
+    art = base.copy()
+    if frame == 2:
+        art = art.resize((base.width, max(4, base.height // 2)), Image.Resampling.NEAREST)
+    intro_sheet.alpha_composite(art, ((16 - art.width) // 2, frame * 16 + (16 - art.height) // 2))
+intro_flat = Image.new("RGB", intro_sheet.size, (255, 255, 255))
+intro_flat.paste(intro_sheet.convert("RGB"), mask=intro_sheet.getchannel("A"))
+intro_pal = intro_flat.quantize(colors=15, method=Image.Quantize.MEDIANCUT).getpalette()[:45]
+intro_map = Image.new("P", (1, 1))
+intro_map.putpalette(intro_pal + [0] * (768 - len(intro_pal)))
+intro_indices = intro_flat.quantize(palette=intro_map, dither=Image.Dither.NONE)
+intro_out = Image.new("P", intro_sheet.size, 0)
+intro_out.putpalette([0, 0, 0] + intro_pal + [0] * (768 - 3 - len(intro_pal)))
+intro_out.putdata([0 if a < 128 else i + 1 for i, a in zip(intro_indices.getdata(), intro_sheet.getchannel("A").getdata())])
+intro_out.save(ROOT / "graphics/intro_roboboard.png", transparency=0, optimize=True)
+print("Installed intro-only Roboboard release frames; Ritty unchanged")
