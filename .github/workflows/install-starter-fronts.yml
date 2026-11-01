@@ -33,6 +33,7 @@ jobs:
           git add graphics/pokemon/aron/{front,back,anim_front}.png graphics/pokemon/aron/{normal,shiny}.pal
           git add graphics/pokemon/zigzagoon/{front,back,anim_front}.png graphics/pokemon/zigzagoon/{normal,shiny}.pal
           git add graphics/pokemon/treecko/{front,back,anim_front}.png graphics/pokemon/treecko/{normal,shiny}.pal
+          git add graphics/pokemon/{aron,zigzagoon,treecko}/icon.png
           git add graphics/starter_choose/pokeball_selection.png graphics/object_events/pics/misc/item_ball.png
           git add graphics/object_events/pics/people/yuto/walking.png graphics/object_events/pics/people/yuna/walking.png
           git add graphics/object_events/palettes/yuto.pal graphics/object_events/palettes/yuna.pal
