@@ -658,8 +658,8 @@ Robomon_Text_MomFirstRobomonSon:
 	.string "today!\p"
 	.string "Here, take this, {PLAYER}!\n"
 	.string "It will help you on your journey\l"
-	.string "to become the ultimate\l"
-	.string "Robomon Trainer!$"
+	.string "to become the ultimate\p"
+	.string "ROBOMON TRAINER!$"
 
 Robomon_Text_MomFirstRobomonDaughter:
 	.string "Awww, I can't believe my daughter\n"
@@ -667,8 +667,8 @@ Robomon_Text_MomFirstRobomonDaughter:
 	.string "today!\p"
 	.string "Here, take this, {PLAYER}!\n"
 	.string "It will help you on your journey\l"
-	.string "to become the ultimate\l"
-	.string "Robomon Trainer!$"
+	.string "to become the ultimate\p"
+	.string "ROBOMON TRAINER!$"
 
 Robomon_Text_MomStaySafe:
 	.string "Stay safe, {PLAYER}!$"
