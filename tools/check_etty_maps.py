@@ -196,15 +196,15 @@ def main():
                 check((label + "::") in script_text or (label + ":") in script_text,
                       f"{mid}: object references missing script {label}")
 
-    # Catch undefined local text labels used by the Rouse scenes.
+    # Check dialogue references against labels defined in each map script.
     for name in ("Etty", "Etty_Rouse_1F", "Etty_Rouse_2F"):
         script_file = MAPS / name / "scripts.inc"
         if not script_file.is_file():
             continue
         source = script_file.read_text(encoding="utf-8")
-        labels = set(re.findall(r"(?m)^([A-Za-z_][A-Za-z_0-9]*):{1,2}[ \\t]*$", source))
+        labels = set(re.findall(r"(?m)^([A-Za-z_][A-Za-z_0-9]*):{1,2}[ \t]*$", source))
         for number, line in enumerate(source.splitlines(), 1):
-            match = re.search(r"\\bmsgbox[ \\t]+((?:Etty_|Rouse_)[A-Za-z_0-9]+)[ \\t]*,", line)
+            match = re.search(r"\bmsgbox[ \t]+((?:Etty_|Rouse_)[A-Za-z_0-9]+)[ \t]*,", line)
             if match:
                 check(match.group(1) in labels,
                       f"{name}:{number}: undefined text label {match.group(1)}")
