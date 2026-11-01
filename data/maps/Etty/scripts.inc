@@ -174,6 +174,20 @@ Etty_RouseSign::
 Etty_RouseSignText:
     .string "The Rouse$"
 
+Etty_RouseDoor::
+    lockall
+    countpokemon
+    goto_if_eq VAR_RESULT, 0, Etty_RouseDoor_NoRobomon
+    releaseall
+    warp MAP_ETTY_ROUSE_1F, 8, 7
+    waitstate
+    end
+
+Etty_RouseDoor_NoRobomon:
+    msgbox Etty_RouseRequiresRobomonText, MSGBOX_DEFAULT
+    releaseall
+    end
+
 Etty_RouseRequiresRobomonText:
     .string "You must have at least one\n"
     .string "ROBOMON to enter The Rouse!$"
