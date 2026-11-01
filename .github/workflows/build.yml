@@ -50,6 +50,39 @@ jobs:
           python3 -m py_compile tools/install_robomon_eree.py
           python3 tools/install_robomon_eree.py
 
+      - name: Upload original and installed Etty/Eree visual assets
+        uses: actions/upload-artifact@v4
+        with:
+          name: Etty-Eree-Visual-Assets
+          path: |
+            data/layouts/Etty/map.bin
+            data/layouts/Etty_EreeLab/map.bin
+            data/tilesets/primary/general/tiles.png
+            data/tilesets/primary/general/metatiles.bin
+            data/tilesets/primary/general/palettes/*.pal
+            data/tilesets/secondary/petalburg/tiles.png
+            data/tilesets/secondary/petalburg/metatiles.bin
+            data/tilesets/secondary/petalburg/palettes/*.pal
+            data/tilesets/primary/building/tiles.png
+            data/tilesets/primary/building/metatiles.bin
+            data/tilesets/primary/building/palettes/*.pal
+            data/tilesets/secondary/lab/tiles.png
+            data/tilesets/secondary/lab/metatiles.bin
+            data/tilesets/secondary/lab/palettes/*.pal
+            graphics/pokemon/watcheree/*.png
+            graphics/trainers/front_pics/eree.png
+            graphics/object_events/pics/people/eree.png
+            graphics/pokemon/aron/front.png
+            graphics/pokemon/aron/back.png
+            graphics/pokemon/zigzagoon/front.png
+            graphics/pokemon/zigzagoon/back.png
+            graphics/pokemon/treecko/front.png
+            graphics/pokemon/treecko/back.png
+            graphics/Baby_Billy_*.png
+            graphics/Baby_Bob_*.png
+            graphics/Sapling_*.png
+          if-no-files-found: error
+
       - name: Validate Eree encounter and original artwork
         run: |
           python3 -m py_compile tools/check_eree_encounter.py

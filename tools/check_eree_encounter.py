@@ -66,6 +66,9 @@ for exit_x in (6, 7):
             f"Eree lab exit {exit_x},12 is blocked")
 require(not (lab_tiles[11*13+6] & 0x400), "Eree lab entrance landing is blocked")
 require(not (lab_tiles[5*13+6] & 0x400), "Eree NPC stands on blocked floor")
+for name, x, y in (("Assistant", 3, 8), ("Technician", 9, 8)):
+    require(not (lab_tiles[y*13+x] & 0x400),
+            f"Eree's {name} NPC stands on a blocked furniture tile")
 # Eree must have a clear, unblocked path to flee in either direction.
 for side_x in (5, 7):
     for y in (5, 6, 7, 8):
