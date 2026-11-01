@@ -1,7 +1,7 @@
 Common_EventScript_SetupRivalGfxId::
 	checkplayergender
-	goto_if_eq VAR_RESULT, MALE, EventScript_SetupRivalGfxIdFemale
-	goto_if_eq VAR_RESULT, FEMALE, EventScript_SetupRivalGfxIdMale
+	goto_if_eq VAR_RESULT, MALE, EventScript_SetupRivalGfxIdMale
+	goto_if_eq VAR_RESULT, FEMALE, EventScript_SetupRivalGfxIdFemale
 	end
 
 EventScript_SetupRivalGfxIdFemale::

@@ -33,9 +33,10 @@ jobs:
 
       - name: Install approved Robomon art from supplied originals
         run: |
-          python3 -m py_compile tools/install_robomon_starter_fronts.py tools/install_robomon_board.py
+          python3 -m py_compile tools/install_robomon_starter_fronts.py tools/install_robomon_board.py tools/install_robomon_rivals.py
           python3 tools/install_robomon_starter_fronts.py
           python3 tools/install_robomon_board.py
+          python3 tools/install_robomon_rivals.py
 
       - name: Validate Etty and Rouse maps
         run: |

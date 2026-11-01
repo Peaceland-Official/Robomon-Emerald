@@ -1,3 +1,7 @@
+const u32 gObjectEventPic_YutoNormal[] = INCGFX_U32("graphics/object_events/pics/people/yuto/walking.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_Yuto[] = INCGFX_U16("graphics/object_events/palettes/yuto.pal", ".gbapal");
+const u32 gObjectEventPic_YunaNormal[] = INCGFX_U32("graphics/object_events/pics/people/yuna/walking.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_Yuna[] = INCGFX_U16("graphics/object_events/palettes/yuna.pal", ".gbapal");
 const u32 gObjectEventPic_BrendanNormal[] = INCGFX_U32("graphics/object_events/pics/people/brendan/walking.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_BrendanRunning[] = INCGFX_U32("graphics/object_events/pics/people/brendan/running.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_Brendan[] = INCGFX_U16("graphics/object_events/palettes/brendan.pal", ".gbapal");
