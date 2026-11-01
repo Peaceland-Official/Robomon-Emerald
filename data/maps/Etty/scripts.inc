@@ -198,3 +198,50 @@ Etty_RouseRequiresRobomonText:
 @ The supplied front/back artwork must be converted into native
 @ 64x64 GBA battle graphics and species must be registered before
 @ encounter tables can reference them.
+
+
+@ Eree's Lair is a separate building east of Wem's laboratory.
+@ The door checks for any starter and awards the guard's Normal Oil once.
+Etty_EreeLabDoor::
+	lockall
+	getpartysize
+	goto_if_eq VAR_RESULT, 0, Etty_EreeLabDoor_NoRobomon
+	goto_if_set FLAG_ETTY_EREE_GUARD_OIL_GIVEN, Etty_EreeLabDoor_Enter
+	msgbox Etty_EreeGuardOfferOilText, MSGBOX_DEFAULT
+	giveitem ITEM_POTION
+	goto_if_eq VAR_RESULT, FALSE, Etty_EreeLabDoor_BagFull
+	setflag FLAG_ETTY_EREE_GUARD_OIL_GIVEN
+
+Etty_EreeLabDoor_Enter::
+	releaseall
+	warp MAP_ETTY_EREE_LAB, 6, 11
+	waitstate
+	end
+
+Etty_EreeLabDoor_NoRobomon::
+	msgbox Etty_EreeGuardNoStarterText, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Etty_EreeLabDoor_BagFull::
+	msgbox Etty_EreeLabDoor_BagFullText, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Etty_EreeGuard::
+	lock
+	faceplayer
+	getpartysize
+	goto_if_eq VAR_RESULT, 0, Etty_EreeGuard_BeforeStarter
+	msgbox Etty_EreeGuardAfterOilText, MSGBOX_DEFAULT
+	release
+	end
+
+Etty_EreeGuard_BeforeStarter::
+	msgbox Etty_EreeGuardNoStarterText, MSGBOX_DEFAULT
+	release
+	end
+
+Etty_EreeLabDoor_BagFullText:
+	.string "Your BAG is full!\n"
+	.string "Make room for the NORMAL OIL.$"
