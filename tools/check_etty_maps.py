@@ -123,7 +123,7 @@ def main():
         script_path = MAPS / name / "scripts.inc"
         if script_path.is_file():
             source = script_path.read_text(encoding="utf-8")
-            check(re.search(rf"(?m)^{re.escape(name)}_MapScripts::[ \\t]*$", source) is not None,
+            check(re.search(rf"(?m)^{re.escape(name)}_MapScripts::\s*$", source) is not None,
                   f"{name}: missing global map-script header {name}_MapScripts::")
 
     # Guard against blocked map transitions and invalid interaction coordinates.
