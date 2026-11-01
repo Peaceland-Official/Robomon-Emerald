@@ -122,7 +122,8 @@ Etty_MissingSockCollectorsHouseText:
     .string "Missing Sock Collector's House$"
 
 Etty_WemsLabText:
-    .string "PROF. WEM's Laboratory$"
+    .string "PROF. WEM's\\n"
+    .string "Laboratory$"
 
 Etty_RoboMartText:
     .string "RoboMart$"
@@ -131,7 +132,8 @@ Etty_FactoryText:
     .string "The Factory$"
 
 Etty_EreesLairText:
-    .string "Definitely NOT Eree's Lair$"
+    .string "Definitely NOT\\n"
+    .string "Eree's Lair$"
 
 @ Guard dialogue, ready to be connected to the entrance event.
 Etty_EreeGuardNoStarterText:
