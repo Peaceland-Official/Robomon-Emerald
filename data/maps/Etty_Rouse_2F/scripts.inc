@@ -6,6 +6,7 @@ Rouse_GameConsole::
     msgbox Rouse_GameConsole_Text, MSGBOX_YESNO
     goto_if_eq VAR_RESULT, NO, Rouse_GameConsole_Leave
     msgbox Rouse_GameConsole_ApproachText, MSGBOX_DEFAULT
+    msgbox Rouse_GameConsole_ChallengeText, MSGBOX_DEFAULT
     releaseall
     end
 
@@ -30,6 +31,9 @@ Rouse_GameConsole_ApproachText:
     .string "THE CONTROLLER crackles with\n"
     .string "dark electricity!\p"
     .string "It watches your every move...$"
+
+Rouse_GameConsole_ChallengeText:
+    .string "THE CONTROLLER challenges you!$"
 
 Rouse_GameConsole_LeaveText:
     .string "You leave the strange console\n"
