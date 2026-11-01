@@ -73,7 +73,7 @@ def install_icon(front, outdir):
         raise ValueError(f"{path}: missing 16-colour icon palette")
     colors = [tuple(palette[3 * i:3 * i + 3]) for i in range(16)]
     subject = front.crop(front.getbbox())
-    subject.thumbnail((28, 28), Image.Resampling.LANCZOS)
+    subject.thumbnail((28, 28), Image.Resampling.NEAREST)
     output = Image.new("P", (32, 64), 0)
     output.putpalette(palette)
     x0, y0 = (32 - subject.width) // 2, 30 - subject.height
@@ -92,8 +92,9 @@ def install_icon(front, outdir):
 
 
 def install(name, species):
-    detailed_front = ROOT / "graphics" / (name + "_front_pixel.png")
-    front_source = detailed_front if detailed_front.is_file() else ROOT / "graphics" / (name + "_front.png")
+    # Use the original approved front drawings. The alternative auto-pixelated
+    # sources introduce unwanted facial details and noisy textures.
+    front_source = ROOT / "graphics" / (name + "_front.png")
     front = remove_edge_background(front_source)
     back = remove_edge_background(ROOT / "graphics" / (name + "_back.png"))
     combined = Image.new("RGBA", (128, 64))
