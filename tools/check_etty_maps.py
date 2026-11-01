@@ -28,7 +28,7 @@ def main():
         maps[m["id"]] = (m, path)
 
     for mid, (m, path) in maps.items():
-        if mid not in {"MAP_ETTY", "MAP_ETTY_PLAYER_HOUSE_1F", "MAP_ETTY_PLAYER_HOUSE_2F", "MAP_ETTY_ROUSE_1F", "MAP_ETTY_ROUSE_2F", "MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB"}:
+        if mid not in {"MAP_ETTY", "MAP_ETTY_EREE_LAB", "MAP_ETTY_PLAYER_HOUSE_1F", "MAP_ETTY_PLAYER_HOUSE_2F", "MAP_ETTY_ROUSE_1F", "MAP_ETTY_ROUSE_2F", "MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB"}:
             continue
         layout = layouts.get(m["layout"])
         if layout is None:
@@ -182,6 +182,20 @@ def main():
                 check(any(w["dest_map"] == "MAP_ETTY" for w in maps[dest][0]["warp_events"]),
                       f"{dest} has no return exit to Etty")
 
+    # Validate the dedicated Eree laboratory as a real two-way location,
+    # not merely a town facade with a working entrance dialogue.
+    if "MAP_ETTY_EREE_LAB" in maps and "MAP_ETTY" in maps:
+        lab_map = maps["MAP_ETTY_EREE_LAB"][0]
+        lab_source = (MAPS / "Etty_EreeLab" / "scripts.inc").read_text(encoding="utf-8")
+        check("warp MAP_ETTY, 15, 17" in lab_source,
+              "Eree lab exit must return outside its own door")
+        check(any(e.get("script") == "Etty_EreeLab_EventScript_Exit"
+                  for e in lab_map.get("coord_events", [])),
+              "Eree lab must have a walk-on exit trigger")
+        check(any(e.get("script") == "Etty_EreeLabDoor"
+                  for e in maps["MAP_ETTY"][0].get("bg_events", [])),
+              "Etty must have a gated A-button entrance to Eree's lab")
+
     # Rouse safety: verify two-way access and no overlapping interaction tiles.
     for mid in ("MAP_ETTY_ROUSE_1F", "MAP_ETTY_ROUSE_2F"):
         check(mid in maps, f"Missing Rouse map: {mid}")
@@ -231,7 +245,7 @@ def main():
     # Verify every custom map is included in the map-group registry.
     groups = load(MAPS / "map_groups.json")
     registered = {name for members in groups.values() if isinstance(members, list) for name in members}
-    for name in ("Etty", "Etty_PlayerHouse_1F", "Etty_PlayerHouse_2F",
+    for name in ("Etty", "Etty_EreeLab", "Etty_PlayerHouse_1F", "Etty_PlayerHouse_2F",
                  "Etty_Rouse_1F", "Etty_Rouse_2F"):
         check(name in registered, f"{name}: not registered in map_groups.json")
 
@@ -241,7 +255,7 @@ def main():
     event_scripts_path = ROOT / "data/event_scripts.s"
     event_scripts = event_scripts_path.read_text(encoding="utf-8") if event_scripts_path.is_file() else ""
     check(bool(event_scripts), "data/event_scripts.s is missing or empty")
-    for name in ("Etty", "Etty_PlayerHouse_1F", "Etty_PlayerHouse_2F",
+    for name in ("Etty", "Etty_EreeLab", "Etty_PlayerHouse_1F", "Etty_PlayerHouse_2F",
                  "Etty_Rouse_1F", "Etty_Rouse_2F"):
         include = f'.include "data/maps/{name}/scripts.inc"'
         check(include in event_scripts,
@@ -338,7 +352,7 @@ def main():
                       f"{mid}: object references missing script {label}")
 
     # Check dialogue references against labels defined in each map script.
-    for name in ("Etty", "Etty_Rouse_1F", "Etty_Rouse_2F"):
+    for name in ("Etty", "Etty_EreeLab", "Etty_Rouse_1F", "Etty_Rouse_2F"):
         script_file = MAPS / name / "scripts.inc"
         if not script_file.is_file():
             continue
@@ -351,7 +365,7 @@ def main():
                       f"{name}:{number}: undefined text label {match.group(1)}")
 
     # Validate local branches and ensure each scripted Rouse transition is reachable.
-    for name in ("Etty", "Etty_Rouse_1F", "Etty_Rouse_2F"):
+    for name in ("Etty", "Etty_EreeLab", "Etty_Rouse_1F", "Etty_Rouse_2F"):
         script_file = MAPS / name / "scripts.inc"
         if not script_file.is_file():
             continue
@@ -381,7 +395,7 @@ def main():
               "Controller console must define both dialogue outcomes")
 
     # Validate scripted warp destinations as well as JSON warp events.
-    for name in ("Etty", "Etty_Rouse_1F", "Etty_Rouse_2F"):
+    for name in ("Etty", "Etty_EreeLab", "Etty_Rouse_1F", "Etty_Rouse_2F"):
         script_file = MAPS / name / "scripts.inc"
         if not script_file.is_file():
             continue
