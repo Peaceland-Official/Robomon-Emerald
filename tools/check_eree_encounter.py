@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+"""Fail fast if Eree's map, art or battle wiring is incomplete."""
+import json
+import struct
+from pathlib import Path
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[1]
+def read(path):
+    return (ROOT / path).read_text(encoding="utf8")
+def require(cond, why):
+    if not cond:
+        raise AssertionError(why)
+def map_json(name):
+    return json.loads(read(f"data/maps/{name}/map.json"))
+def cells(path, w, h):
+    b = (ROOT / path).read_bytes()
+    require(len(b) == w*h*2, f"{path} size {len(b)} != {w*h*2}")
+    return struct.unpack("<" + "H" * (w*h), b)
+etty = map_json("Etty")
+lab = map_json("Etty_EreeLab")
+layouts = {x["id"]:x for x in json.loads(read("data/layouts/layouts.json"))["layouts"]}
+for m in (etty, lab):
+    layout = layouts[m["layout"]]
+    cells(layout["blockdata_filepath"], layout["width"], layout["height"])
+    require((ROOT / layout["border_filepath"]).exists(), f"{m['id']} missing border")
+    for event in m["object_events"] + m["bg_events"]:
+        require(0 <= event["x"] < layout["width"] and 0 <= event["y"] < layout["height"],
+                f"{m['id']} invalid event coordinate")
+require(lab["id"] == "MAP_ETTY_EREE_LAB", "Wrong Eree lab map id")
+require(lab["music"] == "MUS_DUMMY", "Lab music must remain disabled")
+require(etty["music"] == "MUS_DUMMY", "Etty music must remain disabled")
+require(any(e.get("script") == "Etty_EreeLabDoor" and (e["x"],e["y"])==(15,16)
+            for e in etty["bg_events"]), "Etty lair door is missing")
+require(any(e.get("script") == "Etty_EreesLairSign" for e in etty["bg_events"]),
+        "Etty lab exterior sign missing")
+require(not any(w["dest_map"] == "MAP_ETTY_EREE_LAB" for w in etty["warp_events"]),
+        "Ungated warp bypasses guard")
+require(any(e.get("graphics_id") == "OBJ_EVENT_GFX_EREE"
+            and e.get("movement_type") == "MOVEMENT_TYPE_FACE_UP"
+            for e in lab["object_events"]), "Eree must face his workbench")
+require(any(e.get("graphics_id") == "OBJ_EVENT_GFX_ITEM_BALL"
+            and e.get("flag") == "FLAG_ETTY_EREE_REWARD_HIDDEN"
+            for e in lab["object_events"]), "Visible hidden-until-victory Fire Stone missing")
+town = cells(layouts[etty["layout"]]["blockdata_filepath"],20,20)
+require(town[16*20+15] == town[16*20+7], "Eree's copied lab door is not present")
+require(town[12*20+11] == town[12*20+3], "Eree's lab exterior roof is missing")
+lab_tiles = cells(layouts[lab["layout"]]["blockdata_filepath"],13,13)
+wem_tiles = cells("data/layouts/LittlerootTown_ProfessorBirchsLab/map.bin",13,13)
+require(lab_tiles != wem_tiles, "Eree's lab must not be identical to Wem's lab")
+require(lab_tiles[4*13+6] != wem_tiles[4*13+6], "Eree's workbench missing")
+script = read("data/maps/Etty_EreeLab/scripts.inc")
+town_script = read("data/maps/Etty/scripts.inc")
+party = read("src/data/trainer_parties.h")
+trainer = read("src/data/trainers.h")
+for text in ("TRAINER_EREE", "Etty_EreeStartBattleText",
+             "Etty_EreeDefeatedText", "FLAG_ETTY_EREE_DEFEATED",
+             "FLAG_ETTY_EREE_FIRE_STONE_TAKEN", "ITEM_FIRE_STONE",
+             "LOCALID_ETTY_EREE_REWARD", "Etty_EreeLab_EventScript_Victory"):
+    require(text in script, f"Boss script missing {text}")
+for text in ("getpartysize", "Etty_EreeGuardNoStarterText", "ITEM_POTION",
+             "FLAG_ETTY_EREE_GUARD_OIL_GIVEN", "warp MAP_ETTY_EREE_LAB, 6, 11"):
+    require(text in town_script, f"Guard missing {text}")
+for move in ("MOVE_GIGA_DRAIN","MOVE_RAZOR_LEAF","MOVE_BRICK_BREAK","MOVE_SLEEP_POWDER"):
+    require(move in party.split("sParty_Eree[]",1)[1].split("};",1)[0],
+            f"Eree trainer party missing {move}")
+require("SPECIES_WATCHEREE" in party and "TRAINER_PIC_EREE" in trainer,
+        "Eree trainer is not using original character art")
+for path, dims in (
+    ("graphics/pokemon/watcheree/front.png",(64,64)),
+    ("graphics/pokemon/watcheree/anim_front.png",(64,128)),
+    ("graphics/pokemon/watcheree/back.png",(64,64)),
+    ("graphics/pokemon/watcheree/icon.png",(32,64)),
+    ("graphics/object_events/pics/people/eree.png",(16,288)),
+    ("graphics/trainers/front_pics/eree.png",(64,64)),
+):
+    with Image.open(ROOT / path) as im:
+        require(im.size == dims and im.mode == "P", f"{path} wrong image format")
+        require(max(im.getdata()) < 16, f"{path} uses >16-color palette")
+        require(len(set(im.getdata())) > 2, f"{path} is blank or placeholder")
+print("PASS: Eree lab, exterior, boss moves, original-art sprites and Fire Stone wiring")
