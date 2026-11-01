@@ -2,8 +2,17 @@ Etty_Rouse_2F_MapScripts::
 	.byte 0
 
 Rouse_GameConsole::
-	msgbox Rouse_GameConsole_Text, MSGBOX_DEFAULT
-	end
+    lockall
+    msgbox Rouse_GameConsole_Text, MSGBOX_YESNO
+    goto_if_eq VAR_RESULT, 0, Rouse_GameConsole_Leave
+    msgbox Rouse_GameConsole_ApproachText, MSGBOX_DEFAULT
+    releaseall
+    end
+
+Rouse_GameConsole_Leave:
+    msgbox Rouse_GameConsole_LeaveText, MSGBOX_DEFAULT
+    releaseall
+    end
 
 Rouse_MasterBedroom::
 	msgbox Rouse_MasterBedroom_Text, MSGBOX_DEFAULT
