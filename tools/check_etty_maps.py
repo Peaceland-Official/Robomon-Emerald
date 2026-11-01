@@ -147,6 +147,34 @@ def main():
             check((x, y) not in destination_signs,
                   f"{label}: arrival tile ({x},{y}) overlaps a sign/trigger in {dest}")
 
+    # All four Rouse transitions must be reachable by interacting with a map sign.
+    required_events = {
+        "MAP_ETTY": {"Etty_RouseDoor"},
+        "MAP_ETTY_ROUSE_1F": {"Rouse_Exit", "Rouse_StairsUp"},
+        "MAP_ETTY_ROUSE_2F": {"Rouse_StairsDown", "Rouse_GameConsole"},
+    }
+    for mid, required in required_events.items():
+        if mid not in maps:
+            continue
+        events = maps[mid][0].get("bg_events", [])
+        for label in required:
+            matching = [bg for bg in events if bg.get("script") == label]
+            check(len(matching) >= 1, f"{mid}: missing required interaction {label}")
+            for bg in matching:
+                check(bg.get("type") == "sign",
+                      f"{mid}: {label} must be an A-button sign interaction")
+
+    # Catch duplicate interaction tiles and accidental reuse of a door position.
+    for mid in required_events:
+        if mid not in maps:
+            continue
+        seen = {}
+        for bg in maps[mid][0].get("bg_events", []):
+            tile = (bg["x"], bg["y"])
+            if tile in seen:
+                check(False, f"{mid}: {bg.get('script')} overlaps {seen[tile]} at {tile}")
+            seen[tile] = bg.get("script")
+
     # Verify map interaction scripts actually exist, rather than just checking coordinates.
     for mid in ("MAP_ETTY", "MAP_ETTY_ROUSE_1F", "MAP_ETTY_ROUSE_2F"):
         if mid not in maps:
