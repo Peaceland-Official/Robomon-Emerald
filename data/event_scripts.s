@@ -117,6 +117,7 @@ gStdScripts_End::
 	.include "data/maps/SootopolisCity/scripts.inc"
 	.include "data/maps/EverGrandeCity/scripts.inc"
 	.include "data/maps/Etty/scripts.inc"
+	.include "data/maps/Etty_EreeLab/scripts.inc"
 	.include "data/maps/Etty_PlayerHouse_1F/scripts.inc"
 	.include "data/maps/Etty_PlayerHouse_2F/scripts.inc"
 	.include "data/maps/Etty_Rouse_1F/scripts.inc"
