@@ -95,7 +95,9 @@
     "Underwater_Route125",
     "Etty",
     "Etty_PlayerHouse_1F",
-    "Etty_PlayerHouse_2F"
+    "Etty_PlayerHouse_2F",
+    "Etty_Rouse_1F",
+    "Etty_Rouse_2F"
   ],
   "gMapGroup_IndoorLittleroot": [
     "LittlerootTown_BrendansHouse_1F",
