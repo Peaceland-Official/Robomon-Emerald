@@ -351,17 +351,25 @@ def main():
                 check((label + "::") in script_text or (label + ":") in script_text,
                       f"{mid}: object references missing script {label}")
 
-    # Check dialogue references against labels defined in each map script.
-    for name in ("Etty", "Etty_EreeLab", "Etty_Rouse_1F", "Etty_Rouse_2F"):
+    # Event-script labels are global assembler symbols, not map-local.
+    # Eree's victory script intentionally references dialogue defined in
+    # Etty/scripts.inc. Validate across assembled Etty scripts rather than
+    # rejecting valid cross-file references.
+    script_names = ("Etty", "Etty_EreeLab", "Etty_Rouse_1F", "Etty_Rouse_2F")
+    script_sources = {}
+    global_labels = set()
+    for name in script_names:
         script_file = MAPS / name / "scripts.inc"
-        if not script_file.is_file():
-            continue
-        source = script_file.read_text(encoding="utf-8")
-        labels = set(re.findall(r"(?m)^([A-Za-z_][A-Za-z_0-9]*):{1,2}[ \t]*$", source))
+        if script_file.is_file():
+            source = script_file.read_text(encoding="utf-8")
+            script_sources[name] = source
+            global_labels.update(re.findall(
+                r"(?m)^([A-Za-z_][A-Za-z_0-9]*):{1,2}[ \\t]*$", source))
+    for name, source in script_sources.items():
         for number, line in enumerate(source.splitlines(), 1):
-            match = re.search(r"\bmsgbox[ \t]+((?:Etty_|Rouse_)[A-Za-z_0-9]+)[ \t]*,", line)
+            match = re.search(r"\\bmsgbox[ \\t]+((?:Etty_|Rouse_)[A-Za-z_0-9]+)[ \\t]*,", line)
             if match:
-                check(match.group(1) in labels,
+                check(match.group(1) in global_labels,
                       f"{name}:{number}: undefined text label {match.group(1)}")
 
     # Validate local branches and ensure each scripted Rouse transition is reachable.
