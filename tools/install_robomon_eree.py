@@ -26,8 +26,18 @@ colors = [
     (255, 0, 0),
     (72, 35, 1),   # rear body detail
 ] + [(0, 0, 0)] * 9
-pixels = zlib.decompress(base64.b64decode(PIXELS))
+pixels = bytearray(zlib.decompress(base64.b64decode(PIXELS)))
 assert len(pixels) == 64 * 64
+# The recovered art had a wide white/red grin that the player explicitly
+# rejected. Keep the green foliage and brown silhouette, but use a plain,
+# serious mouth until the exact approved facial reference is available.
+for y in range(32, 42):
+    for x in range(15, 45):
+        pixels[y * 64 + x] = 3  # original brown body
+for y in (36, 37):
+    for x in range(22, 40):
+        pixels[y * 64 + x] = 1  # straight black mouth, not a grin
+pixels = bytes(pixels)
 def indexed(pix, size):
     im = Image.frombytes("P", size, bytes(pix))
     im.putpalette([v for rgb in colors for v in rgb] + [0] * (256 * 3 - 16 * 3))
@@ -146,6 +156,17 @@ print("Installed Watcheree original-art sprites and Etty/EreeLab layouts.")
 EREE_PIXELS = "eNrt0gEKgCAMQFE373/nGEPmmk5nYQV9qEgfYVZKdwaqFQGNIgK67RTg9k2BqA/7tn3BBk/ZL+cLikZzlrP9g/aJuucEr7CsdU3QDOftx0i8Yz9+oef5KjomZL6MR0V91zYzove8eXG9A90IBdE="
 eree_src = bytearray(zlib.decompress(base64.b64decode(EREE_PIXELS)))
 assert len(eree_src) == 34 * 54
+# The recovered overworld/trainer reference also contains a smiling curve.
+# Remove its raised corners and replace the lower curve with a level mouth.
+for y in (28, 29):
+    for x in (10, 11, 20, 21):
+        eree_src[y * 34 + x] = 2
+for y in (30, 31):
+    for x in range(12, 20):
+        eree_src[y * 34 + x] = 2
+for y in (28, 29):
+    for x in range(12, 20):
+        eree_src[y * 34 + x] = 3
 npc_palette = [(115,197,164),(255,213,180),(255,197,148),(222,148,115),
                (123,65,65),(205,205,222),(156,156,189),(74,74,123),
                (115,189,0),(65,123,0),(16,57,0),(205,98,74),
