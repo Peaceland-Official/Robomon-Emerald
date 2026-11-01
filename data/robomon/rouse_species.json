@@ -1,5 +1,5 @@
 {
-  "note": "Canonical four Rouse encounters and their evolutions. Design data only; not yet compiled into Emerald species/battle tables.",
+  "note": "Artwork received for Lily, Scientist, Ritty, and THE CONTROLLER (evolved form). Controller base-form artwork has NOT been received. Evolution forms remain design references only, not active implementation.",
   "species": [
     {
       "dex": 14,
@@ -110,8 +110,8 @@
     "scientist_back.png",
     "ritty_front.png",
     "ritty_back.png",
-    "controller_front.png",
-    "controller_back.png"
+    "the_controller_front.png",
+    "the_controller_back.png"
   ],
   "requirements": [
     "Add new type Fairy, Light and Thunder if not already defined",
@@ -119,5 +119,18 @@
     "Integrate source pixel art into ROM graphics",
     "Implement special moves and scripted encounters",
     "Compile and playtest"
+  ],
+  "artwork_received_for": [
+    "Lily",
+    "Scientist",
+    "Ritty",
+    "The Controller"
+  ],
+  "artwork_not_received_for": [
+    "Controller",
+    "Serpently",
+    "Mad Scientist",
+    "Riark",
+    "Right"
   ]
 }
