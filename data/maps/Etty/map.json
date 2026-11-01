@@ -37,6 +37,14 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Etty_PlayersHouseSign"
+    },
+    {
+      "type": "sign",
+      "x": 6,
+      "y": 17,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Etty_WemsLabSign"
     }
   ],
   "map_type": "MAP_TYPE_TOWN",
@@ -47,6 +55,13 @@
       "elevation": 0,
       "dest_map": "MAP_ETTY_PLAYER_HOUSE_1F",
       "dest_warp_id": "1"
+    },
+    {
+      "x": 7,
+      "y": 16,
+      "elevation": 0,
+      "dest_map": "MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB",
+      "dest_warp_id": "0"
     }
   ]
 }
