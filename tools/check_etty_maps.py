@@ -140,7 +140,7 @@ def main():
         check(len(body) == 2, f"{script_name}: missing scripted transition {label}")
         if len(body) == 2:
             command = f"warp {dest}, {x}, {y}"
-            check(command in body[1].split("\\n\\n", 1)[0],
+            check(command in body[1].split("\n\n", 1)[0],
                   f"{label}: expected safe transition {command}")
         if dest in maps:
             destination_signs = {(bg["x"], bg["y"]) for bg in maps[dest][0].get("bg_events", [])}
