@@ -255,6 +255,8 @@
 #define SPECIES_CELEBI 251
 
 #define SPECIES_OLD_UNOWN_B 252
+// Watcheree occupies an otherwise unused old-Unown slot; no existing species is replaced.
+#define SPECIES_WATCHEREE SPECIES_OLD_UNOWN_B
 #define SPECIES_OLD_UNOWN_C 253
 #define SPECIES_OLD_UNOWN_D 254
 #define SPECIES_OLD_UNOWN_E 255
