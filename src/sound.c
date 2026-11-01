@@ -23,7 +23,8 @@ static u8 sMapMusicState;
 static u8 sMapMusicFadeInSpeed;
 static u16 sFanfareCounter;
 
-COMMON_DATA bool8 gDisableMusic = 0;
+// ROBOMON is music-free; battle cries, footsteps and other SFX remain enabled.
+COMMON_DATA bool8 gDisableMusic = TRUE;
 
 extern struct ToneData gCryTable[];
 extern struct ToneData gCryTable_Reverse[];
@@ -57,7 +58,8 @@ static const struct Fanfare sFanfares[] = {
 
 void InitMapMusic(void)
 {
-    gDisableMusic = FALSE;
+    // Never re-enable BGM after resetting the map music state.
+    gDisableMusic = TRUE;
     ResetMapMusic();
 }
 
@@ -182,8 +184,10 @@ void PlayFanfareByFanfareNum(u8 fanfareNum)
     u16 songNum;
     m4aMPlayStop(&gMPlayInfo_BGM);
     songNum = sFanfares[fanfareNum].songNum;
-    sFanfareCounter = sFanfares[fanfareNum].duration;
-    m4aSongNumStart(songNum);
+    // Keep item/battle fanfare scripts functional without playing melodies.
+    sFanfareCounter = gDisableMusic ? 0 : sFanfares[fanfareNum].duration;
+    if (!gDisableMusic)
+        m4aSongNumStart(songNum);
 }
 
 bool8 WaitFanfare(bool8 stop)
