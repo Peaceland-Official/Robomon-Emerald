@@ -38,6 +38,11 @@ jobs:
           python3 tools/install_robomon_board.py
           python3 tools/install_robomon_rivals.py
 
+      - name: Install Eree's lab and original Watcheree artwork
+        run: |
+          python3 -m py_compile tools/install_robomon_eree.py
+          python3 tools/install_robomon_eree.py
+
       - name: Validate Etty and Rouse maps
         run: |
           python3 -m py_compile tools/check_etty_maps.py
