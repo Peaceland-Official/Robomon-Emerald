@@ -1362,16 +1362,16 @@ Robomon_Lab_YutoAfterStarter::
 	end
 
 Robomon_Lab_WemAfterStarterText:
-	.string "PROF. WEM: Your first ROBOMON!\\p"
-	.string "Take good care of your new\\n"
+	.string "PROF. WEM: Your first ROBOMON!\p"
+	.string "Take good care of your new\n"
 	.string "friend, {PLAYER}!$"
 
 Robomon_Lab_YutoAfterStarterText:
-	.string "YUTO: We've both got ROBOMON\\n"
-	.string "now! Let's see who gets\\l"
+	.string "YUTO: We've both got ROBOMON\n"
+	.string "now! Let's see who gets\l"
 	.string "stronger first!$"
 
 Robomon_Lab_YunaAfterStarterText:
-	.string "YUNA: We both have ROBOMON!\\p"
-	.string "I can't wait to discover\\n"
+	.string "YUNA: We both have ROBOMON!\p"
+	.string "I can't wait to discover\n"
 	.string "what they can do!$"
