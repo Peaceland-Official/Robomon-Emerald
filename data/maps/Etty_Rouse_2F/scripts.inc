@@ -6,7 +6,14 @@ Rouse_GameConsole::
     msgbox Rouse_GameConsole_Text, MSGBOX_YESNO
     goto_if_eq VAR_RESULT, NO, Rouse_GameConsole_Leave
     msgbox Rouse_GameConsole_ApproachText, MSGBOX_DEFAULT
+    countpokemon
+    goto_if_eq VAR_RESULT, 0, Rouse_GameConsole_NoRobomon
     msgbox Rouse_GameConsole_ChallengeText, MSGBOX_DEFAULT
+    releaseall
+    end
+
+Rouse_GameConsole_NoRobomon:
+    msgbox Rouse_GameConsole_NoRobomonText, MSGBOX_DEFAULT
     releaseall
     end
 
@@ -34,6 +41,10 @@ Rouse_GameConsole_ApproachText:
 
 Rouse_GameConsole_ChallengeText:
     .string "THE CONTROLLER challenges you!$"
+
+Rouse_GameConsole_NoRobomonText:
+    .string "THE CONTROLLER needs a ROBOMON\\n"
+    .string "to challenge! Come back later.$"
 
 Rouse_GameConsole_LeaveText:
     .string "You leave the strange console\n"
