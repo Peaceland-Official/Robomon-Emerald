@@ -98,6 +98,15 @@ for dest_x, source_x in ((21, 2), (28, 13)):
 # Carry the original entrance paving through to the new house doors.
 expanded[9 * width + 24] = town[9 * 20 + 5]
 expanded[9 * width + 29] = town[9 * 20 + 14]
+# Every labelled building must have a visible, solid signpost at its
+# background-event coordinate. The original house/Rouse/Wem signs are
+# already present; copying only the building artwork left five signs
+# invisible even though their text scripts were technically reachable.
+visible_sign = town[17 * 20 + 6]  # Wem's original outdoor signpost
+assert (visible_sign & 0x3ff) == 0x003 and (visible_sign & 0x400)
+for sign_x, sign_y in ((11, 17), (22, 9), (30, 9), (22, 22), (29, 22)):
+    assert expanded[sign_y * width + sign_x] == 0x3001, (sign_x, sign_y)
+    expanded[sign_y * width + sign_x] = visible_sign
 # Copy the complete lab building silhouette twice for the new town
 # facilities. They remain separate from Eree's original building.
 for dest_x in (21, 28):
