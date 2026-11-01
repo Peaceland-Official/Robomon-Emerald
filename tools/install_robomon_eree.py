@@ -133,3 +133,22 @@ eree_path = ROOT / "graphics/object_events/pics/people/eree.png"
 eree_path.parent.mkdir(parents=True, exist_ok=True)
 eree_sheet.save(eree_path)
 print("Installed Eree original-art overworld sprite.")
+
+
+# The trainer-battle portrait is Eree himself, not a borrowed trainer sprite.
+trainer_colors = [(0,255,0),(135,255,0),(175,96,1),(0,0,0)] + [(0,0,0)] * 12
+portrait = Image.frombytes("P", (34,54), bytes(eree_src))
+portrait.putpalette([v for rgb in trainer_colors for v in rgb] +
+                    [0] * (256*3 - 48))
+portrait = portrait.resize((40,56), Image.Resampling.NEAREST)
+trainer_sheet = Image.new("P", (64,64))
+trainer_sheet.putpalette([v for rgb in trainer_colors for v in rgb] +
+                         [0] * (256*3 - 48))
+trainer_sheet.paste(portrait, (12,4))
+trainer_png = ROOT / "graphics/trainers/front_pics/eree.png"
+trainer_png.parent.mkdir(parents=True, exist_ok=True)
+trainer_sheet.save(trainer_png)
+trainer_pal = ROOT / "graphics/trainers/palettes/eree.pal"
+trainer_pal.parent.mkdir(parents=True, exist_ok=True)
+pal_file(trainer_pal, trainer_colors)
+print("Installed Eree trainer portrait.")
