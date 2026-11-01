@@ -75,14 +75,26 @@ def main():
         town = maps["MAP_ETTY"][0]
         lower = maps["MAP_ETTY_ROUSE_1F"][0]
         upper = maps["MAP_ETTY_ROUSE_2F"][0]
-        check(any(bg.get("script") == "Rouse_StairsUp" for bg in lower.get("bg_events", [])),
-              "Rouse ground floor lacks a scripted upstairs interaction")
-        check(any(bg.get("script") == "Rouse_StairsDown" for bg in upper.get("bg_events", [])),
-              "Rouse upper floor lacks a scripted downstairs interaction")
-        check(not lower.get("warp_events") and not upper.get("warp_events"),
-              "Rouse automatic stair warps may cause a bounce loop")
+        # Use native walk-on stair warps, as in the original upstairs house.
+        # The entrance remains an A-button party check and the exit an A-button
+        # script so that the outdoor return lands at The Rouse, not another house.
+        stairs_up = [w for w in lower.get("warp_events", [])
+                     if w["dest_map"] == "MAP_ETTY_ROUSE_2F"]
+        stairs_down = [w for w in upper.get("warp_events", [])
+                       if w["dest_map"] == "MAP_ETTY_ROUSE_1F"]
+        check(len(stairs_up) == 1, "Rouse ground floor needs exactly one walk-on upstairs warp")
+        check(len(stairs_down) == 1, "Rouse upper floor needs exactly one walk-on downstairs warp")
+        check(not any(w["dest_map"] == "MAP_ETTY" for w in lower.get("warp_events", [])),
+              "Rouse must exit via its scripted door to return to the correct Etty tile")
         check(any(bg.get("script") == "Rouse_Exit" for bg in lower.get("bg_events", [])),
               "Rouse has no scripted exit back to Etty")
+        if stairs_up and stairs_down:
+            up_index = lower["warp_events"].index(stairs_up[0])
+            down_index = upper["warp_events"].index(stairs_down[0])
+            check(int(stairs_up[0]["dest_warp_id"]) == down_index,
+                  "Rouse upstairs warp must target the downstairs stair warp index")
+            check(int(stairs_down[0]["dest_warp_id"]) == up_index,
+                  "Rouse downstairs warp must target the upstairs stair warp index")
         check(any(bg.get("script") == "Etty_RouseDoor" for bg in town.get("bg_events", [])),
               "Etty lacks a gated Rouse door interaction")
         check(not any(w["dest_map"] == "MAP_ETTY_ROUSE_1F" for w in town["warp_events"]),
@@ -146,8 +158,6 @@ def main():
     expected = {
         "Etty_RouseDoor": ("MAP_ETTY_ROUSE_1F", 8, 7),
         "Rouse_Exit": ("MAP_ETTY", 14, 9),
-        "Rouse_StairsUp": ("MAP_ETTY_ROUSE_2F", 7, 2),
-        "Rouse_StairsDown": ("MAP_ETTY_ROUSE_1F", 8, 3),
     }
     for label, (dest, x, y) in expected.items():
         script_name = "Etty" if label == "Etty_RouseDoor" else (
@@ -164,11 +174,11 @@ def main():
             check((x, y) not in destination_signs,
                   f"{label}: arrival tile ({x},{y}) overlaps a sign/trigger in {dest}")
 
-    # All four Rouse transitions must be reachable by interacting with a map sign.
+    # Gated entry, exit and console are A-button interactions; stairs are walk-on warps.
     required_events = {
         "MAP_ETTY": {"Etty_RouseDoor"},
-        "MAP_ETTY_ROUSE_1F": {"Rouse_Exit", "Rouse_StairsUp"},
-        "MAP_ETTY_ROUSE_2F": {"Rouse_StairsDown", "Rouse_GameConsole"},
+        "MAP_ETTY_ROUSE_1F": {"Rouse_Exit"},
+        "MAP_ETTY_ROUSE_2F": {"Rouse_GameConsole"},
     }
     for mid, required in required_events.items():
         if mid not in maps:
