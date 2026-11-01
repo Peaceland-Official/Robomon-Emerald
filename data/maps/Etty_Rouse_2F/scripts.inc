@@ -3,6 +3,7 @@ Etty_Rouse_2F_MapScripts::
 
 Rouse_GameConsole::
     lockall
+    msgbox Rouse_ControllerInspectText, MSGBOX_DEFAULT
     msgbox Rouse_GameConsole_Text, MSGBOX_YESNO
     goto_if_eq VAR_RESULT, NO, Rouse_GameConsole_Leave
     msgbox Rouse_GameConsole_ApproachText, MSGBOX_DEFAULT
@@ -29,6 +30,11 @@ Rouse_MasterBedroom::
 Rouse_ChildrensBedroom::
 	msgbox Rouse_ChildrensBedroom_Text, MSGBOX_DEFAULT
 	end
+
+Rouse_ControllerInspectText:
+    .string "There is a controller on\\n"
+    .string "the table.\\p"
+    .string "It seems to be alive.$"
 
 Rouse_GameConsole_Text:
     .string "A gaming console is glowing...\p"
