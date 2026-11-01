@@ -10,8 +10,8 @@
 - Preserve the originally agreed confrontation text in `data/maps/Etty/scripts.inc`:
   "ARGH! YOU STARTLED ME! NO ONE STARTLES ME! YOU'LL PAY FOR THAT!"
 - Battle against **Watcheree**, with exactly Giga Drain, Razor Leaf, Brick Break, Sleep Powder.
-- Defeat sends the player home (gender-specific home respawn); win makes Eree run off.
-- Eree leaves a visible Fire Stone; bag-full retries and one-time pickup must work.
+- Defeat sends either Riku or Mei to the actual Etty player's upstairs bedroom via `HEAL_LOCATION_ETTY_PLAYER_HOUSE_2F`; win makes Eree run off.
+- Eree leaves a visible Fire Stone item ball; bag-full retries and one-time pickup must work.
 - No music, no romance, no non-Robomon encounters.
 
 ## Implementation
