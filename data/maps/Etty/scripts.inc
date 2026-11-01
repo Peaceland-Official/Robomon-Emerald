@@ -230,12 +230,29 @@ Etty_EreeLabDoor_BagFull::
 	releaseall
 	end
 
+@ The guard must actually give Normal Oil when spoken to, not merely
+@ claim the player already received it. The entrance awards the same item
+@ only if this flag remains unset, preventing duplicate gifts.
 Etty_EreeGuard::
 	lock
 	faceplayer
 	getpartysize
 	goto_if_eq VAR_RESULT, 0, Etty_EreeGuard_BeforeStarter
+	goto_if_set FLAG_ETTY_EREE_GUARD_OIL_GIVEN, Etty_EreeGuard_AfterOil
+	msgbox Etty_EreeGuardOfferOilText, MSGBOX_DEFAULT
+	giveitem ITEM_POTION
+	goto_if_eq VAR_RESULT, FALSE, Etty_EreeGuard_BagFull
+	setflag FLAG_ETTY_EREE_GUARD_OIL_GIVEN
+	release
+	end
+
+Etty_EreeGuard_AfterOil::
 	msgbox Etty_EreeGuardAfterOilText, MSGBOX_DEFAULT
+	release
+	end
+
+Etty_EreeGuard_BagFull::
+	msgbox Etty_EreeLabDoor_BagFullText, MSGBOX_DEFAULT
 	release
 	end
 
