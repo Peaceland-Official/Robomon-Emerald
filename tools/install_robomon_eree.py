@@ -142,10 +142,10 @@ lab = read_map(ROOT / "data/layouts/LittlerootTown_ProfessorBirchsLab/map.bin", 
 # Eree needs an actual experiment table, not the yellow storage cabinet
 # previously copied from (10,3). Reuse the existing four-wide laboratory
 # workbench with instruments, including its complete supporting lower row.
-# Place it directly north of Eree (6,5), preserving the side escape paths.
+# Place it directly north of Eree (6,5), preserving the side escape paths.\n# Mark all eight table metatiles solid so players cannot walk through it.
 for y in range(2):
     for x in range(4):
-        lab[(3 + y)*13 + 5 + x] = lab[(1 + y)*13 + 6 + x]
+        lab[(3 + y)*13 + 5 + x] = lab[(1 + y)*13 + 6 + x] | 0x400
 # Remove the unrelated cabinet left over beside the new workbench.
 lab[4*13 + 9] = 0x3202
 write_map(ROOT / "data/layouts/Etty_EreeLab/map.bin", lab)
