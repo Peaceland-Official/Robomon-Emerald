@@ -112,3 +112,27 @@ Etty_EreeLab_Text_ShinyObject:
 Etty_EreeLab_Text_BagFull:
 	.string "Your BAG is full!\n"
 	.string "Come back for the FIRE STONE.$"
+
+
+@ Eree's research staff can be spoken to before or after the boss fight.
+Etty_EreeLab_EventScript_Assistant::
+    lock
+    faceplayer
+    msgbox Etty_EreeLab_Text_Assistant, MSGBOX_DEFAULT
+    release
+    end
+
+Etty_EreeLab_EventScript_Technician::
+    lock
+    faceplayer
+    msgbox Etty_EreeLab_Text_Technician, MSGBOX_DEFAULT
+    release
+    end
+
+Etty_EreeLab_Text_Assistant:
+    .string "ASSISTANT: Eree told me not\n"
+    .string "to touch his experiments!$"
+
+Etty_EreeLab_Text_Technician:
+    .string "TECHNICIAN: The machines are\n"
+    .string "making strange noises...$"
