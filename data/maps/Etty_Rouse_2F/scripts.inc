@@ -6,7 +6,7 @@ Rouse_GameConsole::
     msgbox Rouse_GameConsole_Text, MSGBOX_YESNO
     goto_if_eq VAR_RESULT, NO, Rouse_GameConsole_Leave
     msgbox Rouse_GameConsole_ApproachText, MSGBOX_DEFAULT
-    countpokemon
+    getpartysize
     goto_if_eq VAR_RESULT, 0, Rouse_GameConsole_NoRobomon
     msgbox Rouse_GameConsole_ChallengeText, MSGBOX_DEFAULT
     releaseall
