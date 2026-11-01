@@ -68,7 +68,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Robomon_Lab_BoardBilly",
-      "flag": "0"
+      "flag": "FLAG_ROBOMON_STARTER_BOARDS_TAKEN"
     },
     {
       "local_id": "LOCALID_BIRCHS_LAB_TOTODILE_BALL",
@@ -82,7 +82,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Robomon_Lab_BoardBob",
-      "flag": "0"
+      "flag": "FLAG_ROBOMON_STARTER_BOARDS_TAKEN"
     },
     {
       "local_id": "LOCALID_BIRCHS_LAB_CHIKORITA_BALL",
@@ -96,7 +96,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Robomon_Lab_BoardSapling",
-      "flag": "0"
+      "flag": "FLAG_ROBOMON_STARTER_BOARDS_TAKEN"
     }
   ],
   "warp_events": [
