@@ -1,0 +1,123 @@
+{
+  "note": "Canonical four Rouse encounters and their evolutions. Design data only; not yet compiled into Emerald species/battle tables.",
+  "species": [
+    {
+      "dex": 14,
+      "name": "Lily",
+      "types": [
+        "Fairy"
+      ],
+      "evolution": {
+        "method": "level",
+        "level": 32,
+        "to": "Serpently"
+      },
+      "encounter": "Rouse random"
+    },
+    {
+      "dex": 15,
+      "name": "Serpently",
+      "types": [
+        "Fairy",
+        "Dragon"
+      ],
+      "evolution": null
+    },
+    {
+      "dex": 16,
+      "name": "Scientist",
+      "types": [
+        "Psychic"
+      ],
+      "evolution": {
+        "method": "level",
+        "level": 30,
+        "to": "Mad Scientist"
+      },
+      "encounter": "Rouse random"
+    },
+    {
+      "dex": 17,
+      "name": "Mad Scientist",
+      "types": [
+        "Psychic",
+        "Dark"
+      ],
+      "evolution": null
+    },
+    {
+      "dex": 18,
+      "name": "Ritty",
+      "types": [
+        "Normal"
+      ],
+      "evolutions": [
+        {
+          "method": "item",
+          "item": "Dark Stone",
+          "to": "Riark"
+        },
+        {
+          "method": "item",
+          "item": "Light Stone",
+          "to": "Right"
+        }
+      ],
+      "encounter": "Rouse random"
+    },
+    {
+      "dex": 19,
+      "name": "Riark",
+      "types": [
+        "Normal",
+        "Dark"
+      ]
+    },
+    {
+      "dex": 20,
+      "name": "Right",
+      "types": [
+        "Normal",
+        "Light"
+      ]
+    },
+    {
+      "dex": 95,
+      "name": "Controller",
+      "types": [
+        "Thunder"
+      ],
+      "evolution": {
+        "method": "item",
+        "item": "Thunder Stone",
+        "to": "The Controller"
+      },
+      "encounter": "Unique upstairs Rouse console interaction, level 7; never random; consumed on any battle result; Time Machine replay later"
+    },
+    {
+      "dex": 96,
+      "name": "The Controller",
+      "types": [
+        "Thunder",
+        "Dark"
+      ]
+    }
+  ],
+  "sprites": [
+    "lily_front.png",
+    "lily_back.png",
+    "scientist_front.png",
+    "scientist_back.png",
+    "ritty_front.png",
+    "ritty_back.png",
+    "controller_front.png",
+    "controller_back.png"
+  ],
+  "requirements": [
+    "Add new type Fairy, Light and Thunder if not already defined",
+    "Register species IDs, names, graphics, palettes, stats, learnsets, evolutions, dex entries",
+    "Integrate source pixel art into ROM graphics",
+    "Implement special moves and scripted encounters",
+    "Compile and playtest"
+  ]
+}
