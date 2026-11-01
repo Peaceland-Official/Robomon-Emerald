@@ -207,6 +207,32 @@ with Image.open(ROOT / "graphics/trainers/front_pics/eree.png") as portrait:
             "Eree portrait uses a blue-dominant nontransparent color")
 print("PASS: Watcheree and Eree retain green foliage and no rejected grin")
 
+# Static state-machine regression checks. These are not substitutes for
+# playing the battle in an emulator, but catch accidental one-time reward
+# duplication and the common full-bag reward-loss regression.
+transition = script.split("Etty_EreeLab_OnTransition::", 1)[1].split("Etty_EreeLab_HideReward::", 1)[0]
+require("call_if_unset FLAG_ETTY_EREE_DEFEATED, Etty_EreeLab_HideReward" in transition and
+        "call_if_set FLAG_ETTY_EREE_DEFEATED, Etty_EreeLab_ShowReward" in transition and
+        "call_if_set FLAG_ETTY_EREE_FIRE_STONE_TAKEN, Etty_EreeLab_HideReward" in transition,
+        "Fire Stone visibility does not persist correctly across map re-entry")
+victory = script.split("Etty_EreeLab_EventScript_FleeDone::", 1)[1].split("Etty_EreeLab_Movement_FleeRight:", 1)[0]
+require(victory.index("setflag FLAG_ETTY_EREE_DEFEATED") <
+        victory.index("clearflag FLAG_ETTY_EREE_REWARD_HIDDEN") <
+        victory.index("addobject LOCALID_ETTY_EREE_REWARD"),
+        "Victory must persist boss defeat before revealing the Fire Stone")
+reward = script.split("Etty_EreeLab_EventScript_FireStone::", 1)[1].split("Etty_EreeLab_EventScript_BagFull::", 1)[0]
+require(reward.index("giveitem ITEM_FIRE_STONE") <
+        reward.index("goto_if_eq VAR_RESULT, FALSE, Etty_EreeLab_EventScript_BagFull") <
+        reward.index("setflag FLAG_ETTY_EREE_FIRE_STONE_TAKEN") <
+        reward.index("removeobject LOCALID_ETTY_EREE_REWARD"),
+        "Fire Stone must remain collectible if bag is full and disappear only after pickup")
+require("setrespawn HEAL_LOCATION_ETTY_PLAYER_HOUSE_2F" in
+        script.split("Etty_EreeLab_SetHomeMale::", 1)[1].split("Etty_EreeLab_SetHomeFemale::", 1)[0] and
+        "setrespawn HEAL_LOCATION_ETTY_PLAYER_HOUSE_2F" in
+        script.split("Etty_EreeLab_SetHomeFemale::", 1)[1].split("Etty_EreeLab_EventScript_Victory::", 1)[0],
+        "Both Riku and Mei must return to their Etty home after a whiteout")
+print("PASS: Fire Stone persistence/full-bag ordering and both player defeat respawns")
+
 # Map-level MUS_DUMMY does not silence trainer-battle music or fanfares.
 # Verify that the shared sound engine disables BGM while preserving SFX.
 sound = read("src/sound.c")
