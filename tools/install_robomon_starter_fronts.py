@@ -96,9 +96,9 @@ def install_icon(front, outdir):
 
 
 def repair_white_outline(sprite):
-    """Repair connected white outline fragments without touching white eyes.
+    """Repair connected pale/grey outline fragments without touching enclosed eyes.
 
-    Some white pixels from the recovered artwork survive quantisation two or
+    Pale grey and white pixels from the recovered artwork survive quantisation two or
     more pixels inside the silhouette. Recolour the *entire connected white
     fragment* only when it touches the transparent outside of the sprite.
     Fully enclosed white eyes and highlights remain exactly as supplied.
@@ -112,7 +112,7 @@ def repair_white_outline(sprite):
         if slot == 0:
             continue
         r, g, b = palette[3*slot:3*slot+3]
-        if min(r, g, b) >= 235 and max(r, g, b) - min(r, g, b) <= 16:
+        if min(r, g, b) >= 110 and max(r, g, b) - min(r, g, b) <= 28:
             white.add(i)
     # Seed only visible white pixels on the external silhouette. Flood
     # through connected white pixels, not through transparent pixels or
