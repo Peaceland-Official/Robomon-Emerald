@@ -176,14 +176,21 @@ jobs:
             xdotool key --clearmodifiers Return
             sleep 12
             import -window root emulator-diagnostics/after_start.png
+            # The first Start skips Emerald's lengthy intro; only the
+            # second Start is expected to open the actual title menu.
+            xdotool key --clearmodifiers Return
+            sleep 8
+            import -window root emulator-diagnostics/after_title_start.png
+            # Default mGBA SDL mapping: X = GBA A (select New Game).
             xdotool key --clearmodifiers x
-            sleep 6
+            sleep 8
             import -window root emulator-diagnostics/after_confirm.png
           '
           python3 tools/check_emulator_boot_frame.py emulator-diagnostics/boot.png
           python3 tools/check_emulator_progress_frames.py \
             emulator-diagnostics/boot.png emulator-diagnostics/title.png \
-            emulator-diagnostics/after_start.png emulator-diagnostics/after_confirm.png
+            emulator-diagnostics/after_start.png \
+            emulator-diagnostics/after_title_start.png emulator-diagnostics/after_confirm.png
 
       - name: Upload real mGBA boot diagnostics
         if: always()
