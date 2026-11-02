@@ -52,7 +52,11 @@ def remove_edge_background(source):
     if bounds is None:
         raise ValueError(f"No artwork remains in {source}")
     im = im.crop(bounds)
-    im.thumbnail((58, 58), Image.Resampling.LANCZOS)
+    # The supplied artwork is pixel art. LANCZOS blends opaque black
+    # outline pixels with white source backgrounds during downsampling,
+    # producing pale halos in Delta. NEAREST preserves the approved hard
+    # colour boundaries before the shared 16-colour GBA quantisation.
+    im.thumbnail((58, 58), Image.Resampling.NEAREST)
     canvas = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
     canvas.alpha_composite(im, ((64 - im.width) // 2, 64 - im.height))
     return canvas
