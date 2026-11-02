@@ -35,6 +35,9 @@ jobs:
           git add graphics/pokemon/treecko/{front,back,anim_front}.png graphics/pokemon/treecko/{normal,shiny}.pal
           git add graphics/pokemon/{aron,zigzagoon,treecko}/icon.png
           git add graphics/starter_choose/pokeball_selection.png graphics/object_events/pics/misc/item_ball.png
+          # The board converter also changes this shared palette and intro animation.
+          # Omitting them leaves unstaged changes and makes git rebase fail.
+          git add graphics/object_events/palettes/npc_3.pal graphics/intro_roboboard.png
           git add graphics/object_events/pics/people/yuto/walking.png graphics/object_events/pics/people/yuna/walking.png
           git add graphics/object_events/palettes/yuto.pal graphics/object_events/palettes/yuna.pal
           if ! git diff --cached --quiet; then
