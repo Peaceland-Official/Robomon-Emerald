@@ -13,7 +13,7 @@ Etty_Factory_Machinery::
 	end
 
 Etty_Factory_ScientistText:
-	.string "Welcome to the Factory!\\n"
+	.string "Welcome to the Factory!\n"
 	.string "We're working on Roboboards.$"
 
 Etty_Factory_MachineryText:
