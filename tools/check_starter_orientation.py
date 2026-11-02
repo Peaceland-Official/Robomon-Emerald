@@ -62,8 +62,11 @@ for name, species in STARTERS:
                     if idx == 0:
                         continue
                     r, g, b = palette[3*idx:3*idx+3]
-                    neutral_threshold = 72 if name in ("Baby_Bob", "Sapling") else 235
-                    if min(r, g, b) < neutral_threshold or max(r, g, b) - min(r, g, b) > 28:
+                    if name in ("Baby_Bob", "Sapling"):
+                        pale = min(r, g, b) >= 115 and max(r, g, b) - min(r, g, b) <= 95
+                    else:
+                        pale = min(r, g, b) >= 235 and max(r, g, b) - min(r, g, b) <= 16
+                    if not pale:
                         continue
                     if any(0 <= x+dx < 64 and 0 <= y+dy < 64 and
                            pixels[(y+dy)*64 + (x+dx)] == 0
