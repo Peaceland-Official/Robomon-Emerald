@@ -109,13 +109,13 @@ print("PASS: intro Roboboard has three visible indexed frames")
 # Their original Pokemon species used smaller coordinate boxes; retaining
 # those values can crop/reposition the replacement art in an actual battle.
 # Billy is intentionally excluded: his already-approved coordinates stay put.
+import re
 for coord_file in ("front_pic_coordinates.h", "back_pic_coordinates.h"):
     coords = (ROOT / "src/data/pokemon_graphics" / coord_file).read_text()
     for species in ("TREECKO", "ZIGZAGOON"):
-        import re
-        pattern = (r"\\[SPECIES_" + species +
-                   r"\\]\\s*=\\s*\\{\\s*\\.size\\s*=\\s*"
-                   r"MON_COORDS_SIZE\\(64,\\s*64\\),\\s*\\.y_offset\\s*=\\s*0\\s*\\}")
+        pattern = (r"\[SPECIES_" + species +
+                   r"\]\s*=\s*\{\s*\.size\s*=\s*"
+                   r"MON_COORDS_SIZE\(64,\s*64\),\s*\.y_offset\s*=\s*0\s*\}")
         assert re.search(pattern, coords), (
             f"{coord_file}: {species} must use full 64x64 approved art coordinates")
 print("PASS: Baby Bob and Sapling use full 64x64 front/back battle coordinates")
@@ -132,10 +132,14 @@ for table, expected in (
     ("shiny_palette_table.h", "gMonShinyPalette_TheController"),
 ):
     contents = (graphics_root / table).read_text()
-    assert f"SPECIES_SPRITE(OLD_UNOWN_C, {expected})" in contents if "pic_table" in table else (
-        f"SPECIES_PAL(OLD_UNOWN_C, {expected})" in contents if table == "palette_table.h" else
-        f"SPECIES_SHINY_PAL(OLD_UNOWN_C, {expected})" in contents
-    ), f"{table}: The Controller still points to placeholder artwork"
+    if "pic_table" in table:
+        expected_entry = f"SPECIES_SPRITE(OLD_UNOWN_C, {expected})"
+    elif table == "palette_table.h":
+        expected_entry = f"SPECIES_PAL(OLD_UNOWN_C, {expected})"
+    else:
+        expected_entry = f"SPECIES_SHINY_PAL(OLD_UNOWN_C, {expected})"
+    assert expected_entry in contents, (
+        f"{table}: The Controller still points to placeholder artwork")
 controller_dir = ROOT / "graphics/pokemon/the_controller"
 with Image.open(controller_dir / "front.png") as f, Image.open(controller_dir / "back.png") as b:
     assert f.mode == b.mode == "P" and f.size == b.size == (64, 64)
