@@ -209,9 +209,30 @@ require("Etty_EreeGuard_BeforeStarter::" in guard and
         "Guard's before-starter and after-gift branches are missing")
 print("PASS: guard awards Normal Oil once via dialogue or the lab door")
 
-for move in ("MOVE_GIGA_DRAIN","MOVE_RAZOR_LEAF","MOVE_BRICK_BREAK","MOVE_SLEEP_POWDER"):
-    require(move in party.split("sParty_Eree[]",1)[1].split("};",1)[0],
-            f"Eree trainer party missing {move}")
+# Preserve the exact confrontation the player approved. The trainer's
+# pre-battle dialogue is stored in the town script, not the lab script.
+start_text = town_script.split("Etty_EreeStartBattleText:", 1)[1].split("Etty_EreeDefeatedText:", 1)[0]
+for approved_line in ("ARGH! YOU STARTLED ME!", "NO ONE STARTLES ME!",
+                      "YOU'LL PAY FOR THAT!"):
+    require(approved_line in start_text,
+            f"Eree's approved confrontation dialogue lost: {approved_line}")
+require(start_text.index("ARGH! YOU STARTLED ME!") <
+        start_text.index("NO ONE STARTLES ME!") <
+        start_text.index("YOU'LL PAY FOR THAT!"),
+        "Eree's approved confrontation dialogue is out of order")
+
+# A trainer with the right four moves *among others* is not sufficient.
+# Enforce the exact approved set, in the approved order, for Watcheree.
+eree_party = party.split("sParty_Eree[]", 1)[1].split("};", 1)[0]
+require(".species = SPECIES_WATCHEREE" in eree_party,
+        "Eree must send Watcheree, not a substitute species")
+move_list = eree_party.split(".moves = {", 1)[1].split("}", 1)[0]
+actual_moves = [move.strip() for move in move_list.split(",")]
+expected_moves = ["MOVE_GIGA_DRAIN", "MOVE_RAZOR_LEAF",
+                  "MOVE_BRICK_BREAK", "MOVE_SLEEP_POWDER"]
+require(actual_moves == expected_moves,
+        f"Watcheree's four moves changed: {actual_moves}")
+print("PASS: original Eree confrontation and exact Watcheree moves preserved")
 require("SPECIES_WATCHEREE" in party and "TRAINER_PIC_EREE" in trainer,
         "Eree trainer is not using original character art")
 for path, dims in (
