@@ -97,7 +97,7 @@ Etty_EreeLab_EventScript_Workbench::
 
 Etty_EreeLab_EventScript_Exit::
 	lockall
-	releaseall
+	@ Do not release controls until the automatic exit warp has completed.
 	warp MAP_ETTY, 15, 17
 	waitstate
 	end
