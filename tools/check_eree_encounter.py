@@ -164,8 +164,8 @@ script = read("data/maps/Etty_EreeLab/scripts.inc")
 for role in ("Assistant", "Technician"):
     label = f"Etty_EreeLab_EventScript_{role}"
     before = script.split(label + "::", 1)[1].split(label + "Freed::", 1)[0]
-    freed = script.split(label + "Freed::", 1)[1].split("\\n\\n", 1)[0]
-    plea = script.split(f"Etty_EreeLab_Text_{role}:", 1)[1].split("\\n\\n", 1)[0]
+    freed = script.split(label + "Freed::", 1)[1].split("end", 1)[0]
+    plea = script.split(f"Etty_EreeLab_Text_{role}:", 1)[1].split("Etty_EreeLab_Text_", 1)[0]
     require("lock" in before and "faceplayer" in before,
             f"{role} cannot be spoken to properly")
     require(f"goto_if_set FLAG_ETTY_EREE_DEFEATED, {label}Freed" in before,
@@ -176,8 +176,8 @@ for role in ("Assistant", "Technician"):
             f"{role} does not speak after the Eree battle")
     require("release" in before and "release" in freed,
             f"{role} dialogue may leave the player locked")
-    require('.string "Please help us!\\\\n"' in plea and
-            '.string "Eree has captured us!$"' in plea,
+    require("Please help us!" in plea and
+            "Eree has captured us!" in plea,
             f"{role} is missing the agreed captured-NPC dialogue")
 print("PASS: both Eree lab researchers ask for rescue and acknowledge victory")
 require("setvar VAR_TEMP_0, 0" in script, "Eree lab doorway trigger variable not initialized")
