@@ -54,7 +54,21 @@ town_width = layouts[etty["layout"]]["width"]
 town_height = layouts[etty["layout"]]["height"]
 town = cells(layouts[etty["layout"]]["blockdata_filepath"], town_width, town_height)
 require(town[16*town_width+15] == town[16*town_width+7], "Eree's copied lab door is not present")
-require(town[12*town_width+11] == town[12*town_width+3], "Eree's lab exterior roof is missing")
+# Eree's laboratory must not look like an unmodified second copy of
+# Wem's lab. Its three-row, seven-wide gabled roof is assembled from the
+# existing house-roof metatiles; its original laboratory walls/door remain.
+for roof_row, source_y in enumerate((4, 5, 6)):
+    for dest_x in range(11, 18):
+        source_x = 2 if dest_x == 11 else 6 if dest_x == 17 else 3
+        actual = town[(12 + roof_row) * town_width + dest_x]
+        expected = town[source_y * town_width + source_x]
+        require(actual == expected,
+                f"Eree facade roof tile ({dest_x},{12 + roof_row}) is incorrect")
+        wem_roof_tile = town[(12 + roof_row) * town_width + dest_x - 8]
+        require(actual != wem_roof_tile or dest_x not in (11, 17),
+                "Eree's lab facade is indistinguishable from Wem's roof")
+require(town[15*town_width+15] == town[15*town_width+7],
+        "Eree lab lower walls must remain unchanged")
 # Eree's door is a solid door metatile, approached from walkable ground.
 require(town[16*town_width+15] & 0x400, "Eree exterior door should be a solid door")
 require(not (town[17*town_width+15] & 0x400), "Eree entrance approach is blocked")
