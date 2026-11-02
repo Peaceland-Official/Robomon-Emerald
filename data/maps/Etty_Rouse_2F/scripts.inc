@@ -3,6 +3,7 @@ Etty_Rouse_2F_MapScripts::
 
 Rouse_GameConsole::
     lockall
+    goto_if_set FLAG_ETTY_CONTROLLER_RESOLVED, Rouse_GameConsole_Completed
     msgbox Rouse_ControllerInspectText, MSGBOX_DEFAULT
     msgbox Rouse_GameConsole_Text, MSGBOX_YESNO
     goto_if_eq VAR_RESULT, NO, Rouse_GameConsole_Leave
@@ -10,9 +11,23 @@ Rouse_GameConsole::
     getpartysize
     goto_if_eq VAR_RESULT, 0, Rouse_GameConsole_NoRobomon
     msgbox Rouse_GameConsole_ChallengeText, MSGBOX_DEFAULT
-    @ The battle is intentionally gated until THE CONTROLLER's approved
-    @ species and graphics are installed. Never spawn a placeholder Pokemon.
-    msgbox Rouse_GameConsole_NotReadyText, MSGBOX_DEFAULT
+    setwildbattle SPECIES_THE_CONTROLLER, 30
+    dowildbattle
+    specialvar VAR_RESULT, GetBattleOutcome
+    goto_if_eq VAR_RESULT, B_OUTCOME_WON, Rouse_GameConsole_Resolved
+    goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, Rouse_GameConsole_Resolved
+    @ Running away or teleporting leaves the encounter available.
+    releaseall
+    end
+
+Rouse_GameConsole_Resolved:
+    setflag FLAG_ETTY_CONTROLLER_RESOLVED
+    msgbox Rouse_GameConsole_ResolvedText, MSGBOX_DEFAULT
+    releaseall
+    end
+
+Rouse_GameConsole_Completed:
+    msgbox Rouse_GameConsole_CompletedText, MSGBOX_DEFAULT
     releaseall
     end
 
@@ -51,9 +66,12 @@ Rouse_GameConsole_ApproachText:
 Rouse_GameConsole_ChallengeText:
     .string "THE CONTROLLER challenges you!$"
 
-Rouse_GameConsole_NotReadyText:
-    .string "THE CONTROLLER is charging up...\n"
-    .string "It isn't ready to battle yet.$"
+Rouse_GameConsole_ResolvedText:
+    .string "The gaming console falls silent.$"
+
+Rouse_GameConsole_CompletedText:
+    .string "The gaming console is quiet.\n"
+    .string "THE CONTROLLER is gone.$"
 
 Rouse_GameConsole_NoRobomonText:
     .string "THE CONTROLLER needs a ROBOMON\n"
