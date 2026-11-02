@@ -105,7 +105,9 @@
     "LittlerootTown_MaysHouse_1F",
     "LittlerootTown_MaysHouse_2F",
     "LittlerootTown_ProfessorBirchsLab",
-    "Etty_EreeLab"
+    "Etty_EreeLab",
+    "Etty_RoboMart",
+    "Etty_Factory"
   ],
   "gMapGroup_IndoorOldale": [
     "OldaleTown_House1",
