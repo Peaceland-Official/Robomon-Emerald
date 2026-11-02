@@ -1040,12 +1040,14 @@ static void CreateIntroReleaseSprite(u8 monSpriteId, u8 monPalNum, u8 x, u8 y, u
     if (useRoboboard)
     {
         const struct CompressedSpriteSheet sheet = {sIntroRoboboardGfx, 384, GFX_TAG_INTRO_ROBOBOARD};
-        const struct CompressedSpritePalette palette = {sIntroRoboboardPal, GFX_TAG_INTRO_ROBOBOARD};
+        // The PNG .gbapal is RAW 16-colour data, not LZ-compressed.
+        // Decompressing it corrupted Wem's intro Roboboard colours.
+        const struct SpritePalette palette = {sIntroRoboboardPal, GFX_TAG_INTRO_ROBOBOARD};
         struct SpriteTemplate spriteTemplate = gBallSpriteTemplates[BALL_POKE];
         spriteTemplate.tileTag = GFX_TAG_INTRO_ROBOBOARD;
         spriteTemplate.paletteTag = GFX_TAG_INTRO_ROBOBOARD;
         LoadCompressedSpriteSheetUsingHeap(&sheet);
-        LoadCompressedSpritePaletteUsingHeap(&palette);
+        LoadSpritePalette(&palette);
         spriteId = CreateSprite(&spriteTemplate, x, y, subpriority);
     }
     else
