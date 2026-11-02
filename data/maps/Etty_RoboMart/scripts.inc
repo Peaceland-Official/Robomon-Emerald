@@ -18,7 +18,7 @@ Etty_RoboMart_Stock:
 	pokemartlistend
 
 Etty_RoboMart_Welcome:
-	.string "Welcome to the RoboMart!\\n"
+	.string "Welcome to the RoboMart!\n"
 	.string "Need Roboboards or supplies?$"
 
 Etty_RoboMart_Thanks:
