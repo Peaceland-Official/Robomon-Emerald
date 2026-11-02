@@ -91,6 +91,38 @@ def install_icon(front, outdir):
     output.save(path, transparency=0, optimize=True)
 
 
+def repair_white_outline(sprite):
+    """Replace accidental white *edge* pixels with the opaque black outline.
+
+    The supplied sprites have white page backgrounds. After background
+    removal and 16-colour quantisation, occasional edge pixels still map to
+    white instead of the existing black outline. Only touch white pixels
+    directly bordering transparency: preserve white eyes, highlights, the
+    approved silhouettes, and every other colour.
+    """
+    palette = sprite.getpalette()
+    black = min(range(1, 16), key=lambda i: sum(palette[3*i:3*i+3]))
+    w, h = sprite.size
+    old = list(sprite.getdata())
+    repaired = old.copy()
+    for y in range(h):
+        for x in range(w):
+            i = y * w + x
+            slot = old[i]
+            if slot == 0:
+                continue
+            r, g, b = palette[3*slot:3*slot+3]
+            if min(r, g, b) < 235 or max(r, g, b) - min(r, g, b) > 16:
+                continue
+            if any(0 <= x+dx < w and 0 <= y+dy < h and
+                   old[(y+dy)*w + (x+dx)] == 0
+                   for dx, dy in ((-1,0),(1,0),(0,-1),(0,1),
+                                  (-1,-1),(-1,1),(1,-1),(1,1))):
+                repaired[i] = black
+    sprite.putdata(repaired)
+    return sprite
+
+
 def install(name, species):
     # Use the original approved front drawings in the front slot, never the back.\n    # The alternative auto-pixelated
     # sources introduce unwanted facial details and noisy textures.
@@ -120,6 +152,7 @@ def install(name, species):
         image.putpalette(output_palette)
         image.putdata([0 if a < 128 else i + 1
                        for i, a in zip(mapped.getdata(), source.getchannel("A").getdata())])
+        repair_white_outline(image)
         image.save(outdir / filename, transparency=0, optimize=True)
         indexed.append(image)
     animated = Image.new("P", (64, 128), 0)
