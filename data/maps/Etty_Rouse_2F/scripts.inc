@@ -52,7 +52,7 @@ Rouse_GameConsole_ChallengeText:
     .string "THE CONTROLLER challenges you!$"
 
 Rouse_GameConsole_NotReadyText:
-    .string "THE CONTROLLER is charging up...\\n"
+    .string "THE CONTROLLER is charging up...\n"
     .string "It isn't ready to battle yet.$"
 
 Rouse_GameConsole_NoRobomonText:
