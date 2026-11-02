@@ -138,6 +138,22 @@ jobs:
           set -o pipefail
           make -j2 modern 2>&1 | tee robomon-build.log
 
+      - name: Inspect compiled ROM sprite payloads
+        run: |
+          set -o pipefail
+          ROM=$(find . -maxdepth 1 -name '*.gba' -print -quit)
+          test -n "$ROM"
+          python3 -m py_compile tools/check_rom_sprite_payloads.py
+          python3 tools/check_rom_sprite_payloads.py "$ROM" 2>&1 | tee rom-sprite-check.log
+
+      - name: Upload compiled ROM sprite diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Robomon-ROM-Sprite-Verification
+          path: rom-sprite-check.log
+          if-no-files-found: warn
+
       - name: Upload build diagnostics
         if: always()
         uses: actions/upload-artifact@v4
