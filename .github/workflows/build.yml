@@ -140,7 +140,7 @@ jobs:
           if-no-files-found: error
 
       - name: Install real GBA emulator for boot smoke test
-        run: sudo apt-get install -y mgba-sdl xvfb xauth imagemagick
+        run: sudo apt-get install -y mgba-sdl xvfb xauth imagemagick xdotool
 
       - name: Boot built ROM in mGBA and capture real emulator frame
         run: |
@@ -159,8 +159,31 @@ jobs:
               exit 1
             fi
             import -window root emulator-diagnostics/boot.png
+            # Capture the title after the intro has had time to finish.
+            sleep 20
+            import -window root emulator-diagnostics/title.png
+            # Use XTest keyboard events on the actual SDL emulator window.
+            window=$(xdotool search --onlyvisible --name "mGBA" | head -n 1 || true)
+            if [ -z "$window" ]; then
+              window=$(xdotool search --onlyvisible --name "." | head -n 1 || true)
+            fi
+            if [ -z "$window" ]; then
+              echo "Could not find an emulator window for input" >&2
+              exit 1
+            fi
+            echo "mGBA window: $window ($(xdotool getwindowname "$window"))"
+            xdotool windowfocus "$window"
+            xdotool key --clearmodifiers Return
+            sleep 12
+            import -window root emulator-diagnostics/after_start.png
+            xdotool key --clearmodifiers x
+            sleep 6
+            import -window root emulator-diagnostics/after_confirm.png
           '
           python3 tools/check_emulator_boot_frame.py emulator-diagnostics/boot.png
+          python3 tools/check_emulator_progress_frames.py \
+            emulator-diagnostics/boot.png emulator-diagnostics/title.png \
+            emulator-diagnostics/after_start.png emulator-diagnostics/after_confirm.png
 
       - name: Upload real mGBA boot diagnostics
         if: always()
