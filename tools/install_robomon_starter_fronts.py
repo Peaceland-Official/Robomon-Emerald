@@ -95,7 +95,7 @@ def install_icon(front, outdir):
     output.save(path, transparency=0, optimize=True)
 
 
-def repair_white_outline(sprite):
+def repair_white_outline(sprite, aggressive=False):
     """Repair connected pale/grey outline fragments without touching enclosed eyes.
 
     Pale grey and white pixels from the recovered artwork survive quantisation two or
@@ -112,7 +112,7 @@ def repair_white_outline(sprite):
         if slot == 0:
             continue
         r, g, b = palette[3*slot:3*slot+3]
-        if min(r, g, b) >= 110 and max(r, g, b) - min(r, g, b) <= 28:
+        if min(r, g, b) >= (72 if aggressive else 110) and max(r, g, b) - min(r, g, b) <= 28:
             white.add(i)
     # Seed only visible white pixels on the external silhouette. Flood
     # through connected white pixels, not through transparent pixels or
@@ -142,6 +142,34 @@ def repair_white_outline(sprite):
     sprite.putdata(repaired)
     return sprite
 
+
+def remove_detached_artifacts(sprite):
+    """Discard isolated background flecks while keeping the main sprite intact."""
+    w, h = sprite.size
+    pixels = list(sprite.getdata())
+    remaining = {i for i, p in enumerate(pixels) if p != 0}
+    components = []
+    while remaining:
+        seed = remaining.pop()
+        component = {seed}
+        queue = [seed]
+        while queue:
+            i = queue.pop()
+            x, y = i % w, i // w
+            for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1),
+                           (-1, -1), (1, 1), (1, -1), (-1, 1)):
+                nx, ny = x + dx, y + dy
+                j = ny * w + nx
+                if 0 <= nx < w and 0 <= ny < h and j in remaining:
+                    remaining.remove(j)
+                    component.add(j)
+                    queue.append(j)
+        components.append(component)
+    if components:
+        main = max(components, key=len)
+        sprite.putdata([p if i in main else 0 for i, p in enumerate(pixels)])
+    return sprite
+
 def install(name, species):
     # Use the original approved front drawings in the front slot, never the back.\n    # The alternative auto-pixelated
     # sources introduce unwanted facial details and noisy textures.
@@ -162,6 +190,10 @@ def install(name, species):
     mapping_palette = Image.new("P", (1, 1))
     mapping_palette.putpalette(rgb_palette + [0] * (768 - len(rgb_palette)))
     output_palette = [0, 0, 0] + rgb_palette + [0] * (768 - 3 - len(rgb_palette))
+    # Only Bob and Sapling need the extra outline repair. Billy is approved.
+    if name in ("Baby_Bob", "Sapling"):
+        darkest = min(range(1, 16), key=lambda i: sum(output_palette[3*i:3*i+3]))
+        output_palette[3*darkest:3*darkest+3] = [0, 0, 0]
     outdir = ROOT / "graphics" / "pokemon" / species
     outdir.mkdir(parents=True, exist_ok=True)
     indexed = []
@@ -171,7 +203,9 @@ def install(name, species):
         image.putpalette(output_palette)
         image.putdata([0 if a < 128 else i + 1
                        for i, a in zip(mapped.getdata(), source.getchannel("A").getdata())])
-        repair_white_outline(image)
+        repair_white_outline(image, aggressive=name in ("Baby_Bob", "Sapling"))
+        if name in ("Baby_Bob", "Sapling"):
+            remove_detached_artifacts(image)
         image.save(outdir / filename, transparency=0, optimize=True)
         indexed.append(image)
     animated = Image.new("P", (64, 128), 0)

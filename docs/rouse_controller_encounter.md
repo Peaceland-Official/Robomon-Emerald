@@ -26,10 +26,10 @@ The Controller (#96) is unique and must not appear randomly.
 ## Implementation status
 - [x] Two provisional Rouse maps and staircase links registered.
 - [x] Upstairs console inspection dialogue.
-- [ ] Replace placeholder front/back Controller sprites with original approved artwork. Species slot, name, types and stats are registered.
+- [x] Wire approved Controller front/back artwork into species slot OLD_UNOWN_C (#96) via deterministic build installer; emulator battle visual verification still pending.
 - [x] Add unique The Controller battle and persistent flag (static source implementation; Delta gameplay verification pending).
 - [ ] Add Time Machine access to past Rouse and ordinary Controller.
-- [ ] Build and test in emulator.
+- [ ] Confirm the new sprite and Rouse console encounter in emulator; boot smoke tests are not full gameplay tests.
 
 This document supersedes the earlier, incorrect plan that placed Controller (#95)
 upstairs in the present-day Rouse.

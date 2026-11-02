@@ -1761,6 +1761,13 @@ const u32 gMonBackPic_WatchEree[] = INCGFX_U32("graphics/pokemon/watcheree/back.
 const u32 gMonShinyPalette_WatchEree[] = INCGFX_U32("graphics/pokemon/watcheree/shiny.pal", ".gbapal.lz");
 const u8 gMonIcon_WatchEree[] = INCGFX_U8("graphics/pokemon/watcheree/icon.png", ".4bpp");
 
+// Approved THE CONTROLLER (#96), installed by tools/install_robomon_controller.py.
+const u32 gMonStillFrontPic_TheController[] = INCGFX_U32("graphics/pokemon/the_controller/front.png", ".4bpp.lz");
+const u32 gMonPalette_TheController[] = INCGFX_U32("graphics/pokemon/the_controller/normal.pal", ".gbapal.lz");
+const u32 gMonBackPic_TheController[] = INCGFX_U32("graphics/pokemon/the_controller/back.png", ".4bpp.lz");
+const u32 gMonShinyPalette_TheController[] = INCGFX_U32("graphics/pokemon/the_controller/shiny.pal", ".gbapal.lz");
+const u8 gMonIcon_TheController[] = INCGFX_U8("graphics/pokemon/the_controller/icon.png", ".4bpp");
+
 const u32 gMonStillFrontPic_DoubleQuestionMark[] = INCGFX_U32("graphics/pokemon/question_mark/double/front.png", ".4bpp.lz");
 const u32 gMonPalette_DoubleQuestionMark[] = INCGFX_U32("graphics/pokemon/question_mark/double/normal.pal", ".gbapal.lz");
 const u32 gMonBackPic_DoubleQuestionMark[] = INCGFX_U32("graphics/pokemon/question_mark/double/back.png", ".4bpp.lz");

@@ -256,6 +256,7 @@ const u32 gMonFrontPic_HoOh[] = INCGFX_U32("graphics/pokemon/ho_oh/anim_front.pn
 const u32 gMonFrontPic_Celebi[] = INCGFX_U32("graphics/pokemon/celebi/anim_front.png", ".4bpp.lz");
 
 const u32 gMonFrontPic_WatchEree[] = INCGFX_U32("graphics/pokemon/watcheree/anim_front.png", ".4bpp.lz");
+const u32 gMonFrontPic_TheController[] = INCGFX_U32("graphics/pokemon/the_controller/anim_front.png", ".4bpp.lz");
 
 const u32 gMonFrontPic_DoubleQuestionMark[] = INCGFX_U32("graphics/pokemon/question_mark/double/anim_front.png", ".4bpp.lz");
 
