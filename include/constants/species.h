@@ -258,6 +258,8 @@
 // Watcheree occupies an otherwise unused old-Unown slot; no existing species is replaced.
 #define SPECIES_WATCHEREE SPECIES_OLD_UNOWN_B
 #define SPECIES_OLD_UNOWN_C 253
+// ROBOMON #96: The Controller. Its battle slot is distinct from Watcheree.
+#define SPECIES_THE_CONTROLLER SPECIES_OLD_UNOWN_C
 #define SPECIES_OLD_UNOWN_D 254
 #define SPECIES_OLD_UNOWN_E 255
 #define SPECIES_OLD_UNOWN_F 256
