@@ -194,6 +194,14 @@ jobs:
             xdotool keyup x
             sleep 8
             import -window root emulator-diagnostics/after_confirm.png
+            # Continue with real A-button presses and record screenshots at
+            # milestones. This is diagnostic exploration only: do not claim
+            # Etty navigation or Eree gameplay until frames are inspected.
+            python3 tools/probe_robomon_new_game.py \
+              --window "$window" \
+              --out emulator-diagnostics \
+              --baseline emulator-diagnostics/after_confirm.png \
+              --presses 85 | tee emulator-diagnostics/new_game_probe.log
           '
           python3 tools/check_emulator_boot_frame.py emulator-diagnostics/boot.png
           python3 tools/check_emulator_progress_frames.py \
