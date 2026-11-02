@@ -45,7 +45,13 @@ def render(map_name, primary, secondary):
         local_id = tile_id if source_id == 0 else tile_id - 512
         source = tile_images[source_id]
         columns, rows = source.width // 8, source.height // 8
-        assert 0 <= local_id < columns * rows, (map_name, encoded, local_id)
+        if not 0 <= local_id < columns * rows:
+            # Some inherited Petalburg metatiles reference absent bottom-layer
+            # graphics beneath an opaque top layer. Make any exposed gaps
+            # unmistakable rather than crashing the preview renderer.
+            placeholder = Image.new("RGBA", (8, 8), (255, 0, 255, 255))
+            tile_cache[encoded] = placeholder
+            return placeholder
         x, y = (local_id % columns) * 8, (local_id // columns) * 8
         cropped = source.crop((x, y, x + 8, y + 8))
         palette = palettes[1 if palette_id >= 6 else 0][palette_id]
