@@ -496,6 +496,22 @@ def main():
                 if ".string" in line and ("\\\\n" in line or "\\\\p" in line):
                     errors.append(f"{script.relative_to(ROOT)}:{line_no}: doubled text escape")
 
+    # Both walk-on exits must keep controls locked until the map changes.
+    # Releasing first can allow another frame of input on the same trigger.
+    for map_name, label, target in (
+        ("Etty_Rouse_1F", "Rouse_Exit", "warp MAP_ETTY, 14, 9"),
+        ("Etty_EreeLab", "Etty_EreeLab_EventScript_Exit", "warp MAP_ETTY, 15, 17"),
+    ):
+        source = (MAPS / map_name / "scripts.inc").read_text(encoding="utf-8")
+        section = source.split(label + "::", 1)
+        check(len(section) == 2, f"{map_name}: missing {label}")
+        if len(section) == 2:
+            body = section[1].split("\\n\\n", 1)[0]
+            check("lockall" in body and target in body and "waitstate" in body,
+                  f"{label}: missing locked walk-on warp sequence")
+            check("releaseall" not in body.split(target, 1)[0],
+                  f"{label}: controls released before warp")
+
     for message in warnings:
         print("WARNING:", message)
     for message in errors:
