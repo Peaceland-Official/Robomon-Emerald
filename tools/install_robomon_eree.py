@@ -104,7 +104,11 @@ for roof_row, source_y in enumerate((4, 5, 6)):
     for dest_x in range(11, 18):
         source_x = 2 if dest_x == 11 else 6 if dest_x == 17 else 3
         roof_tile = town[source_y * 20 + source_x]
-        assert roof_tile & 0x400, (source_x, source_y, roof_tile)
+        original = town[(12 + roof_row) * 20 + dest_x]
+        # Top roof tiles are elevation-raised, not collision-marked;
+        # lower roof rows are solid. Preserve that original distinction.
+        assert (roof_tile & 0x3400) == (original & 0x3400), (
+            source_x, source_y, dest_x, roof_row, roof_tile, original)
         town[(12 + roof_row) * 20 + dest_x] = roof_tile
 width, height = 36, 28
 expanded = [0x3001] * (width * height)  # proven walkable town ground
