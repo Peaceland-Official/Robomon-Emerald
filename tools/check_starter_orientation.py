@@ -46,6 +46,25 @@ for name, species in STARTERS:
                 raise AssertionError(
                     f"{name} {slot} appears reversed: approved-view difference "
                     f"{intended:.1f}, wrong-view difference {reversed_view:.1f}")
+            # The user's Delta screenshots showed white pixels where the
+            # black outer outline should be. White eyes and interior
+            # highlights are allowed; white perimeter pixels are not.
+            palette = installed.getpalette()
+            pixels = list(installed.getdata())
+            for y in range(64):
+                for x in range(64):
+                    idx = pixels[y * 64 + x]
+                    if idx == 0:
+                        continue
+                    r, g, b = palette[3*idx:3*idx+3]
+                    if min(r, g, b) < 235 or max(r, g, b) - min(r, g, b) > 16:
+                        continue
+                    if any(0 <= x+dx < 64 and 0 <= y+dy < 64 and
+                           pixels[(y+dy)*64 + (x+dx)] == 0
+                           for dx, dy in ((-1,0),(1,0),(0,-1),(0,1),
+                                          (-1,-1),(-1,1),(1,-1),(1,1))):
+                        raise AssertionError(f"{name} {slot}: white perimeter "
+                                             f"outline pixel at ({x},{y})")
             print(f"PASS {name} {slot}: approved-view error {intended:.1f} "
                   f"< reversed-view error {reversed_view:.1f}")
     with Image.open(directory / "anim_front.png") as animated:
