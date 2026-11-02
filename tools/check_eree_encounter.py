@@ -158,6 +158,28 @@ require(any(h["id"] == "HEAL_LOCATION_ETTY_PLAYER_HOUSE_2F"
             and h["map"] == "MAP_ETTY_PLAYER_HOUSE_2F" for h in heals),
         "Eree defeat must respawn at the actual Etty house")
 script = read("data/maps/Etty_EreeLab/scripts.inc")
+# Both laboratory researchers were captured by Eree. They must actually
+# request rescue before the battle and react to Eree's defeat afterwards.
+# Static script assertions are not a substitute for emulator dialogue tests.
+for role in ("Assistant", "Technician"):
+    label = f"Etty_EreeLab_EventScript_{role}"
+    before = script.split(label + "::", 1)[1].split(label + "Freed::", 1)[0]
+    freed = script.split(label + "Freed::", 1)[1].split("\\n\\n", 1)[0]
+    plea = script.split(f"Etty_EreeLab_Text_{role}:", 1)[1].split("\\n\\n", 1)[0]
+    require("lock" in before and "faceplayer" in before,
+            f"{role} cannot be spoken to properly")
+    require(f"goto_if_set FLAG_ETTY_EREE_DEFEATED, {label}Freed" in before,
+            f"{role} never switches to rescued dialogue")
+    require(f"msgbox Etty_EreeLab_Text_{role}, MSGBOX_DEFAULT" in before,
+            f"{role} does not speak before the Eree battle")
+    require(f"msgbox Etty_EreeLab_Text_{role}Freed, MSGBOX_DEFAULT" in freed,
+            f"{role} does not speak after the Eree battle")
+    require("release" in before and "release" in freed,
+            f"{role} dialogue may leave the player locked")
+    require('.string "Please help us!\\\\n"' in plea and
+            '.string "Eree has captured us!$"' in plea,
+            f"{role} is missing the agreed captured-NPC dialogue")
+print("PASS: both Eree lab researchers ask for rescue and acknowledge victory")
 require("setvar VAR_TEMP_0, 0" in script, "Eree lab doorway trigger variable not initialized")
 town_script = read("data/maps/Etty/scripts.inc")
 party = read("src/data/trainer_parties.h")
