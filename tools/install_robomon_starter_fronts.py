@@ -112,7 +112,10 @@ def repair_white_outline(sprite, aggressive=False):
         if slot == 0:
             continue
         r, g, b = palette[3*slot:3*slot+3]
-        if min(r, g, b) >= (72 if aggressive else 110) and max(r, g, b) - min(r, g, b) <= 28:
+        if ((aggressive and min(r, g, b) >= 115 and
+             max(r, g, b) - min(r, g, b) <= 95) or
+            (not aggressive and min(r, g, b) >= 110 and
+             max(r, g, b) - min(r, g, b) <= 28)):
             white.add(i)
     # Seed only visible white pixels on the external silhouette. Flood
     # through connected white pixels, not through transparent pixels or
