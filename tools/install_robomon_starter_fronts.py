@@ -201,8 +201,16 @@ def install(name, species):
         mapped = source.convert("RGB").quantize(palette=mapping_palette, dither=Image.Dither.NONE)
         image = Image.new("P", (64, 64), 0)
         image.putpalette(output_palette)
-        image.putdata([0 if a < 128 else i + 1
+        # Pillow may select padded palette index 15 (black) because
+        # mapping_palette has 256 entries, although only 0..14 are valid.
+        # Adding 1 would create index 16: GBA 4bpp silently drops that
+        # pixel, producing the broken/transparent black outlines in Delta.
+        # Remap padded entries to the actual darkest VALID palette slot.
+        valid_black = min(range(1, 16), key=lambda i:
+                          sum(output_palette[3*i:3*i+3]))
+        image.putdata([0 if a < 128 else (valid_black if i >= 15 else i + 1)
                        for i, a in zip(mapped.getdata(), source.getchannel("A").getdata())])
+        assert max(image.getdata()) < 16, "GBA 4bpp palette index overflow"
         repair_white_outline(image, aggressive=name in ("Baby_Bob", "Sapling"))
         if name in ("Baby_Bob", "Sapling"):
             remove_detached_artifacts(image)
