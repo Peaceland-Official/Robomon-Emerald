@@ -7597,7 +7597,32 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .noFlip = FALSE,
     },
 
-    [SPECIES_OLD_UNOWN_C] = OLD_UNOWN_SPECIES_INFO,
+    [SPECIES_OLD_UNOWN_C] =
+    {
+        // ROBOMON #96: THE CONTROLLER (Thunder/Dark).
+        // Electric is the Gen III battle-engine equivalent of Thunder.
+        .baseHP = 70,
+        .baseAttack = 80,
+        .baseDefense = 70,
+        .baseSpeed = 95,
+        .baseSpAttack = 100,
+        .baseSpDefense = 75,
+        .types = { TYPE_ELECTRIC, TYPE_DARK },
+        .catchRate = 45,
+        .expYield = 140,
+        .evYield_SpAttack = 2,
+        .itemCommon = ITEM_NONE,
+        .itemRare = ITEM_NONE,
+        .genderRatio = MON_GENDERLESS,
+        .eggCycles = 120,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_SLOW,
+        .eggGroups = { EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED },
+        .abilities = { ABILITY_STATIC, ABILITY_NONE },
+        .safariZoneFleeRate = 0,
+        .bodyColor = BODY_COLOR_BLUE,
+        .noFlip = FALSE,
+    },
 
     [SPECIES_OLD_UNOWN_D] = OLD_UNOWN_SPECIES_INFO,
 
