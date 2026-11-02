@@ -173,16 +173,25 @@ jobs:
             fi
             echo "mGBA window: $window ($(xdotool getwindowname "$window"))"
             xdotool windowfocus "$window"
-            xdotool key --clearmodifiers Return
+            echo "X11 keyboard focus: $(xdotool getwindowfocus)"
+            # Hold each button for multiple 60 Hz frames; a 12 ms tap can
+            # fall entirely between emulator input polls and be missed.
+            xdotool keydown Return
+            sleep 0.35
+            xdotool keyup Return
             sleep 12
             import -window root emulator-diagnostics/after_start.png
             # The first Start skips the lengthy Emerald intro; only the
             # second Start is expected to open the actual title menu.
-            xdotool key --clearmodifiers Return
+            xdotool keydown Return
+            sleep 0.35
+            xdotool keyup Return
             sleep 8
             import -window root emulator-diagnostics/after_title_start.png
             # Default mGBA SDL mapping: X = GBA A (select New Game).
-            xdotool key --clearmodifiers x
+            xdotool keydown x
+            sleep 0.35
+            xdotool keyup x
             sleep 8
             import -window root emulator-diagnostics/after_confirm.png
           '
