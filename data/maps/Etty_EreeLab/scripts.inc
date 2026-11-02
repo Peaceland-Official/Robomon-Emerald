@@ -114,25 +114,46 @@ Etty_EreeLab_Text_BagFull:
 	.string "Come back for the FIRE STONE.$"
 
 
-@ Eree's research staff can be spoken to before or after the boss fight.
+@ The trapped research staff ask for help before Eree is defeated.
+@ After victory they acknowledge being freed, while remaining interactable.
 Etty_EreeLab_EventScript_Assistant::
     lock
     faceplayer
+    goto_if_set FLAG_ETTY_EREE_DEFEATED, Etty_EreeLab_EventScript_AssistantFreed
     msgbox Etty_EreeLab_Text_Assistant, MSGBOX_DEFAULT
+    release
+    end
+
+Etty_EreeLab_EventScript_AssistantFreed::
+    msgbox Etty_EreeLab_Text_AssistantFreed, MSGBOX_DEFAULT
     release
     end
 
 Etty_EreeLab_EventScript_Technician::
     lock
     faceplayer
+    goto_if_set FLAG_ETTY_EREE_DEFEATED, Etty_EreeLab_EventScript_TechnicianFreed
     msgbox Etty_EreeLab_Text_Technician, MSGBOX_DEFAULT
     release
     end
 
+Etty_EreeLab_EventScript_TechnicianFreed::
+    msgbox Etty_EreeLab_Text_TechnicianFreed, MSGBOX_DEFAULT
+    release
+    end
+
 Etty_EreeLab_Text_Assistant:
-    .string "ASSISTANT: Eree told me not\n"
-    .string "to touch his experiments!$"
+    .string "Please help us!\n"
+    .string "Eree has captured us!$"
 
 Etty_EreeLab_Text_Technician:
-    .string "TECHNICIAN: The machines are\n"
-    .string "making strange noises...$"
+    .string "Please help us!\n"
+    .string "Eree has captured us!$"
+
+Etty_EreeLab_Text_AssistantFreed:
+    .string "Thank you! Eree has fled.\n"
+    .string "We're safe now!$"
+
+Etty_EreeLab_Text_TechnicianFreed:
+    .string "Eree is gone!\n"
+    .string "We can breathe again.$"
