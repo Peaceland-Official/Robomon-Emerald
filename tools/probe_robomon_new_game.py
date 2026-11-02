@@ -72,6 +72,36 @@ def main():
             report["screenshots"].append(entry)
             print(json.dumps(entry), flush=True)
             previous = current
+    # The first probe's real screenshot showed the name-entry keyboard
+    # after 85 A presses. Those presses had typed AAA; this is a disposable
+    # CI save, never the player's approved Riku/Mei save. Press GBA Start
+    # to accept the test name, then try to advance through the remainder
+    # of the introduction. Capture evidence rather than assuming success.
+    run("xdotool", "keydown", "Return")
+    time.sleep(0.25)
+    run("xdotool", "keyup", "Return")
+    time.sleep(1.2)
+    digest, current = capture(args.out / "new_game_after_name_start.png")
+    report["screenshots"].append({
+        "stage": "after name-entry Start", "file": "new_game_after_name_start.png",
+        "sha256": digest, "changed_pixels_from_previous": changed_pixels(previous, current)})
+    previous = current
+    for stage, count in (("confirm_name", 5), ("continue_intro", 12),
+                         ("approach_etty", 12)):
+        for _ in range(count):
+            run("xdotool", "keydown", "x")
+            time.sleep(0.16)
+            run("xdotool", "keyup", "x")
+            time.sleep(0.28)
+        time.sleep(1.2)
+        filename = args.out / f"new_game_{stage}.png"
+        digest, current = capture(filename)
+        entry = {"stage": stage, "additional_a_presses": count,
+                 "file": filename.name, "sha256": digest,
+                 "changed_pixels_from_previous": changed_pixels(previous, current)}
+        report["screenshots"].append(entry)
+        print(json.dumps(entry), flush=True)
+        previous = current
     (args.out / "new_game_probe_report.json").write_text(
         json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print("Probe captured actual emulator frames. No Etty/Eree gameplay "
