@@ -8,6 +8,7 @@ Etty_OnFrame:
 
 Etty_PlayersHouseSign::
     msgbox Etty_PlayersHouseSign_Text, MSGBOX_SIGN
+    closemessage
     end
 
 Etty_PlayersHouseSign_Text:
@@ -63,10 +64,12 @@ Etty_WemRivalFemaleText:
 @ corresponding sign and NPC coordinates have been mapped.
 Etty_RandomPersonsHouseSign::
     msgbox Etty_RandomPersonsHouseText, MSGBOX_SIGN
+    closemessage
     end
 
 Etty_OldLadysHouseSign::
     msgbox Etty_OldLadysHouseText, MSGBOX_SIGN
+    closemessage
     end
 
 Etty_ProfessionalNappersHouseSign::
@@ -87,18 +90,22 @@ Etty_MissingSockCollectorsHouseSign::
 
 Etty_WemsLabSign::
     msgbox Etty_WemsLabText, MSGBOX_SIGN
+    closemessage
     end
 
 Etty_RoboMartSign::
     msgbox Etty_RoboMartText, MSGBOX_SIGN
+    closemessage
     end
 
 Etty_FactorySign::
     msgbox Etty_FactoryText, MSGBOX_SIGN
+    closemessage
     end
 
 Etty_EreesLairSign::
     msgbox Etty_EreesLairText, MSGBOX_SIGN
+    closemessage
     end
 
 Etty_RandomPersonsHouseText:
@@ -169,6 +176,7 @@ Etty_EreeFireStoneText:
 @ for any ROBOMON before entering; no unconditional door warp.
 Etty_RouseSign::
     msgbox Etty_RouseSignText, MSGBOX_SIGN
+    closemessage
     end
 
 Etty_RouseSignText:
