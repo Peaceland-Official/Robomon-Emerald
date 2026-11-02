@@ -204,7 +204,7 @@ def main():
     for label in ("Etty_PlayersHouseSign", "Etty_RouseSign", "Etty_WemsLabSign",
                   "Etty_EreesLairSign", "Etty_RandomPersonsHouseSign",
                   "Etty_OldLadysHouseSign", "Etty_RoboMartSign", "Etty_FactorySign"):
-        match = re.search(rf"(?ms)^{label}::(.*?)(?=^\\w+::|^\\w+:|\\Z)", town_source)
+        match = re.search(rf"(?ms)^{label}::(.*?)(?=^\w+::|^\w+:|\Z)", town_source)
         check(match is not None and "MSGBOX_SIGN" in match.group(1),
               f"{label}: sign text must close normally using MSGBOX_SIGN")
 
