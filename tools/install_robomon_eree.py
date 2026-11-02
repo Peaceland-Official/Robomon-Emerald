@@ -193,6 +193,11 @@ npc_palette = [(115,197,164),(255,213,180),(255,197,148),(222,148,115),
                (123,65,65),(205,205,222),(156,156,189),(74,74,123),
                (115,189,0),(65,123,0),(16,57,0),(205,98,74),
                (148,57,41),(82,16,0),(255,255,255),(0,0,0)]
+# Eree needs his OWN overworld palette. The shared NPC_3 palette's
+# foliage slot 8 is repurposed as bright blue by the Roboboard installer;
+# using NPC_3 made Eree's originally green leaves appear blue in Delta.
+# Preserve the approved green foliage without recolouring other NPCs.
+pal_file(ROOT / "graphics/object_events/palettes/eree.pal", npc_palette)
 eree_index = {0:0, 1:8, 2:12, 3:15}
 def eree_frame(data):
     mapped = bytes(eree_index[v] for v in data)
