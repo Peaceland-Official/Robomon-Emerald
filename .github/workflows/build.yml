@@ -104,6 +104,11 @@ jobs:
           python3 tools/check_etty_maps.py 2>&1 | tee etty-map-validation.log
           exit ${PIPESTATUS[0]}
 
+      - name: Protect approved story and special battle behavior
+        run: |
+          python3 -m py_compile tools/check_robomon_story_regressions.py
+          python3 tools/check_robomon_story_regressions.py
+
       - name: Render Etty and Eree lab tile previews
         run: |
           python3 -m py_compile tools/render_eree_map_previews.py
