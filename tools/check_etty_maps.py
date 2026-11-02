@@ -512,6 +512,24 @@ def main():
             check("releaseall" not in body.split(target, 1)[0],
                   f"{label}: controls released before warp")
 
+    # Gated A-button entrances also need to retain the lock until the warp.
+    # A premature releaseall can allow movement on the doorway during the
+    # transition, despite a successful compilation and valid destination.
+    town_source = (MAPS / "Etty" / "scripts.inc").read_text(encoding="utf-8")
+    for label, target in (
+        ("Etty_RouseDoor", "warp MAP_ETTY_ROUSE_1F, 8, 7"),
+        ("Etty_EreeLabDoor_Enter", "warp MAP_ETTY_EREE_LAB, 6, 11"),
+    ):
+        match = re.search(rf"(?ms)^{label}::(.*?)(?=^[A-Za-z_][A-Za-z_0-9]*::|\\Z)", town_source)
+        check(match is not None, f"Etty: missing gated entrance {label}")
+        if match:
+            body = match.group(1)
+            check(target in body and "waitstate" in body,
+                  f"{label}: missing warp/waitstate sequence")
+            if target in body:
+                check("releaseall" not in body.split(target, 1)[0],
+                      f"{label}: releases controls before the entrance warp")
+
     for message in warnings:
         print("WARNING:", message)
     for message in errors:
