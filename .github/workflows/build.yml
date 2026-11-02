@@ -176,7 +176,7 @@ jobs:
             xdotool key --clearmodifiers Return
             sleep 12
             import -window root emulator-diagnostics/after_start.png
-            # The first Start skips Emerald's lengthy intro; only the
+            # The first Start skips the lengthy Emerald intro; only the
             # second Start is expected to open the actual title menu.
             xdotool key --clearmodifiers Return
             sleep 8
