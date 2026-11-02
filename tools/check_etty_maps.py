@@ -230,13 +230,54 @@ def main():
                         if xy not in seen and rouse_free(*xy):
                             seen.add(xy)
                             queue.append(xy)
-                check(bool(seen & exits),
-                      "Rouse ground-floor exit is not walkable from the entry landing")
+                check(exits <= seen,
+                      "Both Rouse ground-floor exit tiles must be walkable from the entry landing")
                 check((8, 2) in seen or any((x,y) in seen for x,y in
                       ((7,2),(9,2),(8,3))),
                       "Rouse upstairs staircase cannot be reached from entry")
                 print(f"ROUSE EXIT REACHABILITY: {len(seen)} connected floor tiles; "
                       f"exit tiles reachable: {sorted(seen & exits)}")
+
+    # The Rouse uses the original upstairs house layout. The console's
+    # background event can be correctly registered yet impossible to reach
+    # if the stair arrival or a furniture tile blocks the only approach.
+    # Check the real binary collision bits, not only map event coordinates.
+    if "MAP_ETTY_ROUSE_2F" in maps:
+        from collections import deque
+        import struct
+        upper = maps["MAP_ETTY_ROUSE_2F"][0]
+        lay = layouts[upper["layout"]]
+        w, h = lay["width"], lay["height"]
+        raw = (ROOT / lay["blockdata_filepath"]).read_bytes()
+        if len(raw) == w * h * 2:
+            tiles = struct.unpack("<" + "H" * (w * h), raw)
+            def upper_free(x, y):
+                return 0 <= x < w and 0 <= y < h and not (tiles[y*w+x] & 0x400)
+            stairs = (7, 1)
+            console = (3, 1)
+            check(upper_free(*stairs), "Rouse upstairs stair arrival is blocked")
+            matching = [e for e in upper.get("bg_events", [])
+                        if e.get("script") == "Rouse_GameConsole"]
+            check(len(matching) == 1 and
+                  (matching[0]["x"], matching[0]["y"]) == console,
+                  "Rouse console interaction moved away from its gaming table")
+            if upper_free(*stairs):
+                seen = {stairs}
+                pending = deque([stairs])
+                while pending:
+                    x, y = pending.popleft()
+                    for xy in ((x-1,y), (x+1,y), (x,y-1), (x,y+1)):
+                        if xy not in seen and upper_free(*xy):
+                            seen.add(xy)
+                            pending.append(xy)
+                neighbors = ((console[0]-1,console[1]),
+                             (console[0]+1,console[1]),
+                             (console[0],console[1]-1),
+                             (console[0],console[1]+1))
+                check(any(xy in seen for xy in neighbors),
+                      "Rouse gaming console cannot be interacted with from upstairs stairs")
+                print(f"ROUSE CONSOLE REACHABILITY: {len(seen)} connected floor tiles; "
+                      f"approach tiles: {sorted(set(neighbors) & seen)}")
 
     # Standard MSGBOX_DEFAULT leaves the text box open on standalone signs.
     town_source = (MAPS / "Etty" / "scripts.inc").read_text(encoding="utf-8")
