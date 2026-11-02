@@ -506,7 +506,7 @@ def main():
         section = source.split(label + "::", 1)
         check(len(section) == 2, f"{map_name}: missing {label}")
         if len(section) == 2:
-            body = section[1].split("\\n\\n", 1)[0]
+            body = section[1].split("\n\n", 1)[0]
             check("lockall" in body and target in body and "waitstate" in body,
                   f"{label}: missing locked walk-on warp sequence")
             check("releaseall" not in body.split(target, 1)[0],
