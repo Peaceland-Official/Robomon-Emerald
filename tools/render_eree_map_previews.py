@@ -77,6 +77,13 @@ def render(map_name, primary, secondary):
                         tile = draw_tile(entries[layer * 4 + subrow * 2 + subcol])
                         pos = (col * 16 + subcol * 8, row * 16 + subrow * 8)
                         canvas.paste(tile, pos, tile)
+    # An absent inherited underlayer is harmless only when fully hidden
+    # beneath an opaque upper tile. Fail if the diagnostic placeholder is
+    # actually visible in the final static map preview.
+    exposed_missing_pixels = sum(rgb == (255, 0, 255) for rgb in canvas.getdata())
+    if exposed_missing_pixels:
+        raise AssertionError(
+            f"{map_name}: {exposed_missing_pixels} exposed magenta missing-graphics pixels")
     scale = 3
     preview = canvas.resize((width * 16 * scale, height * 16 * scale),
                             Image.Resampling.NEAREST)
