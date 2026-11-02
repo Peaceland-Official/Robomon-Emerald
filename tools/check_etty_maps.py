@@ -284,8 +284,15 @@ def main():
               "Rouse must have walk-on exit triggers at both bottom door tiles")
         check(all(e.get("type") == "trigger" and e.get("var") == "VAR_TEMP_0" and e.get("var_value") == "0"
                   for e in exit_triggers), "Rouse exits must be active walk-on triggers")
-        check(not any(e.get("script") == "Rouse_Exit" for e in lower.get("bg_events", [])),
-              "Rouse exit must not be A-button-only; that traps players")
+        # Keep automatic walk-on triggers, but also allow pressing A while
+        # facing either doorway. This is a safe fallback for players whose
+        # emulator/input path fails to activate a coordinate trigger.
+        exit_interactions = [e for e in lower.get("bg_events", [])
+                             if e.get("script") == "Rouse_Exit"]
+        check({(e["x"], e["y"]) for e in exit_interactions} == {(8, 8), (9, 8)},
+              "Rouse needs A-button fallback interactions at both exits")
+        check(all(e.get("type") == "sign" for e in exit_interactions),
+              "Rouse exit fallback must be a normal A-button interaction")
         if stairs_up and stairs_down:
             up_index = lower["warp_events"].index(stairs_up[0])
             down_index = upper["warp_events"].index(stairs_down[0])
