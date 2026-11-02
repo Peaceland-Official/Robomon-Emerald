@@ -139,17 +139,20 @@ for dest_x in (21, 28):
     for source_y in range(12, 17):
         for dx in range(7):
             expanded[(source_y + 5) * width + dest_x + dx] = town[source_y * 20 + 3 + dx]
-# Mark the outer boundary with existing collision-bearing tree metatiles;
-# leave clear walking routes east of the old town and south of its labs.
-boundary = town[2 * 20 + 0]
-assert boundary & 0x400
+# Continue the original forest edge using whole metatile rows, not a
+# single repeated tree-top tile (which rendered as random floating leaves).
+# Keep the new town's interior open and its southern buildings untouched.
 for y in range(4):
     for x in range(20, width):
-        expanded[y * width + x] = boundary
-for y in range(height):
-    expanded[y * width + width - 1] = boundary
-for x in range(width):
-    expanded[(height - 1) * width + x] = boundary
+        expanded[y * width + x] = town[y * 20 + (x - 20)]
+# The east edge is a collision-bearing grass verge, not a stray canopy.
+solid_grass = 0x3001 | 0x400
+for y in range(4, height - 3):
+    expanded[y * width + width - 1] = solid_grass
+# Use complete rows of the original forest to form a coherent south edge.
+for y in range(height - 3, height):
+    for x in range(width):
+        expanded[y * width + x] = town[(y - (height - 3)) * 20 + (x % 20)]
 write_map(ROOT / "data/layouts/Etty/map.bin", expanded)
 shutil.copyfile(ROOT / "data/layouts/LittlerootTown/border.bin",
                 ROOT / "data/layouts/Etty/border.bin")
