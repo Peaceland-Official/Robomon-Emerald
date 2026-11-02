@@ -98,7 +98,8 @@ controller_match = re.search(
     r"(?ms)^\s*\[SPECIES_OLD_UNOWN_C\]\s*=\s*\{(.*?)(?=^\s*\[SPECIES_|\Z)",
     species,
 )
-require(controller_match is not None, "Controller species definition missing")\ncontroller = controller_match.group(1)
+require(controller_match is not None, "Controller species definition missing")
+controller = controller_match.group(1)
 require(".types = { TYPE_ELECTRIC, TYPE_DARK }" in controller,
         "The Controller must be Thunder (Electric)/Dark")
 names = source("src/data/text/species_names.h")
