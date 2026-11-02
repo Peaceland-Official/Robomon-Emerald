@@ -24,11 +24,11 @@ Rouse_GameConsole_Leave:
     end
 
 Rouse_MasterBedroom::
-	msgbox Rouse_MasterBedroom_Text, MSGBOX_DEFAULT
+	msgbox Rouse_MasterBedroom_Text, MSGBOX_SIGN
 	end
 
 Rouse_ChildrensBedroom::
-	msgbox Rouse_ChildrensBedroom_Text, MSGBOX_DEFAULT
+	msgbox Rouse_ChildrensBedroom_Text, MSGBOX_SIGN
 	end
 
 Rouse_ControllerInspectText:
