@@ -28,7 +28,7 @@ def main():
         maps[m["id"]] = (m, path)
 
     for mid, (m, path) in maps.items():
-        if mid not in {"MAP_ETTY", "MAP_ETTY_EREE_LAB", "MAP_ETTY_PLAYER_HOUSE_1F", "MAP_ETTY_PLAYER_HOUSE_2F", "MAP_ETTY_ROUSE_1F", "MAP_ETTY_ROUSE_2F", "MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB"}:
+        if mid not in {"MAP_ETTY", "MAP_ETTY_EREE_LAB", "MAP_ETTY_PLAYER_HOUSE_1F", "MAP_ETTY_PLAYER_HOUSE_2F", "MAP_ETTY_ROUSE_1F", "MAP_ETTY_ROUSE_2F", "MAP_ETTY_ROBO_MART", "MAP_ETTY_FACTORY", "MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB"}:
             continue
         layout = layouts.get(m["layout"])
         if layout is None:
@@ -174,13 +174,39 @@ def main():
     etty = maps.get("MAP_ETTY")
     if etty:
         town = etty[0]
-        for dest in ("MAP_ETTY_PLAYER_HOUSE_1F", "MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB"):
+        for dest in ("MAP_ETTY_PLAYER_HOUSE_1F", "MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB", "MAP_ETTY_ROBO_MART", "MAP_ETTY_FACTORY"):
             check(any(w["dest_map"] == dest for w in town["warp_events"]),
                   f"Etty is missing an entrance to {dest}")
-        for dest in ("MAP_ETTY_PLAYER_HOUSE_1F", "MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB"):
+        for dest in ("MAP_ETTY_PLAYER_HOUSE_1F", "MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB", "MAP_ETTY_ROBO_MART", "MAP_ETTY_FACTORY"):
             if dest in maps:
                 check(any(w["dest_map"] == "MAP_ETTY" for w in maps[dest][0]["warp_events"]),
                       f"{dest} has no return exit to Etty")
+
+    # The two southern buildings must use real walk-on entrance/exit warps.
+    if "MAP_ETTY" in maps:
+        town_warps = maps["MAP_ETTY"][0]["warp_events"]
+        for dest, xy, expected_index in (
+            ("MAP_ETTY_ROBO_MART", (25, 21), 2),
+            ("MAP_ETTY_FACTORY", (32, 21), 3),
+        ):
+            check(len(town_warps) > expected_index and
+                  town_warps[expected_index]["dest_map"] == dest and
+                  (town_warps[expected_index]["x"], town_warps[expected_index]["y"]) == xy,
+                  f"{dest}: town entrance missing or misplaced")
+            if dest in maps:
+                inside = maps[dest][0]["warp_events"]
+                check(len(inside) == 2 and all(
+                    w["dest_map"] == "MAP_ETTY" and int(w["dest_warp_id"]) == expected_index
+                    for w in inside), f"{dest}: both door exits must return to Etty")
+
+    # Standard MSGBOX_DEFAULT leaves the text box open on standalone signs.
+    town_source = (MAPS / "Etty" / "scripts.inc").read_text(encoding="utf-8")
+    for label in ("Etty_PlayersHouseSign", "Etty_RouseSign", "Etty_WemsLabSign",
+                  "Etty_EreesLairSign", "Etty_RandomPersonsHouseSign",
+                  "Etty_OldLadysHouseSign", "Etty_RoboMartSign", "Etty_FactorySign"):
+        match = re.search(rf"(?ms)^{label}::(.*?)(?=^\\w+::|^\\w+:|\\Z)", town_source)
+        check(match is not None and "MSGBOX_SIGN" in match.group(1),
+              f"{label}: sign text must close normally using MSGBOX_SIGN")
 
     # Validate the dedicated Eree laboratory as a real two-way location,
     # not merely a town facade with a working entrance dialogue.
@@ -204,8 +230,8 @@ def main():
         lower = maps["MAP_ETTY_ROUSE_1F"][0]
         upper = maps["MAP_ETTY_ROUSE_2F"][0]
         # Use native walk-on stair warps, as in the original upstairs house.
-        # The entrance remains an A-button party check and the exit an A-button
-        # script so that the outdoor return lands at The Rouse, not another house.
+        # The entrance remains an A-button party check; exits must trigger on
+        # walking through either bottom doorway, not require A-button presses.
         stairs_up = [w for w in lower.get("warp_events", [])
                      if w["dest_map"] == "MAP_ETTY_ROUSE_2F"]
         stairs_down = [w for w in upper.get("warp_events", [])
@@ -214,8 +240,13 @@ def main():
         check(len(stairs_down) == 1, "Rouse upper floor needs exactly one walk-on downstairs warp")
         check(not any(w["dest_map"] == "MAP_ETTY" for w in lower.get("warp_events", [])),
               "Rouse must exit via its scripted door to return to the correct Etty tile")
-        check(any(bg.get("script") == "Rouse_Exit" for bg in lower.get("bg_events", [])),
-              "Rouse has no scripted exit back to Etty")
+        exit_triggers = [e for e in lower.get("coord_events", []) if e.get("script") == "Rouse_Exit"]
+        check({(e["x"], e["y"]) for e in exit_triggers} == {(8, 8), (9, 8)},
+              "Rouse must have walk-on exit triggers at both bottom door tiles")
+        check(all(e.get("type") == "trigger" and e.get("var") == "VAR_TEMP_0" and e.get("var_value") == "0"
+                  for e in exit_triggers), "Rouse exits must be active walk-on triggers")
+        check(not any(e.get("script") == "Rouse_Exit" for e in lower.get("bg_events", [])),
+              "Rouse exit must not be A-button-only; that traps players")
         if stairs_up and stairs_down:
             up_index = lower["warp_events"].index(stairs_up[0])
             down_index = upper["warp_events"].index(stairs_down[0])
@@ -246,7 +277,7 @@ def main():
     groups = load(MAPS / "map_groups.json")
     registered = {name for members in groups.values() if isinstance(members, list) for name in members}
     for name in ("Etty", "Etty_EreeLab", "Etty_PlayerHouse_1F", "Etty_PlayerHouse_2F",
-                 "Etty_Rouse_1F", "Etty_Rouse_2F"):
+                 "Etty_Rouse_1F", "Etty_Rouse_2F", "Etty_RoboMart", "Etty_Factory"):
         check(name in registered, f"{name}: not registered in map_groups.json")
 
     # The map generator emits references to event script labels. A script can
@@ -256,7 +287,7 @@ def main():
     event_scripts = event_scripts_path.read_text(encoding="utf-8") if event_scripts_path.is_file() else ""
     check(bool(event_scripts), "data/event_scripts.s is missing or empty")
     for name in ("Etty", "Etty_EreeLab", "Etty_PlayerHouse_1F", "Etty_PlayerHouse_2F",
-                 "Etty_Rouse_1F", "Etty_Rouse_2F"):
+                 "Etty_Rouse_1F", "Etty_Rouse_2F", "Etty_RoboMart", "Etty_Factory"):
         include = f'.include "data/maps/{name}/scripts.inc"'
         check(include in event_scripts,
               f"{name}: scripts.inc is not assembled by data/event_scripts.s (linker will report undefined references)")
@@ -302,10 +333,9 @@ def main():
             check((x, y) not in destination_signs,
                   f"{label}: arrival tile ({x},{y}) overlaps a sign/trigger in {dest}")
 
-    # Gated entry, exit and console are A-button interactions; stairs are walk-on warps.
+    # Gated Rouse entry and the console use A-button; its exit is walk-on.
     required_events = {
         "MAP_ETTY": {"Etty_RouseDoor"},
-        "MAP_ETTY_ROUSE_1F": {"Rouse_Exit"},
         "MAP_ETTY_ROUSE_2F": {"Rouse_GameConsole"},
     }
     for mid, required in required_events.items():
@@ -373,7 +403,7 @@ def main():
                       f"{name}:{number}: undefined text label {match.group(1)}")
 
     # Validate local branches and ensure each scripted Rouse transition is reachable.
-    for name in ("Etty", "Etty_EreeLab", "Etty_Rouse_1F", "Etty_Rouse_2F"):
+    for name in ("Etty", "Etty_EreeLab", "Etty_Rouse_1F", "Etty_Rouse_2F", "Etty_RoboMart", "Etty_Factory"):
         script_file = MAPS / name / "scripts.inc"
         if not script_file.is_file():
             continue
@@ -403,7 +433,7 @@ def main():
               "Controller console must define both dialogue outcomes")
 
     # Validate scripted warp destinations as well as JSON warp events.
-    for name in ("Etty", "Etty_EreeLab", "Etty_Rouse_1F", "Etty_Rouse_2F"):
+    for name in ("Etty", "Etty_EreeLab", "Etty_Rouse_1F", "Etty_Rouse_2F", "Etty_RoboMart", "Etty_Factory"):
         script_file = MAPS / name / "scripts.inc"
         if not script_file.is_file():
             continue
@@ -419,7 +449,7 @@ def main():
                     check(0 <= x < target_layout["width"] and 0 <= y < target_layout["height"],
                           f"{name}:{number}: scripted warp ({x},{y}) outside {dest} layout")
 
-    for name in ("Etty", "Etty_PlayerHouse_1F", "LittlerootTown_ProfessorBirchsLab", "Etty_Rouse_1F", "Etty_Rouse_2F"):
+    for name in ("Etty", "Etty_PlayerHouse_1F", "LittlerootTown_ProfessorBirchsLab", "Etty_Rouse_1F", "Etty_Rouse_2F", "Etty_RoboMart", "Etty_Factory"):
         script = MAPS / name / "scripts.inc"
         if script.is_file():
             content = script.read_text(encoding="utf-8")
