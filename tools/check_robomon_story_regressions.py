@@ -85,6 +85,22 @@ require("warp MAP_ETTY_ROUSE_1F, 8, 7" in
         "Rouse entry must land immediately north of the exit tiles")
 print("PASS: Rouse ground-floor entrance and both exit triggers wired")
 
+# The exterior sign window must disappear after the player dismisses it;
+# otherwise the box can linger over the outdoor map until a building warp.
+etty_scripts = source("data/maps/Etty/scripts.inc")
+for sign in (
+    "Etty_PlayersHouseSign", "Etty_RandomPersonsHouseSign",
+    "Etty_OldLadysHouseSign", "Etty_RouseSign", "Etty_WemsLabSign",
+    "Etty_RoboMartSign", "Etty_FactorySign", "Etty_EreesLairSign",
+):
+    commands = block(etty_scripts, sign)
+    require("MSGBOX_SIGN" in commands and "closemessage" in commands and
+            commands.index("MSGBOX_SIGN") < commands.index("closemessage"),
+            f"{sign} must explicitly dismiss its message box")
+print("PASS: Etty exterior building signs dismiss their text windows")
+
+
+
 rouse = source("data/maps/Etty_Rouse_2F/scripts.inc")
 console = block(rouse, "Rouse_GameConsole")
 require("goto_if_set FLAG_ETTY_CONTROLLER_RESOLVED, Rouse_GameConsole_Completed" in console,
