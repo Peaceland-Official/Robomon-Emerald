@@ -249,6 +249,24 @@ with Image.open(ROOT / "graphics/trainers/front_pics/eree.png") as portrait:
                     for idx in set(portrait.getdata()) if idx != 0),
             "Eree portrait uses a blue-dominant nontransparent color")
 print("PASS: Watcheree and Eree retain green foliage and no rejected grin")
+# Eree's runtime overworld palette must be separate from shared NPC_3:
+# Roboboards change NPC_3 index 8 to blue, which previously turned Eree blue.
+eree_palette = read("graphics/object_events/palettes/eree.pal").splitlines()
+require(eree_palette[:3] == ["JASC-PAL", "0100", "16"],
+        "Eree's dedicated overworld palette is malformed")
+require(tuple(map(int, eree_palette[3 + 8].split())) == (115, 189, 0),
+        "Eree overworld foliage index 8 is not the approved green")
+with Image.open(ROOT / "graphics/object_events/pics/people/eree.png") as overworld:
+    require(8 in set(overworld.getdata()), "Eree overworld never uses green foliage slot 8")
+info = read("src/data/object_events/object_event_graphics_info.h")
+eree_info = info.split("gObjectEventGraphicsInfo_Eree = {", 1)[1].split("};", 1)[0]
+require(".paletteTag = OBJ_EVENT_PAL_TAG_EREE" in eree_info and
+        ".paletteSlot = PALSLOT_NPC_SPECIAL" in eree_info,
+        "Eree is still using the shared blue-tinted NPC_3 runtime palette")
+require("gObjectEventPal_Eree" in read("src/data/object_events/object_event_graphics.h") and
+        "{gObjectEventPal_Eree,                  OBJ_EVENT_PAL_TAG_EREE}" in read("src/event_object_movement.c"),
+        "Eree's dedicated palette is not registered in the object engine")
+print("PASS: Eree overworld has its own runtime green palette (no Roboboard blue)")
 
 # Static state-machine regression checks. These are not substitutes for
 # playing the battle in an emulator, but catch accidental one-time reward
