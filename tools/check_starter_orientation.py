@@ -51,6 +51,11 @@ for name, species in STARTERS:
             # highlights are allowed; white perimeter pixels are not.
             palette = installed.getpalette()
             pixels = list(installed.getdata())
+            # 4bpp GBA graphics have ONLY palette slots 0..15. Previously
+            # Bob and Sapling contained index 16 for black outlines, which
+            # looked fine in PNG previews but vanished in the actual ROM.
+            if max(pixels) >= 16:
+                raise AssertionError(f"{name} {slot}: invalid 4bpp palette index {max(pixels)}")
             for y in range(64):
                 for x in range(64):
                     idx = pixels[y * 64 + x]
