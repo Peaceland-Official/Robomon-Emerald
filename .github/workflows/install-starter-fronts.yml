@@ -5,6 +5,7 @@ on:
     branches:
       - fix/robomon-title-audio-wem-background
     paths:
+      - .github/workflows/install-starter-fronts.yml
       - tools/install_robomon_starter_fronts.py
       - tools/install_robomon_board.py
       - tools/install_robomon_rivals.py
