@@ -9,7 +9,8 @@ Rouse_ResetExitTrigger::
 @ Return to the outdoor tile in front of the Rouse.
 Rouse_Exit::
     lockall
-    releaseall
+    @ Keep player input locked until the warp completes. Releasing before
+    @ the warp can leave the walk-on exit trigger in an inconsistent state.
     warp MAP_ETTY, 14, 9
     waitstate
     end
