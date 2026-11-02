@@ -1,0 +1,121 @@
+#!/usr/bin/env python3
+"""Compare approved indexed sprites with the *compiled GBA ROM*.
+
+Static PNG tests cannot catch a stale build, a wrong compression asset, or
+GBA tile-layout mistakes. Locate exact 4bpp tile payloads in the ROM, either
+uncompressed or inside standard BIOS LZ77 (0x10) blocks. This does not claim
+that a particular scene was reached in an emulator.
+"""
+import argparse
+import hashlib
+from pathlib import Path
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[1]
+SPRITES = {
+    "Baby Bob": "zigzagoon",
+    "Sapling": "treecko",
+    "The Controller": "the_controller",
+}
+
+def gba_tiles(path):
+    with Image.open(path) as im:
+        if im.mode != "P" or im.width % 8 or im.height % 8:
+            raise ValueError(f"{path}: expected indexed 8x8-aligned PNG")
+        pixels = list(im.getdata())
+        if max(pixels) > 15:
+            raise ValueError(f"{path}: GBA 4bpp palette overflow")
+        width, height = im.size
+    out = bytearray()
+    for ty in range(0, height, 8):
+        for tx in range(0, width, 8):
+            for dy in range(8):
+                y = ty + dy
+                for dx in range(0, 8, 2):
+                    x = tx + dx
+                    out.append(pixels[y * width + x] |
+                               (pixels[y * width + x + 1] << 4))
+    return bytes(out)
+
+def decompress_lz10(rom, offset, expected_size):
+    """Decode one GBA BIOS LZ77 stream; reject invalid/out-of-bounds data."""
+    p = offset + 4
+    result = bytearray()
+    try:
+        while len(result) < expected_size:
+            flags = rom[p]
+            p += 1
+            for bit in range(7, -1, -1):
+                if len(result) == expected_size:
+                    break
+                if flags & (1 << bit):
+                    a, b = rom[p], rom[p + 1]
+                    p += 2
+                    length = (a >> 4) + 3
+                    distance = ((a & 15) << 8 | b) + 1
+                    if distance > len(result) or len(result) + length > expected_size:
+                        return None
+                    for _ in range(length):
+                        result.append(result[-distance])
+                else:
+                    result.append(rom[p])
+                    p += 1
+    except IndexError:
+        return None
+    return bytes(result)
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("rom", type=Path)
+    parser.add_argument("--strict", action="store_true",
+                        help="fail if any approved sprite payload is missing")
+    args = parser.parse_args()
+    rom = args.rom.read_bytes()
+    expected = {}
+    for name, species in SPRITES.items():
+        folder = ROOT / "graphics/pokemon" / species
+        for view in ("front", "back"):
+            expected[f"{name} {view}"] = gba_tiles(folder / (view + ".png"))
+        expected[f"{name} animated front"] = gba_tiles(folder / "anim_front.png")
+    sizes = sorted({len(v) for v in expected.values()})
+    decoded = {}
+    for size in sizes:
+        header = bytes((0x10, size & 255, (size >> 8) & 255, (size >> 16) & 255))
+        pos = -1
+        count = 0
+        while True:
+            pos = rom.find(header, pos + 1)
+            if pos < 0:
+                break
+            count += 1
+            payload = decompress_lz10(rom, pos, size)
+            if payload is not None:
+                decoded.setdefault(payload, ("LZ77", pos))
+        print(f"ROM: checked {count} LZ77 candidates for {size}-byte sprites")
+    missing = []
+    for label, payload in expected.items():
+        found = decoded.get(payload)
+        if found is None:
+            raw_at = rom.find(payload)
+            if raw_at >= 0:
+                found = ("raw", raw_at)
+        digest = hashlib.sha256(payload).hexdigest()[:12]
+        if found:
+            kind, offset = found
+            print(f"PASS {label}: exact ROM 4bpp tiles at 0x{offset:X} "
+                  f"({kind}, SHA256 {digest})")
+        else:
+            missing.append(label)
+            print(f"NOT FOUND {label}: exact ROM 4bpp tiles "
+                  f"(SHA256 {digest})")
+    if missing:
+        print("WARNING: missing exact compiled assets: " + ", ".join(missing))
+        print("Check graphics conversion, linker references, and alternate tile ordering.")
+        if args.strict:
+            raise SystemExit(1)
+    else:
+        print("PASS: all approved starter and Controller payloads present in built ROM")
+    print("NOTE: ROM asset verification is not an in-battle emulator test.")
+
+if __name__ == "__main__":
+    main()
