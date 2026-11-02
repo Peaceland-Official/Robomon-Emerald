@@ -199,6 +199,45 @@ def main():
                     w["dest_map"] == "MAP_ETTY" and int(w["dest_warp_id"]) == expected_index
                     for w in inside), f"{dest}: both door exits must return to Etty")
 
+    # A coord-event at the right coordinates is not enough: the player must
+    # actually be able to STEP onto it. The Rouse previously trapped players
+    # because its exit existed only as an A-button interaction. Check the
+    # physical collision bits and a connected path from the entry landing.
+    if "MAP_ETTY_ROUSE_1F" in maps:
+        from collections import deque
+        import struct
+        lower = maps["MAP_ETTY_ROUSE_1F"][0]
+        lay = layouts[lower["layout"]]
+        w, h = lay["width"], lay["height"]
+        raw = (ROOT / lay["blockdata_filepath"]).read_bytes()
+        if len(raw) == w * h * 2:
+            tiles = struct.unpack("<" + "H" * (w * h), raw)
+            def rouse_free(x, y):
+                return 0 <= x < w and 0 <= y < h and not (tiles[y*w+x] & 0x400)
+            start = (8, 7)  # Etty_RouseDoor landing
+            exits = {(8, 8), (9, 8)}
+            check(rouse_free(*start),
+                  "Rouse entry landing (8,7) has collision: player may spawn trapped")
+            for xy in exits:
+                check(rouse_free(*xy),
+                      f"Rouse walk-on exit {xy} is blocked by tile collision")
+            if rouse_free(*start):
+                seen = {start}
+                queue = deque([start])
+                while queue:
+                    x, y = queue.popleft()
+                    for xy in ((x-1,y), (x+1,y), (x,y-1), (x,y+1)):
+                        if xy not in seen and rouse_free(*xy):
+                            seen.add(xy)
+                            queue.append(xy)
+                check(bool(seen & exits),
+                      "Rouse ground-floor exit is not walkable from the entry landing")
+                check((8, 2) in seen or any((x,y) in seen for x,y in
+                      ((7,2),(9,2),(8,3))),
+                      "Rouse upstairs staircase cannot be reached from entry")
+                print(f"ROUSE EXIT REACHABILITY: {len(seen)} connected floor tiles; "
+                      f"exit tiles reachable: {sorted(seen & exits)}")
+
     # Standard MSGBOX_DEFAULT leaves the text box open on standalone signs.
     town_source = (MAPS / "Etty" / "scripts.inc").read_text(encoding="utf-8")
     for label in ("Etty_PlayersHouseSign", "Etty_RouseSign", "Etty_WemsLabSign",
