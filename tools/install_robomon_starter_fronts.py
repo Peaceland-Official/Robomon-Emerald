@@ -92,36 +92,51 @@ def install_icon(front, outdir):
 
 
 def repair_white_outline(sprite):
-    """Replace accidental white *edge* pixels with the opaque black outline.
+    """Repair connected white outline fragments without touching white eyes.
 
-    The supplied sprites have white page backgrounds. After background
-    removal and 16-colour quantisation, occasional edge pixels still map to
-    white instead of the existing black outline. Only touch white pixels
-    directly bordering transparency: preserve white eyes, highlights, the
-    approved silhouettes, and every other colour.
+    Some white pixels from the recovered artwork survive quantisation two or
+    more pixels inside the silhouette. Recolour the *entire connected white
+    fragment* only when it touches the transparent outside of the sprite.
+    Fully enclosed white eyes and highlights remain exactly as supplied.
     """
     palette = sprite.getpalette()
     black = min(range(1, 16), key=lambda i: sum(palette[3*i:3*i+3]))
     w, h = sprite.size
     old = list(sprite.getdata())
+    white = set()
+    for i, slot in enumerate(old):
+        if slot == 0:
+            continue
+        r, g, b = palette[3*slot:3*slot+3]
+        if min(r, g, b) >= 235 and max(r, g, b) - min(r, g, b) <= 16:
+            white.add(i)
+    # Seed only visible white pixels on the external silhouette. Flood
+    # through connected white pixels, not through transparent pixels or
+    # differently coloured art. This also catches multi-pixel white fringes.
+    neighbors = ((-1,0),(1,0),(0,-1),(0,1),
+                 (-1,-1),(-1,1),(1,-1),(1,1))
+    fringe = deque()
+    for i in white:
+        x, y = i % w, i // w
+        if any(not (0 <= x+dx < w and 0 <= y+dy < h) or
+               old[(y+dy)*w + (x+dx)] == 0
+               for dx, dy in neighbors):
+            fringe.append(i)
     repaired = old.copy()
-    for y in range(h):
-        for x in range(w):
-            i = y * w + x
-            slot = old[i]
-            if slot == 0:
-                continue
-            r, g, b = palette[3*slot:3*slot+3]
-            if min(r, g, b) < 235 or max(r, g, b) - min(r, g, b) > 16:
-                continue
-            if any(0 <= x+dx < w and 0 <= y+dy < h and
-                   old[(y+dy)*w + (x+dx)] == 0
-                   for dx, dy in ((-1,0),(1,0),(0,-1),(0,1),
-                                  (-1,-1),(-1,1),(1,-1),(1,1))):
-                repaired[i] = black
+    visited = set(fringe)
+    while fringe:
+        i = fringe.popleft()
+        repaired[i] = black
+        x, y = i % w, i // w
+        for dx, dy in neighbors:
+            nx, ny = x+dx, y+dy
+            ni = ny*w + nx
+            if (0 <= nx < w and 0 <= ny < h and
+                    ni in white and ni not in visited):
+                visited.add(ni)
+                fringe.append(ni)
     sprite.putdata(repaired)
     return sprite
-
 
 def install(name, species):
     # Use the original approved front drawings in the front slot, never the back.\n    # The alternative auto-pixelated
