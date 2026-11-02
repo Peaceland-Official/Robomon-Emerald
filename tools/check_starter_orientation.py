@@ -72,3 +72,13 @@ for name, species in STARTERS:
             if animated.size != (64, 128) or animated.crop((0, 0, 64, 64)).tobytes() != front.tobytes():
                 raise AssertionError(f"{name}: animated battle front differs from approved face")
 print("PASS: all three starters retain the approved battle front/back orientation")
+# Wem's introduction uses an uncompressed PNG .gbapal. Loading it through
+# the compressed-palette loader garbles the Roboboard colours on hardware.
+intro = (ROOT / "src/pokeball.c").read_text(encoding="utf-8")
+release = intro.split("static void CreateIntroReleaseSprite(", 1)[1].split("void CreatePokeballSpriteToReleaseMon(", 1)[0]
+assert 'sIntroRoboboardPal[] = INCGFX_U16("graphics/intro_roboboard.png", ".gbapal")' in intro
+assert "const struct SpritePalette palette = {sIntroRoboboardPal, GFX_TAG_INTRO_ROBOBOARD};" in release
+assert "LoadSpritePalette(&palette);" in release
+assert "const struct CompressedSpritePalette palette = {sIntroRoboboardPal" not in release
+print("PASS: Wem's intro Roboboard uses the correct raw palette loader")
+
