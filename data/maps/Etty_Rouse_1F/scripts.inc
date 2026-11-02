@@ -1,26 +1,33 @@
 Etty_Rouse_1F_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Rouse_ResetExitTrigger
 	.byte 0
+
+Rouse_ResetExitTrigger::
+	setvar VAR_TEMP_0, 0
+	end
 
 @ Return to the outdoor tile in front of the Rouse.
 Rouse_Exit::
+    lockall
+    releaseall
     warp MAP_ETTY, 14, 9
     waitstate
     end
 
 Rouse_LivingRoom::
-	msgbox Rouse_LivingRoom_Text, MSGBOX_DEFAULT
+	msgbox Rouse_LivingRoom_Text, MSGBOX_SIGN
 	end
 
 Rouse_Dining::
-	msgbox Rouse_Dining_Text, MSGBOX_DEFAULT
+	msgbox Rouse_Dining_Text, MSGBOX_SIGN
 	end
 
 Rouse_Kitchen::
-	msgbox Rouse_Kitchen_Text, MSGBOX_DEFAULT
+	msgbox Rouse_Kitchen_Text, MSGBOX_SIGN
 	end
 
 Rouse_Painting::
-	msgbox Rouse_Painting_Text, MSGBOX_DEFAULT
+	msgbox Rouse_Painting_Text, MSGBOX_SIGN
 	end
 
 Rouse_LivingRoom_Text:
