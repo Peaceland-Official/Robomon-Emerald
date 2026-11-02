@@ -103,3 +103,53 @@ with Image.open(ROOT / "graphics/intro_roboboard.png") as board:
                       board.crop((0, frame * 16, 16, (frame + 1) * 16)).getdata())
         assert visible >= 5, f"Intro Roboboard frame {frame} is blank"
 print("PASS: intro Roboboard has three visible indexed frames")
+
+
+# The approved Bob/Sapling drawings occupy a full 64x64 battle canvas.
+# Their original Pokemon species used smaller coordinate boxes; retaining
+# those values can crop/reposition the replacement art in an actual battle.
+# Billy is intentionally excluded: his already-approved coordinates stay put.
+for coord_file in ("front_pic_coordinates.h", "back_pic_coordinates.h"):
+    coords = (ROOT / "src/data/pokemon_graphics" / coord_file).read_text()
+    for species in ("TREECKO", "ZIGZAGOON"):
+        import re
+        pattern = (r"\\[SPECIES_" + species +
+                   r"\\]\\s*=\\s*\\{\\s*\\.size\\s*=\\s*"
+                   r"MON_COORDS_SIZE\\(64,\\s*64\\),\\s*\\.y_offset\\s*=\\s*0\\s*\\}")
+        assert re.search(pattern, coords), (
+            f"{coord_file}: {species} must use full 64x64 approved art coordinates")
+print("PASS: Baby Bob and Sapling use full 64x64 front/back battle coordinates")
+
+# The Controller is a separate unique species, not the old question-mark
+# Unown graphics. Verify the actual GBA graphics tables and indexed source
+# art installed by the build step, not just the encounter dialogue.
+graphics_root = ROOT / "src/data/pokemon_graphics"
+for table, expected in (
+    ("front_pic_table.h", "gMonFrontPic_TheController"),
+    ("back_pic_table.h", "gMonBackPic_TheController"),
+    ("still_front_pic_table.h", "gMonStillFrontPic_TheController"),
+    ("palette_table.h", "gMonPalette_TheController"),
+    ("shiny_palette_table.h", "gMonShinyPalette_TheController"),
+):
+    contents = (graphics_root / table).read_text()
+    assert f"SPECIES_SPRITE(OLD_UNOWN_C, {expected})" in contents if "pic_table" in table else (
+        f"SPECIES_PAL(OLD_UNOWN_C, {expected})" in contents if table == "palette_table.h" else
+        f"SPECIES_SHINY_PAL(OLD_UNOWN_C, {expected})" in contents
+    ), f"{table}: The Controller still points to placeholder artwork"
+controller_dir = ROOT / "graphics/pokemon/the_controller"
+with Image.open(controller_dir / "front.png") as f, Image.open(controller_dir / "back.png") as b:
+    assert f.mode == b.mode == "P" and f.size == b.size == (64, 64)
+    front_pixels, back_pixels = list(f.getdata()), list(b.getdata())
+    assert max(front_pixels + back_pixels) < 16, "Controller sprite exceeds GBA 4bpp palette"
+    assert {6, 7, 8, 9, 11}.issubset(set(front_pixels)), (
+        "Controller front must retain coloured buttons and angry red-and-white mouth")
+    assert set(back_pixels).issubset({0, 1, 2, 5, 14}), (
+        "Controller back must be plain blue with no face/buttons")
+    mismatched_shape = sum((x == 0) != (y == 0)
+                           for x, y in zip(front_pixels, back_pixels))
+    assert mismatched_shape <= 4, (
+        f"Controller front/back silhouette differs at {mismatched_shape} pixels")
+with Image.open(controller_dir / "icon.png") as icon:
+    assert icon.mode == "P" and icon.size == (32, 64)
+    assert sum(pixel != 0 for pixel in icon.getdata()) > 40
+print("PASS: The Controller uses approved front/back sprites, GBA palette, icon and species tables")
