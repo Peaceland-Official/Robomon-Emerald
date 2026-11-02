@@ -82,3 +82,15 @@ assert "LoadSpritePalette(&palette);" in release
 assert "const struct CompressedSpritePalette palette = {sIntroRoboboardPal" not in release
 print("PASS: Wem's intro Roboboard uses the correct raw palette loader")
 
+
+# Verify the intro release graphic itself, not just the C palette loader.
+# The art installer must commit this 3-frame image alongside the palette;
+# otherwise the ROM can compile with stale or corrupted Roboboard pixels.
+with Image.open(ROOT / "graphics/intro_roboboard.png") as board:
+    assert board.size == (16, 48) and board.mode == "P", (
+        "Intro Roboboard must be an indexed 16x48 three-frame sprite")
+    for frame in range(3):
+        visible = sum(index != 0 for index in
+                      board.crop((0, frame * 16, 16, (frame + 1) * 16)).getdata())
+        assert visible >= 5, f"Intro Roboboard frame {frame} is blank"
+print("PASS: intro Roboboard has three visible indexed frames")
