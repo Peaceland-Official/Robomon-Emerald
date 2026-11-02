@@ -50,7 +50,10 @@ def main():
     run("xdotool", "windowfocus", args.window)
     with Image.open(args.baseline) as img:
         previous = img.convert("RGB")
-    checkpoints = sorted({max(1, round(args.presses * fraction))
+    # Capture the exact part of Wem's introduction where the Roboboard
+    # opens and releases Ritty. Earlier probes jumped from press 10 to 26,
+    # missing the user's reported corrupt intro board entirely.
+    checkpoints = sorted({14, 18, 22} | {max(1, round(args.presses * fraction))
                           for fraction in (0.12, 0.3, 0.53, 0.76, 1.0)})
     report = {"method": "live mGBA SDL emulator; XTest A-button presses",
               "scope": "exploratory screenshots only, NOT encounter verification",
