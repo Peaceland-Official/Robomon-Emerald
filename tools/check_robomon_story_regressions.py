@@ -61,6 +61,30 @@ require("msgbox Robomon_Lab_YunaAfterStarterText, MSGBOX_DEFAULT" in
         "Yuna must speak after starter selection")
 print("PASS: approved Wem/Yuna/Yuto dialogue and gender routes")
 
+# Protect both Rouse exits against the original softlock: the player lands
+# at (8,7), then must be able to step south onto either scripted exit tile.
+# Collision and path reachability are independently checked by check_etty_maps.
+rouse_ground = json.loads(source("data/maps/Etty_Rouse_1F/map.json"))
+rouse_ground_scripts = source("data/maps/Etty_Rouse_1F/scripts.inc")
+for event_type in ("coord_events", "bg_events"):
+    exits = {(e["x"], e["y"]) for e in rouse_ground[event_type]
+             if e.get("script") == "Rouse_Exit"}
+    require(exits == {(8, 8), (9, 8)},
+            f"Rouse {event_type} must cover both walk-on exit tiles")
+rouse_exit = block(rouse_ground_scripts, "Rouse_Exit")
+require("lockall" in rouse_exit and
+        "warp MAP_ETTY, 14, 9" in rouse_exit and
+        "waitstate" in rouse_exit,
+        "Rouse exit must warp back to Etty without releasing input early")
+town = json.loads(source("data/maps/Etty/map.json"))
+require(any(e.get("script") == "Etty_RouseDoor" and
+            (e["x"], e["y"]) == (14, 8) for e in town["bg_events"]),
+        "Etty Rouse entrance event missing or moved")
+require("warp MAP_ETTY_ROUSE_1F, 8, 7" in
+        block(source("data/maps/Etty/scripts.inc"), "Etty_RouseDoor"),
+        "Rouse entry must land immediately north of the exit tiles")
+print("PASS: Rouse ground-floor entrance and both exit triggers wired")
+
 rouse = source("data/maps/Etty_Rouse_2F/scripts.inc")
 console = block(rouse, "Rouse_GameConsole")
 require("goto_if_set FLAG_ETTY_CONTROLLER_RESOLVED, Rouse_GameConsole_Completed" in console,
