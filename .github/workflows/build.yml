@@ -99,6 +99,18 @@ jobs:
           python3 tools/check_etty_maps.py 2>&1 | tee etty-map-validation.log
           exit ${PIPESTATUS[0]}
 
+      - name: Render Etty and Eree lab tile previews
+        run: |
+          python3 -m py_compile tools/render_eree_map_previews.py
+          python3 tools/render_eree_map_previews.py
+
+      - name: Upload Etty and Eree lab visual previews
+        uses: actions/upload-artifact@v4
+        with:
+          name: Etty-Eree-Rendered-Map-Previews
+          path: visual-diagnostics/*.png
+          if-no-files-found: error
+
       - name: Upload Etty map diagnostics
         if: always()
         uses: actions/upload-artifact@v4
