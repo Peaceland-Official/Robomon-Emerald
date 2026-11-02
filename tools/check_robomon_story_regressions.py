@@ -94,7 +94,11 @@ require(sum(e.get("script") == "Rouse_GameConsole"
             for e in upper["bg_events"]) == 1,
         "There must be exactly one upstairs console encounter")
 species = source("src/data/pokemon/species_info.h")
-controller_match = re.search(\n    r"(?ms)^\\s*\\[SPECIES_OLD_UNOWN_C\\]\\s*=\\s*\\{(.*?)(?=^\\s*\\[SPECIES_|\\Z)",\n    species,\n)\nrequire(controller_match is not None, "Controller species definition missing")\ncontroller = controller_match.group(1)
+controller_match = re.search(
+    r"(?ms)^\s*\[SPECIES_OLD_UNOWN_C\]\s*=\s*\{(.*?)(?=^\s*\[SPECIES_|\Z)",
+    species,
+)
+require(controller_match is not None, "Controller species definition missing")\ncontroller = controller_match.group(1)
 require(".types = { TYPE_ELECTRIC, TYPE_DARK }" in controller,
         "The Controller must be Thunder (Electric)/Dark")
 names = source("src/data/text/species_names.h")
