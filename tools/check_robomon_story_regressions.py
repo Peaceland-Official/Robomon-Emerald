@@ -1,0 +1,122 @@
+#!/usr/bin/env python3
+"""Protect the approved ROBOMON story and unique-battle state machines.
+
+Source-level checks only. A passing result does NOT mean the encounters
+have been played through in Delta or mGBA.
+"""
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+def source(path):
+    return (ROOT / path).read_text(encoding="utf-8")
+
+def require(ok, message):
+    if not ok:
+        raise AssertionError(message)
+
+def block(text, label):
+    match = re.search(r"(?ms)^" + re.escape(label) +
+                      r"::?\s*\n(.*?)(?=^[A-Za-z_][A-Za-z_0-9]*::?\s*$|\Z)", text)
+    require(match is not None, f"Missing script label {label}")
+    return match.group(1)
+
+lab = source("data/maps/LittlerootTown_ProfessorBirchsLab/scripts.inc")
+intro = block(lab, "Robomon_Lab_FirstMeeting")
+require("goto_if_eq VAR_RESULT, MALE, Robomon_Lab_RivalYuto" in intro,
+        "Riku must meet Yuto; Mei must meet Yuna")
+require("msgbox Robomon_Lab_Text_YunaQuestion, MSGBOX_DEFAULT" in intro,
+        "Mei's Yuna line is not connected to the first meeting")
+require('YUNA: Can\'t you?' in block(lab, "Robomon_Lab_Text_YunaQuestion"),
+        "Yuna's original approved 'Can't you?' line was changed")
+require('YUTO: Can\'t you?' in block(lab, "Robomon_Lab_Text_YutoQuestion"),
+        "Yuto's original question was changed")
+for label, fragment in (
+    ("Robomon_Lab_Text_WemWelcome", "Ahh, {PLAYER}!"),
+    ("Robomon_Lab_Text_WemPotential", "overthrow Lee!"),
+    ("Robomon_Lab_Text_WemLee", "hidden away by Lee"),
+    ("Robomon_Lab_Text_WemTooOld", "far too old for such a job!"),
+    ("Robomon_Lab_Text_WemStarters", "Choose one of these ROBOMON"),
+):
+    require(fragment in block(lab, label), f"Approved Professor Wem dialogue missing: {label}")
+
+final = block(lab, "Robomon_Lab_WemFinalSpeech")
+require("goto_if_eq VAR_RESULT, MALE, Robomon_Lab_WemFinalYuto" in final,
+        "Wem's final speech has wrong gender routing")
+require("msgbox Robomon_Lab_Text_WemFinalYuna, MSGBOX_DEFAULT" in final,
+        "Wem's Yuna final speech is not reachable")
+for label, rival in (("Robomon_Lab_Text_WemFinalYuna", "YUNA"),
+                     ("Robomon_Lab_Text_WemFinalYuto", "YUTO")):
+    text = block(lab, label)
+    for fragment in ("Well, it is decided!", "{PLAYER} gets {STR_VAR_1}",
+                     f"and {rival} gets {{STR_VAR_2}}!", "ROBOMON adventure!"):
+        require(fragment in text, f"{label}: missing agreed post-selection phrase {fragment}")
+for label, line in (("Robomon_Lab_YunaAfterStarterText", "YUNA:"),
+                    ("Robomon_Lab_YutoAfterStarterText", "YUTO:")):
+    require(line in block(lab, label), f"Rival after-starter line missing: {label}")
+require("msgbox Robomon_Lab_YunaAfterStarterText, MSGBOX_DEFAULT" in
+        block(lab, "Robomon_Lab_RivalAfterStarter"),
+        "Yuna must speak after starter selection")
+print("PASS: approved Wem/Yuna/Yuto dialogue and gender routes")
+
+rouse = source("data/maps/Etty_Rouse_2F/scripts.inc")
+console = block(rouse, "Rouse_GameConsole")
+require("goto_if_set FLAG_ETTY_CONTROLLER_RESOLVED, Rouse_GameConsole_Completed" in console,
+        "Controller must be one-time per save")
+require("getpartysize" in console and
+        "goto_if_eq VAR_RESULT, 0, Rouse_GameConsole_NoRobomon" in console,
+        "Controller cannot be challenged without a ROBOMON")
+require("setwildbattle SPECIES_THE_CONTROLLER, 30" in console and
+        "dowildbattle" in console and
+        console.index("setwildbattle") < console.index("dowildbattle"),
+        "Console does not actually start The Controller battle")
+require("specialvar VAR_RESULT, GetBattleOutcome" in console,
+        "Controller result is not read from the completed battle")
+for outcome in ("B_OUTCOME_WON", "B_OUTCOME_CAUGHT"):
+    require(f"goto_if_eq VAR_RESULT, {outcome}, Rouse_GameConsole_Resolved" in console,
+            f"Controller does not persist the {outcome} result")
+require("FLAG_ETTY_CONTROLLER_RESOLVED" not in
+        console.split("specialvar VAR_RESULT, GetBattleOutcome", 1)[1],
+        "Controller must remain available if the player runs away")
+resolved = block(rouse, "Rouse_GameConsole_Resolved")
+require("setflag FLAG_ETTY_CONTROLLER_RESOLVED" in resolved,
+        "Win/catch does not mark the Controller as resolved")
+require("setflag FLAG_ETTY_CONTROLLER_RESOLVED" not in
+        block(rouse, "Rouse_GameConsole_Leave"),
+        "Declining the encounter must not consume it")
+require("setflag FLAG_ETTY_CONTROLLER_RESOLVED" not in
+        block(rouse, "Rouse_GameConsole_NoRobomon"),
+        "Having no ROBOMON must not consume the encounter")
+upper = json.loads(source("data/maps/Etty_Rouse_2F/map.json"))
+require(sum(e.get("script") == "Rouse_GameConsole"
+            for e in upper["bg_events"]) == 1,
+        "There must be exactly one upstairs console encounter")
+species = source("src/data/pokemon/species_info.h")
+controller = species.split("[SPECIES_OLD_UNOWN_C] =", 1)[1].split("},", 1)[0]
+require(".types = { TYPE_ELECTRIC, TYPE_DARK }" in controller,
+        "The Controller must be Thunder (Electric)/Dark")
+names = source("src/data/text/species_names.h")
+require('[SPECIES_OLD_UNOWN_C] = _("CONTROLLER")' in names,
+        "Controller's battle name regressed to '?'")
+require("#define SPECIES_THE_CONTROLLER SPECIES_OLD_UNOWN_C" in
+        source("include/constants/species.h"),
+        "The Controller must use its unique species slot")
+print("PASS: Controller encounter, name, type and one-time battle outcomes")
+
+eree = source("data/maps/Etty_EreeLab/scripts.inc")
+battle = block(eree, "Etty_EreeLab_EventScript_Eree")
+require("trainerbattle_single TRAINER_EREE" in battle and
+        "Etty_EreeLab_EventScript_Victory" in battle,
+        "Eree must have a real trainer battle and a victory callback")
+require("setrespawn HEAL_LOCATION_ETTY_PLAYER_HOUSE_2F" in
+        block(eree, "Etty_EreeLab_SetHomeFemale") and
+        "setrespawn HEAL_LOCATION_ETTY_PLAYER_HOUSE_2F" in
+        block(eree, "Etty_EreeLab_SetHomeMale"),
+        "Eree defeat must return either player home")
+require("setflag FLAG_ETTY_EREE_DEFEATED" in
+        block(eree, "Etty_EreeLab_EventScript_FleeDone"),
+        "Eree victory must persist")
+print("PASS: Eree battle callback and defeat respawn source checks")
+print("NOTE: These are static regression checks, not emulator gameplay verification.")
