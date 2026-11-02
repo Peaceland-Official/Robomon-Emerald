@@ -7,9 +7,7 @@ Etty_OnFrame:
 	.2byte 0
 
 Etty_PlayersHouseSign::
-    lockall
-    msgbox Etty_PlayersHouseSign_Text, MSGBOX_DEFAULT
-    releaseall
+    msgbox Etty_PlayersHouseSign_Text, MSGBOX_SIGN
     end
 
 Etty_PlayersHouseSign_Text:
@@ -64,43 +62,43 @@ Etty_WemRivalFemaleText:
 @ Etty expansion: these scripts are prepared for placement once the
 @ corresponding sign and NPC coordinates have been mapped.
 Etty_RandomPersonsHouseSign::
-    msgbox Etty_RandomPersonsHouseText, MSGBOX_DEFAULT
+    msgbox Etty_RandomPersonsHouseText, MSGBOX_SIGN
     end
 
 Etty_OldLadysHouseSign::
-    msgbox Etty_OldLadysHouseText, MSGBOX_DEFAULT
+    msgbox Etty_OldLadysHouseText, MSGBOX_SIGN
     end
 
 Etty_ProfessionalNappersHouseSign::
-    msgbox Etty_ProfessionalNappersHouseText, MSGBOX_DEFAULT
+    msgbox Etty_ProfessionalNappersHouseText, MSGBOX_SIGN
     end
 
 Etty_BreadEnthusiastsHouseSign::
-    msgbox Etty_BreadEnthusiastsHouseText, MSGBOX_DEFAULT
+    msgbox Etty_BreadEnthusiastsHouseText, MSGBOX_SIGN
     end
 
 Etty_RetiredRobotsHouseSign::
-    msgbox Etty_RetiredRobotsHouseText, MSGBOX_DEFAULT
+    msgbox Etty_RetiredRobotsHouseText, MSGBOX_SIGN
     end
 
 Etty_MissingSockCollectorsHouseSign::
-    msgbox Etty_MissingSockCollectorsHouseText, MSGBOX_DEFAULT
+    msgbox Etty_MissingSockCollectorsHouseText, MSGBOX_SIGN
     end
 
 Etty_WemsLabSign::
-    msgbox Etty_WemsLabText, MSGBOX_DEFAULT
+    msgbox Etty_WemsLabText, MSGBOX_SIGN
     end
 
 Etty_RoboMartSign::
-    msgbox Etty_RoboMartText, MSGBOX_DEFAULT
+    msgbox Etty_RoboMartText, MSGBOX_SIGN
     end
 
 Etty_FactorySign::
-    msgbox Etty_FactoryText, MSGBOX_DEFAULT
+    msgbox Etty_FactoryText, MSGBOX_SIGN
     end
 
 Etty_EreesLairSign::
-    msgbox Etty_EreesLairText, MSGBOX_DEFAULT
+    msgbox Etty_EreesLairText, MSGBOX_SIGN
     end
 
 Etty_RandomPersonsHouseText:
@@ -170,7 +168,7 @@ Etty_EreeFireStoneText:
 @ Rouse: separate from Eree's Lair. A-button entrance checks the party
 @ for any ROBOMON before entering; no unconditional door warp.
 Etty_RouseSign::
-    msgbox Etty_RouseSignText, MSGBOX_DEFAULT
+    msgbox Etty_RouseSignText, MSGBOX_SIGN
     end
 
 Etty_RouseSignText:
