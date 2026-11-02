@@ -10,6 +10,9 @@ Rouse_GameConsole::
     getpartysize
     goto_if_eq VAR_RESULT, 0, Rouse_GameConsole_NoRobomon
     msgbox Rouse_GameConsole_ChallengeText, MSGBOX_DEFAULT
+    @ The battle is intentionally gated until THE CONTROLLER's approved
+    @ species and graphics are installed. Never spawn a placeholder Pokemon.
+    msgbox Rouse_GameConsole_NotReadyText, MSGBOX_DEFAULT
     releaseall
     end
 
@@ -47,6 +50,10 @@ Rouse_GameConsole_ApproachText:
 
 Rouse_GameConsole_ChallengeText:
     .string "THE CONTROLLER challenges you!$"
+
+Rouse_GameConsole_NotReadyText:
+    .string "THE CONTROLLER is charging up...\\n"
+    .string "It isn't ready to battle yet.$"
 
 Rouse_GameConsole_NoRobomonText:
     .string "THE CONTROLLER needs a ROBOMON\n"
