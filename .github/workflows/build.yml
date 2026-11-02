@@ -38,6 +38,11 @@ jobs:
           path: sprite-diagnostics/*.png
           if-no-files-found: error
 
+      - name: Reindex Mei battle back sprite to approved pink outfit palette
+        run: |
+          python3 -m py_compile tools/fix_mei_battle_back.py
+          python3 tools/fix_mei_battle_back.py
+
       - name: Install approved Robomon art from supplied originals
         run: |
           python3 -m py_compile tools/install_robomon_starter_fronts.py tools/install_robomon_board.py tools/install_robomon_rivals.py

@@ -254,7 +254,6 @@ const u8 gSpeciesNames[][POKEMON_NAME_LENGTH + 1] = {
     [SPECIES_OLD_UNOWN_B] = _("WATCHEREE"),
     // Engine species names are limited to 10 characters; dialogue uses THE CONTROLLER.
     [SPECIES_OLD_UNOWN_C] = _("CONTROLLER"),
-    [SPECIES_OLD_UNOWN_C] = _("?"),
     [SPECIES_OLD_UNOWN_D] = _("?"),
     [SPECIES_OLD_UNOWN_E] = _("?"),
     [SPECIES_OLD_UNOWN_F] = _("?"),

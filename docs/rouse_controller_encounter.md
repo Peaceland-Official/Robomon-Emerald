@@ -4,10 +4,10 @@
 - Upstairs, beside the gaming console, interact with **The Controller (#96)**.
 - The Controller is **Thunder/Dark**, not the ordinary Controller (#95).
 - It is a **single special encounter**, never a random wild encounter.
-- The console currently has *dialogue only*; the battle is NOT implemented.
+- The console has a scripted one-time wild battle (level 30), with win/catch persistence; it still needs emulator verification.
 - Its supplied original battle art is for **The Controller (#96)**.
 
-## Unique battle requirements (pending)
+## Unique battle requirements (partially implemented)
 - Register The Controller's real species, type, original front/back graphics and battle data first.
 - Use a persistent per-save flag to prevent replay after the encounter is resolved.
 - Define and test behaviour for capture, defeat and running away.
@@ -26,8 +26,8 @@ The Controller (#96) is unique and must not appear randomly.
 ## Implementation status
 - [x] Two provisional Rouse maps and staircase links registered.
 - [x] Upstairs console inspection dialogue.
-- [ ] Register actual species, types, sprites and encounters.
-- [ ] Add unique The Controller battle and persistent flag.
+- [ ] Replace placeholder front/back Controller sprites with original approved artwork. Species slot, name, types and stats are registered.
+- [x] Add unique The Controller battle and persistent flag (static source implementation; Delta gameplay verification pending).
 - [ ] Add Time Machine access to past Rouse and ordinary Controller.
 - [ ] Build and test in emulator.
 
