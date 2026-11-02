@@ -94,6 +94,18 @@ town = read_map(ROOT / "data/layouts/LittlerootTown/map.bin", 20, 20)
 for y in range(12, 17):
     for x in range(3, 10):
         town[y * 20 + x + 8] = town[y * 20 + x]
+# Give Eree's laboratory a recognisably different exterior from Wem's.
+# Use the existing three-row gabled house-roof metatiles as a continuous
+# seven-wide roof above the original lab walls and door. These are genuine
+# Petalburg outdoor tiles with established palette/collision behaviour, not
+# invented tile IDs. Preserve the lab's door at (15,16), its surrounding
+# walls, and all outdoor events and walkable approach tiles.
+for roof_row, source_y in enumerate((4, 5, 6)):
+    for dest_x in range(11, 18):
+        source_x = 2 if dest_x == 11 else 6 if dest_x == 17 else 3
+        roof_tile = town[source_y * 20 + source_x]
+        assert roof_tile & 0x400, (source_x, source_y, roof_tile)
+        town[(12 + roof_row) * 20 + dest_x] = roof_tile
 width, height = 36, 28
 expanded = [0x3001] * (width * height)  # proven walkable town ground
 for y in range(20):
