@@ -660,7 +660,7 @@
 #define FLAG_ETTY_EREE_FIRE_STONE_TAKEN  0x265 // Unused Flag
 #define FLAG_ETTY_EREE_GUARD_OIL_GIVEN  0x266 // Unused Flag
 #define FLAG_ETTY_EREE_REWARD_HIDDEN  0x267 // Unused Flag
-#define FLAG_UNUSED_0x268  0x268 // Unused Flag
+#define FLAG_ETTY_CONTROLLER_RESOLVED  0x268 // The Controller caught or defeated at Rouse
 #define FLAG_UNUSED_0x269  0x269 // Unused Flag
 #define FLAG_UNUSED_0x26A  0x26A // Unused Flag
 #define FLAG_UNUSED_0x26B  0x26B // Unused Flag
