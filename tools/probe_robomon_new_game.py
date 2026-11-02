@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""Explore the live ROBOMON new-game introduction using real mGBA inputs.
+
+This is an *exploratory screenshot probe*, not an assertion that the player
+reached Etty, selected a starter, or completed the Eree encounter. A future
+test must inspect the screenshots and identify the actual game state before
+making any gameplay claims.
+"""
+import argparse
+import hashlib
+import json
+import subprocess
+import time
+from pathlib import Path
+
+from PIL import Image, ImageChops
+
+
+def run(*args):
+    subprocess.run(args, check=True, stdout=subprocess.DEVNULL)
+
+
+def capture(path):
+    run("import", "-window", "root", str(path))
+    data = path.read_bytes()
+    with Image.open(path) as img:
+        rgb = img.convert("RGB")
+    return hashlib.sha256(data).hexdigest(), rgb
+
+
+def changed_pixels(before, after):
+    if before.size != after.size:
+        raise AssertionError("The emulator desktop size changed during probing")
+    width, height = before.size
+    area = (width // 5, height // 5, 4 * width // 5, 4 * height // 5)
+    diff = ImageChops.difference(before.crop(area), after.crop(area))
+    return sum(max(rgb) > 24 for rgb in diff.getdata())
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--window", required=True, help="X11 mGBA window id")
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--baseline", type=Path, required=True)
+    parser.add_argument("--presses", type=int, default=85)
+    args = parser.parse_args()
+    if not 1 <= args.presses <= 200:
+        parser.error("--presses must be 1..200")
+    args.out.mkdir(parents=True, exist_ok=True)
+    run("xdotool", "windowfocus", args.window)
+    with Image.open(args.baseline) as img:
+        previous = img.convert("RGB")
+    checkpoints = sorted({max(1, round(args.presses * fraction))
+                          for fraction in (0.12, 0.3, 0.53, 0.76, 1.0)})
+    report = {"method": "live mGBA SDL emulator; XTest A-button presses",
+              "scope": "exploratory screenshots only, NOT encounter verification",
+              "presses_requested": args.presses, "screenshots": []}
+    for number in range(1, args.presses + 1):
+        # SDL polls buttons once per GBA frame. Keep each press down long
+        # enough to be registered, but release it between dialogue advances.
+        run("xdotool", "keydown", "x")
+        time.sleep(0.16)
+        run("xdotool", "keyup", "x")
+        time.sleep(0.28)
+        if number in checkpoints:
+            time.sleep(0.8)
+            filename = args.out / f"new_game_probe_{number:03d}.png"
+            digest, current = capture(filename)
+            changed = changed_pixels(previous, current)
+            entry = {"a_presses": number, "file": filename.name,
+                     "sha256": digest, "changed_pixels_from_previous": changed}
+            report["screenshots"].append(entry)
+            print(json.dumps(entry), flush=True)
+            previous = current
+    (args.out / "new_game_probe_report.json").write_text(
+        json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    print("Probe captured actual emulator frames. No Etty/Eree gameplay "
+          "state was asserted or verified.", flush=True)
+
+
+if __name__ == "__main__":
+    main()
