@@ -178,7 +178,7 @@ Etty_RouseDoor::
     lockall
     getpartysize
     goto_if_eq VAR_RESULT, 0, Etty_RouseDoor_NoRobomon
-    releaseall
+    @ Keep controls locked through the warp, as with the indoor exits.
     warp MAP_ETTY_ROUSE_1F, 8, 7
     waitstate
     end
@@ -213,7 +213,7 @@ Etty_EreeLabDoor::
 	setflag FLAG_ETTY_EREE_GUARD_OIL_GIVEN
 
 Etty_EreeLabDoor_Enter::
-	releaseall
+	@ Do not release controls before entering the lab.
 	warp MAP_ETTY_EREE_LAB, 6, 11
 	waitstate
 	end
