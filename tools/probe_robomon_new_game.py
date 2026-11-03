@@ -170,9 +170,28 @@ def main():
     press_key("Up", hold=0.26, settle=1.0)
     previous = snapshot("house_door_followup", previous)
 
-    report["scope"] = ("Exploratory mGBA frames including Etty welcome and "
-                       "house entrance attempt, corrected two-tile east alignment and warp screenshots; no house, starter, Rouse or "
-                       "Controller success asserted")
+    # The next checkpoint investigates the interior rather than ending at
+    # the threshold. Mom's map object is at (2,6), while the two exit warps
+    # are (8,8)/(9,8). These are exploratory XTest inputs; the preceding
+    # screenshots MUST be inspected to confirm that the house was entered
+    # before interpreting any of the following as movement inside it.
+    for _ in range(5):
+        press_key("Left", hold=0.22, settle=0.36)
+    previous = snapshot("mom_approach_west", previous)
+    press_key("Up", hold=0.22, settle=0.36)
+    previous = snapshot("mom_approach_north", previous)
+    press_key("Left", hold=0.22, settle=0.36)
+    press_key("x", hold=0.22, settle=0.7)
+    previous = snapshot("mom_interact_attempt", previous)
+    for _ in range(8):
+        press_key("x", hold=0.18, settle=0.35)
+    previous = snapshot("mom_dialogue_attempt", previous)
+
+    report["scope"] = ("Exploratory mGBA frames including Etty welcome, "
+                       "corrected Mom's house doorway alignment, and attempted "
+                       "interior approach/interactions. No house entry, Mom dialogue, "
+                       "starter battle, Rouse or Controller success asserted "
+                       "without manual screenshot inspection")
     (args.out / "new_game_probe_report.json").write_text(
         json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print("Probe captured actual emulator frames. No Etty/Eree gameplay "
