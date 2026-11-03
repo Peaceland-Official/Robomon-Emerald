@@ -372,15 +372,18 @@ def main():
     # Re-align with the mat and press Down to cross the exit threshold.
     # Capture every attempt and require a genuine outdoor colour change.
     if confirmed_house_interior(previous):
+        # The engine's SouthArrowWarp checks the direction of entry.
+        # Crossing the mat sideways is insufficient: step NORTH of each
+        # mat column, then step SOUTH into it to trigger the warp.
         recovery = (
-            ["Left", "Down", "Down"] +
-            ["Up", "Left", "Down", "Down"] +
-            ["Right", "Down", "Right", "Down"]
+            ["Left", "Up", "Down"] +
+            ["Left", "Up", "Down"] +
+            ["Right", "Up", "Down"]
         )
         report["house_exit_recovery"] = {
             "reason": ("run 41654320267 screenshot: player crossed orange "
                        "door mat horizontally without stepping south"),
-            "method": "re-align with door mat, then press Down; verify frame",
+            "method": "enter orange mat from north (SouthArrowWarp); verify frame",
             "steps": [],
         }
         for n, direction in enumerate(recovery, 1):
