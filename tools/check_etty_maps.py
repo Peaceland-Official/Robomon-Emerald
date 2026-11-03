@@ -169,6 +169,15 @@ def main():
                           f"{label}: sign must display its full name across two lines")
             for x, y in ((15,17), (24,9), (29,9), (25,22), (32,22)):
                 check((x,y) in seen, f"Etty building approach ({x},{y}) is inaccessible")
+            # A walk-on exit inside The Rouse is not sufficient if its
+            # outdoor warp lands on an inaccessible tile. Verify the actual
+            # return destination used by Rouse_Exit is walkable and connected
+            # to the same Etty streets as the player's starting position.
+            rouse_exit_script = (MAPS / "Etty_Rouse_1F" / "scripts.inc").read_text(encoding="utf-8")
+            check("warp MAP_ETTY, 14, 9" in rouse_exit_script,
+                  "Rouse exit must warp to its tested Etty doorstep (14,9)")
+            check((14, 9) in seen,
+                  "Rouse outdoor exit landing (14,9) is blocked or isolated")
             print(f"ETTY REACHABILITY: {len(seen)} walkable tiles connected to central town")
 
     etty = maps.get("MAP_ETTY")
