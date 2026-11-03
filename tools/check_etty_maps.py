@@ -169,6 +169,21 @@ def main():
                           f"{label}: sign must display its full name across two lines")
             for x, y in ((15,17), (24,9), (29,9), (25,22), (32,22)):
                 check((x,y) in seen, f"Etty building approach ({x},{y}) is inaccessible")
+            # The live mGBA probe reached the front of Mom's house but
+            # initially stood two tiles west of the door. Verify that
+            # its real warp (5,8) still exists and that the approach
+            # path through (3,9), (4,9), (5,9) is connected. Door
+            # metatiles may deliberately carry collision bits, so
+            # check the *approach*, not the door's collision flag.
+            house_warps = [warp for warp in town_map.get("warp_events", [])
+                           if warp.get("dest_map") == "MAP_ETTY_PLAYER_HOUSE_1F"]
+            check(len(house_warps) == 1 and
+                  (house_warps[0]["x"], house_warps[0]["y"]) == (5, 8),
+                  "Mom's house must have its original door warp at (5,8)")
+            for approach in ((3, 9), (4, 9), (5, 9)):
+                check(approach in seen,
+                      f"Mom's house approach {approach} is blocked or isolated")
+
             # A walk-on exit inside The Rouse is not sufficient if its
             # outdoor warp lands on an inaccessible tile. Verify the actual
             # return destination used by Rouse_Exit is walkable and connected
