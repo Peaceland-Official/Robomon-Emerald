@@ -580,11 +580,26 @@ LittlerootTown_ProfessorBirchsLab_EventScript_Rival::
 	goto_if_eq VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 5, LittlerootTown_ProfessorBirchsLab_EventScript_RivalFuturePlans
 	goto_if_ge VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 6, LittlerootTown_ProfessorBirchsLab_EventScript_RivalHaveYouGoneToBattleFrontier
 	goto_if_ge VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 2, LittlerootTown_ProfessorBirchsLab_EventScript_RivalTakeBreakFromFieldwork
+	@ ROBOMON's first lab visit uses Yuna/Yuto, not Emerald's
+	@ leftover May/Brendan dialogue about catching Pokemon.
 	checkplayergender
-	call_if_eq VAR_RESULT, MALE, LittlerootTown_ProfessorBirchsLab_EventScript_MayWhereShouldIGoNext
-	call_if_eq VAR_RESULT, FEMALE, LittlerootTown_ProfessorBirchsLab_EventScript_BrendanWhereShouldIGoNext
+	goto_if_eq VAR_RESULT, MALE, Robomon_Lab_RivalYutoBeforeStarter
+	msgbox Robomon_Lab_YunaBeforeStarterText, MSGBOX_DEFAULT
 	release
 	end
+
+Robomon_Lab_RivalYutoBeforeStarter::
+	msgbox Robomon_Lab_YutoBeforeStarterText, MSGBOX_DEFAULT
+	release
+	end
+
+Robomon_Lab_YunaBeforeStarterText:
+	.string "YUNA: Which ROBOMON will you\\n"
+	.string "choose, {PLAYER}? I can't wait!$"
+
+Robomon_Lab_YutoBeforeStarterText:
+	.string "YUTO: Which ROBOMON will you\\n"
+	.string "choose, {PLAYER}? I can't wait!$"
 
 LittlerootTown_ProfessorBirchsLab_EventScript_MayWhereShouldIGoNext::
 	msgbox LittlerootTown_ProfessorBirchsLab_Text_MayWhereShouldIGoNext, MSGBOX_DEFAULT
