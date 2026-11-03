@@ -105,6 +105,48 @@ def main():
         report["screenshots"].append(entry)
         print(json.dumps(entry), flush=True)
         previous = current
+    # Continue from the real Etty screenshot, which previously stopped in
+    # Professor Wem's welcome dialogue. This is a route EXPERIMENT, not
+    # proof of reaching Mom's house or selecting a starter. Record the
+    # resulting frames so a human can confirm each transition.
+    def press_key(key, hold=0.17, settle=0.33):
+        run("xdotool", "keydown", key)
+        time.sleep(hold)
+        run("xdotool", "keyup", key)
+        time.sleep(settle)
+
+    def snapshot(stage, previous_frame):
+        time.sleep(0.9)
+        filename = args.out / f"new_game_{stage}.png"
+        digest, frame = capture(filename)
+        entry = {"stage": stage, "file": filename.name,
+                 "sha256": digest,
+                 "changed_pixels_from_previous": changed_pixels(previous_frame, frame)}
+        report["screenshots"].append(entry)
+        print(json.dumps(entry), flush=True)
+        return frame
+
+    # Etty begins with Wem standing beside the player at approximately
+    # (10,11). Advance his dialogue before testing any directional input.
+    for _ in range(10):
+        press_key("x")
+    previous = snapshot("after_wem_welcome", previous)
+
+    # Try the shortest exterior route toward the player's house:
+    # from (10,11) go west to x=5, then north to its entrance at (5,8).
+    # No position is assumed from key counts; inspect the screenshots.
+    for _ in range(5):
+        press_key("Left")
+    previous = snapshot("house_route_west", previous)
+    for _ in range(2):
+        press_key("Up")
+    previous = snapshot("house_route_north", previous)
+    press_key("Up")
+    previous = snapshot("house_entrance_attempt", previous)
+
+    report["scope"] = ("Exploratory mGBA frames including Etty welcome and "
+                       "house entrance attempt; no house, starter, Rouse or "
+                       "Controller success asserted")
     (args.out / "new_game_probe_report.json").write_text(
         json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print("Probe captured actual emulator frames. No Etty/Eree gameplay "
