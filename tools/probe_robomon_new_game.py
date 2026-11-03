@@ -132,6 +132,15 @@ def main():
         press_key("x")
     previous = snapshot("after_wem_welcome", previous)
 
+    # The prior real mGBA capture showed Wem's *final* dialogue box still
+    # open at this point. Directional keys do not dismiss a MSGBOX_DEFAULT,
+    # so the old "house route" was just walking against an active textbox.
+    # Explicitly dismiss the final line and retain frame evidence before
+    # attempting movement. Extra A presses are harmless once the script ends.
+    for attempt in range(1, 4):
+        press_key("x", hold=0.22, settle=0.65)
+        previous = snapshot(f"wem_dialogue_dismiss_{attempt}", previous)
+
     # Try the shortest exterior route toward the player's house:
     # from (10,11) go west to x=5, then north to its entrance at (5,8).
     # No position is assumed from key counts; inspect the screenshots.
@@ -145,7 +154,7 @@ def main():
     previous = snapshot("house_entrance_attempt", previous)
 
     report["scope"] = ("Exploratory mGBA frames including Etty welcome and "
-                       "house entrance attempt; no house, starter, Rouse or "
+                       "house entrance attempt, including explicit final dialogue dismissal; no house, starter, Rouse or "
                        "Controller success asserted")
     (args.out / "new_game_probe_report.json").write_text(
         json.dumps(report, indent=2) + "\n", encoding="utf-8")
