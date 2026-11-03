@@ -262,7 +262,7 @@ def main():
                            "approach but no dialogue textbox opened; no "
                            "Town Map, starter or encounter verified")
         (args.out / "new_game_probe_report.json").write_text(
-            json.dumps(report, indent=2) + "\\n", encoding="utf-8")
+            json.dumps(report, indent=2) + "\n", encoding="utf-8")
         raise RuntimeError("Mom interaction did not visibly open dialogue")
 
     report["mom_interaction_textbox_observed"] = True
