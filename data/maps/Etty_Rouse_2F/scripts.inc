@@ -64,7 +64,7 @@ Rouse_GameConsole_ApproachText:
     .string "It watches your every move...$"
 
 Rouse_GameConsole_ChallengeText:
-    .string "THE\\n"
+    .string "THE\n"
     .string "CONTROLLER challenges you!$"
 
 Rouse_GameConsole_ResolvedText:
