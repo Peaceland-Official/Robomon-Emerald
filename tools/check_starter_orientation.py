@@ -56,6 +56,28 @@ for name, species in STARTERS:
             # looked fine in PNG previews but vanished in the actual ROM.
             if max(pixels) >= 16:
                 raise AssertionError(f"{name} {slot}: invalid 4bpp palette index {max(pixels)}")
+            # Check every actual silhouette edge, including diagonal gaps.
+            # Earlier successful builds still had 182/186 Bob back edge
+            # pixels and 195/214 Sapling back edge pixels NOT black.
+            # ROM payload presence alone cannot detect this visible defect.
+            if name in ("Baby_Bob", "Sapling"):
+                black = min(range(1, 16), key=lambda i:
+                            sum(palette[3*i:3*i+3]))
+                for yy in range(64):
+                    for xx in range(64):
+                        index = yy * 64 + xx
+                        if pixels[index] == 0:
+                            continue
+                        neighbors = ((-1,0),(1,0),(0,-1),(0,1),
+                                     (-1,-1),(-1,1),(1,-1),(1,1))
+                        is_edge = any(
+                            not (0 <= xx+dx < 64 and 0 <= yy+dy < 64) or
+                            pixels[(yy+dy)*64 + xx+dx] == 0
+                            for dx, dy in neighbors)
+                        if is_edge and pixels[index] != black:
+                            raise AssertionError(
+                                f"{name} {slot}: non-black silhouette pixel "
+                                f"at ({xx},{yy}), palette index {pixels[index]}")
             for y in range(64):
                 for x in range(64):
                     idx = pixels[y * 64 + x]
