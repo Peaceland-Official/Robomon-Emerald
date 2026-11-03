@@ -247,27 +247,26 @@ def main():
         press_key("x", hold=0.18, settle=0.35)
     previous = snapshot("mom_dialogue_attempt", previous)
 
-    # Real mGBA screenshots from build 909910d show the player at the
-    # north-east edge of the dining table (approximately tile 5,5), facing
-    # west. Mom is at (2,6). The earlier probe pressed A from three tiles
-    # away; it could not activate her event. Try the open northern walkway
-    # (y=5) toward (2,5), then face south and interact.
-    # Capture EACH movement so collision or missed input is visible.
-    for step in range(1, 4):
-        press_key("Left", hold=0.34, settle=0.55)
-        previous = snapshot(f"mom_north_walk_left_{step}", previous)
-    # The earlier claim that Mom was two tiles EAST of the player came
-    # from an outdoor screenshot, not from Mom's house. The actual house
-    # map places Mom at (2,6). The northern corridor reaches (2,5) after
-    # three westward steps from (5,5), so face SOUTH to interact with her.
-    # Do not walk back east toward an empty floor tile.
+    # Actual 2a04d170 mGBA screenshots (run 41600960342) prove the
+    # earlier three-Left route OVERSHOT Mom. In the screenshot after
+    # the FIRST left press, the player is directly north of Mom.
+    press_key("Left", hold=0.34, settle=0.55)
+    previous = snapshot("mom_one_tile_north_of_npc", previous)
     press_key("Down", hold=0.15, settle=0.45)
     previous = snapshot("mom_face_south_from_north_corridor", previous)
     press_key("x", hold=0.26, settle=0.90)
     previous = snapshot("mom_north_interact", previous)
-    # Capture dialogue progression individually to identify a blocked
-    # script, unexpected text, or a successful transition to the next
-    # objective. These are observations, not assertions.
+    if not wem_textbox_open(previous):
+        report["scope"] = ("Real mGBA Mom interaction attempted from one "
+                           "tile north; no dialogue textbox observed")
+        (args.out / "new_game_probe_report.json").write_text(
+            json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        raise RuntimeError("Mom interaction did not visibly open dialogue")
+    report["mom_interaction_textbox_observed"] = True
+    print("PASS: Mom interaction opened a dialogue textbox in real mGBA; "
+          "dialogue contents and quest state still need verification", flush=True)
+    # A visible textbox is proof of interaction, not proof that the
+    # Town Map was awarded. Record the next frames without asserting it.
     for step in range(1, 9):
         press_key("x", hold=0.22, settle=0.45)
         if step in (1, 3, 5, 8):
