@@ -211,8 +211,21 @@ def install(name, species):
         # Remap padded entries to the actual darkest VALID palette slot.
         valid_black = min(range(1, 16), key=lambda i:
                           sum(output_palette[3*i:3*i+3]))
-        image.putdata([0 if a < 128 else (valid_black if i >= 15 else i + 1)
-                       for i, a in zip(mapped.getdata(), source.getchannel("A").getdata())])
+        # Preserve the original solid dark outlines explicitly. Palette
+        # quantization can map near-black source pixels to a light colour,
+        # especially when the 15-colour budget is shared by both views.
+        # Only apply to Bob/Sapling; Billy's approved artwork is untouched.
+        source_pixels = list(source.getdata())
+        mapped_pixels = list(mapped.getdata())
+        restored = []
+        for i, (red, green, blue, alpha) in zip(mapped_pixels, source_pixels):
+            if alpha < 128:
+                restored.append(0)
+            elif name in ("Baby_Bob", "Sapling") and max(red, green, blue) <= 65:
+                restored.append(valid_black)
+            else:
+                restored.append(valid_black if i >= 15 else i + 1)
+        image.putdata(restored)
         assert max(image.getdata()) < 16, "GBA 4bpp palette index overflow"
         repair_white_outline(image, aggressive=name in ("Baby_Bob", "Sapling"))
         if name in ("Baby_Bob", "Sapling"):
