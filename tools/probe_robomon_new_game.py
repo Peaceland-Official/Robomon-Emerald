@@ -187,6 +187,23 @@ def main():
         press_key("x", hold=0.18, settle=0.35)
     previous = snapshot("mom_dialogue_attempt", previous)
 
+    # Real mGBA screenshots from build 909910d show the player at the
+    # north-east edge of the dining table (approximately tile 5,5), facing
+    # west. Mom is at (2,6). The earlier probe pressed A from three tiles
+    # away; it could not activate her event. Try the open northern walkway
+    # (y=5) toward (2,5), then face south and interact.
+    # Capture EACH movement so collision or missed input is visible.
+    for step in range(1, 4):
+        press_key("Left", hold=0.34, settle=0.55)
+        previous = snapshot(f"mom_north_walk_left_{step}", previous)
+    press_key("Down", hold=0.17, settle=0.40)
+    previous = snapshot("mom_facing_south", previous)
+    press_key("x", hold=0.26, settle=0.90)
+    previous = snapshot("mom_north_interact", previous)
+    for _ in range(6):
+        press_key("x", hold=0.22, settle=0.45)
+    previous = snapshot("mom_north_dialogue_advance", previous)
+
     report["scope"] = ("Exploratory mGBA frames including Etty welcome, "
                        "corrected Mom's house doorway alignment, and attempted "
                        "interior approach/interactions. No house entry, Mom dialogue, "
