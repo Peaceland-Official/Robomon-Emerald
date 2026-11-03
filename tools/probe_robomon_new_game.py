@@ -256,17 +256,15 @@ def main():
     for step in range(1, 4):
         press_key("Left", hold=0.34, settle=0.55)
         previous = snapshot(f"mom_north_walk_left_{step}", previous)
-    # Actual mGBA screenshots from build 9864f1b show the player ended
-    # TWO tiles west of Mom, on the same row (rather than north of her).
-    # The old Down + A sequence faced an empty floor tile, so no Mom
-    # dialogue could possibly trigger. Walk one tile east, face east
-    # again against Mom's occupied tile, then interact with A.
-    press_key("Right", hold=0.32, settle=0.60)
-    previous = snapshot("mom_west_approach_east", previous)
-    press_key("Right", hold=0.15, settle=0.45)
-    previous = snapshot("mom_face_east", previous)
+    # The earlier claim that Mom was two tiles EAST of the player came
+    # from an outdoor screenshot, not from Mom's house. The actual house
+    # map places Mom at (2,6). The northern corridor reaches (2,5) after
+    # three westward steps from (5,5), so face SOUTH to interact with her.
+    # Do not walk back east toward an empty floor tile.
+    press_key("Down", hold=0.15, settle=0.45)
+    previous = snapshot("mom_face_south_from_north_corridor", previous)
     press_key("x", hold=0.26, settle=0.90)
-    previous = snapshot("mom_west_interact", previous)
+    previous = snapshot("mom_north_interact", previous)
     # Capture dialogue progression individually to identify a blocked
     # script, unexpected text, or a successful transition to the next
     # objective. These are observations, not assertions.
