@@ -409,12 +409,24 @@ def main():
 
     # Never treat a planned path as actual movement: the next visual check
     # must confirm the player is outdoors before attempting Etty's lab.
-    if confirmed_house_interior(previous):
-        report["scope"] = ("Real mGBA: house exit did not visibly leave Mom's "
-                           "interior; lab route NOT attempted")
+    # Absence of yellow flooring is not proof of an outdoor warp: fades,
+    # menus and textboxes also fail the interior-colour test. Require a
+    # positive outdoor grass observation before attempting the Etty route.
+    def confirmed_etty_outdoors(frame):
+        if frame.size != (800, 600):
+            return False
+        pixels = frame.crop((160, 160, 640, 480)).getdata()
+        grass = sum(grn > red + 25 and grn > blue + 10
+                    for red, grn, blue in pixels)
+        print(json.dumps({"outdoor_green_pixels_for_warp": grass}), flush=True)
+        return grass > 15000
+
+    if not confirmed_etty_outdoors(previous):
+        report["scope"] = ("Real mGBA: house exit did not yield a verified "
+                           "outdoor grass frame; lab route NOT attempted")
         (args.out / "new_game_probe_report.json").write_text(
-            json.dumps(report, indent=2) + "\n", encoding="utf-8")
-        raise RuntimeError("Still indoors after attempting Mom's house exit")
+            json.dumps(report, indent=2) + "\\n", encoding="utf-8")
+        raise RuntimeError("No verified outdoor frame after Mom house exit")
     route = json.loads(args.route.read_text(encoding="utf-8"))
     if route["start"] != [5, 9] or route["goal"] != [7, 17]:
         raise RuntimeError("Unexpected Etty lab route endpoints")
