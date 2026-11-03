@@ -272,11 +272,86 @@ def main():
         if step in (1, 3, 5, 8):
             previous = snapshot(f"mom_west_dialogue_{step}", previous)
 
-    report["scope"] = ("Exploratory mGBA frames including Etty welcome, "
-                       "corrected Mom's house doorway alignment, and attempted "
-                       "interior approach and corrected west-side Mom interaction. "
-                       "starter battle, Rouse or Controller success asserted "
-                       "without manual screenshot inspection")
+    # The previous mGBA run (41609066857) visibly opened Mom's textbox.
+    # Continue exploring from the north-of-Mom position (2,5). This is
+    # disposable CI gameplay, never a user save. Screenshots are evidence
+    # of attempted navigation, not proof of an encounter.
+    for extra in range(18):
+        if not wem_textbox_open(previous):
+            break
+        press_key("x", hold=0.22, settle=0.45)
+        _, previous = capture(args.out / "mom_clear_latest.png")
+    previous = snapshot("mom_dialogue_cleared_for_exit", previous)
+
+    # The 11x9 house blockdata has a clear corridor from (2,5) east to
+    # (8,5), then south to the walk-on exit (8,8).
+    for _ in range(6):
+        press_key("Right", hold=0.21)
+    previous = snapshot("home_exit_east_corridor", previous)
+    for _ in range(3):
+        press_key("Down", hold=0.25, settle=0.55)
+    previous = snapshot("home_exit_warp_attempt", previous)
+
+    # Etty map validation establishes a walkable route from the house
+    # doorstep near (5,9), east to the narrow x=10 passage, south to
+    # y=17, then west to Professor Wem's lab door (7,16).
+    for _ in range(5):
+        press_key("Right", hold=0.21)
+    previous = snapshot("lab_route_east", previous)
+    for _ in range(8):
+        press_key("Down", hold=0.21)
+    previous = snapshot("lab_route_south", previous)
+    for _ in range(3):
+        press_key("Left", hold=0.21)
+    previous = snapshot("lab_door_column", previous)
+    press_key("Up", hold=0.28, settle=1.3)
+    previous = snapshot("lab_door_warp_attempt", previous)
+    press_key("Up", hold=0.22, settle=0.9)
+    previous = snapshot("lab_door_followup", previous)
+
+    # Do not label a screen as 'lab entered' without independent visual
+    # inspection. Try clearing Wem's introductory script and interacting
+    # with the central starter board, retaining frames before/after.
+    for n in range(1, 25):
+        press_key("x", hold=0.22, settle=0.4)
+        if n in (5, 10, 15, 20, 24):
+            previous = snapshot(f"lab_wem_dialogue_{n:02d}", previous)
+    for _ in range(3):
+        press_key("Up", hold=0.21)
+    previous = snapshot("lab_central_board_approach", previous)
+    press_key("x", hold=0.24, settle=0.8)
+    previous = snapshot("lab_starter_board_interaction", previous)
+    for n in range(1, 7):
+        press_key("x", hold=0.22, settle=0.5)
+        if n in (1, 3, 6):
+            previous = snapshot(f"lab_starter_confirmation_{n}", previous)
+
+    # Attempt to leave the lab and enter The Rouse. Do not claim the
+    # starter was obtained or that either warp fired without reviewing
+    # the corresponding screenshots. The Rouse exit test is deliberately
+    # attempted before trying its upstairs Controller.
+    for _ in range(4):
+        press_key("Down", hold=0.24)
+    previous = snapshot("lab_exit_attempt", previous)
+    for _ in range(3):
+        press_key("Right", hold=0.21)
+    for _ in range(8):
+        press_key("Up", hold=0.21)
+    for _ in range(4):
+        press_key("Right", hold=0.21)
+    previous = snapshot("rouse_outdoor_approach", previous)
+    press_key("Up", hold=0.20)
+    press_key("x", hold=0.25, settle=1.0)
+    previous = snapshot("rouse_entry_attempt", previous)
+    press_key("Down", hold=0.27, settle=1.1)
+    previous = snapshot("rouse_walk_on_exit_attempt", previous)
+
+    report["scope"] = ("Real mGBA screenshots: Mom dialogue opened, then "
+                       "exploratory inputs toward house exit, Wem's lab, "
+                       "starter board, Rouse entry and walk-on exit. "
+                       "Screenshots require manual verification; no "
+                       "starter acquisition, Controller battle or Eree "
+                       "encounter success is claimed.")
     (args.out / "new_game_probe_report.json").write_text(
         json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print("Probe captured actual emulator frames. No Etty/Eree gameplay "
