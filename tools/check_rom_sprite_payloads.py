@@ -85,6 +85,60 @@ def decompress_lz10(rom, offset, expected_size):
         return None
     return bytes(result)
 
+
+def unpack_gba_4bpp(tiles, width=64, height=64):
+    """Decode real GBA 8x8 tile order, not PNG scanline order."""
+    if width % 8 or height % 8 or len(tiles) != width * height // 2:
+        raise AssertionError("Invalid GBA 4bpp tile payload dimensions")
+    result = [0] * (width * height)
+    offset = 0
+    for ty in range(0, height, 8):
+        for tx in range(0, width, 8):
+            for dy in range(8):
+                for dx in range(0, 8, 2):
+                    packed = tiles[offset]
+                    offset += 1
+                    result[(ty + dy) * width + tx + dx] = packed & 15
+                    result[(ty + dy) * width + tx + dx + 1] = packed >> 4
+    return result
+
+
+def assert_rom_black_outline(name, rom_tiles, rom_palette):
+    """Check Bob/Sapling's actual decoded ROM pixels and BGR555 colours.
+
+    Palette index zero is transparent in GBA OBJ graphics. Every visible
+    outer-edge pixel must decode to *true black*, not a pale halo or a
+    black colour accidentally placed in the transparent slot.
+    """
+    pixels = unpack_gba_4bpp(rom_tiles)
+    bgr555 = struct.unpack("<16H", rom_palette)
+    visible = 0
+    boundary = 0
+    for y in range(64):
+        for x in range(64):
+            index = pixels[y * 64 + x]
+            if index == 0:
+                continue
+            visible += 1
+            is_edge = any(
+                not (0 <= x + dx < 64 and 0 <= y + dy < 64)
+                or pixels[(y + dy) * 64 + x + dx] == 0
+                for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1),
+                               (-1, -1), (-1, 1), (1, -1), (1, 1))
+            )
+            if is_edge:
+                boundary += 1
+                if bgr555[index] != 0:
+                    raise AssertionError(
+                        f"{name}: decoded ROM edge at ({x},{y}) has "
+                        f"non-black BGR555 colour {bgr555[index]:04X}")
+    if visible < 150 or boundary < 40:
+        raise AssertionError(
+            f"{name}: suspiciously small ROM sprite silhouette "
+            f"({visible} opaque, {boundary} outline pixels)")
+    print(f"PASS {name}: ROM tile-decode yields {visible} opaque pixels "
+          f"and {boundary} truly black silhouette-edge pixels")
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("rom", type=Path)
@@ -180,6 +234,17 @@ def main():
         else:
             print(f"PASS {kind} species-table mapping: shared 8-byte-stride "
                   f"table base(s) {[hex(base) for base in sorted(common)]}")
+    # Validate the decoded *ROM* appearance, not only the presence of
+    # matching compressed bytes. This catches 4bpp tile-order mistakes,
+    # transparent-index collisions, and GBA 5-bit palette rounding that
+    # could make the approved black outlines disappear on hardware.
+    if not missing:
+        for name in ("Baby Bob", "Sapling"):
+            for view in ("front", "back"):
+                label = f"{name} {view}"
+                assert_rom_black_outline(
+                    label, expected[label], expected[f"{name} normal palette"])
+        print("NOTE: decoded ROM graphics checks are not emulator battle screenshots.")
     if missing:
         print("WARNING: missing exact compiled assets or mappings: " + ", ".join(missing))
         print("Check graphics conversion, linker references, and alternate tile ordering.")
