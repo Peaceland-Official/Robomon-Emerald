@@ -85,6 +85,25 @@ require("warp MAP_ETTY_ROUSE_1F, 8, 7" in
         "Rouse entry must land immediately north of the exit tiles")
 print("PASS: Rouse ground-floor entrance and both exit triggers wired")
 
+# Verify both stair warps resolve to each other's declared warp index.
+# A source script existing is insufficient if the player cannot return
+# downstairs from the upstairs Controller room.
+upper_map = json.loads(source("data/maps/Etty_Rouse_2F/map.json"))
+ground_stairs = rouse_ground["warp_events"]
+upper_stairs = upper_map["warp_events"]
+require(len(ground_stairs) == 1 and len(upper_stairs) == 1,
+        "Rouse must have one paired staircase warp per floor")
+require(ground_stairs[0]["dest_map"] == "MAP_ETTY_ROUSE_2F" and
+        str(ground_stairs[0]["dest_warp_id"]) == "0" and
+        upper_stairs[0]["dest_map"] == "MAP_ETTY_ROUSE_1F" and
+        str(upper_stairs[0]["dest_warp_id"]) == "0",
+        "Rouse upstairs/downstairs warp destinations are not reciprocal")
+require((ground_stairs[0]["x"], ground_stairs[0]["y"]) == (8, 2) and
+        (upper_stairs[0]["x"], upper_stairs[0]["y"]) == (7, 1),
+        "Rouse staircase tiles unexpectedly moved; inspect layouts")
+print("PASS: Rouse staircase warp indices and destinations reciprocal")
+
+
 # The exterior sign window must disappear after the player dismisses it;
 # otherwise the box can linger over the outdoor map until a building warp.
 etty_scripts = source("data/maps/Etty/scripts.inc")
