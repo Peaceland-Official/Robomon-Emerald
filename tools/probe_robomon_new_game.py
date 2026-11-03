@@ -321,7 +321,19 @@ def main():
     tiles = struct.unpack("<" + "H" * (width * height), raw)
     occupied = {(obj["x"], obj["y"]) for obj in house["object_events"]
                 if obj.get("flag") == "0"}
-    start, goal = (2, 5), (8, 7)  # Approach south-arrow exit from NORTH
+    # Source-map facts, NOT inferred emulator player coordinates.
+    mom_events = [obj for obj in house["object_events"]
+                  if obj["script"] == "Etty_PlayerHouse_1F_EventScript_Mom"]
+    if len(mom_events) != 1:
+        raise RuntimeError("Expected exactly one Mom object in house map")
+    mom_tile = (mom_events[0]["x"], mom_events[0]["y"])
+    report["mom_source_map"] = {
+        "npc_tile": list(mom_tile),
+        "script": mom_events[0]["script"],
+        "note": "NPC map coordinates only; emulator player position unknown"}
+    if mom_tile != (2, 6):
+        raise RuntimeError(f"Mom NPC moved to {mom_tile}; revise probe route")
+    start, goal = (2, 5), (8, 7)  # UNVERIFIED player start hypothesis
     if not any((warp["x"], warp["y"]) == (8, 8) and
                warp["dest_map"] == "MAP_ETTY"
                for warp in house["warp_events"]):
