@@ -43,6 +43,8 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--baseline", type=Path, required=True)
     parser.add_argument("--presses", type=int, default=85)
+    parser.add_argument("--route", type=Path, required=True,
+                        help="JSON collision-aware route generated after Etty installation")
     args = parser.parse_args()
     if not 1 <= args.presses <= 200:
         parser.error("--presses must be 1..200")
@@ -292,25 +294,40 @@ def main():
         press_key("Down", hold=0.25, settle=0.55)
     previous = snapshot("home_exit_warp_attempt", previous)
 
-    # Etty map validation establishes a walkable route from the house
-    # doorstep near (5,9), east to the narrow x=10 passage, south to
-    # y=17, then west to Professor Wem's lab door (7,16).
-    # Every tile matters here: Etty's lab is accessible ONLY through
-    # the x=10 passage between the two southern roofs. A previous probe
-    # reported almost no visual change after eight Down presses, then
-    # incorrectly proceeded as though it had entered the laboratory.
-    # Record each directional press separately so the first blocked step
-    # is diagnosable from real emulator frames.
-    for n in range(1, 6):
-        press_key("Right", hold=0.21)
-        previous = snapshot(f"lab_route_east_{n:02d}", previous)
-    for n in range(1, 9):
-        press_key("Down", hold=0.21)
-        previous = snapshot(f"lab_route_south_{n:02d}", previous)
-    for n in range(1, 4):
-        press_key("Left", hold=0.21)
-        previous = snapshot(f"lab_door_column_{n:02d}", previous)
-    press_key("Up", hold=0.28, settle=1.3)
+    # The previous successful mGBA run showed two successful Right presses,
+    # then three blocked Right presses and seven blocked Down presses. Do
+    # not use a guessed east/south path. Read the collision-aware route
+    # generated from the *installed* Etty map.bin during this same build.
+    if confirmed_house_interior(previous):
+        report["scope"] = ("Real mGBA: house exit did not visibly leave Mom's "
+                           "interior; lab route NOT attempted")
+        (args.out / "new_game_probe_report.json").write_text(
+            json.dumps(report, indent=2) + "\\n", encoding="utf-8")
+        raise RuntimeError("Still indoors after attempting Mom's house exit")
+    route = json.loads(args.route.read_text(encoding="utf-8"))
+    if route["start"] != [5, 9] or route["goal"] != [7, 17]:
+        raise RuntimeError("Unexpected Etty lab route endpoints")
+    report["lab_route_plan"] = route
+    blocked_steps = 0
+    for n, step in enumerate(route["steps"], 1):
+        press_key(step["direction"], hold=0.23, settle=0.55)
+        latest = snapshot(f"lab_path_{n:02d}_{step['direction'].lower()}", previous)
+        movement = changed_pixels(previous, latest)
+        report.setdefault("lab_route_input", []).append({
+            "step": n, "direction": step["direction"],
+            "expected_tile": step["to"], "changed_pixels": movement})
+        blocked_steps = blocked_steps + 1 if movement < 100 else 0
+        previous = latest
+        if blocked_steps >= 3:
+            report["scope"] = ("Real mGBA: planned Etty route blocked by "
+                               "three consecutive non-moving screenshots; "
+                               "laboratory and encounters NOT verified")
+            (args.out / "new_game_probe_report.json").write_text(
+                json.dumps(report, indent=2) + "\\n", encoding="utf-8")
+            print("NOT VERIFIED: route stalled at step", n,
+                  "expected tile", step["to"], flush=True)
+            return
+    press_key(route["lab_entry"], hold=0.28, settle=1.3)
     previous = snapshot("lab_door_warp_attempt", previous)
     press_key("Up", hold=0.22, settle=0.9)
     previous = snapshot("lab_door_followup", previous)
