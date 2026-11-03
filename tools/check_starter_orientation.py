@@ -78,8 +78,19 @@ for name, species in STARTERS:
                   f"< reversed-view error {reversed_view:.1f}")
     with Image.open(directory / "anim_front.png") as animated:
         with Image.open(directory / "front.png") as front:
-            if animated.size != (64, 128) or animated.crop((0, 0, 64, 64)).tobytes() != front.tobytes():
+            if animated.size != (64, 128) or animated.mode != "P":
+                raise AssertionError(f"{name}: animated battle front is not indexed 64x128")
+            if animated.crop((0, 0, 64, 64)).tobytes() != front.tobytes():
                 raise AssertionError(f"{name}: animated battle front differs from approved face")
+            # Check both animation frames: GBA 4bpp cannot display palette index 16+.
+            animated_indices = list(animated.getdata())
+            if max(animated_indices) >= 16:
+                raise AssertionError(
+                    f"{name}: animated battle frame contains invalid 4bpp index "
+                    f"{max(animated_indices)}")
+            if animated.getpalette()[:48] != front.getpalette()[:48]:
+                raise AssertionError(
+                    f"{name}: animated front palette differs from approved front palette")
 print("PASS: all three starters retain the approved battle front/back orientation")
 # Wem's introduction uses an uncompressed PNG .gbapal. Loading it through
 # the compressed-palette loader garbles the Roboboard colours on hardware.
