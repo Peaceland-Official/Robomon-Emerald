@@ -108,6 +108,11 @@ jobs:
           python3 tools/check_etty_maps.py 2>&1 | tee etty-map-validation.log
           exit ${PIPESTATUS[0]}
 
+      - name: Plan Etty laboratory route from installed collision map
+        run: |
+          python3 -m py_compile tools/plan_etty_lab_route.py
+          python3 tools/plan_etty_lab_route.py
+
       - name: Protect approved story and special battle behavior
         run: |
           python3 -m py_compile tools/check_robomon_story_regressions.py
@@ -177,6 +182,7 @@ jobs:
           ROM=$(find . -maxdepth 1 -name '*.gba' -print -quit)
           test -n "$ROM"
           mkdir -p emulator-diagnostics
+          cp etty-lab-route.json emulator-diagnostics/etty-lab-route.json
           export ROM
           xvfb-run -a -s "-screen 0 800x600x24" bash -c '
             set -euo pipefail
@@ -231,6 +237,7 @@ jobs:
               --window "$window" \
               --out emulator-diagnostics \
               --baseline emulator-diagnostics/after_confirm.png \
+              --route etty-lab-route.json \
               --presses 85 | tee emulator-diagnostics/new_game_probe.log
           '
           python3 tools/check_emulator_boot_frame.py emulator-diagnostics/boot.png
