@@ -124,8 +124,29 @@ def main():
         digest = hashlib.sha256(payload).hexdigest()[:12]
         if found:
             kind, offset = found
+            # A matching LZ77 stream can be dead data. Check whether the
+            # ROM also contains an ordinary GBA ROM pointer to its start.
+            # This is diagnostic until tested on real builds: it cannot
+            # establish which species-table entry owns that pointer.
+            gba_address = 0x08000000 + offset
+            pointer = struct.pack("<I", gba_address)
+            refs = []
+            cursor = -1
+            while True:
+                cursor = rom.find(pointer, cursor + 1)
+                if cursor < 0:
+                    break
+                refs.append(cursor)
+            ref_summary = ", ".join(f"0x{x:X}" for x in refs[:4])
+            if len(refs) > 4:
+                ref_summary += ", ..."
             print(f"PASS {label}: exact ROM 4bpp tiles at 0x{offset:X} "
-                  f"({kind}, SHA256 {digest})")
+                  f"({kind}, SHA256 {digest}); "
+                  f"direct ROM pointer refs={len(refs)} [{ref_summary}]")
+            if not refs:
+                print(f"DIAGNOSTIC {label}: payload has no direct ROM pointer; "
+                      "investigate stale/unreferenced graphics before claiming "
+                      "it renders in battle")
         else:
             missing.append(label)
             print(f"NOT FOUND {label}: exact ROM 4bpp tiles "
