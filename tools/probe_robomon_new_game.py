@@ -153,8 +153,25 @@ def main():
     press_key("Up")
     previous = snapshot("house_entrance_attempt", previous)
 
+    # Inspecting the *real* previous mGBA screenshots revealed a route
+    # mistake: after the west/north leg the player is TWO tiles west of
+    # the visible house door. An extra Up simply hits the house wall.
+    # Move east along the walkable front path to the actual door column
+    # (Etty map warp x=5, y=8), then approach from (5,9).
+    for _ in range(2):
+        press_key("Right")
+    previous = snapshot("house_door_column", previous)
+    press_key("Up", hold=0.26, settle=1.4)
+    previous = snapshot("house_door_warp_attempt", previous)
+
+    # One additional upward press helps reveal whether the map actually
+    # transitioned into Mom's house. Keep this as evidence, not an
+    # assertion that the transition succeeded.
+    press_key("Up", hold=0.26, settle=1.0)
+    previous = snapshot("house_door_followup", previous)
+
     report["scope"] = ("Exploratory mGBA frames including Etty welcome and "
-                       "house entrance attempt, including explicit final dialogue dismissal; no house, starter, Rouse or "
+                       "house entrance attempt, corrected two-tile east alignment and warp screenshots; no house, starter, Rouse or "
                        "Controller success asserted")
     (args.out / "new_game_probe_report.json").write_text(
         json.dumps(report, indent=2) + "\n", encoding="utf-8")
