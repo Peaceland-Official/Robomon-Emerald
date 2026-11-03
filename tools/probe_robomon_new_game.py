@@ -295,27 +295,52 @@ def main():
     # Etty map validation establishes a walkable route from the house
     # doorstep near (5,9), east to the narrow x=10 passage, south to
     # y=17, then west to Professor Wem's lab door (7,16).
-    for _ in range(5):
+    # Every tile matters here: Etty's lab is accessible ONLY through
+    # the x=10 passage between the two southern roofs. A previous probe
+    # reported almost no visual change after eight Down presses, then
+    # incorrectly proceeded as though it had entered the laboratory.
+    # Record each directional press separately so the first blocked step
+    # is diagnosable from real emulator frames.
+    for n in range(1, 6):
         press_key("Right", hold=0.21)
-    previous = snapshot("lab_route_east", previous)
-    for _ in range(8):
+        previous = snapshot(f"lab_route_east_{n:02d}", previous)
+    for n in range(1, 9):
         press_key("Down", hold=0.21)
-    previous = snapshot("lab_route_south", previous)
-    for _ in range(3):
+        previous = snapshot(f"lab_route_south_{n:02d}", previous)
+    for n in range(1, 4):
         press_key("Left", hold=0.21)
-    previous = snapshot("lab_door_column", previous)
+        previous = snapshot(f"lab_door_column_{n:02d}", previous)
     press_key("Up", hold=0.28, settle=1.3)
     previous = snapshot("lab_door_warp_attempt", previous)
     press_key("Up", hold=0.22, settle=0.9)
     previous = snapshot("lab_door_followup", previous)
 
-    # Do not label a screen as 'lab entered' without independent visual
-    # inspection. Try clearing Wem's introductory script and interacting
-    # with the central starter board, retaining frames before/after.
+    # The lab's first visit must run Professor Wem's scripted dialogue.
+    # If 24 A presses produce NO change, the prior probe was not in an
+    # active lab conversation and had no basis to claim starter testing.
+    # Save the diagnostic screenshots and stop rather than attributing
+    # later outdoor movement to The Rouse.
+    lab_dialogue_start = previous
+    lab_dialogue_moved = False
     for n in range(1, 25):
         press_key("x", hold=0.22, settle=0.4)
-        if n in (5, 10, 15, 20, 24):
-            previous = snapshot(f"lab_wem_dialogue_{n:02d}", previous)
+        if n in (1, 3, 5, 10, 15, 20, 24):
+            latest = snapshot(f"lab_wem_dialogue_{n:02d}", previous)
+            if changed_pixels(previous, latest) > 1500:
+                lab_dialogue_moved = True
+            previous = latest
+    report["lab_dialogue_screen_changes_observed"] = lab_dialogue_moved
+    if not lab_dialogue_moved:
+        report["scope"] = ("Real mGBA: Mom dialogue observed; lab route "
+                           "instrumented tile by tile, but no Professor Wem "
+                           "dialogue changes observed. Starter selection, "
+                           "Rouse and Eree encounters NOT verified.")
+        (args.out / "new_game_probe_report.json").write_text(
+            json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        print("NOT VERIFIED: lab conversation never changed after 24 A "
+              "presses; do not interpret later screens as Rouse gameplay",
+              flush=True)
+        return
     for _ in range(3):
         press_key("Up", hold=0.21)
     previous = snapshot("lab_central_board_approach", previous)
