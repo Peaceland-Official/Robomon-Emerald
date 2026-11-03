@@ -196,17 +196,28 @@ def main():
     for step in range(1, 4):
         press_key("Left", hold=0.34, settle=0.55)
         previous = snapshot(f"mom_north_walk_left_{step}", previous)
-    press_key("Down", hold=0.17, settle=0.40)
-    previous = snapshot("mom_facing_south", previous)
+    # Actual mGBA screenshots from build 9864f1b show the player ended
+    # TWO tiles west of Mom, on the same row (rather than north of her).
+    # The old Down + A sequence faced an empty floor tile, so no Mom
+    # dialogue could possibly trigger. Walk one tile east, face east
+    # again against Mom's occupied tile, then interact with A.
+    press_key("Right", hold=0.32, settle=0.60)
+    previous = snapshot("mom_west_approach_east", previous)
+    press_key("Right", hold=0.15, settle=0.45)
+    previous = snapshot("mom_face_east", previous)
     press_key("x", hold=0.26, settle=0.90)
-    previous = snapshot("mom_north_interact", previous)
-    for _ in range(6):
+    previous = snapshot("mom_west_interact", previous)
+    # Capture dialogue progression individually to identify a blocked
+    # script, unexpected text, or a successful transition to the next
+    # objective. These are observations, not assertions.
+    for step in range(1, 9):
         press_key("x", hold=0.22, settle=0.45)
-    previous = snapshot("mom_north_dialogue_advance", previous)
+        if step in (1, 3, 5, 8):
+            previous = snapshot(f"mom_west_dialogue_{step}", previous)
 
     report["scope"] = ("Exploratory mGBA frames including Etty welcome, "
                        "corrected Mom's house doorway alignment, and attempted "
-                       "interior approach/interactions. No house entry, Mom dialogue, "
+                       "interior approach and corrected west-side Mom interaction. "
                        "starter battle, Rouse or Controller success asserted "
                        "without manual screenshot inspection")
     (args.out / "new_game_probe_report.json").write_text(
