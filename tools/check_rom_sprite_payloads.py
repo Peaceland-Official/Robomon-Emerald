@@ -169,6 +169,7 @@ def main():
                 decoded.setdefault(payload, ("LZ77", pos))
         print(f"ROM: checked {count} LZ77 candidates for {size}-byte graphics/palette payloads")
     missing = []
+    found_offsets = {}
     # A compressed payload appearing somewhere in the ROM is not enough:
     # it must be referenced from the correct species graphics/palette table.
     # Each entry is an 8-byte CompressedSpriteSheet / CompressedSpritePalette.
@@ -185,6 +186,7 @@ def main():
         digest = hashlib.sha256(payload).hexdigest()[:12]
         if found:
             kind, offset = found
+            found_offsets[label] = (kind, offset)
             # A matching LZ77 stream can be dead data. Check whether the
             # ROM also contains an ordinary GBA ROM pointer to its start.
             # This is diagnostic until tested on real builds: it cannot
@@ -239,11 +241,21 @@ def main():
     # transparent-index collisions, and GBA 5-bit palette rounding that
     # could make the approved black outlines disappear on hardware.
     if not missing:
+        def read_verified_rom_payload(label):
+            kind, offset = found_offsets[label]
+            size = len(expected[label])
+            actual = (decompress_lz10(rom, offset, size) if kind == "LZ77"
+                      else rom[offset:offset + size])
+            if actual != expected[label]:
+                raise AssertionError(f"{label}: ROM payload differs from approved art")
+            return actual
+
         for name in ("Baby Bob", "Sapling"):
+            palette = read_verified_rom_payload(f"{name} normal palette")
             for view in ("front", "back"):
                 label = f"{name} {view}"
                 assert_rom_black_outline(
-                    label, expected[label], expected[f"{name} normal palette"])
+                    label, read_verified_rom_payload(label), palette)
         print("NOTE: decoded ROM graphics checks are not emulator battle screenshots.")
     if missing:
         print("WARNING: missing exact compiled assets or mappings: " + ", ".join(missing))
