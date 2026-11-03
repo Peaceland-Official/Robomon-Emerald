@@ -425,7 +425,7 @@ def main():
         report["scope"] = ("Real mGBA: house exit did not yield a verified "
                            "outdoor grass frame; lab route NOT attempted")
         (args.out / "new_game_probe_report.json").write_text(
-            json.dumps(report, indent=2) + "\\n", encoding="utf-8")
+            json.dumps(report, indent=2) + "\n", encoding="utf-8")
         raise RuntimeError("No verified outdoor frame after Mom house exit")
     route = json.loads(args.route.read_text(encoding="utf-8"))
     if route["start"] != [5, 9] or route["goal"] != [7, 17]:
