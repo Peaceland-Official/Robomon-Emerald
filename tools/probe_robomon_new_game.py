@@ -232,38 +232,34 @@ def main():
         raise RuntimeError("Player has not visually entered Mom's house")
     previous = snapshot("house_interior_VISUALLY_CONFIRMED", previous)
 
-    # The next checkpoint investigates the interior rather than ending at
-    # the threshold. Mom's map object is at (2,6), while the two exit warps
-    # are (8,8)/(9,8). These are exploratory XTest inputs; the preceding
-    # screenshots MUST be inspected to confirm that the house was entered
-    # before interpreting any of the following as movement inside it.
+    # Actual mGBA frames from run 41658798002 show the player on the
+    # RIGHT of the dining table at mom_approach_north, with Mom on the
+    # LEFT. Pressing Left there collides with the table; the old probe
+    # then spent eight A presses and tried Left again, never approaching
+    # Mom. Reach the clear NORTH corridor first, cross above the table,
+    # and face south toward Mom at (2,6). Record each real input.
     for _ in range(5):
         press_key("Left", hold=0.22, settle=0.36)
     previous = snapshot("mom_approach_west", previous)
     press_key("Up", hold=0.22, settle=0.36)
     previous = snapshot("mom_approach_north", previous)
-    press_key("Left", hold=0.22, settle=0.36)
-    press_key("x", hold=0.22, settle=0.7)
-    previous = snapshot("mom_interact_attempt", previous)
-    for _ in range(8):
-        press_key("x", hold=0.18, settle=0.35)
-    previous = snapshot("mom_dialogue_attempt", previous)
-
-    # Actual 2a04d170 mGBA screenshots (run 41600960342) prove the
-    # earlier three-Left route OVERSHOT Mom. In the screenshot after
-    # the FIRST left press, the player is directly north of Mom.
-    press_key("Left", hold=0.34, settle=0.55)
-    previous = snapshot("mom_one_tile_north_of_npc", previous)
-    press_key("Down", hold=0.15, settle=0.45)
+    press_key("Up", hold=0.23, settle=0.55)
+    previous = snapshot("mom_route_above_table", previous)
+    for step in range(1, 4):
+        press_key("Left", hold=0.24, settle=0.48)
+        previous = snapshot(f"mom_route_north_left_{step}", previous)
+    press_key("Down", hold=0.12, settle=0.48)
     previous = snapshot("mom_face_south_from_north_corridor", previous)
     press_key("x", hold=0.26, settle=0.90)
     previous = snapshot("mom_north_interact", previous)
     if not wem_textbox_open(previous):
-        report["scope"] = ("Real mGBA Mom interaction attempted from one "
-                           "tile north; no dialogue textbox observed")
+        report["scope"] = ("Real mGBA: northern dining-table bypass "
+                           "attempted but Mom dialogue did not open; "
+                           "no Town Map, starter, or encounters verified")
         (args.out / "new_game_probe_report.json").write_text(
-            json.dumps(report, indent=2) + "\n", encoding="utf-8")
+            json.dumps(report, indent=2) + "\\n", encoding="utf-8")
         raise RuntimeError("Mom interaction did not visibly open dialogue")
+
     report["mom_interaction_textbox_observed"] = True
     print("PASS: Mom interaction opened a dialogue textbox in real mGBA; "
           "dialogue contents and quest state still need verification", flush=True)
@@ -304,8 +300,8 @@ def main():
     tiles = struct.unpack("<" + "H" * (width * height), raw)
     occupied = {(obj["x"], obj["y"]) for obj in house["object_events"]
                 if obj.get("flag") == "0"}
-    start, goal = (2, 5), (8, 8)
-    if not any((warp["x"], warp["y"]) == goal and
+    start, goal = (2, 5), (8, 7)  # Approach south-arrow exit from NORTH
+    if not any((warp["x"], warp["y"]) == (8, 8) and
                warp["dest_map"] == "MAP_ETTY"
                for warp in house["warp_events"]):
         raise RuntimeError("House exit warp no longer matches expected tile")
@@ -362,6 +358,9 @@ def main():
             "expected_tile_if_start_correct": step["to"],
             "changed_pixels": changed_pixels(previous, latest)})
         previous = latest
+    # A SouthArrowWarp only fires on SOUTHWARD entry to the mat.
+    # The planned route ends one tile north, not on the warp itself.
+    press_key("Down", hold=0.25, settle=1.3)
     previous = snapshot("home_exit_warp_attempt", previous)
 
     # Actual mGBA frames from run 41654320267 show the player moving
