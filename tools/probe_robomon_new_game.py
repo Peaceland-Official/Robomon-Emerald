@@ -169,7 +169,7 @@ def main():
         report["scope"] = ("Exploratory mGBA: Wem dialogue could not be "
                            "dismissed; route and encounters NOT verified")
         (args.out / "new_game_probe_report.json").write_text(
-            json.dumps(report, indent=2) + "\\n", encoding="utf-8")
+            json.dumps(report, indent=2) + "\n", encoding="utf-8")
         raise RuntimeError("Wem dialogue remains open after 24 additional A presses")
     previous = snapshot("wem_dialogue_confirmed_closed", previous)
 
