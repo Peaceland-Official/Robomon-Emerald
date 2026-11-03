@@ -285,19 +285,79 @@ def main():
         _, previous = capture(args.out / "mom_clear_latest.png")
     previous = snapshot("mom_dialogue_cleared_for_exit", previous)
 
-    # The 11x9 house blockdata has a clear corridor from (2,5) east to
-    # (8,5), then south to the walk-on exit (8,8).
-    for _ in range(6):
-        press_key("Right", hold=0.21)
-    previous = snapshot("home_exit_east_corridor", previous)
-    for _ in range(3):
-        press_key("Down", hold=0.25, settle=0.55)
+    # The previous live mGBA run (41632789678) proved that the guessed
+    # six-Right/three-Down exit route remains INDOORS. Its first two east
+    # inputs moved, but later inputs stalled against interior furniture.
+    # Plan around Mom's occupied tile from the ACTUAL layout map referenced
+    # by layouts.json. This is a hypothesis about player coordinates, NOT
+    # evidence that the player occupies (2,5); retain every frame to check.
+    import struct
+    from collections import deque
+
+    house = json.loads(Path("data/maps/Etty_PlayerHouse_1F/map.json").read_text())
+    layouts = json.loads(Path("data/layouts/layouts.json").read_text())["layouts"]
+    layout = next(item for item in layouts if item["id"] == house["layout"])
+    width, height = layout["width"], layout["height"]
+    raw = Path(layout["blockdata_filepath"]).read_bytes()
+    if len(raw) != 2 * width * height:
+        raise RuntimeError("House layout binary has unexpected dimensions")
+    tiles = struct.unpack("<" + "H" * (width * height), raw)
+    occupied = {(obj["x"], obj["y"]) for obj in house["object_events"]
+                if obj.get("flag") == "0"}
+    start, goal = (2, 5), (8, 8)
+    if not any((warp["x"], warp["y"]) == goal and
+               warp["dest_map"] == "MAP_ETTY"
+               for warp in house["warp_events"]):
+        raise RuntimeError("House exit warp no longer matches expected tile")
+
+    def house_walkable(x, y):
+        return (0 <= x < width and 0 <= y < height and
+                not (tiles[y * width + x] & 0xC00) and
+                (x, y) not in occupied)
+
+    frontier = deque([start])
+    parent = {start: None}
+    # Prioritize the left-hand corridor rather than walking through Mom or
+    # the kitchen furniture. The static collision bits are only a first
+    # approximation; screenshot changes provide independent evidence.
+    for_route = ((-1, 0, "Left"), (0, 1, "Down"),
+                 (1, 0, "Right"), (0, -1, "Up"))
+    while frontier and goal not in parent:
+        x, y = frontier.popleft()
+        for dx, dy, direction in for_route:
+            nxt = (x + dx, y + dy)
+            if nxt not in parent and house_walkable(*nxt):
+                parent[nxt] = ((x, y), direction)
+                frontier.append(nxt)
+    if goal not in parent:
+        raise RuntimeError("No collision-aware path to Mom's house exit")
+    steps = []
+    pos = goal
+    while pos != start:
+        prev_pos, direction = parent[pos]
+        steps.append({"direction": direction, "from": list(prev_pos),
+                      "to": list(pos)})
+        pos = prev_pos
+    steps.reverse()
+    report["house_exit_plan"] = {
+        "start_assumed_not_measured": list(start), "goal": list(goal),
+        "layout_binary": layout["blockdata_filepath"], "steps": steps,
+        "note": "Route is collision-aware but player coordinates unverified"}
+    print("HOUSE EXIT ROUTE:", " ".join(s["direction"] for s in steps),
+          flush=True)
+    for n, step in enumerate(steps, 1):
+        press_key(step["direction"], hold=0.24, settle=0.56)
+        latest = snapshot(f"home_exit_path_{n:02d}_{step['direction'].lower()}",
+                          previous)
+        report.setdefault("house_exit_inputs", []).append({
+            "step": n, "direction": step["direction"],
+            "expected_tile_if_start_correct": step["to"],
+            "changed_pixels": changed_pixels(previous, latest)})
+        previous = latest
     previous = snapshot("home_exit_warp_attempt", previous)
 
-    # The previous successful mGBA run showed two successful Right presses,
-    # then three blocked Right presses and seven blocked Down presses. Do
-    # not use a guessed east/south path. Read the collision-aware route
-    # generated from the *installed* Etty map.bin during this same build.
+    # Never treat a planned path as actual movement: the next visual check
+    # must confirm the player is outdoors before attempting Etty's lab.
     if confirmed_house_interior(previous):
         report["scope"] = ("Real mGBA: house exit did not visibly leave Mom's "
                            "interior; lab route NOT attempted")
