@@ -206,6 +206,30 @@ def main():
                 check(any(w["dest_map"] == "MAP_ETTY" for w in maps[dest][0]["warp_events"]),
                       f"{dest} has no return exit to Etty")
 
+    # The live mGBA run entered Mom's house, but its first interaction
+    # attempt stopped on the east side of the table, three tiles away.
+    # Guard the actual approach corridor from (5,5) to (2,5), one tile
+    # north of Mom (2,6), against furniture/collision regressions.
+    if "MAP_ETTY_PLAYER_HOUSE_1F" in maps:
+        import struct
+        home = maps["MAP_ETTY_PLAYER_HOUSE_1F"][0]
+        home_layout = layouts[home["layout"]]
+        w, h = home_layout["width"], home_layout["height"]
+        raw = (ROOT / home_layout["blockdata_filepath"]).read_bytes()
+        if len(raw) == 2 * w * h:
+            cells = struct.unpack("<" + "H" * (w * h), raw)
+            def home_free(x, y):
+                return 0 <= x < w and 0 <= y < h and not (cells[y * w + x] & 0x400)
+            check(any(e.get("local_id") == "LOCALID_ETTY_MOM"
+                      and (e["x"], e["y"]) == (2, 6)
+                      for e in home.get("object_events", [])),
+                  "Mom's interactable NPC must remain at (2,6)")
+            for xy in ((5, 5), (4, 5), (3, 5), (2, 5)):
+                check(home_free(*xy),
+                      f"Mom's northern interaction corridor blocked at {xy}")
+            check(home_free(8, 8),
+                  "Mom's house entrance landing (8,8) is blocked")
+
     # The two southern buildings must use real walk-on entrance/exit warps.
     if "MAP_ETTY" in maps:
         town_warps = maps["MAP_ETTY"][0]["warp_events"]
