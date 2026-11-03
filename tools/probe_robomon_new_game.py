@@ -364,6 +364,47 @@ def main():
         previous = latest
     previous = snapshot("home_exit_warp_attempt", previous)
 
+    # Run 41645192885: all eleven planned house movements produced changed
+    # frames, but the final screenshot still showed the house interior.
+    # The route planner knows collision bits, NOT the player's actual tile.
+    # Probe the doorway's neighbouring columns/rows before concluding that
+    # the map's exit warp is broken. This is deliberately a bounded
+    # *experiment*, with a screenshot and indoor/outdoor check after EVERY
+    # press; do not treat a successful input as proof of a coordinate.
+    if confirmed_house_interior(previous):
+        # First sweep horizontally across the two exit columns. If the
+        # starting-coordinate estimate was one or two tiles off, passing
+        # through (8,8) or (9,8) should fire the warp automatically.
+        # The second sweep tests the row immediately above the doorway.
+        # No game data, NPCs, map layout or approved artwork is modified.
+        recovery = (
+            ["Left"] * 3 + ["Right"] * 6 + ["Left"] * 5 +
+            ["Up"] + ["Right"] * 5 + ["Down"] +
+            ["Left"] * 5 + ["Down"] + ["Right"] * 6
+        )
+        report["house_exit_recovery"] = {
+            "reason": "planned route still indoors in run 41645192885",
+            "method": "bounded doorway sweep; player tile unmeasured",
+            "steps": [],
+        }
+        for n, direction in enumerate(recovery, 1):
+            press_key(direction, hold=0.25, settle=0.65)
+            latest = snapshot(f"home_exit_recovery_{n:02d}_{direction.lower()}",
+                              previous)
+            indoors = confirmed_house_interior(latest)
+            report["house_exit_recovery"]["steps"].append({
+                "step": n, "direction": direction,
+                "changed_pixels": changed_pixels(previous, latest),
+                "still_indoors": indoors,
+            })
+            previous = latest
+            if not indoors:
+                report["house_exit_recovery"]["outdoor_transition_step"] = n
+                print("HOUSE EXIT RECOVERY: exterior colour test passed "
+                      f"after step {n}; inspect screenshot for actual warp",
+                      flush=True)
+                break
+
     # Never treat a planned path as actual movement: the next visual check
     # must confirm the player is outdoors before attempting Etty's lab.
     if confirmed_house_interior(previous):
