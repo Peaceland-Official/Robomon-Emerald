@@ -146,6 +146,35 @@ def repair_white_outline(sprite, aggressive=False):
     return sprite
 
 
+def enforce_black_silhouette(sprite):
+    """Make the existing Bob/Sapling silhouette edge solid black, in place.
+
+    The approved rear-view source art contains no outline, and quantization
+    leaves pale/green gaps in Sapling's front outline. Recolour ONLY the
+    outermost opaque pixels (8-neighbour boundary), without changing the
+    silhouette, transparent background, internal colours, eyes or mouth.
+    This is intentionally NOT applied to approved Baby Billy.
+    """
+    palette = sprite.getpalette()
+    black = min(range(1, 16), key=lambda i: sum(palette[3*i:3*i+3]))
+    w, h = sprite.size
+    original = list(sprite.getdata())
+    result = original.copy()
+    neighbors = ((-1, 0), (1, 0), (0, -1), (0, 1),
+                 (-1, -1), (-1, 1), (1, -1), (1, 1))
+    for y in range(h):
+        for x in range(w):
+            pos = y*w + x
+            if original[pos] == 0:
+                continue
+            if any(not (0 <= x+dx < w and 0 <= y+dy < h) or
+                   original[(y+dy)*w + x+dx] == 0
+                   for dx, dy in neighbors):
+                result[pos] = black
+    sprite.putdata(result)
+    return sprite
+
+
 def remove_detached_artifacts(sprite):
     """Discard isolated background flecks while keeping the main sprite intact."""
     w, h = sprite.size
@@ -230,6 +259,7 @@ def install(name, species):
         repair_white_outline(image, aggressive=name in ("Baby_Bob", "Sapling"))
         if name in ("Baby_Bob", "Sapling"):
             remove_detached_artifacts(image)
+            enforce_black_silhouette(image)
         image.save(outdir / filename, transparency=0, optimize=True)
         indexed.append(image)
     animated = Image.new("P", (64, 128), 0)
