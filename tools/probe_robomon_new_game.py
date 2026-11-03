@@ -315,30 +315,38 @@ def main():
                 not (tiles[y * width + x] & 0xC00) and
                 (x, y) not in occupied)
 
-    frontier = deque([start])
-    parent = {start: None}
-    # Prioritize the left-hand corridor rather than walking through Mom or
-    # the kitchen furniture. The static collision bits are only a first
-    # approximation; screenshot changes provide independent evidence.
+    # A plain shortest-path search goes east through (5,5), exactly the
+    # furniture collision that stopped the last live mGBA run. Require a
+    # waypoint on the western bottom corridor to test an ALTERNATE route.
+    # This is an exploratory route; the engine's metatile behavior can
+    # still block tiles whose map-grid collision bits are clear.
     for_route = ((-1, 0, "Left"), (0, 1, "Down"),
                  (1, 0, "Right"), (0, -1, "Up"))
-    while frontier and goal not in parent:
-        x, y = frontier.popleft()
-        for dx, dy, direction in for_route:
-            nxt = (x + dx, y + dy)
-            if nxt not in parent and house_walkable(*nxt):
-                parent[nxt] = ((x, y), direction)
-                frontier.append(nxt)
-    if goal not in parent:
-        raise RuntimeError("No collision-aware path to Mom's house exit")
-    steps = []
-    pos = goal
-    while pos != start:
-        prev_pos, direction = parent[pos]
-        steps.append({"direction": direction, "from": list(prev_pos),
-                      "to": list(pos)})
-        pos = prev_pos
-    steps.reverse()
+
+    def plan_leg(origin, destination):
+        frontier = deque([origin])
+        parent = {origin: None}
+        while frontier and destination not in parent:
+            x, y = frontier.popleft()
+            for dx, dy, direction in for_route:
+                nxt = (x + dx, y + dy)
+                if nxt not in parent and house_walkable(*nxt):
+                    parent[nxt] = ((x, y), direction)
+                    frontier.append(nxt)
+        if destination not in parent:
+            raise RuntimeError(f"No collision-aware house path: {origin} to {destination}")
+        leg = []
+        pos = destination
+        while pos != origin:
+            prev_pos, direction = parent[pos]
+            leg.append({"direction": direction, "from": list(prev_pos),
+                        "to": list(pos)})
+            pos = prev_pos
+        leg.reverse()
+        return leg
+
+    waypoint = (1, 8)
+    steps = plan_leg(start, waypoint) + plan_leg(waypoint, goal)
     report["house_exit_plan"] = {
         "start_assumed_not_measured": list(start), "goal": list(goal),
         "layout_binary": layout["blockdata_filepath"], "steps": steps,
