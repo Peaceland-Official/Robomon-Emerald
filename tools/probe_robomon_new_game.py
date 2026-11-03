@@ -202,6 +202,34 @@ def main():
     press_key("Up", hold=0.26, settle=1.0)
     previous = snapshot("house_door_followup", previous)
 
+    # Independently verify that the doorway actually changed to Mom's
+    # interior. Comparison of real mGBA screenshots (runs 41576466347 and
+    # 41586246088) shows yellow floor overwhelmingly dominates the house,
+    # whereas Etty's outdoor grass overwhelmingly dominates failed routes.
+    # Never label subsequent outdoor movement as a Mom interaction.
+    def confirmed_house_interior(frame):
+        if frame.size != (800, 600):
+            return False
+        pixels = frame.crop((160, 160, 640, 480)).getdata()
+        yellow = green = 0
+        for red, grn, blue in pixels:
+            yellow += (red > 150 and grn > 130 and blue < 150
+                       and red > grn * 0.78)
+            green += (grn > red + 25 and grn > blue + 10)
+        print(json.dumps({"house_floor_yellow_pixels": yellow,
+                          "outdoor_green_pixels": green}), flush=True)
+        return yellow > 2 * green and yellow > 15000
+
+    if not confirmed_house_interior(previous):
+        previous = snapshot("house_entry_NOT_CONFIRMED", previous)
+        report["scope"] = ("Real mGBA screenshots: Etty house entry failed "
+                           "or is visually unconfirmed; no Mom, starter or "
+                           "encounter gameplay verification claimed")
+        (args.out / "new_game_probe_report.json").write_text(
+            json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        raise RuntimeError("Player has not visually entered Mom's house")
+    previous = snapshot("house_interior_VISUALLY_CONFIRMED", previous)
+
     # The next checkpoint investigates the interior rather than ending at
     # the threshold. Mom's map object is at (2,6), while the two exit warps
     # are (8,8)/(9,8). These are exploratory XTest inputs; the preceding
