@@ -594,11 +594,11 @@ Robomon_Lab_RivalYutoBeforeStarter::
 	end
 
 Robomon_Lab_YunaBeforeStarterText:
-	.string "YUNA: Which ROBOMON will you\\n"
+	.string "YUNA: Which ROBOMON will you\n"
 	.string "choose, {PLAYER}? I can't wait!$"
 
 Robomon_Lab_YutoBeforeStarterText:
-	.string "YUTO: Which ROBOMON will you\\n"
+	.string "YUTO: Which ROBOMON will you\n"
 	.string "choose, {PLAYER}? I can't wait!$"
 
 LittlerootTown_ProfessorBirchsLab_EventScript_MayWhereShouldIGoNext::
