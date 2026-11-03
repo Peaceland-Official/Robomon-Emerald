@@ -144,7 +144,7 @@ jobs:
           ROM=$(find . -maxdepth 1 -name '*.gba' -print -quit)
           test -n "$ROM"
           python3 -m py_compile tools/check_rom_sprite_payloads.py
-          python3 tools/check_rom_sprite_payloads.py "$ROM" 2>&1 | tee rom-sprite-check.log
+          python3 tools/check_rom_sprite_payloads.py "$ROM" --strict 2>&1 | tee rom-sprite-check.log
 
       - name: Upload compiled ROM sprite diagnostics
         if: always()
