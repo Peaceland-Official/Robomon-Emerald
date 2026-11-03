@@ -141,6 +141,38 @@ def main():
         press_key("x", hold=0.22, settle=0.65)
         previous = snapshot(f"wem_dialogue_dismiss_{attempt}", previous)
 
+    # Verified real mGBA screenshots from run 41586246088 reveal that the
+    # previous probe's "house route" still had Wem's dialogue box OPEN.
+    # Directional input was ignored, and the later Mom interaction attempts
+    # actually happened outdoors. Never navigate until the dialogue box is
+    # visibly gone. This is a pixel-state observation, not a gameplay claim.
+    def wem_textbox_open(frame):
+        if frame.size != (800, 600):
+            return False  # unknown window geometry: preserve evidence
+        white = frame.getpixel((200, 425))
+        green_border = frame.getpixel((200, 450))
+        return (min(white) >= 245 and green_border[0] < 40 and
+                green_border[1] >= 220 and 90 <= green_border[2] <= 210)
+
+    for extra in range(1, 25):
+        if not wem_textbox_open(previous):
+            break
+        press_key("x", hold=0.25, settle=0.6)
+        if extra <= 3 or extra % 4 == 0:
+            previous = snapshot(f"wem_clear_extra_{extra:02d}", previous)
+        else:
+            # Capture the actual state after every press, even if not
+            # uploading a separate screenshot for each intermediate frame.
+            _, previous = capture(args.out / "wem_clear_latest.png")
+    if wem_textbox_open(previous):
+        previous = snapshot("wem_dialogue_STILL_OPEN_route_blocked", previous)
+        report["scope"] = ("Exploratory mGBA: Wem dialogue could not be "
+                           "dismissed; route and encounters NOT verified")
+        (args.out / "new_game_probe_report.json").write_text(
+            json.dumps(report, indent=2) + "\\n", encoding="utf-8")
+        raise RuntimeError("Wem dialogue remains open after 24 additional A presses")
+    previous = snapshot("wem_dialogue_confirmed_closed", previous)
+
     # Try the shortest exterior route toward the player's house:
     # from (10,11) go west to x=5, then north to its entrance at (5,8).
     # No position is assumed from key counts; inspect the screenshots.
