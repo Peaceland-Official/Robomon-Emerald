@@ -364,31 +364,27 @@ def main():
         previous = latest
     previous = snapshot("home_exit_warp_attempt", previous)
 
-    # Run 41645192885: all eleven planned house movements produced changed
-    # frames, but the final screenshot still showed the house interior.
-    # The route planner knows collision bits, NOT the player's actual tile.
-    # Probe the doorway's neighbouring columns/rows before concluding that
-    # the map's exit warp is broken. This is deliberately a bounded
-    # *experiment*, with a screenshot and indoor/outdoor check after EVERY
-    # press; do not treat a successful input as proof of a coordinate.
+    # Actual mGBA frames from run 41654320267 show the player moving
+    # horizontally PAST the orange entrance mat: path step 10 stands
+    # over the mat, step 11 stands just east of it. The previous recovery
+    # swept horizontally again, but only pressed Down while EAST of the
+    # mat. This is a TEST ROUTE error, not proof that the map warp fails.
+    # Re-align with the mat and press Down to cross the exit threshold.
+    # Capture every attempt and require a genuine outdoor colour change.
     if confirmed_house_interior(previous):
-        # First sweep horizontally across the two exit columns. If the
-        # starting-coordinate estimate was one or two tiles off, passing
-        # through (8,8) or (9,8) should fire the warp automatically.
-        # The second sweep tests the row immediately above the doorway.
-        # No game data, NPCs, map layout or approved artwork is modified.
         recovery = (
-            ["Left"] * 3 + ["Right"] * 6 + ["Left"] * 5 +
-            ["Up"] + ["Right"] * 5 + ["Down"] +
-            ["Left"] * 5 + ["Down"] + ["Right"] * 6
+            ["Left", "Down", "Down"] +
+            ["Up", "Left", "Down", "Down"] +
+            ["Right", "Down", "Right", "Down"]
         )
         report["house_exit_recovery"] = {
-            "reason": "planned route still indoors in run 41645192885",
-            "method": "bounded doorway sweep; player tile unmeasured",
+            "reason": ("run 41654320267 screenshot: player crossed orange "
+                       "door mat horizontally without stepping south"),
+            "method": "re-align with door mat, then press Down; verify frame",
             "steps": [],
         }
         for n, direction in enumerate(recovery, 1):
-            press_key(direction, hold=0.25, settle=0.65)
+            press_key(direction, hold=0.24, settle=0.75)
             latest = snapshot(f"home_exit_recovery_{n:02d}_{direction.lower()}",
                               previous)
             indoors = confirmed_house_interior(latest)
@@ -400,9 +396,8 @@ def main():
             previous = latest
             if not indoors:
                 report["house_exit_recovery"]["outdoor_transition_step"] = n
-                print("HOUSE EXIT RECOVERY: exterior colour test passed "
-                      f"after step {n}; inspect screenshot for actual warp",
-                      flush=True)
+                print("HOUSE EXIT: outdoor colour test passed at step "
+                      f"{n}; verify screenshot for actual warp", flush=True)
                 break
 
     # Never treat a planned path as actual movement: the next visual check
