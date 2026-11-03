@@ -256,6 +256,27 @@ def main():
                 label = f"{name} {view}"
                 assert_rom_black_outline(
                     label, read_verified_rom_payload(label), palette)
+        # Controller-specific static checks: ensure the compiled front is
+        # visibly distinct from the approved plain-blue rear. This detects
+        # accidentally swapped sprite table entries or a placeholder payload,
+        # but is not evidence that a battle was reached in an emulator.
+        controller_front = unpack_gba_4bpp(
+            read_verified_rom_payload("The Controller front"))
+        controller_back = unpack_gba_4bpp(
+            read_verified_rom_payload("The Controller back"))
+        front_colours = set(controller_front) - {0}
+        back_colours = set(controller_back) - {0}
+        face_colours = {6, 7, 8, 9, 11}
+        if not face_colours.issubset(front_colours):
+            raise AssertionError(
+                "Controller ROM front is missing approved facial/button colours")
+        if not back_colours.issubset({1, 2, 5, 14}):
+            raise AssertionError(
+                "Controller ROM back includes unexpected facial/button colours")
+        if controller_front == controller_back:
+            raise AssertionError("Controller ROM front/back sprites are identical")
+        print("PASS The Controller: compiled ROM front has face/buttons; "
+              "back is plain blue and distinct from front")
         print("NOTE: decoded ROM graphics checks are not emulator battle screenshots.")
     if missing:
         print("WARNING: missing exact compiled assets or mappings: " + ", ".join(missing))
