@@ -115,6 +115,13 @@ def main():
                 decoded.setdefault(payload, ("LZ77", pos))
         print(f"ROM: checked {count} LZ77 candidates for {size}-byte graphics/palette payloads")
     missing = []
+    # A compressed payload appearing somewhere in the ROM is not enough:
+    # it must be referenced from the correct species graphics/palette table.
+    # Each entry is an 8-byte CompressedSpriteSheet / CompressedSpritePalette.
+    # The three species are deliberately far apart in the species enum, so
+    # checking a shared table base catches wrong slots and stale placeholders.
+    species_ids = {"Baby Bob": 288, "Sapling": 277, "The Controller": 253}
+    table_pointer_offsets = {}
     for label, payload in expected.items():
         found = decoded.get(payload)
         if found is None:
@@ -147,12 +154,34 @@ def main():
                 print(f"DIAGNOSTIC {label}: payload has no direct ROM pointer; "
                       "investigate stale/unreferenced graphics before claiming "
                       "it renders in battle")
+                if args.strict:
+                    missing.append(label + " (unreferenced)")
+            else:
+                species, kind = label.rsplit(" ", 1)
+                # "animated front" and "normal palette" are two-word kinds.
+                if label.endswith(" animated front"):
+                    species, kind = label[:-len(" animated front")], "animated front"
+                elif label.endswith(" normal palette"):
+                    species, kind = label[:-len(" normal palette")], "normal palette"
+                candidates = {ref - species_ids[species] * 8 for ref in refs}
+                table_pointer_offsets[(species, kind)] = candidates
         else:
             missing.append(label)
             print(f"NOT FOUND {label}: exact ROM 4bpp tiles "
                   f"(SHA256 {digest})")
+    for kind in ("front", "back", "animated front", "normal palette"):
+        groups = [table_pointer_offsets.get((species, kind), set())
+                  for species in species_ids]
+        common = set.intersection(*groups) if all(groups) else set()
+        if not common:
+            missing.append(kind + " (wrong species-table slot)")
+            print(f"NOT FOUND correct {kind} table mapping: "
+                  f"pointer table bases per species = {groups}")
+        else:
+            print(f"PASS {kind} species-table mapping: shared 8-byte-stride "
+                  f"table base(s) {[hex(base) for base in sorted(common)]}")
     if missing:
-        print("WARNING: missing exact compiled assets: " + ", ".join(missing))
+        print("WARNING: missing exact compiled assets or mappings: " + ", ".join(missing))
         print("Check graphics conversion, linker references, and alternate tile ordering.")
         if args.strict:
             raise SystemExit(1)
