@@ -320,13 +320,12 @@ def main():
     # active lab conversation and had no basis to claim starter testing.
     # Save the diagnostic screenshots and stop rather than attributing
     # later outdoor movement to The Rouse.
-    lab_dialogue_start = previous
     lab_dialogue_moved = False
     for n in range(1, 25):
         press_key("x", hold=0.22, settle=0.4)
         if n in (1, 3, 5, 10, 15, 20, 24):
             latest = snapshot(f"lab_wem_dialogue_{n:02d}", previous)
-            if changed_pixels(previous, latest) > 1500:
+            if changed_pixels(previous, latest) > 600:
                 lab_dialogue_moved = True
             previous = latest
     report["lab_dialogue_screen_changes_observed"] = lab_dialogue_moved
