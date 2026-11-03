@@ -8,6 +8,7 @@ that a particular scene was reached in an emulator.
 """
 import argparse
 import hashlib
+import struct
 from pathlib import Path
 from PIL import Image
 
@@ -36,6 +37,26 @@ def gba_tiles(path):
                     out.append(pixels[y * width + x] |
                                (pixels[y * width + x + 1] << 4))
     return bytes(out)
+
+def gba_palette(path):
+    """Encode the exact 16-colour GBA BGR555 palette emitted by gbagfx.
+
+    The PNG tile bytes can be correct while a stale or mismatched palette
+    makes the battle sprite appear corrupted. GBA conversion truncates
+    8-bit RGB channels to five bits, rather than rounding.
+    """
+    lines = path.read_text(encoding="utf-8").splitlines()
+    if lines[:3] != ["JASC-PAL", "0100", "16"] or len(lines) < 19:
+        raise ValueError(f"{path}: expected JASC-PAL with 16 colours")
+    values = []
+    for line in lines[3:19]:
+        rgb = tuple(map(int, line.split()))
+        if len(rgb) != 3 or any(not 0 <= c <= 255 for c in rgb):
+            raise ValueError(f"{path}: invalid RGB palette entry {line!r}")
+        r, g, b = rgb
+        values.append((r >> 3) | ((g >> 3) << 5) | ((b >> 3) << 10))
+    return struct.pack("<16H", *values)
+
 
 def decompress_lz10(rom, offset, expected_size):
     """Decode one GBA BIOS LZ77 stream; reject invalid/out-of-bounds data."""
@@ -77,6 +98,7 @@ def main():
         for view in ("front", "back"):
             expected[f"{name} {view}"] = gba_tiles(folder / (view + ".png"))
         expected[f"{name} animated front"] = gba_tiles(folder / "anim_front.png")
+        expected[f"{name} normal palette"] = gba_palette(folder / "normal.pal")
     sizes = sorted({len(v) for v in expected.values()})
     decoded = {}
     for size in sizes:
@@ -91,7 +113,7 @@ def main():
             payload = decompress_lz10(rom, pos, size)
             if payload is not None:
                 decoded.setdefault(payload, ("LZ77", pos))
-        print(f"ROM: checked {count} LZ77 candidates for {size}-byte sprites")
+        print(f"ROM: checked {count} LZ77 candidates for {size}-byte graphics/palette payloads")
     missing = []
     for label, payload in expected.items():
         found = decoded.get(payload)
@@ -114,8 +136,8 @@ def main():
         if args.strict:
             raise SystemExit(1)
     else:
-        print("PASS: all approved starter and Controller payloads present in built ROM")
-    print("NOTE: ROM asset verification is not an in-battle emulator test.")
+        print("PASS: all approved starter and Controller graphics AND colour palettes present in built ROM")
+    print("NOTE: ROM graphics/palette verification is not an in-battle emulator test.")
 
 if __name__ == "__main__":
     main()
