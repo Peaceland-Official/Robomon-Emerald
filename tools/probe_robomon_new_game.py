@@ -302,7 +302,7 @@ def main():
         report["scope"] = ("Real mGBA: house exit did not visibly leave Mom's "
                            "interior; lab route NOT attempted")
         (args.out / "new_game_probe_report.json").write_text(
-            json.dumps(report, indent=2) + "\\n", encoding="utf-8")
+            json.dumps(report, indent=2) + "\n", encoding="utf-8")
         raise RuntimeError("Still indoors after attempting Mom's house exit")
     route = json.loads(args.route.read_text(encoding="utf-8"))
     if route["start"] != [5, 9] or route["goal"] != [7, 17]:
@@ -323,7 +323,7 @@ def main():
                                "three consecutive non-moving screenshots; "
                                "laboratory and encounters NOT verified")
             (args.out / "new_game_probe_report.json").write_text(
-                json.dumps(report, indent=2) + "\\n", encoding="utf-8")
+                json.dumps(report, indent=2) + "\n", encoding="utf-8")
             print("NOT VERIFIED: route stalled at step", n,
                   "expected tile", step["to"], flush=True)
             return
