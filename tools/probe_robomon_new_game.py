@@ -258,12 +258,28 @@ def main():
     press_key("x", hold=0.26, settle=0.90)
     previous = snapshot("mom_north_interact", previous)
     if not wem_textbox_open(previous):
-        report["scope"] = ("Real mGBA: restored previously successful Mom "
-                           "approach but no dialogue textbox opened; no "
-                           "Town Map, starter or encounter verified")
+        # Test alternate facings at the observed position before aborting.
+        # Each input is captured; a textbox alone does not identify Mom.
+        report["mom_facing_recovery"] = []
+        for facing in ("Up", "Left", "Right", "Down"):
+            press_key(facing, hold=0.09, settle=0.35)
+            faced = snapshot(f"mom_face_{facing.lower()}", previous)
+            press_key("x", hold=0.24, settle=0.85)
+            interacted = snapshot(f"mom_interact_{facing.lower()}", faced)
+            opened = wem_textbox_open(interacted)
+            report["mom_facing_recovery"].append({
+                "facing": facing, "textbox_open": opened,
+                "pixels_changed_on_interact": changed_pixels(faced, interacted)})
+            previous = interacted
+            if opened:
+                break
+    if not wem_textbox_open(previous):
+        report["scope"] = ("Real mGBA: Mom approach and facing probes "
+                           "did not visibly open dialogue; Town Map, "
+                           "starter and encounters NOT verified")
         (args.out / "new_game_probe_report.json").write_text(
             json.dumps(report, indent=2) + "\n", encoding="utf-8")
-        raise RuntimeError("Mom interaction did not visibly open dialogue")
+        raise RuntimeError("Mom interaction not observed after facing probes")
 
     report["mom_interaction_textbox_observed"] = True
     print("PASS: Mom interaction opened a dialogue textbox in real mGBA; "
