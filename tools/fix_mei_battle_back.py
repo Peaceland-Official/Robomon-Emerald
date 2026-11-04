@@ -82,10 +82,24 @@ def main():
     covered_per_frame = []
     for frame in range(4):
         changed = 0
-        for y in range(34, 59):
-            for x in range(10, 55):
-                # Leave the central pink torso and the face alone.
-                if not (x <= 25 or x >= 40):
+        for y in range(24, 64):
+            for x in range(64):
+                # The earlier 34..58 mask left exposed forearms at the
+                # bottom of frames 0/3 and the raised/extended poses in
+                # frames 1/2. These additional masks were reviewed against
+                # the ACTUAL recoloured 4-frame PNG from Actions 41880082122.
+                # Keep the face (middle/upper pixels) and all outlines.
+                original_arm = 34 <= y < 59 and 10 <= x < 55 and (x <= 25 or x >= 40)
+                arm_extension = (
+                    (frame in (0, 3) and (
+                        (y >= 59 and (x <= 24 or x >= 40))
+                        or (47 <= y <= 55 and 36 <= x <= 40)))
+                    or (frame == 1 and (
+                        (y >= 45 and 32 <= x <= 43)
+                        or (45 <= y <= 51 and 25 <= x <= 30)))
+                    or (frame == 2 and y >= 53 and x <= 12)
+                )
+                if not (original_arm or arm_extension):
                     continue
                 offset = (frame * 64 + y) * 64 + x
                 old = pixels[offset]
