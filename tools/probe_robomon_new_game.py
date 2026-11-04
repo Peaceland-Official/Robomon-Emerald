@@ -151,9 +151,14 @@ def main():
     def wem_textbox_open(frame):
         if frame.size != (800, 600):
             return False  # unknown window geometry: preserve evidence
-        white = frame.getpixel((200, 425))
+        # Run 41767099556 proved that the old SINGLE white pixel at
+        # (200,425) can lie ON a grey dialogue glyph ("But you--both
+        # of you!"), falsely declaring the still-locked intro complete.
+        # Sample multiple blank regions and the stable emerald border.
+        whites = [frame.getpixel((x, 425)) for x in (180, 250, 400, 500, 600)]
+        white_count = sum(min(pixel) >= 235 for pixel in whites)
         green_border = frame.getpixel((200, 450))
-        return (min(white) >= 245 and green_border[0] < 40 and
+        return (white_count >= 3 and green_border[0] < 40 and
                 green_border[1] >= 220 and 90 <= green_border[2] <= 210)
 
     for extra in range(1, 25):
@@ -566,6 +571,14 @@ def main():
         previous = snapshot(f"lab_bob_approach_{n:02d}", previous)
     press_key("x", hold=0.24, settle=1.0)
     previous = snapshot("lab_bob_board_interaction", previous)
+    if not wem_textbox_open(previous):
+        report["scope"] = ("Real mGBA: no visible starter-board prompt after "
+                           "approach; do not assume a ROBOMON was acquired")
+        (args.out / "new_game_probe_report.json").write_text(
+            json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        print("NOT VERIFIED: starter board interaction not observed", flush=True)
+        return
+    report["starter_board_dialogue_observed"] = True
     # Default YES accepts the starter; the remaining presses advance
     # rival selection and Wem's final speech. Record all key milestones.
     for n in range(1, 31):
@@ -628,6 +641,16 @@ def main():
     previous = snapshot("rouse_face_door_north", previous)
     press_key("x", hold=0.26, settle=1.5)
     previous = snapshot("rouse_door_interaction", previous)
+    if confirmed_etty_outdoors(previous):
+        # The live run 41767099556 shows the avatar one tile EAST of
+        # the actual Rouse doorway after following the static route.
+        # A from that tile produced no textbox/warp. Re-align LEFT,
+        # then face north and press A again, preserving both screenshots.
+        press_key("Left", hold=0.24, settle=0.55)
+        previous = snapshot("rouse_door_realign_left", previous)
+        press_key("Up", hold=0.09, settle=0.45)
+        press_key("x", hold=0.26, settle=1.5)
+        previous = snapshot("rouse_door_realign_interaction", previous)
     if confirmed_etty_outdoors(previous):
         report["scope"] = ("Real mGBA: Rouse door interaction did not "
                            "produce a confirmed interior; Controller "
