@@ -43,6 +43,15 @@ jobs:
           python3 -m py_compile tools/fix_mei_battle_back.py
           python3 tools/fix_mei_battle_back.py
 
+      - name: Upload recoloured Mei battle back for visual review
+        uses: actions/upload-artifact@v4
+        with:
+          name: Mei-Battle-Back-After-Sleeve-Fix
+          path: |
+            graphics/trainers/back_pics/may.png
+            graphics/trainers/palettes/may.pal
+          if-no-files-found: error
+
       - name: Install approved Robomon art from supplied originals
         run: |
           python3 -m py_compile tools/install_robomon_starter_fronts.py tools/install_robomon_board.py tools/install_robomon_rivals.py
