@@ -289,6 +289,48 @@ def main():
     previous = snapshot("mom_bypass_interact", previous)
     report["mom_bypass_interaction_changed_pixels"] = changed_pixels(
         before_mom, previous)
+    # Run 41780837620 reached the house and completed all twelve south-of-
+    # table inputs, but A from the ASSUMED west-of-Mom tile produced an
+    # identical frame (0 changed pixels). The map collision bits do not
+    # establish the avatar's actual tile, so do not stop on this unverified
+    # coordinate guess. Probe nearby walkable interaction positions instead,
+    # recording each real emulator frame. This is diagnostic recovery in CI,
+    # NOT a change to Mom's approved dialogue, her map, or the game ROM.
+    if not wem_textbox_open(previous):
+        report["mom_local_recovery"] = []
+        # If the bypass really ended at (1,6), these moves check (1,5),
+        # (2,5), return to (1,6), then approach from (2,7). Both (2,5)
+        # and (2,7) are adjacent to Mom's SOURCE tile (2,6). Because the
+        # actual avatar position is unknown, these are hypotheses only.
+        nearby_probes = (
+            ("west_north", ("Up",), "Right"),
+            ("north_of_mom", ("Right",), "Down"),
+            ("north_retry", (), "Down"),
+            ("west_return", ("Left", "Down"), "Right"),
+            ("south_west", ("Down",), "Right"),
+            ("south_of_mom", ("Right",), "Up"),
+        )
+        for label, travel, facing in nearby_probes:
+            for index, direction in enumerate(travel, 1):
+                press_key(direction, hold=0.22, settle=0.55)
+                previous = snapshot(
+                    f"mom_recovery_{label}_move_{index}_{direction.lower()}",
+                    previous)
+            press_key(facing, hold=0.09, settle=0.45)
+            previous = snapshot(f"mom_recovery_{label}_face", previous)
+            before_probe = previous
+            press_key("x", hold=0.25, settle=0.90)
+            previous = snapshot(f"mom_recovery_{label}_interact", previous)
+            opened = wem_textbox_open(previous)
+            result = {"probe": label, "facing": facing,
+                      "movement_hypothesis": list(travel),
+                      "changed_pixels": changed_pixels(before_probe, previous),
+                      "dialogue_box_observed": opened}
+            report["mom_local_recovery"].append(result)
+            print("MOM LOCAL RECOVERY:", json.dumps(result), flush=True)
+            if opened:
+                break
+
     if not wem_textbox_open(previous):
         report["scope"] = ("Real mGBA: south-of-table Mom bypass attempted "
                            "but no dialogue textbox observed. No Town Map, "
