@@ -1909,6 +1909,58 @@ static void SpriteCB_StatusSummaryBalls_OnSwitchout(struct Sprite *sprite)
     sprite->y2 = gSprites[barSpriteId].y2;
 }
 
+// The Gen III species and nickname fields hold only ten characters.
+// For the wild Controller's healthbox, draw its complete *display* name
+// in two compact rows instead of lengthening those save/battle fields.
+// This touches only the opponent UI; caught nicknames and all other
+// species continue through the original healthbox renderer.
+static void DrawControllerHealthboxName(u8 *tiles)
+{
+    // Four-pixel-wide, five-pixel-high letters; bit 3 is the leftmost pixel.
+    // The top row reads THE and the lower row reads CONTROLLER.
+    static const u8 glyphs[][5] =
+    {
+        {15, 6, 6, 6, 6},       // T
+        {9, 9, 15, 9, 9},       // H
+        {15, 8, 14, 8, 15},    // E
+        {7, 8, 8, 8, 7},       // C
+        {6, 9, 9, 9, 6},       // O
+        {9, 13, 11, 9, 9},     // N
+        {14, 9, 14, 10, 9},    // R
+        {8, 8, 8, 8, 15},      // L
+    };
+    static const u8 top[] = {0, 1, 2}; // THE
+    static const u8 bottom[] = {3, 4, 5, 0, 6, 4, 7, 7, 2, 6}; // CONTROLLER
+    u32 line, letter, row, col;
+
+    for (line = 0; line < 2; line++)
+    {
+        const u8 *word = line == 0 ? top : bottom;
+        u32 count = line == 0 ? ARRAY_COUNT(top) : ARRAY_COUNT(bottom);
+        u32 startY = line == 0 ? 5 : 11;
+        for (letter = 0; letter < count; letter++)
+        {
+            for (row = 0; row < 5; row++)
+            {
+                for (col = 0; col < 4; col++)
+                {
+                    if (glyphs[word[letter]][row] & (1 << (3 - col)))
+                    {
+                        u32 x = 1 + letter * 5 + col;
+                        u32 y = startY + row;
+                        u32 byteIndex = ((y / 8) * 8 + x / 8) * TILE_SIZE_4BPP
+                                      + (y % 8) * 4 + (x % 8) / 2;
+                        if (x & 1)
+                            tiles[byteIndex] = (tiles[byteIndex] & 0x0F) | 0x10;
+                        else
+                            tiles[byteIndex] = (tiles[byteIndex] & 0xF0) | 0x01;
+                    }
+                }
+            }
+        }
+    }
+}
+
 static void UpdateNickInHealthbox(u8 healthboxSpriteId, struct Pokemon *mon)
 {
     u8 nickname[POKEMON_NAME_LENGTH + 1];
@@ -1925,6 +1977,20 @@ static void UpdateNickInHealthbox(u8 healthboxSpriteId, struct Pokemon *mon)
 
     gender = GetMonGender(mon);
     species = GetMonData(mon, MON_DATA_SPECIES);
+
+    if (species == SPECIES_THE_CONTROLLER
+     && GetBattlerSide(gSprites[healthboxSpriteId].data[6]) == B_SIDE_OPPONENT)
+    {
+        // The name is deliberately not stored in MON_DATA_NICKNAME: that
+        // buffer and the species table remain the original 10 characters.
+        static const u8 sBlankName[] = _("");
+        windowTileData = AddTextPrinterAndCreateWindowOnHealthbox(sBlankName, 0, 3, 2, &windowId);
+        DrawControllerHealthboxName(windowTileData);
+        spriteTileNum = gSprites[healthboxSpriteId].oam.tileNum * TILE_SIZE_4BPP;
+        TextIntoHealthboxObject((void *)(OBJ_VRAM0 + 0x20 + spriteTileNum), windowTileData, 7);
+        RemoveWindowOnHealthbox(windowId);
+        return;
+    }
 
     if ((species == SPECIES_NIDORAN_F || species == SPECIES_NIDORAN_M) && StringCompare(nickname, gSpeciesNames[species]) == 0)
         gender = 100;
