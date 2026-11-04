@@ -237,118 +237,67 @@ def main():
         raise RuntimeError("Player has not visually entered Mom's house")
     previous = snapshot("house_interior_VISUALLY_CONFIRMED", previous)
 
-    # Reproduce the approach frames that established the east-of-table
-    # position in the actual mGBA run. Starting from the house doorway,
-    # five Left presses stop against the dining furniture, and one Up
-    # places the avatar on the east side of the table. Without these
-    # inputs the bypass would incorrectly start at the entrance.
+    # CI run 41791894169 proved the experimental south-of-table bypass
+    # is blocked: Left inputs 7-10 produced EXACTLY identical frames, and
+    # after two Up inputs the screenshot SHA matched mom_approach_north.
+    # That loop returned the player to the original east-of-table tile,
+    # never reaching Mom. Restore the precise input sequence from successful
+    # real mGBA run 41768382665, which DID open Mom's dialogue. No ROM,
+    # approved art, dialogue, or map data is changed by this test correction.
+    report["mom_navigation_evidence"] = {
+        "failed_run": 41791894169,
+        "failure": "Left 7-10 blocked; Up 2 returned to starting screenshot",
+        "known_good_run": 41768382665,
+        "known_good": "Mom dialogue visibly opened with north-corridor approach",
+    }
     for _ in range(5):
         press_key("Left", hold=0.22, settle=0.36)
     previous = snapshot("mom_approach_west", previous)
     press_key("Up", hold=0.22, settle=0.36)
     previous = snapshot("mom_approach_north", previous)
-
-    # Actual mGBA screenshots from run 41769640037 show WHY the former
-    # Mom probe failed: after mom_approach_north, the player is visibly
-    # on the EAST side of the dining table (approximately tile (5,6)),
-    # while Mom stands at (2,6) on the WEST side. The intervening table
-    # is solid, so repeatedly facing left/right/up/down cannot interact
-    # with Mom. Previous test labels incorrectly called this position
-    # "north of Mom". Route around the SOUTH edge of the table instead.
-    # This changes emulator test inputs only, not approved game content.
-    report["mom_route_hypothesis"] = {
-        "observed": "mGBA run 41769640037: player east of table, Mom west",
-        "start_tile_hypothesis": [5, 6],
-        "mom_source_tile": [2, 6],
-        "target_interaction_tile_hypothesis": [1, 6],
-        "note": "Map coordinates inferred from screenshot; verify each live frame"}
-    # The west corridor is reached from the east via the bottom of the
-    # rug. The first two Right inputs clear the chair/table; Down twice
-    # reaches the south aisle; Left six crosses beneath the table; Up
-    # twice places the player west of Mom. No directional movement
-    # should be interpreted as success until the textbox is observed.
-    mom_bypass = (
-        ["Right"] * 2 + ["Down"] * 2 +
-        ["Left"] * 6 + ["Up"] * 2
-    )
-    report["mom_bypass_inputs"] = []
-    for n, direction in enumerate(mom_bypass, 1):
-        press_key(direction, hold=0.24, settle=0.60)
-        latest = snapshot(f"mom_bypass_{n:02d}_{direction.lower()}", previous)
-        report["mom_bypass_inputs"].append({
-            "step": n, "direction": direction,
-            "changed_pixels": changed_pixels(previous, latest)})
-        previous = latest
-
-    # Mom is immediately EAST of the expected target tile (1,6).
-    # Facing must be a short tap, not a full step into the NPC.
-    press_key("Right", hold=0.09, settle=0.45)
-    previous = snapshot("mom_bypass_face_east", previous)
-    before_mom = previous
-    press_key("x", hold=0.25, settle=0.90)
-    previous = snapshot("mom_bypass_interact", previous)
-    report["mom_bypass_interaction_changed_pixels"] = changed_pixels(
-        before_mom, previous)
-    mom_interaction_tile_hypothesis = (1, 6)
-    # Run 41780837620 reached the house and completed all twelve south-of-
-    # table inputs, but A from the ASSUMED west-of-Mom tile produced an
-    # identical frame (0 changed pixels). The map collision bits do not
-    # establish the avatar's actual tile, so do not stop on this unverified
-    # coordinate guess. Probe nearby walkable interaction positions instead,
-    # recording each real emulator frame. This is diagnostic recovery in CI,
-    # NOT a change to Mom's approved dialogue, her map, or the game ROM.
+    press_key("Left", hold=0.22, settle=0.36)
+    press_key("x", hold=0.22, settle=0.7)
+    previous = snapshot("mom_initial_interact_attempt", previous)
+    # The known-good run dismissed eight screens before its final approach.
+    # Preserve this input sequence exactly for reproducibility, but do not
+    # infer NPC identity or dialogue content from changed pixels alone.
+    for _ in range(8):
+        press_key("x", hold=0.18, settle=0.35)
+    previous = snapshot("mom_initial_dialogue_attempt", previous)
+    press_key("Left", hold=0.34, settle=0.55)
+    previous = snapshot("mom_one_tile_north_of_npc", previous)
+    press_key("Down", hold=0.15, settle=0.45)
+    previous = snapshot("mom_face_south_from_north_corridor", previous)
+    press_key("x", hold=0.26, settle=0.90)
+    previous = snapshot("mom_north_interact", previous)
     if not wem_textbox_open(previous):
-        report["mom_local_recovery"] = []
-        # If the bypass really ended at (1,6), these moves check (1,5),
-        # (2,5), return to (1,6), then approach from (2,7). Both (2,5)
-        # and (2,7) are adjacent to Mom's SOURCE tile (2,6). Because the
-        # actual avatar position is unknown, these are hypotheses only.
-        nearby_probes = (
-            ("west_north", ("Up",), "Right"),
-            ("north_of_mom", ("Right",), "Down"),
-            ("north_retry", (), "Down"),
-            ("west_return", ("Left", "Down"), "Right"),
-            ("south_west", ("Down",), "Right"),
-            ("south_of_mom", ("Right",), "Up"),
-        )
-        for label, travel, facing in nearby_probes:
-            for index, direction in enumerate(travel, 1):
-                press_key(direction, hold=0.22, settle=0.55)
-                previous = snapshot(
-                    f"mom_recovery_{label}_move_{index}_{direction.lower()}",
-                    previous)
-            press_key(facing, hold=0.09, settle=0.45)
-            previous = snapshot(f"mom_recovery_{label}_face", previous)
-            before_probe = previous
-            press_key("x", hold=0.25, settle=0.90)
-            previous = snapshot(f"mom_recovery_{label}_interact", previous)
-            opened = wem_textbox_open(previous)
-            result = {"probe": label, "facing": facing,
-                      "movement_hypothesis": list(travel),
-                      "changed_pixels": changed_pixels(before_probe, previous),
-                      "dialogue_box_observed": opened}
-            report["mom_local_recovery"].append(result)
-            print("MOM LOCAL RECOVERY:", json.dumps(result), flush=True)
+        # Test alternate facings at the observed position before aborting.
+        # Each input is captured; a textbox alone does not identify Mom.
+        report["mom_facing_recovery"] = []
+        for facing in ("Up", "Left", "Right", "Down"):
+            press_key(facing, hold=0.09, settle=0.35)
+            faced = snapshot(f"mom_face_{facing.lower()}", previous)
+            press_key("x", hold=0.24, settle=0.85)
+            interacted = snapshot(f"mom_interact_{facing.lower()}", faced)
+            opened = wem_textbox_open(interacted)
+            report["mom_facing_recovery"].append({
+                "facing": facing, "textbox_open": opened,
+                "pixels_changed_on_interact": changed_pixels(faced, interacted)})
+            previous = interacted
             if opened:
-                mom_interaction_tile_hypothesis = {
-                    "west_north": (1, 5),
-                    "north_of_mom": (2, 5),
-                    "north_retry": (2, 5),
-                    "west_return": (1, 6),
-                    "south_west": (1, 7),
-                    "south_of_mom": (2, 7),
-                }[label]
                 break
-
     if not wem_textbox_open(previous):
-        report["scope"] = ("Real mGBA: south-of-table Mom bypass attempted "
-                           "but no dialogue textbox observed. No Town Map, "
-                           "starter or Controller gameplay verification.")
+        report["scope"] = ("Real mGBA: Mom approach and facing probes "
+                           "did not visibly open dialogue; Town Map, "
+                           "starter and encounters NOT verified")
         (args.out / "new_game_probe_report.json").write_text(
             json.dumps(report, indent=2) + "\n", encoding="utf-8")
-        raise RuntimeError("Mom bypass did not visibly open dialogue")
+        raise RuntimeError("Mom interaction not observed after facing probes")
 
-    report["mom_interaction_tile_hypothesis"] = list(mom_interaction_tile_hypothesis)
+    # The known-good interaction was inferred at the north-adjacent tile.
+    # Keep the downstream house-exit route anchored to that tested sequence.
+    mom_interaction_tile_hypothesis = (2, 5)
+
     report["mom_interaction_textbox_observed"] = True
     print("PASS: Mom interaction opened a dialogue textbox in real mGBA; "
           "dialogue contents and quest state still need verification", flush=True)
