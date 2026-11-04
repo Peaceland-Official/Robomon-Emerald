@@ -743,9 +743,31 @@ def main():
     for n, direction in enumerate(upper_path, 1):
         press_key(direction, hold=0.24, settle=0.65)
         previous = snapshot(f"rouse_upper_console_path_{n:02d}", previous)
+
+    # REAL mGBA frame from run 41768382665: after the route above the
+    # player is at (3,3), two tiles south of the console event (3,1).
+    # The staircase places the player one tile SOUTH of its map warp
+    # coordinate (7,1); our earlier route incorrectly assumed (7,1).
+    # From (3,3) step NORTH to the only reachable interaction tile
+    # (3,2), then face NORTH and press A. The previous twelve A presses
+    # from (3,3) produced identical screenshots and no battle.
+    press_key("Up", hold=0.25, settle=0.65)
+    previous = snapshot("rouse_console_step_to_interaction_tile", previous)
     press_key(console_facing, hold=0.09, settle=0.45)
+    before_console = previous
     press_key("x", hold=0.25, settle=1.0)
     previous = snapshot("controller_console_first_interaction", previous)
+    report["controller_first_interaction_changed_pixels"] = changed_pixels(
+        before_console, previous)
+    if report["controller_first_interaction_changed_pixels"] < 100:
+        report["scope"] = ("Real mGBA: reached upstairs Rouse and corrected "
+                           "console approach, but pressing A did not change "
+                           "the frame; Controller battle NOT verified")
+        (args.out / "new_game_probe_report.json").write_text(
+            json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        print("NOT VERIFIED: no visual change from upstairs console A-button",
+              flush=True)
+        return
     for n in range(1, 13):
         press_key("x", hold=0.23, settle=0.6)
         if n in (1, 2, 3, 4, 6, 8, 10, 12):
