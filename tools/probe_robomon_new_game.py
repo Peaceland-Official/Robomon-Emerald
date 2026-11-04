@@ -263,14 +263,46 @@ def main():
         "expected_pink_table_top": 286,
         "reason": "One-tile vertical warp-entry difference in actual mGBA PNGs",
     }
-    if table_top_before == 254:
-        press_key("Up", hold=0.26, settle=0.7)
-        previous = snapshot("mom_entry_align_one_tile_north", previous)
-    elif table_top_before != 286:
+    if table_top_before not in (254, 286):
         previous = snapshot("mom_entry_unrecognized_alignment", previous)
         raise RuntimeError(
             f"Unknown house-entry alignment: pink table top={table_top_before}")
-    table_top_after = pink_table_top(previous)
+
+    # Actual mGBA PNGs from failed run 41826411504 show a 0.26s Up
+    # keypress moved the camera TWO tiles: table y=254 -> y=318,
+    # overshooting the proven y=286 route. Use shorter, measured
+    # one-tile pulses, checking the *real frame* after every press.
+    # Permit recovery from a two-tile overshoot, but never continue
+    # if the final alignment is unproven.
+    table_top_after = table_top_before
+    report["mom_entry_alignment"]["attempts"] = []
+    for attempt in range(1, 5):
+        if table_top_after == 286:
+            break
+        direction = "Up" if table_top_after < 286 else "Down"
+        # 0.12s is shorter than the observed two-tile 0.26s press.
+        press_key(direction, hold=0.12, settle=0.7)
+        previous = snapshot(
+            f"mom_entry_align_{attempt:02d}_{direction.lower()}", previous)
+        observed = pink_table_top(previous)
+        report["mom_entry_alignment"]["attempts"].append({
+            "direction": direction, "hold_seconds": 0.12,
+            "pink_table_top_before": table_top_after,
+            "pink_table_top_after": observed})
+        if observed is None or observed not in (254, 286, 318):
+            break
+        if observed == table_top_after:
+            # A short tap might only turn the player; try one longer
+            # pulse on the next attempt, not a blind series of moves.
+            press_key(direction, hold=0.17, settle=0.7)
+            previous = snapshot(
+                f"mom_entry_align_{attempt:02d}_{direction.lower()}_retry",
+                previous)
+            observed = pink_table_top(previous)
+            report["mom_entry_alignment"]["attempts"].append({
+                "direction": direction, "hold_seconds": 0.17,
+                "pink_table_top_after": observed})
+        table_top_after = observed
     report["mom_entry_alignment"]["pink_table_top_after"] = table_top_after
     if table_top_after != 286:
         previous = snapshot("mom_entry_alignment_failed", previous)
