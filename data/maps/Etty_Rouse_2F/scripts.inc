@@ -11,6 +11,9 @@ Rouse_GameConsole::
     getpartysize
     goto_if_eq VAR_RESULT, 0, Rouse_GameConsole_NoRobomon
     msgbox Rouse_GameConsole_ChallengeText, MSGBOX_DEFAULT
+    @ Existing saves may still have the original Littleroot whiteout location.
+    @ Set the Etty home respawn immediately before this optional battle.
+    setrespawn HEAL_LOCATION_ETTY_PLAYER_HOUSE_2F
     setwildbattle SPECIES_THE_CONTROLLER, 30
     dowildbattle
     specialvar VAR_RESULT, GetBattleOutcome
