@@ -289,6 +289,7 @@ def main():
     previous = snapshot("mom_bypass_interact", previous)
     report["mom_bypass_interaction_changed_pixels"] = changed_pixels(
         before_mom, previous)
+    mom_interaction_tile_hypothesis = (1, 6)
     # Run 41780837620 reached the house and completed all twelve south-of-
     # table inputs, but A from the ASSUMED west-of-Mom tile produced an
     # identical frame (0 changed pixels). The map collision bits do not
@@ -329,6 +330,14 @@ def main():
             report["mom_local_recovery"].append(result)
             print("MOM LOCAL RECOVERY:", json.dumps(result), flush=True)
             if opened:
+                mom_interaction_tile_hypothesis = {
+                    "west_north": (1, 5),
+                    "north_of_mom": (2, 5),
+                    "north_retry": (2, 5),
+                    "west_return": (1, 6),
+                    "south_west": (1, 7),
+                    "south_of_mom": (2, 7),
+                }[label]
                 break
 
     if not wem_textbox_open(previous):
@@ -339,6 +348,7 @@ def main():
             json.dumps(report, indent=2) + "\n", encoding="utf-8")
         raise RuntimeError("Mom bypass did not visibly open dialogue")
 
+    report["mom_interaction_tile_hypothesis"] = list(mom_interaction_tile_hypothesis)
     report["mom_interaction_textbox_observed"] = True
     print("PASS: Mom interaction opened a dialogue textbox in real mGBA; "
           "dialogue contents and quest state still need verification", flush=True)
@@ -350,7 +360,7 @@ def main():
             previous = snapshot(f"mom_west_dialogue_{step}", previous)
 
     # The previous mGBA run (41609066857) visibly opened Mom's textbox.
-    # Continue exploring from the west-of-Mom position (1,6). This is
+    # Continue exploring from the inferred adjacent-to-Mom position. This is
     # disposable CI gameplay, never a user save. Screenshots are evidence
     # of attempted navigation, not proof of an encounter.
     for extra in range(18):
@@ -391,7 +401,7 @@ def main():
         "note": "NPC map coordinates only; emulator player position unknown"}
     if mom_tile != (2, 6):
         raise RuntimeError(f"Mom NPC moved to {mom_tile}; revise probe route")
-    start, goal = (1, 6), (8, 7)  # UNVERIFIED player start hypothesis
+    start, goal = mom_interaction_tile_hypothesis, (8, 7)  # UNVERIFIED player start hypothesis
     if not any((warp["x"], warp["y"]) == (8, 8) and
                warp["dest_map"] == "MAP_ETTY"
                for warp in house["warp_events"]):
