@@ -800,15 +800,18 @@ def main():
         press_key(direction, hold=0.24, settle=0.65)
         previous = snapshot(f"rouse_upper_console_path_{n:02d}", previous)
 
-    # Real run 41798571231 screenshots place the avatar east of the
-    # console column after the upstairs path. The 9x8 layout's collision
-    # map confirms (3,3) and (3,2) are walkable; the event (3,1) is
-    # blocked furniture. Align west at (3,3), north at (3,2), face up.
-    press_key("Left", hold=0.25, settle=0.7)
-    previous = snapshot("rouse_console_realign_west", previous)
-    press_key("Up", hold=0.25, settle=0.65)
-    previous = snapshot("rouse_console_step_to_interaction_tile", previous)
+    # REAL mGBA screenshots from run 41817916137 show the player already
+    # at (2,2) after upper_path, facing left of the purple game console.
+    # The planned route assumed the stair warp spawned at (7,1), but the
+    # actual upstairs frame starts one tile SOUTH of that assumption.
+    # The old extra Left + Up remained at (2,2), then A inspected the
+    # wall's HOENN region map at (2,1) instead of the Controller console
+    # BG_EVENT at (3,1). Correct ONLY the test route: one tile RIGHT to
+    # (3,2), then face NORTH without moving into the console furniture.
+    press_key("Right", hold=0.25, settle=0.7)
+    previous = snapshot("rouse_console_align_under_purple_console", previous)
     press_key(console_facing, hold=0.09, settle=0.45)
+    previous = snapshot("rouse_console_face_north", previous)
     before_console = previous
     press_key("x", hold=0.25, settle=1.0)
     previous = snapshot("controller_console_first_interaction", previous)
