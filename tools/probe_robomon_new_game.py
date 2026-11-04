@@ -863,9 +863,14 @@ def main():
         print("NOT VERIFIED: no textbox from upstairs console A-button",
               flush=True)
         return
-    for n in range(1, 13):
-        press_key("x", hold=0.23, settle=0.6)
-        if n in (1, 2, 3, 4, 6, 8, 10, 12):
+    # Real mGBA run 41877203998 reached "THE CONTROLLER challenges you!"
+    # only at screenshot 12. Earlier tests stopped BEFORE the actual battle.
+    # Advance through the challenge message and allow extra time for the
+    # transition animation, then capture the real opponent healthbox and
+    # Mei's battle back for manual visual verification.
+    for n in range(1, 21):
+        press_key("x", hold=0.23, settle=3.0 if n in (13, 14, 15) else 0.6)
+        if n in (1, 2, 3, 4, 6, 8, 10, 12, 13, 14, 15, 16, 17, 18, 20):
             previous = snapshot(f"controller_dialogue_or_battle_{n:02d}", previous)
 
     report["scope"] = ("Real mGBA screenshots include attempted starter "
