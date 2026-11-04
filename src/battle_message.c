@@ -2394,6 +2394,10 @@ u32 BattleStringExpandPlaceholders(const u8 *src, u8 *dst)
                            MON_DATA_NICKNAME, text);
                 StringGet_Nickname(text);
                 toCpy = text;
+                if (!(gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+                    && GetMonData(&gEnemyParty[gBattlerPartyIndexes[GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT)]],
+                                  MON_DATA_SPECIES) == SPECIES_THE_CONTROLLER)
+                    toCpy = sText_RouseControllerBattleName;
                 break;
             case B_TXT_PLAYER_MON2_NAME: // second player poke name
                 GetMonData(&gPlayerParty[gBattlerPartyIndexes[GetBattlerAtPosition(B_POSITION_PLAYER_RIGHT)]],
@@ -2406,6 +2410,10 @@ u32 BattleStringExpandPlaceholders(const u8 *src, u8 *dst)
                            MON_DATA_NICKNAME, text);
                 StringGet_Nickname(text);
                 toCpy = text;
+                if (!(gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+                    && GetMonData(&gEnemyParty[gBattlerPartyIndexes[GetBattlerAtPosition(B_POSITION_OPPONENT_RIGHT)]],
+                                  MON_DATA_SPECIES) == SPECIES_THE_CONTROLLER)
+                    toCpy = sText_RouseControllerBattleName;
                 break;
             case B_TXT_LINK_PLAYER_MON1_NAME: // link first player poke name
                 GetMonData(&gPlayerParty[gBattlerPartyIndexes[gLinkPlayers[multiplayerId].id]],
