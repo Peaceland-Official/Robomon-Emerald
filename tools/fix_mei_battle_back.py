@@ -71,6 +71,33 @@ def main():
     pixels = list(sprite.getdata())
     if any(index >= 16 for index in pixels):
         raise ValueError("Unexpected pixel index in Mei back sprite")
+
+    # Delta gameplay evidence (Nov 4): the original May back sprite has
+    # bare upper arms even after the pink palette remap. Cover only the
+    # skin-coloured pixels in the two arm regions of each 64x64 frame.
+    # Never change the head, hair, transparency, outline, or silhouette.
+    # Work in ORIGINAL palette indices before applying REMAP.
+    sleeve_shades = {1: 11, 2: 13, 3: 14}
+    covered_per_frame = []
+    for frame in range(4):
+        changed = 0
+        for y in range(34, 59):
+            for x in range(10, 55):
+                # Leave the central pink torso and the face alone.
+                if not (x <= 25 or x >= 40):
+                    continue
+                offset = (frame * 64 + y) * 64 + x
+                old = pixels[offset]
+                if old in sleeve_shades:
+                    pixels[offset] = sleeve_shades[old]
+                    changed += 1
+        covered_per_frame.append(changed)
+    if sum(covered_per_frame) < 20:
+        raise ValueError(
+            f"Mei arm-sleeve recolour affected too few pixels: {covered_per_frame}"
+        )
+    print(f"Mei covered sleeves: original skin pixels recoloured by frame: {covered_per_frame}")
+
     result = Image.new("P", sprite.size)
     result.putpalette([channel for color in colors for channel in color]
                       + [0] * (256 * 3 - 16 * 3))
