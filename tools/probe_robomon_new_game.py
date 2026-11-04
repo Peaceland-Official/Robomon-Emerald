@@ -832,16 +832,15 @@ def main():
         press_key(direction, hold=0.24, settle=0.65)
         previous = snapshot(f"rouse_upper_console_path_{n:02d}", previous)
 
-    # REAL mGBA screenshots from run 41817916137 show the player already
-    # at (2,2) after upper_path, facing left of the purple game console.
-    # The planned route assumed the stair warp spawned at (7,1), but the
-    # actual upstairs frame starts one tile SOUTH of that assumption.
-    # The old extra Left + Up remained at (2,2), then A inspected the
-    # wall's HOENN region map at (2,1) instead of the Controller console
-    # BG_EVENT at (3,1). Correct ONLY the test route: one tile RIGHT to
-    # (3,2), then face NORTH without moving into the console furniture.
-    press_key("Right", hold=0.25, settle=0.7)
-    previous = snapshot("rouse_console_align_under_purple_console", previous)
+    # Re-inspection of ACTUAL 41817916137 PNGs shows that the final
+    # upper_console_path_05 frame ALREADY has the player directly below
+    # the purple console: player and console centres share the same x
+    # column. The subsequent old extra LEFT moved off that column and
+    # UP inspected the wall's HOENN map. Commit 0df3329 mistakenly
+    # replaced those extra inputs with a RIGHT, which would again move
+    # off the console column. Do not add ANY horizontal movement after
+    # upper_path. Face north from the captured path endpoint and press A.
+    previous = snapshot("rouse_console_aligned_after_upper_route", previous)
     press_key(console_facing, hold=0.09, settle=0.45)
     previous = snapshot("rouse_console_face_north", previous)
     before_console = previous
