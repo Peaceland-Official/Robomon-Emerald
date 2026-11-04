@@ -70,6 +70,42 @@ def main():
     route = {"map": "MAP_ETTY", "start": list(START), "goal": list(GOAL),
              "steps": path, "lab_entry": "Up",
              "note": "Static collision path; actual mGBA navigation must be verified"}
+    # The next live gameplay target is The Rouse, whose entrance is an
+    # A-button sign at (14,8), approached from the grass tile (14,9).
+    # Generate this route from the SAME installed collision map as the lab
+    # route. A planned path is not evidence that the player traversed it.
+    rouse_start, rouse_goal = GOAL, (14, 9)
+    if not walkable(rouse_goal):
+        raise AssertionError("Rouse approach tile is blocked")
+    doors = [e for e in town["bg_events"]
+             if e.get("script") == "Etty_RouseDoor"]
+    if len(doors) != 1 or (doors[0]["x"], doors[0]["y"]) != (14, 8):
+        raise AssertionError("Rouse gated entrance sign moved")
+    queue = deque([rouse_start])
+    parents = {rouse_start: None}
+    while queue and rouse_goal not in parents:
+        pos = queue.popleft()
+        for dx, dy, name in directions:
+            nxt = (pos[0] + dx, pos[1] + dy)
+            if nxt not in parents and walkable(nxt):
+                parents[nxt] = (pos, name)
+                queue.append(nxt)
+    if rouse_goal not in parents:
+        raise AssertionError("No collision-aware path from Wem's lab to The Rouse")
+    rouse_path = []
+    cursor = rouse_goal
+    while cursor != rouse_start:
+        parent, direction = parents[cursor]
+        rouse_path.append({"direction": direction, "from": list(parent),
+                           "to": list(cursor)})
+        cursor = parent
+    rouse_path.reverse()
+    route["rouse"] = {"start": list(rouse_start), "goal": list(rouse_goal),
+                       "steps": rouse_path, "door_facing": "Up",
+                       "door_event": "Etty_RouseDoor",
+                       "note": "Source collision route, NOT emulator gameplay proof"}
+    print("ETTY ROUSE ROUTE:", len(rouse_path), "tiles:",
+          " ".join(step["direction"][0] for step in rouse_path), flush=True)
     OUTPUT.write_text(json.dumps(route, indent=2) + "\n", encoding="utf-8")
     print("ETTY LAB ROUTE:", len(path), "tiles:",
           " ".join(step["direction"][0] for step in path), flush=True)
