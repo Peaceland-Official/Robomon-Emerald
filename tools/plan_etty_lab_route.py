@@ -75,7 +75,15 @@ def main():
     # Generate this route from the SAME installed collision map as the lab
     # route. A planned path is not evidence that the player traversed it.
     rouse_start, rouse_goal = GOAL, (14, 9)
-    if not walkable(rouse_goal):
+    # The Eree-lab roof at x=11..17, y=12..16 contains roof
+    # metatiles without the 0x400 collision bit. A plain BFS would
+    # route across that visible roof (11,12) instead of the street.
+    # Avoid the known building footprint in the TEST ROUTE only;
+    # do not modify approved Etty tiles or encounter gameplay.
+    def rouse_walkable(pos):
+        x, y = pos
+        return walkable(pos) and not (11 <= x <= 17 and 12 <= y <= 16)
+    if not rouse_walkable(rouse_goal):
         raise AssertionError("Rouse approach tile is blocked")
     doors = [e for e in town["bg_events"]
              if e.get("script") == "Etty_RouseDoor"]
@@ -87,7 +95,7 @@ def main():
         pos = queue.popleft()
         for dx, dy, name in directions:
             nxt = (pos[0] + dx, pos[1] + dy)
-            if nxt not in parents and walkable(nxt):
+            if nxt not in parents and rouse_walkable(nxt):
                 parents[nxt] = (pos, name)
                 queue.append(nxt)
     if rouse_goal not in parents:
