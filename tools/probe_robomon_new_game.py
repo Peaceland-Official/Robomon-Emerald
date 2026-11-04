@@ -237,6 +237,48 @@ def main():
         raise RuntimeError("Player has not visually entered Mom's house")
     previous = snapshot("house_interior_VISUALLY_CONFIRMED", previous)
 
+    # Real mGBA screenshots from runs 41798571231 (Mom dialogue opened)
+    # and 41813752288 (Mom interaction failed) show the SAME house map
+    # but a one-tile vertical spawn difference after the door warp. The
+    # approved table's pink centre starts at screen y=286 in the successful
+    # frame and y=254 in the failed frame. That 32-pixel difference puts
+    # the player one tile too far south, so the later Left input hits the
+    # table/chair instead of reaching Mom's north corridor.
+    #
+    # Align against the ACTUAL captured frame, rather than assuming that
+    # an extra Up is always needed (it would misroute the successful case).
+    # The palette and screen geometry here are from those real screenshots.
+    def pink_table_top(frame):
+        if frame.size != (800, 600):
+            raise RuntimeError("Cannot align Mom route: unexpected mGBA frame size")
+        rows = [y for y in range(230, 340)
+                if any(frame.getpixel((x, y)) == (247, 206, 239)
+                       for x in range(230, 282, 2))]
+        return min(rows) if rows else None
+
+    table_top_before = pink_table_top(previous)
+    report["mom_entry_alignment"] = {
+        "source_runs": [41798571231, 41813752288],
+        "pink_table_top_before": table_top_before,
+        "expected_pink_table_top": 286,
+        "reason": "One-tile vertical warp-entry difference in actual mGBA PNGs",
+    }
+    if table_top_before == 254:
+        press_key("Up", hold=0.26, settle=0.7)
+        previous = snapshot("mom_entry_align_one_tile_north", previous)
+    elif table_top_before != 286:
+        previous = snapshot("mom_entry_unrecognized_alignment", previous)
+        raise RuntimeError(
+            f"Unknown house-entry alignment: pink table top={table_top_before}")
+    table_top_after = pink_table_top(previous)
+    report["mom_entry_alignment"]["pink_table_top_after"] = table_top_after
+    if table_top_after != 286:
+        previous = snapshot("mom_entry_alignment_failed", previous)
+        raise RuntimeError(
+            f"House-entry alignment did not reach proven route: {table_top_after}")
+    print(f"PASS: house-entry aligned to proven Mom route (pink table top "
+          f"{table_top_before} -> {table_top_after})", flush=True)
+
     # CI run 41791894169 proved the experimental south-of-table bypass
     # is blocked: Left inputs 7-10 produced EXACTLY identical frames, and
     # after two Up inputs the screenshot SHA matched mom_approach_north.
