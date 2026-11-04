@@ -77,7 +77,8 @@ def main():
     # skin-coloured pixels in the two arm regions of each 64x64 frame.
     # Never change the head, hair, transparency, outline, or silhouette.
     # Work in ORIGINAL palette indices before applying REMAP.
-    sleeve_shades = {1: 11, 2: 13, 3: 14}
+    # Target SOURCE indices that REMAP converts to light/medium/dark pink.
+    sleeve_shades = {1: 10, 2: 11, 3: 13}
     covered_per_frame = []
     for frame in range(4):
         changed = 0
