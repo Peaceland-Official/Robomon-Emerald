@@ -825,8 +825,17 @@ def main():
     # 41880082122. Identify the upstairs bedroom by its white bed instead
     # of assuming a fixed number of inputs across warp animations.
     def upstairs_bed_visible(frame):
-        pixels = frame.convert("RGB").crop((185, 330, 255, 415)).getdata()
-        return sum(min(rgb) > 210 for rgb in pixels) > 400
+        rgb = frame.convert("RGB")
+        # The white downstairs cupboard caused a false positive in run
+        # 41880082122 (850 pale pixels). Require BOTH the upstairs bed
+        # and the violet Controller object near the bedroom's left wall.
+        bed = sum(min(px) > 210 for px in
+                  rgb.crop((185, 330, 255, 415)).getdata())
+        violet = sum(b > r * 1.1 and b > g * 1.2 and b > 70 and r > 50
+                     for r, g, b in rgb.crop((260, 260, 287, 305)).getdata())
+        report.setdefault("rouse_stair_visual_probes", []).append(
+            {"bed_pale_pixels": bed, "console_violet_pixels": violet})
+        return bed > 400 and violet > 400
 
     upstairs = False
     for n, direction in enumerate(lower_path, 1):
