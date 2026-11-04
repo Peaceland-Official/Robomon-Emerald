@@ -548,6 +548,34 @@ def main():
                       f"{n}; verify screenshot for actual warp", flush=True)
                 break
 
+    # Run 41901370133: the final real mGBA recovery screenshot shows the
+    # player ONE TILE EAST of the orange door mat, facing the blue exit arrow.
+    # The 0.24-second horizontal pulses above skip two tiles: the player
+    # alternated between the east and west sides of the mat without ever
+    # standing in its column. Try a short ONE-TILE west pulse, then cross
+    # the SouthArrowWarp from the north. Save every frame; this is not proof
+    # of leaving the house until outdoor grass is positively observed.
+    if confirmed_house_interior(previous):
+        report["house_exit_mat_alignment_probe"] = {
+            "evidence_run": 41901370133,
+            "observed": "player one tile east of orange mat after recovery_09_down",
+            "method": "short west pulse onto mat column; up then down through exit",
+            "steps": [],
+        }
+        for n, direction in enumerate(("Left", "Up", "Down", "Down"), 1):
+            press_key(direction, hold=0.105, settle=0.85)
+            latest = snapshot(f"home_exit_mat_align_{n:02d}_{direction.lower()}",
+                              previous)
+            indoors = confirmed_house_interior(latest)
+            report["house_exit_mat_alignment_probe"]["steps"].append({
+                "step": n, "direction": direction,
+                "changed_pixels": changed_pixels(previous, latest),
+                "still_indoors": indoors,
+            })
+            previous = latest
+            if not indoors:
+                break
+
     # Never treat a planned path as actual movement: the next visual check
     # must confirm the player is outdoors before attempting Etty's lab.
     # Absence of yellow flooring is not proof of an outdoor warp: fades,
