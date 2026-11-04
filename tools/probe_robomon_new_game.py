@@ -763,6 +763,10 @@ def main():
     # From (3,3) step NORTH to the only reachable interaction tile
     # (3,2), then face NORTH and press A. The previous twelve A presses
     # from (3,3) produced identical screenshots and no battle.
+    # mGBA run 41798571231 screenshots show avatar at x=4, one east of the
+    # console BG_EVENT column x=3. Move west before approaching from south.
+    press_key("Left", hold=0.25, settle=0.7)
+    previous = snapshot("rouse_console_realign_west", previous)
     press_key("Up", hold=0.25, settle=0.65)
     previous = snapshot("rouse_console_step_to_interaction_tile", previous)
     press_key(console_facing, hold=0.09, settle=0.45)
