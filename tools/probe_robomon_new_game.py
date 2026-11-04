@@ -237,6 +237,17 @@ def main():
         raise RuntimeError("Player has not visually entered Mom's house")
     previous = snapshot("house_interior_VISUALLY_CONFIRMED", previous)
 
+    # Reproduce the approach frames that established the east-of-table
+    # position in the actual mGBA run. Starting from the house doorway,
+    # five Left presses stop against the dining furniture, and one Up
+    # places the avatar on the east side of the table. Without these
+    # inputs the bypass would incorrectly start at the entrance.
+    for _ in range(5):
+        press_key("Left", hold=0.22, settle=0.36)
+    previous = snapshot("mom_approach_west", previous)
+    press_key("Up", hold=0.22, settle=0.36)
+    previous = snapshot("mom_approach_north", previous)
+
     # Actual mGBA screenshots from run 41769640037 show WHY the former
     # Mom probe failed: after mom_approach_north, the player is visibly
     # on the EAST side of the dining table (approximately tile (5,6)),
