@@ -819,11 +819,41 @@ def main():
         "Etty_Rouse_1F", (8, 7),
         [((8, 3), "Up"), ((7, 2), "Right"), ((9, 2), "Left")])
     report["rouse_lower_stair_route"] = lower_path
+    # Actual screenshots from successful run 41877203998 and newer
+    # 41880082122 show the fourth Up can ALREADY enter Rouse 2F.
+    # Sending a fifth blind Up then sends the avatar BACK downstairs in
+    # 41880082122. Identify the upstairs bedroom by its white bed instead
+    # of assuming a fixed number of inputs across warp animations.
+    def upstairs_bed_visible(frame):
+        pixels = frame.convert("RGB").crop((185, 330, 255, 415)).getdata()
+        return sum(min(rgb) > 210 for rgb in pixels) > 400
+
+    upstairs = False
     for n, direction in enumerate(lower_path, 1):
-        press_key(direction, hold=0.24, settle=0.65)
+        press_key(direction, hold=0.24, settle=0.9)
         previous = snapshot(f"rouse_lower_stair_path_{n:02d}", previous)
-    press_key(stair_facing, hold=0.25, settle=1.5)
-    previous = snapshot("rouse_upstairs_warp_attempt", previous)
+        if upstairs_bed_visible(previous):
+            upstairs = True
+            report["rouse_stair_warp_observed_after_input"] = n
+            break
+    if not upstairs:
+        for extra in range(1, 4):
+            press_key(stair_facing, hold=0.24, settle=1.4)
+            previous = snapshot(f"rouse_stairs_retry_{extra:02d}", previous)
+            if upstairs_bed_visible(previous):
+                upstairs = True
+                report["rouse_stair_warp_observed_after_input"] = len(lower_path) + extra
+                break
+    report["rouse_stairs_upstairs_bed_observed"] = upstairs
+    if not upstairs:
+        report["scope"] = ("Real mGBA: downstairs Rouse exit observed, but "
+                           "upstairs bedroom was not reached; Controller "
+                           "encounter NOT verified in this run.")
+        (args.out / "new_game_probe_report.json").write_text(
+            json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        print("NOT VERIFIED: no upstairs bedroom after stair inputs", flush=True)
+        return
+    previous = snapshot("rouse_upstairs_warp_confirmed", previous)
 
     upper_path, console_facing = indoor_route(
         "Etty_Rouse_2F", (7, 1), [((3, 2), "Up")])
