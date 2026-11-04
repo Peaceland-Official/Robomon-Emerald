@@ -396,6 +396,28 @@ def main():
     press_key("Down", hold=0.25, settle=1.3)
     previous = snapshot("home_exit_warp_attempt", previous)
 
+    # Run 41754562288 provides direct emulator screenshot evidence: the
+    # player is visibly STANDING ON the orange mat after the first Down,
+    # with the white exit arrow one tile BELOW. The old recovery immediately
+    # moved sideways/up, never attempting the arrow's southward threshold.
+    # Press Down AGAIN from the mat before guessing alternate routes.
+    report["house_exit_arrow_followup"] = []
+    for attempt in (1, 2):
+        if not confirmed_house_interior(previous):
+            break
+        press_key("Down", hold=0.29, settle=1.6)
+        latest = snapshot(f"home_exit_arrow_south_{attempt:02d}", previous)
+        indoor = confirmed_house_interior(latest)
+        report["house_exit_arrow_followup"].append({
+            "attempt": attempt,
+            "still_indoors": indoor,
+            "changed_pixels": changed_pixels(previous, latest),
+            "note": "Real emulator screenshot; verify exterior visually",
+        })
+        previous = latest
+        if not indoor:
+            break
+
     # Actual mGBA frames from run 41654320267 show the player moving
     # horizontally PAST the orange entrance mat: path step 10 stands
     # over the mat, step 11 stands just east of it. The previous recovery
