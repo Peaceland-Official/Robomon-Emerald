@@ -574,11 +574,13 @@ def main():
     report["lab_intro_textbox_closed"] = True
     previous = snapshot("lab_intro_textbox_closed", previous)
 
-    # The map places the three approved starter boards at (4,7), (6,7),
-    # (8,7), and the entrance at (6,11). From the entrance, move three
-    # tiles north to (6,8) and press A facing Baby Bob's board at (6,7).
-    # This is a disposable emulator test selection, NOT a sprite change.
-    for n in range(1, 4):
+    # The approved boards are at (4,7), (6,7), (8,7). The lab's
+    # actual warp arrival is at y=12, NOT y=11 as the previous probe
+    # assumed. Run 41807506800 real mGBA screenshots show the player
+    # still two rows below Bob's board after three Up inputs; pressing
+    # A produced no textbox. Move FOUR tiles from y=12 to (6,8) so
+    # the player faces Bob's board at (6,7). This is test-only.
+    for n in range(1, 5):
         press_key("Up", hold=0.24, settle=0.6)
         previous = snapshot(f"lab_bob_approach_{n:02d}", previous)
     press_key("x", hold=0.24, settle=1.0)
