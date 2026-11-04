@@ -912,10 +912,26 @@ def main():
         if n in (1, 2, 3, 4, 6, 8, 10, 12, 13, 14, 15, 16, 17, 18, 20):
             previous = snapshot(f"controller_dialogue_or_battle_{n:02d}", previous)
 
-    report["scope"] = ("Real mGBA screenshots include attempted starter "
-                       "selection, Rouse exit and upstairs Controller "
-                       "interaction. Review actual captured frames before "
-                       "claiming battle graphics, full name or exit success.")
+    # Real mGBA run 41899295880 visibly reached the Controller battle
+    # (healthbox THE / CONTROLLER at frame 17). Frame 20 showed the
+    # level-30 Controller using TACKLE against level-5 Baby Bob. Continue
+    # the SAME live encounter to collect the faint/whiteout/respawn frames.
+    # Do not infer the destination from setrespawn source or ROM checks:
+    # the next run's screenshots must show the actual post-loss map.
+    report["controller_post_battle_probe"] = {
+        "starting_evidence": "mGBA 41899295880 frame 20: Controller used TACKLE",
+        "a_presses": "21..36",
+        "whiteout_destination_verified": False,
+        "note": "Exploratory capture; review screenshots for actual Etty respawn",
+    }
+    for n in range(21, 37):
+        press_key("x", hold=0.23, settle=1.2 if n <= 27 else 0.7)
+        previous = snapshot(f"controller_battle_or_whiteout_{n:02d}", previous)
+
+    report["scope"] = ("Real mGBA screenshots include Rouse entry/exit, "
+                       "Controller battle and post-battle A-button probe. "
+                       "Review actual frames before claiming Mei's live "
+                       "sleeves, female Mom dialogue or Etty whiteout.")
     (args.out / "new_game_probe_report.json").write_text(
         json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print("Probe captured Controller/Rouse exploration screenshots; "
