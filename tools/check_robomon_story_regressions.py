@@ -179,6 +179,11 @@ require("GetMonData(&gEnemyParty[monIndex], MON_DATA_SPECIES) == SPECIES_THE_CON
         "Controller battle text override must be restricted to wild Controller")
 require('[SPECIES_OLD_UNOWN_C] = _("CONTROLLER")' in names,
         "Preserve ten-character species storage for save compatibility")
+for opponent_placeholder in ("B_TXT_OPPONENT_MON1_NAME", "B_TXT_OPPONENT_MON2_NAME"):
+    section = battle_message.split("case " + opponent_placeholder + ":", 1)
+    require(len(section) == 2
+            and "toCpy = sText_RouseControllerBattleName;" in section[1].split("break;", 1)[0],
+            f"{opponent_placeholder} must display full Controller title in wild battles")
 print("PASS: full THE CONTROLLER title is used in wild battle dialogue (not status bar)")
 
 
