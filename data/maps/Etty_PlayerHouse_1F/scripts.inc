@@ -1,5 +1,11 @@
 Etty_PlayerHouse_1F_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Etty_PlayerHouse_1F_OnTransition
 	.byte 0
+
+@ Etty is the player's hometown. Never white out into the original Littleroot map.
+Etty_PlayerHouse_1F_OnTransition:
+	setrespawn HEAL_LOCATION_ETTY_PLAYER_HOUSE_2F
+	end
 
 @ Opening: Mom gives the Town Map once. Chicken quest stages will be
 @ connected to a separate quest flag/variable when the guard map exists.
