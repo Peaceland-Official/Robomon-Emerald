@@ -756,15 +756,10 @@ def main():
         press_key(direction, hold=0.24, settle=0.65)
         previous = snapshot(f"rouse_upper_console_path_{n:02d}", previous)
 
-    # REAL mGBA frame from run 41768382665: after the route above the
-    # player is at (3,3), two tiles south of the console event (3,1).
-    # The staircase places the player one tile SOUTH of its map warp
-    # coordinate (7,1); our earlier route incorrectly assumed (7,1).
-    # From (3,3) step NORTH to the only reachable interaction tile
-    # (3,2), then face NORTH and press A. The previous twelve A presses
-    # from (3,3) produced identical screenshots and no battle.
-    # mGBA run 41798571231 screenshots show avatar at x=4, one east of the
-    # console BG_EVENT column x=3. Move west before approaching from south.
+    # Real run 41798571231 screenshots place the avatar east of the
+    # console column after the upstairs path. The 9x8 layout's collision
+    # map confirms (3,3) and (3,2) are walkable; the event (3,1) is
+    # blocked furniture. Align west at (3,3), north at (3,2), face up.
     press_key("Left", hold=0.25, settle=0.7)
     previous = snapshot("rouse_console_realign_west", previous)
     press_key("Up", hold=0.25, settle=0.65)
@@ -775,13 +770,17 @@ def main():
     previous = snapshot("controller_console_first_interaction", previous)
     report["controller_first_interaction_changed_pixels"] = changed_pixels(
         before_console, previous)
-    if report["controller_first_interaction_changed_pixels"] < 100:
+    # A changed frame can be a final movement animation, not dialogue.
+    # In successful run 41798571231 the first A frame changed, but the
+    # following twelve A presses produced identical, textbox-free frames.
+    report["controller_console_textbox_observed"] = wem_textbox_open(previous)
+    if not report["controller_console_textbox_observed"]:
         report["scope"] = ("Real mGBA: reached upstairs Rouse and corrected "
-                           "console approach, but pressing A did not change "
+                           "console approach, but pressing A did not open dialogue "
                            "the frame; Controller battle NOT verified")
         (args.out / "new_game_probe_report.json").write_text(
             json.dumps(report, indent=2) + "\n", encoding="utf-8")
-        print("NOT VERIFIED: no visual change from upstairs console A-button",
+        print("NOT VERIFIED: no textbox from upstairs console A-button",
               flush=True)
         return
     for n in range(1, 13):
