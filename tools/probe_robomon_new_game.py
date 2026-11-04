@@ -832,15 +832,17 @@ def main():
         press_key(direction, hold=0.24, settle=0.65)
         previous = snapshot(f"rouse_upper_console_path_{n:02d}", previous)
 
-    # Re-inspection of ACTUAL 41817916137 PNGs shows that the final
-    # upper_console_path_05 frame ALREADY has the player directly below
-    # the purple console: player and console centres share the same x
-    # column. The subsequent old extra LEFT moved off that column and
-    # UP inspected the wall's HOENN map. Commit 0df3329 mistakenly
-    # replaced those extra inputs with a RIGHT, which would again move
-    # off the console column. Do not add ANY horizontal movement after
-    # upper_path. Face north from the captured path endpoint and press A.
-    previous = snapshot("rouse_console_aligned_after_upper_route", previous)
+    # Actual mGBA PNGs from run 41835831596 show the avatar aligned with
+    # the purple console horizontally, but with an empty floor tile between
+    # the avatar and console. The upstairs warp apparently finishes with a
+    # one-tile walk away from its (7,1) map warp position; indoor_route's
+    # assumed origin therefore leaves the avatar one row too far south.
+    # Try ONE northward tile from the photographed endpoint and capture it
+    # before interacting. If furniture blocks this move, the image will
+    # show no translation, allowing the next run to distinguish the cases.
+    previous = snapshot("rouse_console_before_final_north", previous)
+    press_key("Up", hold=0.24, settle=0.65)
+    previous = snapshot("rouse_console_one_tile_north", previous)
     press_key(console_facing, hold=0.09, settle=0.45)
     previous = snapshot("rouse_console_face_north", previous)
     before_console = previous
