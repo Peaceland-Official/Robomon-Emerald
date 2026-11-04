@@ -530,46 +530,212 @@ def main():
               "presses; do not interpret later screens as Rouse gameplay",
               flush=True)
         return
-    for _ in range(3):
-        press_key("Up", hold=0.21)
-    previous = snapshot("lab_central_board_approach", previous)
-    press_key("x", hold=0.24, settle=0.8)
-    previous = snapshot("lab_starter_board_interaction", previous)
-    for n in range(1, 7):
-        press_key("x", hold=0.22, settle=0.5)
-        if n in (1, 3, 6):
-            previous = snapshot(f"lab_starter_confirmation_{n}", previous)
 
-    # Attempt to leave the lab and enter The Rouse. Do not claim the
-    # starter was obtained or that either warp fired without reviewing
-    # the corresponding screenshots. The Rouse exit test is deliberately
-    # attempted before trying its upstairs Controller.
-    for _ in range(4):
-        press_key("Down", hold=0.24)
-    previous = snapshot("lab_exit_attempt", previous)
-    for _ in range(3):
-        press_key("Right", hold=0.21)
-    for _ in range(8):
-        press_key("Up", hold=0.21)
-    for _ in range(4):
-        press_key("Right", hold=0.21)
-    previous = snapshot("rouse_outdoor_approach", previous)
-    press_key("Up", hold=0.20)
+    # The last successful live run (41760908075) reached Wem's REAL lab,
+    # but 24 A presses stopped on "I wouldn't be able to complete it in my
+    # lifetime!" while the introductory script was still LOCKALL. Every
+    # later directional input was ignored; the old "Rouse entry" screenshot
+    # was actually another line of Wem's dialogue. Do not navigate until
+    # the last "BABY BILLY, BABY BOB, or SAPLING!" page is dismissed.
+    report["lab_intro_finish"] = []
+    for n in range(1, 25):
+        if not wem_textbox_open(previous):
+            break
+        press_key("x", hold=0.24, settle=0.65)
+        latest = snapshot(f"lab_intro_finish_{n:02d}", previous)
+        report["lab_intro_finish"].append({
+            "press": n, "textbox_still_open": wem_textbox_open(latest),
+            "changed_pixels": changed_pixels(previous, latest)})
+        previous = latest
+    if wem_textbox_open(previous):
+        report["scope"] = ("Real mGBA: entered Wem's laboratory, but the "
+                           "introductory LOCKALL dialogue remains open; "
+                           "starter and Controller gameplay NOT tested")
+        (args.out / "new_game_probe_report.json").write_text(
+            json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        raise RuntimeError("Wem's lab introductory dialogue did not close")
+    report["lab_intro_textbox_closed"] = True
+    previous = snapshot("lab_intro_textbox_closed", previous)
+
+    # The map places the three approved starter boards at (4,7), (6,7),
+    # (8,7), and the entrance at (6,11). From the entrance, move three
+    # tiles north to (6,8) and press A facing Baby Bob's board at (6,7).
+    # This is a disposable emulator test selection, NOT a sprite change.
+    for n in range(1, 4):
+        press_key("Up", hold=0.24, settle=0.6)
+        previous = snapshot(f"lab_bob_approach_{n:02d}", previous)
+    press_key("x", hold=0.24, settle=1.0)
+    previous = snapshot("lab_bob_board_interaction", previous)
+    # Default YES accepts the starter; the remaining presses advance
+    # rival selection and Wem's final speech. Record all key milestones.
+    for n in range(1, 31):
+        press_key("x", hold=0.24, settle=0.55)
+        if n in (1, 2, 3, 5, 8, 12, 16, 20, 25, 30):
+            previous = snapshot(f"lab_bob_selection_{n:02d}", previous)
+    report["lab_starter_selection_attempted"] = True
+    report["lab_starter_textbox_remaining"] = wem_textbox_open(previous)
+    if wem_textbox_open(previous):
+        report["scope"] = ("Real mGBA: Baby Bob selection was attempted, "
+                           "but a dialogue remains open. No confirmed "
+                           "starter acquisition or Rouse entry.")
+        (args.out / "new_game_probe_report.json").write_text(
+            json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        print("NOT VERIFIED: lab dialogue still open after starter selection",
+              flush=True)
+        return
+
+    # The real lab's doorway is at (6,12)/(7,12). From the assumed board
+    # interaction position (6,8), step SOUTH four times to cross its warp.
+    for n in range(1, 6):
+        press_key("Down", hold=0.25, settle=0.95)
+        previous = snapshot(f"lab_exit_south_{n:02d}", previous)
+        if confirmed_etty_outdoors(previous):
+            break
+    if not confirmed_etty_outdoors(previous):
+        report["scope"] = ("Real mGBA: lab starter selection attempted but "
+                           "outdoor exit not confirmed; Rouse NOT tested")
+        (args.out / "new_game_probe_report.json").write_text(
+            json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        print("NOT VERIFIED: no Etty outdoor frame after lab exit", flush=True)
+        return
+
+    # Walk from the laboratory exit to the Rouse door using the generated
+    # collision-aware route, rather than the former arbitrary 3 Right,
+    # 8 Up, 4 Right guess. A map path is not proof of actual movement.
+    rouse_route = route.get("rouse")
+    if not rouse_route or rouse_route["start"] != [7, 17] or (
+            rouse_route["goal"] != [14, 9]):
+        raise RuntimeError("Missing or outdated generated Rouse approach route")
+    report["rouse_approach_plan"] = rouse_route
+    blocked = 0
+    for n, step in enumerate(rouse_route["steps"], 1):
+        press_key(step["direction"], hold=0.24, settle=0.55)
+        latest = snapshot(f"rouse_approach_{n:02d}_{step['direction'].lower()}",
+                          previous)
+        movement = changed_pixels(previous, latest)
+        blocked = blocked + 1 if movement < 100 else 0
+        previous = latest
+        if blocked >= 3:
+            report["scope"] = ("Real mGBA: Rouse outdoor approach stalled; "
+                               "Controller encounter NOT verified")
+            (args.out / "new_game_probe_report.json").write_text(
+                json.dumps(report, indent=2) + "\n", encoding="utf-8")
+            print("NOT VERIFIED: Rouse approach blocked at", n, flush=True)
+            return
+    # The Rouse entrance is a BG_EVENT A-button interaction on the tile
+    # immediately NORTH of (14,9), not an automatic door warp.
+    press_key("Up", hold=0.09, settle=0.45)
+    previous = snapshot("rouse_face_door_north", previous)
+    press_key("x", hold=0.26, settle=1.5)
+    previous = snapshot("rouse_door_interaction", previous)
+    if confirmed_etty_outdoors(previous):
+        report["scope"] = ("Real mGBA: Rouse door interaction did not "
+                           "produce a confirmed interior; Controller "
+                           "and Rouse exit NOT verified")
+        (args.out / "new_game_probe_report.json").write_text(
+            json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        print("NOT VERIFIED: still outdoors after Rouse A-button", flush=True)
+        return
+    report["rouse_interior_candidate"] = True
+
+    # First verify the downstairs exit independently of the Controller
+    # battle. The player should arrive at (8,7) and trigger Rouse_Exit
+    # by stepping DOWN to the (8,8) walk-on event.
+    press_key("Down", hold=0.27, settle=1.5)
+    previous = snapshot("rouse_walk_on_exit", previous)
+    if not confirmed_etty_outdoors(previous):
+        press_key("x", hold=0.25, settle=1.4)
+        previous = snapshot("rouse_exit_a_fallback", previous)
+    report["rouse_exit_outdoor_colour_observed"] = confirmed_etty_outdoors(previous)
+    if not report["rouse_exit_outdoor_colour_observed"]:
+        report["scope"] = ("Real mGBA: Rouse entry candidate, but downstairs "
+                           "exit did not yield an outdoor frame; Controller "
+                           "battle NOT verified")
+        (args.out / "new_game_probe_report.json").write_text(
+            json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        print("NOT VERIFIED: Rouse downstairs exit needs visual review",
+              flush=True)
+        return
+
+    # Re-enter The Rouse to test its upstairs Controller. The exit script
+    # returns to the same (14,9) outdoor tile facing the gated door.
+    press_key("Up", hold=0.09, settle=0.45)
+    press_key("x", hold=0.26, settle=1.5)
+    previous = snapshot("rouse_reentry_after_exit", previous)
+    if confirmed_etty_outdoors(previous):
+        report["scope"] = ("Real mGBA: Rouse exit showed outdoor grass, "
+                           "but re-entry failed; upstairs NOT tested")
+        (args.out / "new_game_probe_report.json").write_text(
+            json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        return
+
+    # Plan the two indoor legs against the actual binary layouts.
+    # Console at (3,1) is furniture; its only reachable interaction
+    # neighbor is (3,2), facing NORTH (verified by map validator).
+    def indoor_route(map_dir, origin, targets):
+        m = json.loads(Path(f"data/maps/{map_dir}/map.json").read_text())
+        l = next(x for x in layouts if x["id"] == m["layout"])
+        w, h = l["width"], l["height"]
+        data = Path(l["blockdata_filepath"]).read_bytes()
+        if len(data) != 2 * w * h:
+            raise RuntimeError(f"Invalid indoor collision data for {map_dir}")
+        cells = struct.unpack("<" + "H" * (w * h), data)
+        def free(pos):
+            x, y = pos
+            return 0 <= x < w and 0 <= y < h and not (
+                cells[y * w + x] & 0x400)
+        frontier = deque([origin])
+        parents = {origin: None}
+        while frontier:
+            p = frontier.popleft()
+            for dx, dy, direction in for_route:
+                nxt = (p[0] + dx, p[1] + dy)
+                if nxt not in parents and free(nxt):
+                    parents[nxt] = (p, direction)
+                    frontier.append(nxt)
+        for target, face in targets:
+            if target in parents:
+                path = []
+                pos = target
+                while pos != origin:
+                    parent, direction = parents[pos]
+                    path.append(direction)
+                    pos = parent
+                return list(reversed(path)), face
+        raise RuntimeError(f"No reachable indoor interaction in {map_dir}")
+
+    lower_path, stair_facing = indoor_route(
+        "Etty_Rouse_1F", (8, 7),
+        [((8, 3), "Up"), ((7, 2), "Right"), ((9, 2), "Left")])
+    report["rouse_lower_stair_route"] = lower_path
+    for n, direction in enumerate(lower_path, 1):
+        press_key(direction, hold=0.24, settle=0.65)
+        previous = snapshot(f"rouse_lower_stair_path_{n:02d}", previous)
+    press_key(stair_facing, hold=0.25, settle=1.5)
+    previous = snapshot("rouse_upstairs_warp_attempt", previous)
+
+    upper_path, console_facing = indoor_route(
+        "Etty_Rouse_2F", (7, 1), [((3, 2), "Up")])
+    report["rouse_upper_console_route"] = upper_path
+    for n, direction in enumerate(upper_path, 1):
+        press_key(direction, hold=0.24, settle=0.65)
+        previous = snapshot(f"rouse_upper_console_path_{n:02d}", previous)
+    press_key(console_facing, hold=0.09, settle=0.45)
     press_key("x", hold=0.25, settle=1.0)
-    previous = snapshot("rouse_entry_attempt", previous)
-    press_key("Down", hold=0.27, settle=1.1)
-    previous = snapshot("rouse_walk_on_exit_attempt", previous)
+    previous = snapshot("controller_console_first_interaction", previous)
+    for n in range(1, 13):
+        press_key("x", hold=0.23, settle=0.6)
+        if n in (1, 2, 3, 4, 6, 8, 10, 12):
+            previous = snapshot(f"controller_dialogue_or_battle_{n:02d}", previous)
 
-    report["scope"] = ("Real mGBA screenshots: Mom dialogue opened, then "
-                       "exploratory inputs toward house exit, Wem's lab, "
-                       "starter board, Rouse entry and walk-on exit. "
-                       "Screenshots require manual verification; no "
-                       "starter acquisition, Controller battle or Eree "
-                       "encounter success is claimed.")
+    report["scope"] = ("Real mGBA screenshots include attempted starter "
+                       "selection, Rouse exit and upstairs Controller "
+                       "interaction. Review actual captured frames before "
+                       "claiming battle graphics, full name or exit success.")
     (args.out / "new_game_probe_report.json").write_text(
         json.dumps(report, indent=2) + "\n", encoding="utf-8")
-    print("Probe captured actual emulator frames. No Etty/Eree gameplay "
-          "state was asserted or verified.", flush=True)
+    print("Probe captured Controller/Rouse exploration screenshots; "
+          "battle and name NOT automatically verified.", flush=True)
 
 
 if __name__ == "__main__":
