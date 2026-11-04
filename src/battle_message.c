@@ -28,6 +28,7 @@
 #include "constants/trainers.h"
 #include "constants/trainer_hill.h"
 #include "constants/weather.h"
+#include "constants/species.h"
 
 struct BattleWindowText
 {
@@ -408,6 +409,9 @@ static const u8 sText_Trainer1WithdrewPkmn[] = _("{B_TRAINER1_CLASS} {B_TRAINER1
 static const u8 sText_LinkTrainer1WithdrewPkmn[] = _("{B_LINK_OPPONENT1_NAME} withdrew\n{B_BUFF1}!");
 static const u8 sText_LinkTrainer2WithdrewPkmn[] = _("{B_LINK_SCR_TRAINER_NAME} withdrew\n{B_BUFF1}!");
 static const u8 sText_WildPkmnPrefix[] = _("Wild ");
+// The unique wild Rouse boss has a 14-character display title. Keep the
+// ten-character species/nickname storage untouched to preserve save formats.
+static const u8 sText_RouseControllerBattleName[] = _("THE CONTROLLER");
 static const u8 sText_FoePkmnPrefix[] = _("Foe ");
 static const u8 sText_EmptyString8[] = _("");
 static const u8 sText_FoePkmnPrefix2[] = _("Foe");
@@ -2303,7 +2307,12 @@ static const u8 *TryGetStatusString(u8 *src)
         GetMonData(&gPlayerParty[monIndex], MON_DATA_NICKNAME, text);   \
     }                                                                   \
     StringGet_Nickname(text);                                           \
-    toCpy = text;
+    toCpy = text;                                                       \
+    /* Show the full boss title in wild battle dialogue only. */       \
+    if (GetBattlerSide(battler) != B_SIDE_PLAYER                      \
+        && !(gBattleTypeFlags & BATTLE_TYPE_TRAINER)                    \
+        && GetMonData(&gEnemyParty[monIndex], MON_DATA_SPECIES) == SPECIES_THE_CONTROLLER) \
+        toCpy = sText_RouseControllerBattleName;
 
 // Ensure the defined length for an item name can contain the full defined length of a berry name.
 // This ensures that custom Enigma Berry names will fit in the text buffer at the top of BattleStringExpandPlaceholders.
