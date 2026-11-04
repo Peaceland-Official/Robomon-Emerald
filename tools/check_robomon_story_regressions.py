@@ -168,6 +168,19 @@ require("#define SPECIES_THE_CONTROLLER SPECIES_OLD_UNOWN_C" in
         source("include/constants/species.h"),
         "The Controller must use its unique species slot")
 print("PASS: Controller encounter, name, type and one-time battle outcomes")
+# The engine's ten-character nickname/save fields must not be widened just
+# to display the unique boss's full name in battle messages.
+battle_message = source("src/battle_message.c")
+require('sText_RouseControllerBattleName[] = _("THE CONTROLLER")' in battle_message,
+        "Controller's full title is missing from battle text")
+require("GetMonData(&gEnemyParty[monIndex], MON_DATA_SPECIES) == SPECIES_THE_CONTROLLER" in battle_message
+        and "toCpy = sText_RouseControllerBattleName;" in battle_message
+        and "!(gBattleTypeFlags & BATTLE_TYPE_TRAINER)" in battle_message,
+        "Controller battle text override must be restricted to wild Controller")
+require('[SPECIES_OLD_UNOWN_C] = _("CONTROLLER")' in names,
+        "Preserve ten-character species storage for save compatibility")
+print("PASS: full THE CONTROLLER title is used in wild battle dialogue (not status bar)")
+
 
 eree = source("data/maps/Etty_EreeLab/scripts.inc")
 battle = block(eree, "Etty_EreeLab_EventScript_Eree")
