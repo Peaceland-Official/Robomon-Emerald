@@ -910,6 +910,50 @@ def main():
     previous = snapshot("rouse_console_before_final_north", previous)
     press_key("Up", hold=0.24, settle=0.65)
     previous = snapshot("rouse_console_one_tile_north", previous)
+
+    # REAL screenshot comparison: run 41899295880 aligned the player's
+    # brown-haired sprite directly under the violet console, and opened
+    # THE CONTROLLER dialogue. Run 41914421728 finished one tile WEST of
+    # that console; pressing A opened the HOENN region map on the wall,
+    # then the probe mistakenly treated those map screens as battle.
+    # Detect their horizontal separation in the *actual* mGBA image.
+    # The pixel values below are from those two diagnostic PNGs, not
+    # assumptions about the indoor_route's nominal starting tile.
+    def console_horizontal_offset(frame):
+        rgb = frame.convert("RGB")
+        violet = [x for y in range(245, 305) for x in range(310, 490)
+                  if rgb.getpixel((x, y)) == (156, 140, 239)]
+        hair = [x for y in range(265, 320) for x in range(345, 455)
+                if rgb.getpixel((x, y)) == (49, 16, 0)]
+        if len(violet) < 12 or len(hair) < 40:
+            return None
+        return sum(violet) / len(violet) - sum(hair) / len(hair)
+
+    offset = console_horizontal_offset(previous)
+    report["rouse_console_horizontal_alignment"] = {
+        "observed_offset_pixels": offset,
+        "evidence": "41899295880 aligned (~4px), 41914421728 west (~34px)",
+        "corrections": [],
+    }
+    for n in range(1, 3):
+        if offset is None or abs(offset) <= 16:
+            break
+        direction = "Right" if offset > 16 else "Left"
+        press_key(direction, hold=0.105, settle=0.8)
+        previous = snapshot(f"rouse_console_horizontal_correct_{n:02d}_{direction.lower()}", previous)
+        updated = console_horizontal_offset(previous)
+        report["rouse_console_horizontal_alignment"]["corrections"].append({
+            "direction": direction, "before": offset, "after": updated,
+        })
+        offset = updated
+    report["rouse_console_horizontal_alignment"]["final_offset_pixels"] = offset
+    if offset is None or abs(offset) > 16:
+        report["scope"] = ("Real mGBA: upstairs console alignment uncertain; "
+                           "do not confuse the wall region map with Controller battle.")
+        (args.out / "new_game_probe_report.json").write_text(
+            json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        print("NOT VERIFIED: console alignment uncertain", flush=True)
+        return
     press_key(console_facing, hold=0.09, settle=0.45)
     previous = snapshot("rouse_console_face_north", previous)
     before_console = previous
