@@ -42,7 +42,7 @@ Etty_PlayerHouse_1F_Text_MomSon:
 
 Etty_PlayerHouse_1F_Text_MomDaughter:
 	.string "Awww, I can't believe my\n"
-	.string "daughter is getting her first\n"
+	.string "daughter is getting her first\l"
 	.string "ROBOMON!\p"
 	.string "Take this, {PLAYER}! It'll help\n"
 	.string "you become the ultimate\n"
