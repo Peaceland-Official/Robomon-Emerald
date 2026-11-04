@@ -297,7 +297,7 @@ def main():
             previous = snapshot(f"mom_west_dialogue_{step}", previous)
 
     # The previous mGBA run (41609066857) visibly opened Mom's textbox.
-    # Continue exploring from the north-of-Mom position (2,5). This is
+    # Continue exploring from the west-of-Mom position (1,6). This is
     # disposable CI gameplay, never a user save. Screenshots are evidence
     # of attempted navigation, not proof of an encounter.
     for extra in range(18):
@@ -312,7 +312,7 @@ def main():
     # inputs moved, but later inputs stalled against interior furniture.
     # Plan around Mom's occupied tile from the ACTUAL layout map referenced
     # by layouts.json. This is a hypothesis about player coordinates, NOT
-    # evidence that the player occupies (2,5); retain every frame to check.
+    # evidence that the player occupies (1,6); retain every frame to check.
     import struct
     from collections import deque
 
@@ -338,7 +338,7 @@ def main():
         "note": "NPC map coordinates only; emulator player position unknown"}
     if mom_tile != (2, 6):
         raise RuntimeError(f"Mom NPC moved to {mom_tile}; revise probe route")
-    start, goal = (2, 5), (8, 7)  # UNVERIFIED player start hypothesis
+    start, goal = (1, 6), (8, 7)  # UNVERIFIED player start hypothesis
     if not any((warp["x"], warp["y"]) == (8, 8) and
                warp["dest_map"] == "MAP_ETTY"
                for warp in house["warp_events"]):
