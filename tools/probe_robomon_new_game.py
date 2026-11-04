@@ -1000,6 +1000,34 @@ def main():
         press_key("x", hold=0.23, settle=1.2 if n <= 27 else 0.7)
         previous = snapshot(f"controller_battle_or_whiteout_{n:02d}", previous)
 
+    # REAL mGBA run 41923861778: frames 28-33 show Baby Bob fainting,
+    # no usable ROBOMON, and the player whiteing out. Frames 35-36 show
+    # an upstairs bedroom, but this ALONE cannot establish the destination:
+    # Etty_PlayerHouse_2F and Etty_Rouse_2F both reuse precisely the same
+    # LittlerootTown_BrendansHouse_2F map.bin and tilesets. Descend and
+    # inspect the 1F NPCs: only Etty_PlayerHouse_1F has Mom at (2, 6);
+    # Rouse_1F has no object events. A screenshot of the same 2F bedroom
+    # must NEVER be reported as confirmed Etty whiteout.
+    report["post_whiteout_map_disambiguation"] = {
+        "source_run": 41923861778,
+        "whiteout_text_observed": True,
+        "shared_2f_layout": "LittlerootTown_BrendansHouse_2F/map.bin",
+        "expected_etty_heal_tile": [4, 2],
+        "expected_downstairs_warp": [7, 1],
+        "route_from_heal_tile": ["Right", "Right", "Right", "Up"],
+        "etty_mom_npc_verified": False,
+        "note": "Review actual 1F screenshots and identify Mom; 2F art is identical.",
+    }
+    for n, direction in enumerate(("Right", "Right", "Right", "Up"), 1):
+        # The 0.24-second horizontal press previously jumped TWO tiles
+        # and missed Mom's exit mat. Keep horizontal taps one tile long.
+        press_key(direction, hold=0.105 if direction == "Right" else 0.24,
+                  settle=1.1)
+        previous = snapshot(
+            f"post_whiteout_downstairs_route_{n:02d}_{direction.lower()}",
+            previous)
+    previous = snapshot("post_whiteout_downstairs_wait", previous)
+
     report["scope"] = ("Real mGBA screenshots include Rouse entry/exit, "
                        "Controller battle and post-battle A-button probe. "
                        "Review actual frames before claiming Mei's live "
