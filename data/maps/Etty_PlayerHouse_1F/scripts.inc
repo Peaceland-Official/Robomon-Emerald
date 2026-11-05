@@ -41,9 +41,8 @@ Etty_PlayerHouse_1F_Text_MomSon:
 	.string "ROBOMON Trainer!$"
 
 Etty_PlayerHouse_1F_Text_MomDaughter:
-	.string "Awww, I can't believe my\n"
-	.string "daughter is getting her first\l"
-	.string "ROBOMON!\p"
+	.string "Awww, my daughter is getting\n"
+	.string "her first ROBOMON!\p"
 	.string "Take this, {PLAYER}! It'll help\n"
 	.string "you become the ultimate\n"
 	.string "ROBOMON Trainer!$"
