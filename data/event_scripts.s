@@ -747,7 +747,7 @@ EventScript_RegionMap::
 @ All physical wall maps now introduce the approved ROBOMON WORLD MAP,
 @ rather than the original Hoenn region map.
 Robomon_Text_LookCloserAtWorldMap:
-	.string "{PLAYER} took a closer look\\n"
+	.string "{PLAYER} took a closer look\n"
 	.string "at the WORLD MAP.$"
 
 Common_EventScript_PlayBrineysBoatMusic::
