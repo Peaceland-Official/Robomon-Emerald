@@ -1474,6 +1474,11 @@ static const u8 sTownMapDesc[] = _(
     "anytime. Shows your\n"
     "present location.");
 
+static const u8 sWorldMapDesc[] = _(
+    "A portable map of\n"
+    "the ROBOMON world.\n"
+    "Shows every realm.");
+
 static const u8 sVSSeekerDesc[] = _(
     "A rechargeable unit\n"
     "that flags battle-\n"
