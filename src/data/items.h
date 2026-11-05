@@ -3244,14 +3244,17 @@ const struct Item gItems[] =
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
     },
 
-    [ITEM_10B] =
+    [ITEM_WORLD_MAP] =
     {
-        .name = _("????????"),
-        .itemId = ITEM_NONE,
+        .name = _("WORLD MAP"),
+        .itemId = ITEM_WORLD_MAP,
         .price = 0,
-        .description = sDummyDesc,
-        .pocket = POCKET_ITEMS,
+        .description = sWorldMapDesc,
+        .importance = 1,
+        .registrability = TRUE,
+        .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
+        // The custom interactive world map screen will replace this handler.
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
     },
 
