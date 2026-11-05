@@ -137,6 +137,12 @@
       "map": "MAP_ETTY_PLAYER_HOUSE_2F",
       "x": 4,
       "y": 2
+    },
+    {
+      "id": "HEAL_LOCATION_ETTY_FACTORY",
+      "map": "MAP_ETTY",
+      "x": 32,
+      "y": 22
     }
   ]
 }
