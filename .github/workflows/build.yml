@@ -71,30 +71,25 @@ jobs:
           python3 -m py_compile tools/install_robomon_eree.py
           python3 tools/install_robomon_eree.py
 
-      - name: Install visible WORLD MAP wall tile in Etty bedroom
+      - name: Verify reachable existing WORLD MAP wall tile in Etty bedroom
         run: |
           python3 - <<'PY'
+          import json
           from pathlib import Path
-          # Etty's upstairs room shares this 9x8 layout with Brendan's room.
-          # Change only the top-wall metatile at (4, 0), where the existing
-          # EventScript_RegionMap sign event already waits for the A button.
-          # Metatile 0x255 is secondary index 85 (MB_REGION_MAP).
-          path = Path("data/layouts/LittlerootTown_BrendansHouse_2F/map.bin")
-          room = bytearray(path.read_bytes())
+          # The Etty bedroom shares Brendan's 9x8 map. Its ORIGINAL
+          # region-map metatile is 0x255 at (2,1), not (4,0).
+          # The old (4,0) event was unreachable because (4,1) is solid.
+          room = Path("data/layouts/LittlerootTown_BrendansHouse_2F/map.bin").read_bytes()
           assert len(room) == 9 * 8 * 2, "Unexpected bedroom layout size"
-          pos = 2 * (0 * 9 + 4)
-          old = int.from_bytes(room[pos:pos + 2], "little")
-          assert (old & 0x3ff) in (0x256, 0x255), f"Unexpected original wall tile {old:#06x}"
-          # The Etty room uses BrendansMaysHouse; 0x255 is the existing
-          # MB_REGION_MAP metatile (secondary index 0x55). Check its
-          # behaviour before installing, rather than replacing arbitrary art.
+          def tile(x, y):
+              return int.from_bytes(room[2*(y*9+x):2*(y*9+x)+2], "little")
+          assert (tile(2, 1) & 0x3ff) == 0x255, "Original wall-map tile moved"
+          assert (tile(2, 2) & 0xc00) == 0, "Player cannot approach wall map"
           attrs = Path("data/tilesets/secondary/brendans_mays_house/metatile_attributes.bin").read_bytes()
-          assert (int.from_bytes(attrs[0x55 * 2:0x55 * 2 + 2], "little") & 0xff) == 0x85, "Target metatile is not MB_REGION_MAP"
-          new = (old & ~0x3ff) | 0x255
-          room[pos:pos + 2] = new.to_bytes(2, "little")
-          path.write_bytes(room)
-          assert int.from_bytes(path.read_bytes()[pos:pos + 2], "little") == new
-          print(f"ETTY_WALL_MAP_TILE_INSTALLED: {old:#06x} -> {new:#06x}")
+          assert (int.from_bytes(attrs[0x55*2:0x55*2+2], "little") & 0xff) == 0x85, "Wall tile lacks MB_REGION_MAP"
+          events = json.loads(Path("data/maps/Etty_PlayerHouse_2F/map.json").read_text())["bg_events"]
+          assert any((e["x"],e["y"]) == (2,1) and e.get("script") == "EventScript_RegionMap" for e in events)
+          print("ETTY_WALL_MAP_REACHABLE: original 0x255 at (2,1); no unrelated tile overwritten")
           PY
 
       - name: Install approved WORLD MAP thumbnails on every physical wall map
