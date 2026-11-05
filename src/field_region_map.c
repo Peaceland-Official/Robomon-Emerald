@@ -148,6 +148,7 @@ static const struct WindowTemplate sWindowTemplates[] = {
 };
 
 static EWRAM_DATA u16 sBg0Map[32 * 32];
+static EWRAM_DATA u16 sBg1Map[32 * 32];
 static EWRAM_DATA struct {
     MainCallback callback;
     u8 state;
@@ -185,6 +186,10 @@ static void InitWorldMapScreen(void)
     ResetBgsAndClearDma3BusyFlags(0);
     InitBgsFromTemplates(0, sBgTemplates, ARRAY_COUNT(sBgTemplates));
     SetBgTilemapBuffer(0, sBg0Map);
+    // BG1 holds both the selection cursor and the location-name window.
+    // Without its own tilemap buffer, cursor/window writes are discarded.
+    SetBgTilemapBuffer(1, sBg1Map);
+    CpuFill16(0, sBg1Map, sizeof(sBg1Map));
     InitWindows(sWindowTemplates);
     DeactivateAllTextPrinters();
 
@@ -290,6 +295,7 @@ static void UpdateWorldMap(void)
             SetVBlankCallback(NULL);
             FreeAllWindowBuffers();
             UnsetBgTilemapBuffer(0);
+            UnsetBgTilemapBuffer(1);
             TRY_FREE_AND_SET_NULL(sMapHandler);
             SetMainCallback2(callback);
         }
