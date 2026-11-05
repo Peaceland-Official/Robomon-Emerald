@@ -83,14 +83,14 @@ static const u8 *const sNodeNames[NODE_COUNT] = {
 static const u8 sCursorPos[NODE_COUNT][2] = {
     { 5,  1},  // Etty, Billy
     {12,  1},  // Miningville, pickaxe
-    {20,  1},  // Skylands, winged sun
-    {12,  5},  // Kritty, crown
-    { 4,  6},  // Rusty Realm, gear
-    {10,  9},  // Food Realm, burger
-    {17,  9},  // Chibi Verse, green face
-    { 5, 13},  // Underworld, skull
-    {22,  6},  // Infernal Desert, cactus
-    {21, 13},  // Corrupted Realm, purple face
+    {21,  1},  // Skylands, winged sun
+    {12,  6},  // Kritty, crown
+    { 2,  7},  // Rusty Realm, gear
+    { 9, 11},  // Food Realm, burger
+    {18, 11},  // Chibi Verse, green face
+    { 2, 15},  // Underworld, skull
+    {24,  7},  // Infernal Desert, cactus
+    {22, 15},  // Corrupted Realm, purple face
 };
 
 /*
