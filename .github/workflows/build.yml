@@ -71,20 +71,25 @@ jobs:
           python3 -m py_compile tools/install_robomon_eree.py
           python3 tools/install_robomon_eree.py
 
-      - name: Inspect Etty bedroom wall-map tile without changing room geometry
+      - name: Install visible WORLD MAP wall tile in Etty bedroom
         run: |
           python3 - <<'PY'
-          import base64
           from pathlib import Path
-          raw = Path("data/layouts/LittlerootTown_BrendansHouse_2F/map.bin").read_bytes()
-          assert len(raw) >= 9 * 8 * 2
-          room = bytearray(raw[:9 * 8 * 2])
+          # Etty's upstairs room shares this 9x8 layout with Brendan's room.
+          # Change only the top-wall metatile at (4, 0), where the existing
+          # EventScript_RegionMap sign event already waits for the A button.
+          # Metatile 0x255 is secondary index 85 (MB_REGION_MAP).
+          path = Path("data/layouts/LittlerootTown_BrendansHouse_2F/map.bin")
+          room = bytearray(path.read_bytes())
+          assert len(room) == 9 * 8 * 2, "Unexpected bedroom layout size"
           pos = 2 * (0 * 9 + 4)
           old = int.from_bytes(room[pos:pos + 2], "little")
-          new = (old & ~0x3ff) | (0x200 + 85)
+          assert (old & 0x3ff) in (0x206, 0x255), f"Unexpected original wall tile {old:#06x}"
+          new = (old & ~0x3ff) | 0x255
           room[pos:pos + 2] = new.to_bytes(2, "little")
-          print(f"ETTY_WALL_MAP_TILE: {old:#06x} -> {new:#06x}")
-          print("ETTY_WALL_MAP_LAYOUT_B64:" + base64.b64encode(room).decode())
+          path.write_bytes(room)
+          assert int.from_bytes(path.read_bytes()[pos:pos + 2], "little") == new
+          print(f"ETTY_WALL_MAP_TILE_INSTALLED: {old:#06x} -> {new:#06x}")
           PY
 
       - name: Install approved WORLD MAP thumbnails on every physical wall map
