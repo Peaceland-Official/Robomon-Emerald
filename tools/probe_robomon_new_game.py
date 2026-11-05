@@ -1185,7 +1185,14 @@ def main():
                     f"etty_wall_map_approach_{n:02d}_{direction.lower()}", previous)
             press_key(wall_facing, hold=0.09, settle=0.55)
             previous = snapshot("etty_wall_map_face_north", previous)
-            press_key("x", hold=0.25, settle=2.2)
+            # First A opens the standard wall-map dialogue. A second A
+            # dismisses "took a closer look", allowing the field special
+            # to fade into the actual interactive WORLD MAP. Run 42072612785
+            # proved that comparing the dialogue screenshot was a false
+            # negative: it showed the text box, not the map renderer.
+            press_key("x", hold=0.25, settle=1.2)
+            previous = snapshot("etty_wall_map_dialogue", previous)
+            press_key("x", hold=0.25, settle=3.0)
             previous = snapshot("etty_wall_map_opened", previous)
             # The Xvfb root screenshot is 800x600; mGBA's 2x GBA screen
             # occupies (160,140)-(640,460). Match the APPROVED pixel art.
