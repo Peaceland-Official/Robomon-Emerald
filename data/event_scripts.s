@@ -738,11 +738,17 @@ Common_EventScript_OutOfCenterPartyHeal::
 
 EventScript_RegionMap::
 	lockall
-	msgbox Common_Text_LookCloserAtMap, MSGBOX_DEFAULT
+	msgbox Robomon_Text_LookCloserAtWorldMap, MSGBOX_DEFAULT
 	fadescreen FADE_TO_BLACK
 	special FieldShowRegionMap
 	releaseall
 	end
+
+@ All physical wall maps now introduce the approved ROBOMON WORLD MAP,
+@ rather than the original Hoenn region map.
+Robomon_Text_LookCloserAtWorldMap:
+	.string "{PLAYER} took a closer look\\n"
+	.string "at the WORLD MAP.$"
 
 Common_EventScript_PlayBrineysBoatMusic::
 	setflag FLAG_DONT_TRANSITION_MUSIC
