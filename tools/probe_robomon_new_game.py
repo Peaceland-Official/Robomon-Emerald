@@ -1161,6 +1161,54 @@ def main():
     print(f"ETTY WHITEOUT: Mom NPC visually {'CONFIRMED' if mom_visible else 'NOT VERIFIED'} "
           f"(hair={mom_hair}, pink={mom_pink})", flush=True)
 
+    # Continue the SAME real save after confirming Mom downstairs. The
+    # Etty bedroom has the approved physical wall map at (2,1), reachable
+    # from the tile (2,2). This tests the actual overworld A interaction,
+    # not the separate CI-only direct renderer hook.
+    report["etty_wall_map_live"] = {
+        "entry": "actual Etty PlayerHouse 2F wall interaction",
+        "verified": False,
+        "note": "Exploratory mGBA screenshots; never substitute direct renderer hook",
+    }
+    if mom_visible:
+        try:
+            # We are one step below the downstairs staircase in the actual
+            # Mom-confirmation screenshot. Step north to warp upstairs.
+            press_key("Up", hold=0.24, settle=1.6)
+            previous = snapshot("etty_wall_map_return_upstairs", previous)
+            wall_path, wall_facing = indoor_route(
+                "Etty_PlayerHouse_2F", (7, 2), [((2, 2), "Up")])
+            report["etty_wall_map_live"]["planned_route"] = wall_path
+            for n, direction in enumerate(wall_path, 1):
+                press_key(direction, hold=0.24, settle=0.7)
+                previous = snapshot(
+                    f"etty_wall_map_approach_{n:02d}_{direction.lower()}", previous)
+            press_key(wall_facing, hold=0.09, settle=0.55)
+            previous = snapshot("etty_wall_map_face_north", previous)
+            press_key("x", hold=0.25, settle=2.2)
+            previous = snapshot("etty_wall_map_opened", previous)
+            # The Xvfb root screenshot is 800x600; mGBA's 2x GBA screen
+            # occupies (160,140)-(640,460). Match the APPROVED pixel art.
+            from probe_robomon_world_map import map_similarity
+            reference = Image.open("graphics/robomon/world_map.png").convert("RGB")
+            game_screen = previous.crop((160, 140, 640, 460))
+            dark, light, stripes = map_similarity(game_screen, reference)
+            report["etty_wall_map_live"]["artwork_match"] = {
+                "dark": dark, "light": light, "red_stripes": stripes}
+            verified = dark > 0.75 and light > 0.75 and stripes < 0.025
+            report["etty_wall_map_live"]["verified"] = verified
+            print("ETTY WALL MAP actual A-button interaction:",
+                  "CONFIRMED" if verified else "NOT VERIFIED",
+                  f"dark={dark:.3f} light={light:.3f} stripes={stripes:.3f}",
+                  flush=True)
+            if verified:
+                press_key("z", hold=0.20, settle=2.0)
+                previous = snapshot("etty_wall_map_after_b", previous)
+        except Exception as exc:
+            report["etty_wall_map_live"]["error"] = str(exc)
+            print("ETTY WALL MAP actual interaction NOT VERIFIED:", exc,
+                  flush=True)
+
     report["scope"] = ("Real mGBA screenshots include Rouse entry/exit, "
                        "Controller battle and post-battle A-button probe. "
                        "Review actual frames before claiming Mei's live "
