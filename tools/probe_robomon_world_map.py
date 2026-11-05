@@ -50,6 +50,56 @@ def visual_log(name, image):
           base64.b64encode(stream.getvalue()).decode("ascii"), flush=True)
 
 
+def map_similarity(frame, reference):
+    """Check recognizable approved artwork, not just a nonblank intro frame.
+
+    mGBA may still be showing the opening animation 35 seconds after boot.
+    A white fade or the opening forest must never count as a WORLD MAP.
+    """
+    actual = frame.resize(reference.size, Image.Resampling.NEAREST)
+    pixels = zip(reference.getdata(), actual.getdata())
+    dark_total = dark_match = light_total = light_match = red_artifacts = 0
+    for expected, seen in pixels:
+        if max(expected) < 120:
+            dark_total += 1
+            dark_match += max(seen) < 140
+        elif min(expected) > 235:
+            light_total += 1
+            light_match += min(seen) > 205
+            # Red vertical stripes indicate stale BG1 tile-zero graphics.
+            red_artifacts += seen[0] > 155 and seen[0] > seen[1] * 1.7 and seen[0] > seen[2] * 1.7
+    assert dark_total > 100 and light_total > 100, "Approved artwork lacks expected landmarks"
+    return (dark_match / dark_total, light_match / light_total,
+            red_artifacts / light_total)
+
+
+def wait_for_world_map(window, out, timeout=65):
+    reference = Image.open("graphics/robomon/world_map.png").convert("RGB")
+    deadline = time.monotonic() + timeout
+    best = (0, 0, 1)
+    while time.monotonic() < deadline:
+        frame = shot(out / "world_map_wait.png", window)
+        score = map_similarity(frame, reference)
+        if score[0] + score[1] > best[0] + best[1]:
+            best = score
+        if score[0] > 0.70 and score[1] > 0.70:
+            # Avoid testing during fade-in; fully rendered art should match.
+            time.sleep(1.2)
+            frame = shot(out / "world_map_initial.png", window)
+            score = map_similarity(frame, reference)
+            if score[0] > 0.75 and score[1] > 0.75:
+                if score[2] > 0.025:
+                    visual_log("stripe_failure", frame)
+                    raise AssertionError(
+                        f"Stale overlay stripes cover approved WORLD MAP ({score[2]:.1%} of white artwork)"
+                    )
+                return frame, score
+        time.sleep(2)
+    raise AssertionError(
+        f"WORLD MAP never appeared in real mGBA; best dark/light match {best[:2]}"
+    )
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--window", required=True)
@@ -58,10 +108,8 @@ def main():
     args.out.mkdir(parents=True, exist_ok=True)
 
     command("xdotool", "windowfocus", args.window)
-    time.sleep(1.0)
-    initial = shot(args.out / "world_map_initial.png", args.window)
+    initial, score = wait_for_world_map(args.window, args.out)
     visual_log("initial", initial)
-    # A solid/black/empty map is not a successful render.
     colors = initial.getcolors(maxcolors=65536)
     unique = len(colors) if colors is not None else 65537
     if unique < 10:
@@ -93,7 +141,9 @@ def main():
 
     report = {"probe": "real mGBA, temporary direct world-map entry",
               "scope": "renderer/navigation/B exit, NOT wall/Bag entry verification",
-              "unique_colours": unique, "right_changed_pixels": move_delta,
+              "unique_colours": unique, "artwork_dark_match": score[0],
+              "artwork_light_match": score[1], "stripes": score[2],
+              "right_changed_pixels": move_delta,
               "left_return_difference_pixels": return_delta,
               "exit_changed_pixels": exit_delta,
               "result": "passed"}
