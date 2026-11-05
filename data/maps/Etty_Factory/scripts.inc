@@ -47,30 +47,30 @@ Etty_Factory_Machinery::
 	end
 
 Etty_Factory_HealQuestion:
-	.string "Welcome to the Factory!\\p"
+	.string "Welcome to the Factory!\p"
 	.string "Shall I heal your ROBOMON?$"
 
 Etty_Factory_HealComplete:
 	.string "Your ROBOMON are all healed!$"
 
 Etty_Factory_HealDeclinedText:
-	.string "Come back whenever you need\\n"
+	.string "Come back whenever you need\n"
 	.string "a heal!$"
 
 Etty_Factory_MysteriousManGreeting:
-	.string "Hey, kid, I got somethin'\\n"
+	.string "Hey, kid, I got somethin'\n"
 	.string "for ya.$"
 
 Etty_Factory_MysteriousManGivesMap:
-	.string "Mysterious Man gave you\\n"
+	.string "Mysterious Man gave you\n"
 	.string "a WORLD MAP!$"
 
 Etty_Factory_MysteriousManBagFullText:
-	.string "Your Bag is full! Come back\\n"
+	.string "Your Bag is full! Come back\n"
 	.string "when you've made room.$"
 
 Etty_Factory_MysteriousManRepeatText:
-	.string "Keep that WORLD MAP handy,\\n"
+	.string "Keep that WORLD MAP handy,\n"
 	.string "kid!$"
 
 Etty_Factory_MachineryText:
