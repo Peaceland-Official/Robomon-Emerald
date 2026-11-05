@@ -1,5 +1,10 @@
 Etty_Factory_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Etty_Factory_OnTransition
 	.byte 0
+
+Etty_Factory_OnTransition:
+	setrespawn HEAL_LOCATION_ETTY_FACTORY
+	end
 
 @ The Etty Factory heals ROBOMON; Eree's Lab is a different map.
 Etty_Factory_Scientist::
