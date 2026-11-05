@@ -1021,19 +1021,36 @@ def main():
         "shared_2f_layout": "LittlerootTown_BrendansHouse_2F/map.bin",
         "expected_etty_heal_tile": [4, 2],
         "expected_downstairs_warp": [7, 1],
-        "route_from_heal_tile": ["Right", "Right", "Right", "Up"],
+        "route_from_heal_tile": ["Right", "Right", "Right", "Right", "Up", "Up"],
         "etty_mom_npc_verified": False,
+        "route_correction_evidence": (
+            "41936238475 live mGBA: first Right changed only 676 pixels "
+            "(facing turn), next two Right inputs moved 41340 and 41832 "
+            "pixels, first Up changed only 644 pixels (facing turn); "
+            "the last Up screenshot matched the waiting frame. "
+            "From expected (4,2), move three actual tiles east to (7,2) "
+            "and one north to (7,1) for stairs. No downstairs proof yet."
+        ),
         "note": "Review actual 1F screenshots and identify Mom; 2F art is identical.",
     }
-    for n, direction in enumerate(("Right", "Right", "Right", "Up"), 1):
-        # The 0.24-second horizontal press previously jumped TWO tiles
-        # and missed Mom's exit mat. Keep horizontal taps one tile long.
+    for n, direction in enumerate(
+            ("Right", "Right", "Right", "Right", "Up", "Up"), 1):
+        # A new direction initially turns the avatar without moving.
+        # In actual 41936238475, the first Right and first Up each changed
+        # fewer than 700 pixels; the following two Right presses MOVED.
+        # Therefore the earlier 3-Right/1-Up route stopped at (6,2)
+        # facing north, not on the (7,1) staircase warp.
+        # Keep horizontal presses short to avoid skipping tiles.
         press_key(direction, hold=0.105 if direction == "Right" else 0.24,
                   settle=1.1)
         previous = snapshot(
             f"post_whiteout_downstairs_route_{n:02d}_{direction.lower()}",
             previous)
     previous = snapshot("post_whiteout_downstairs_wait", previous)
+    # Capture one extra settled frame for human visual identification of
+    # Mom at (2,6) versus Rouse's empty 1F. This is NOT automatic proof.
+    time.sleep(2.0)
+    previous = snapshot("post_whiteout_downstairs_settled", previous)
 
     report["scope"] = ("Real mGBA screenshots include Rouse entry/exit, "
                        "Controller battle and post-battle A-button probe. "
