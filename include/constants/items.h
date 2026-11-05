@@ -290,7 +290,7 @@ enum {
     ITEM_SUPER_ROD,
     ITEM_SS_TICKET,
     ITEM_CONTEST_PASS,
-    ITEM_10B,
+    ITEM_WORLD_MAP, // Portable ROBOMON world map, separate from Mom's TOWN MAP
     ITEM_WAILMER_PAIL,
     ITEM_DEVON_GOODS,
     ITEM_SOOT_SACK,
