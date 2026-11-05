@@ -275,6 +275,29 @@ jobs:
               --route etty-lab-route.json \
               --presses 85 | tee emulator-diagnostics/new_game_probe.log
           '
+          # This is the real overworld wall interaction, NOT the title-screen
+          # renderer hook. Do not let a successful ROM build conceal a broken
+          # or unverified bedroom wall-map event.
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          folder = Path("emulator-diagnostics")
+          report = json.loads((folder / "new_game_probe_report.json").read_text())
+          wall = report.get("etty_wall_map_live", {})
+          assert wall.get("entry") == "actual Etty PlayerHouse 2F wall interaction", wall
+          assert wall.get("verified") is True, f"Real Etty wall map not verified: {wall}"
+          match = wall.get("artwork_match", {})
+          assert match.get("dark", 0) > 0.75, match
+          assert match.get("light", 0) > 0.75, match
+          assert match.get("red_stripes", 1) < 0.025, match
+          names = {entry["stage"]: entry for entry in report["screenshots"]}
+          opened = names["etty_wall_map_opened"]
+          after_b = names["etty_wall_map_after_b"]
+          assert (folder / opened["file"]).is_file(), opened
+          assert (folder / after_b["file"]).is_file(), after_b
+          assert opened["sha256"] != after_b["sha256"], "B did not visibly exit the wall map"
+          print("PASS: real mGBA bedroom wall interaction opened approved WORLD MAP; B exited.")
+          PY
           python3 tools/check_emulator_boot_frame.py \
             emulator-diagnostics/boot.png emulator-diagnostics/title.png \
             emulator-diagnostics/after_start.png \
