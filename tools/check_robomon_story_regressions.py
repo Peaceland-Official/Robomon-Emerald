@@ -201,4 +201,48 @@ require("setflag FLAG_ETTY_EREE_DEFEATED" in
         block(eree, "Etty_EreeLab_EventScript_FleeDone"),
         "Eree victory must persist")
 print("PASS: Eree battle callback and defeat respawn source checks")
+# Keep Mom's TOWN MAP and the Factory's WORLD MAP separate.
+mom = source("data/maps/Etty_PlayerHouse_1F/scripts.inc")
+require("giveitem ITEM_TOWN_MAP, 1" in
+        block(mom, "Etty_PlayerHouse_1F_EventScript_MomGiveMap"),
+        "Mom must give the TOWN MAP, not the portable WORLD MAP")
+require(mom.count("ROBOMON Trainer!$") >= 2,
+        "Mom's complete ROBOMON Trainer! dialogue must remain for both players")
+factory = json.loads(source("data/maps/Etty_Factory/map.json"))
+require(factory["id"] == "MAP_ETTY_FACTORY" and
+        factory["name"] == "Etty_Factory",
+        "Factory checks must never target Eree's Lab")
+require(any(e.get("script") == "Etty_Factory_Scientist"
+            for e in factory["object_events"]) and
+        any(e.get("script") == "Etty_Factory_MysteriousMan"
+            for e in factory["object_events"]),
+        "Factory healer or Mysterious Man NPC is missing")
+factory_scripts = source("data/maps/Etty_Factory/scripts.inc")
+require("special HealPlayerParty" in
+        block(factory_scripts, "Etty_Factory_Scientist"),
+        "Factory must actually heal the player's ROBOMON")
+require("setrespawn HEAL_LOCATION_ETTY_FACTORY" in
+        block(factory_scripts, "Etty_Factory_OnTransition"),
+        "Factory respawn must remain configured")
+giver = block(factory_scripts, "Etty_Factory_MysteriousMan")
+require("goto_if_set FLAG_ROBOMON_WORLD_MAP_RECEIVED" in giver and
+        "additem ITEM_WORLD_MAP, 1" in giver and
+        "goto_if_eq VAR_RESULT, FALSE" in giver and
+        "setflag FLAG_ROBOMON_WORLD_MAP_RECEIVED" in giver and
+        giver.index("additem ITEM_WORLD_MAP, 1") <
+        giver.index("setflag FLAG_ROBOMON_WORLD_MAP_RECEIVED"),
+        "Factory WORLD MAP must be given only once and only after successful add")
+require("Hey, kid, I got somethin'" in factory_scripts and
+        "for ya.$" in factory_scripts,
+        "Mysterious Man's approved greeting was changed")
+bedroom = json.loads(source("data/maps/Etty_PlayerHouse_2F/map.json"))
+require(any(e.get("script") == "EventScript_RegionMap" and
+            (e["x"], e["y"]) == (2, 1) for e in bedroom["bg_events"]),
+        "Bedroom wall-map event must target the existing reachable map tile")
+world_map = source("src/field_region_map.c")
+bag_use = source("src/item_use.c")
+require("void FieldInitRegionMap(MainCallback callback)" in world_map and
+        "FieldInitRegionMap(CB2_ReturnToBagMenuPocket)" in bag_use,
+        "Portable WORLD MAP must open the same renderer as the wall map")
+print("PASS: Mom/Factory map distinction, healing, one-time gift, and bedroom wall interaction")
 print("NOTE: These are static regression checks, not emulator gameplay verification.")
