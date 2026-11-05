@@ -1037,6 +1037,30 @@ def main():
     # In successful run 41798571231 the first A frame changed, but the
     # following twelve A presses produced identical, textbox-free frames.
     report["controller_console_textbox_observed"] = wem_textbox_open(previous)
+    # 42114356325 real mGBA screenshots: the avatar is horizontally aligned
+    # under the violet console (2.25 px offset) and facing north, but A
+    # produces an unchanged frame. The photographed avatar is still one
+    # floor tile SOUTH of the (3,1) sign's reachable (3,2) approach.
+    # Take up to two short northward steps, capture each real frame, and
+    # retry A. A second north input can be blocked by the console, so
+    # only a genuine dialogue textbox can establish successful entry.
+    report["controller_console_vertical_retries"] = []
+    if not report["controller_console_textbox_observed"]:
+        for retry in range(1, 3):
+            press_key("Up", hold=0.24, settle=0.8)
+            previous = snapshot(f"controller_console_north_retry_{retry:02d}", previous)
+            before_retry = previous
+            press_key("x", hold=0.25, settle=1.0)
+            previous = snapshot(f"controller_console_interaction_retry_{retry:02d}", previous)
+            textbox = wem_textbox_open(previous)
+            report["controller_console_vertical_retries"].append({
+                "attempt": retry,
+                "changed_pixels_after_a": changed_pixels(before_retry, previous),
+                "textbox_observed": textbox,
+            })
+            if textbox:
+                report["controller_console_textbox_observed"] = True
+                break
     if not report["controller_console_textbox_observed"]:
         report["scope"] = ("Real mGBA: reached upstairs Rouse and corrected "
                            "console approach, but pressing A did not open dialogue "
