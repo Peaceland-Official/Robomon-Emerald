@@ -255,6 +255,48 @@ jobs:
             emulator-diagnostics/after_start.png \
             emulator-diagnostics/after_title_start.png emulator-diagnostics/after_confirm.png
 
+      # Separate clean ROM path: the female probe must not inherit the
+      # disposable male emulator session or its save state.
+      - name: Probe Mei gameplay and Mom dialogue in real mGBA
+        continue-on-error: true
+        run: |
+          ROM=$(find . -maxdepth 1 -name '*.gba' -print -quit)
+          test -n "$ROM"
+          mkdir -p emulator-diagnostics/female /tmp/robomon-female-probe
+          cp "$ROM" /tmp/robomon-female-probe/Robomon-Female-Probe.gba
+          export FEMALE_ROM=/tmp/robomon-female-probe/Robomon-Female-Probe.gba
+          xvfb-run -a -s "-screen 0 800x600x24" bash -c '
+            set -euo pipefail
+            SDL_VIDEODRIVER=x11 SDL_AUDIODRIVER=dummy mgba -2 "$FEMALE_ROM" > emulator-diagnostics/female/mgba.log 2>&1 &
+            emulator_pid=$!
+            trap "kill $emulator_pid 2>/dev/null || true" EXIT
+            sleep 12
+            kill -0 "$emulator_pid"
+            import -window root emulator-diagnostics/female/boot.png
+            sleep 20
+            window=$(xdotool search --onlyvisible --name "mGBA" | head -n 1 || true)
+            test -n "$window"
+            xdotool windowfocus "$window"
+            tap() {
+              xdotool keydown "$1"
+              sleep 0.35
+              xdotool keyup "$1"
+              sleep "$2"
+            }
+            tap Return 12
+            tap Return 8
+            tap x 8
+            import -window root emulator-diagnostics/female/after_confirm.png
+            # Real run 41947940878 frame 49 shows the MALE/FEMALE menu.
+            # --gender female taps Down before A press 50 and captures it.
+            python3 tools/probe_robomon_new_game.py \
+              --window "$window" \
+              --out emulator-diagnostics/female \
+              --baseline emulator-diagnostics/female/after_confirm.png \
+              --route etty-lab-route.json \
+              --gender female --presses 85 | tee emulator-diagnostics/female/new_game_probe.log
+          '
+
       - name: Upload real mGBA boot diagnostics
         if: always()
         uses: actions/upload-artifact@v4
