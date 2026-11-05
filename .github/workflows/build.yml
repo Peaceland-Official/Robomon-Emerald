@@ -84,7 +84,12 @@ jobs:
           assert len(room) == 9 * 8 * 2, "Unexpected bedroom layout size"
           pos = 2 * (0 * 9 + 4)
           old = int.from_bytes(room[pos:pos + 2], "little")
-          assert (old & 0x3ff) in (0x206, 0x255), f"Unexpected original wall tile {old:#06x}"
+          assert (old & 0x3ff) in (0x256, 0x255), f"Unexpected original wall tile {old:#06x}"
+          # The Etty room uses BrendansMaysHouse; 0x255 is the existing
+          # MB_REGION_MAP metatile (secondary index 0x55). Check its
+          # behaviour before installing, rather than replacing arbitrary art.
+          attrs = Path("data/tilesets/secondary/brendans_mays_house/metatile_attributes.bin").read_bytes()
+          assert (int.from_bytes(attrs[0x55 * 2:0x55 * 2 + 2], "little") & 0xff) == 0x85, "Target metatile is not MB_REGION_MAP"
           new = (old & ~0x3ff) | 0x255
           room[pos:pos + 2] = new.to_bytes(2, "little")
           path.write_bytes(room)
