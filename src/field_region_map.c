@@ -190,6 +190,10 @@ static void InitWorldMapScreen(void)
     // Without its own tilemap buffer, cursor/window writes are discarded.
     SetBgTilemapBuffer(1, sBg1Map);
     CpuFill16(0, sBg1Map, sizeof(sBg1Map));
+    // BG1 sits above the artwork. Tile 0 must be transparent; otherwise
+    // stale VRAM from the intro shows up as vertical stripes over the map.
+    // Clear BG1 character memory before writing the cursor/window glyphs.
+    CpuFill32(0, (void *)BG_CHAR_ADDR(2), 0x4000);
     InitWindows(sWindowTemplates);
     DeactivateAllTextPrinters();
 
