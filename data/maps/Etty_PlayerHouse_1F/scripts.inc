@@ -37,14 +37,14 @@ Etty_PlayerHouse_1F_Text_MomSon:
 	.string "Awww, I can't believe my son\n"
 	.string "is getting his first ROBOMON!\p"
 	.string "Take this, {PLAYER}! It'll help\n"
-	.string "you become the ultimate\n"
+	.string "you become the ultimate\p"
 	.string "ROBOMON Trainer!$"
 
 Etty_PlayerHouse_1F_Text_MomDaughter:
 	.string "Awww, my daughter is getting\n"
 	.string "her first ROBOMON!\p"
 	.string "Take this, {PLAYER}! It'll help\n"
-	.string "you become the ultimate\n"
+	.string "you become the ultimate\p"
 	.string "ROBOMON Trainer!$"
 
 Etty_PlayerHouse_1F_Text_MomStaySafe:
