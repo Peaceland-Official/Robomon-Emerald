@@ -1097,7 +1097,7 @@ def main():
         report["scope"] = ("Real mGBA: whiteout fade did not visibly finish; "
                            "downstairs and Etty destination NOT verified")
         (args.out / "new_game_probe_report.json").write_text(
-            json.dumps(report, indent=2) + "\\n", encoding="utf-8")
+            json.dumps(report, indent=2) + "\n", encoding="utf-8")
         print("NOT VERIFIED: whiteout still dark after fade wait", flush=True)
         return
 
