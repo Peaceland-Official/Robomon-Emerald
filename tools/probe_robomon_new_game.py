@@ -49,9 +49,7 @@ VISUAL_REVIEW_FRAMES = {
       (48, 50, 51, 52, 53, 58, 59, 60, 61, 62, 63, 65)),
     "new_game_probe_049.png",
     "new_game_female_gender_highlight.png",
-    "new_game_mom_west_dialogue_1.png",
-    "new_game_mom_west_dialogue_3.png",
-    "new_game_mom_west_dialogue_5.png",
+    *(f"new_game_mom_west_dialogue_{n}.png" for n in range(1, 9)),
     "new_game_controller_dialogue_or_battle_17.png",
     "new_game_controller_dialogue_or_battle_20.png",
     "new_game_post_whiteout_fade_wait_01.png",
@@ -446,8 +444,8 @@ def main():
     # Town Map was awarded. Record the next frames without asserting it.
     for step in range(1, 9):
         press_key("x", hold=0.22, settle=0.45)
-        if step in (1, 3, 5, 8):
-            previous = snapshot(f"mom_west_dialogue_{step}", previous)
+        # Preserve EVERY live page to catch clipped/advanced female text.
+        previous = snapshot(f"mom_west_dialogue_{step}", previous)
 
     # The previous mGBA run (41609066857) visibly opened Mom's textbox.
     # Continue exploring from the inferred adjacent-to-Mom position. This is
@@ -990,8 +988,12 @@ def main():
         rgb = frame.convert("RGB")
         violet = [x for y in range(245, 305) for x in range(310, 490)
                   if rgb.getpixel((x, y)) == (156, 140, 239)]
+        # 41951334712 actual female screenshot has Mei dark hair RGB
+        # (66, 41, 49), while Riku uses (49, 16, 0). Both share
+        # the same pixel x-center under the violet console.
+        hair_colour = (66, 41, 49) if args.gender == "female" else (49, 16, 0)
         hair = [x for y in range(265, 320) for x in range(345, 455)
-                if rgb.getpixel((x, y)) == (49, 16, 0)]
+                if rgb.getpixel((x, y)) == hair_colour]
         if len(violet) < 12 or len(hair) < 40:
             return None
         return sum(violet) / len(violet) - sum(hair) / len(hair)
@@ -1107,7 +1109,7 @@ def main():
         "shared_2f_layout": "LittlerootTown_BrendansHouse_2F/map.bin",
         "expected_etty_heal_tile": [4, 2],
         "expected_downstairs_warp": [7, 1],
-        "route_from_heal_tile": ["Right", "Right", "Right", "Right", "Up", "Up"],
+        "route_from_heal_tile": ["Right", "Right", "Right", "Right", "Up"],
         "etty_mom_npc_verified": False,
         "route_correction_evidence": (
             "41947940878 actual frame 36 is BLACK after whiteout; "
@@ -1118,8 +1120,11 @@ def main():
         ),
         "note": "Review actual 1F screenshots and identify Mom; 2F art is identical.",
     }
+    # Run 41951334712 REAL frame 05_up already shows Etty 1F with Mom
+    # standing left of the pink table. Frame 06_up WARPS BACK upstairs;
+    # never issue the redundant sixth movement during destination proof.
     for n, direction in enumerate(
-            ("Right", "Right", "Right", "Right", "Up", "Up"), 1):
+            ("Right", "Right", "Right", "Right", "Up"), 1):
         # A new direction initially turns the avatar without moving.
         # In actual 41936238475, the first Right and first Up each changed
         # fewer than 700 pixels; the following two Right presses MOVED.
@@ -1132,10 +1137,26 @@ def main():
             f"post_whiteout_downstairs_route_{n:02d}_{direction.lower()}",
             previous)
     previous = snapshot("post_whiteout_downstairs_wait", previous)
-    # Capture one extra settled frame for human visual identification of
-    # Mom at (2,6) versus Rouse's empty 1F. This is NOT automatic proof.
     time.sleep(2.0)
     previous = snapshot("post_whiteout_downstairs_settled", previous)
+    # Actual 41951334712 frame 05_up: Mom at x~208, y~388,
+    # dark-brown hair RGB (123,66,66) and pink dress (214,115,165).
+    # Check BOTH sprite colours in the photographed 1F NPC region;
+    # Rouse has no Mom NPC. A camera shift may give a false negative,
+    # never claim verification without this visual evidence.
+    mom_crop = previous.crop((195, 370, 222, 408))
+    mom_pixels = list(mom_crop.getdata())
+    mom_hair = sum(px == (123, 66, 66) for px in mom_pixels)
+    mom_pink = sum(px == (214, 115, 165) for px in mom_pixels)
+    mom_visible = mom_hair > 80 and mom_pink > 12
+    report["post_whiteout_map_disambiguation"]["mom_sprite_pixels"] = {
+        "hair": mom_hair, "pink": mom_pink,
+        "region": [195, 370, 222, 408],
+        "source": "actual 41951334712 downstairs frame 05_up",
+    }
+    report["post_whiteout_map_disambiguation"]["etty_mom_npc_verified"] = mom_visible
+    print(f"ETTY WHITEOUT: Mom NPC visually {'CONFIRMED' if mom_visible else 'NOT VERIFIED'} "
+          f"(hair={mom_hair}, pink={mom_pink})", flush=True)
 
     report["scope"] = ("Real mGBA screenshots include Rouse entry/exit, "
                        "Controller battle and post-battle A-button probe. "
