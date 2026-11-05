@@ -71,6 +71,11 @@ jobs:
           python3 -m py_compile tools/install_robomon_eree.py
           python3 tools/install_robomon_eree.py
 
+      - name: Install approved WORLD MAP thumbnails on every physical wall map
+        run: |
+          python3 -m py_compile tools/install_robomon_wall_maps.py
+          python3 tools/install_robomon_wall_maps.py
+
       - name: Upload original and installed Etty/Eree visual assets
         uses: actions/upload-artifact@v4
         with:
