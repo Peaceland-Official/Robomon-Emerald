@@ -50,8 +50,11 @@ VISUAL_REVIEW_FRAMES = {
     "new_game_probe_049.png",
     "new_game_female_gender_highlight.png",
     *(f"new_game_mom_west_dialogue_{n}.png" for n in range(1, 9)),
-    "new_game_controller_dialogue_or_battle_17.png",
-    "new_game_controller_dialogue_or_battle_20.png",
+    # The approved Mei battle-back sprite is visible during the opening
+    # transition, BEFORE Baby Bob is sent out. Publish these actual emulator
+    # frames for visual inspection; frame 17 is already Baby Bob, not Mei.
+    *(f"new_game_controller_dialogue_or_battle_{n:02d}.png" for n in
+      (12, 13, 14, 15, 16, 17, 18, 20)),
     "new_game_post_whiteout_fade_wait_01.png",
     "new_game_post_whiteout_fade_wait_02.png",
     "new_game_post_whiteout_downstairs_route_04_right.png",
