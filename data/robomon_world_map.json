@@ -1,0 +1,116 @@
+{
+  "source_artwork": "IMG_0189(1).jpeg",
+  "artwork_width": 1425,
+  "artwork_height": 1250,
+  "note": "Coordinates are selector centers in the user-approved 1425x1250 pixelated map. Do not redraw or rearrange artwork. D-pad navigation must follow these connections.",
+  "nodes": [
+    {
+      "id": "etty",
+      "label": "ETTY",
+      "icon": "Billy the Robot",
+      "x": 210,
+      "y": 170,
+      "connections": [
+        "miningville"
+      ]
+    },
+    {
+      "id": "miningville",
+      "label": "MININGVILLE",
+      "icon": "Pickaxe",
+      "x": 685,
+      "y": 170,
+      "connections": [
+        "etty",
+        "kritty"
+      ]
+    },
+    {
+      "id": "skylands",
+      "label": "SKYLANDS",
+      "icon": "Winged sun",
+      "x": 1175,
+      "y": 170,
+      "connections": [
+        "kritty",
+        "chibi_verse"
+      ]
+    },
+    {
+      "id": "kritty",
+      "label": "KRITTY",
+      "icon": "Crowned red creature",
+      "x": 685,
+      "y": 470,
+      "connections": [
+        "miningville",
+        "skylands"
+      ]
+    },
+    {
+      "id": "rusty_realm",
+      "label": "RUSTY REALM",
+      "icon": "Grey and orange gear",
+      "x": 180,
+      "y": 565,
+      "connections": [
+        "underworld"
+      ]
+    },
+    {
+      "id": "food_realm",
+      "label": "FOOD REALM",
+      "icon": "Burger",
+      "x": 575,
+      "y": 735,
+      "connections": [
+        "underworld",
+        "chibi_verse"
+      ]
+    },
+    {
+      "id": "chibi_verse",
+      "label": "CHIBI VERSE",
+      "icon": "Green character",
+      "x": 1000,
+      "y": 735,
+      "connections": [
+        "food_realm",
+        "skylands"
+      ]
+    },
+    {
+      "id": "underworld",
+      "label": "UNDERWORLD",
+      "icon": "Grey skull",
+      "x": 210,
+      "y": 1000,
+      "connections": [
+        "rusty_realm",
+        "food_realm",
+        "corrupted_realm"
+      ]
+    },
+    {
+      "id": "infernal_desert",
+      "label": "INFERNAL DESERT",
+      "icon": "Cactus and tumbleweed",
+      "x": 1270,
+      "y": 565,
+      "connections": [
+        "corrupted_realm"
+      ]
+    },
+    {
+      "id": "corrupted_realm",
+      "label": "CORRUPTED REALM",
+      "icon": "Purple face",
+      "x": 1220,
+      "y": 1000,
+      "connections": [
+        "underworld",
+        "infernal_desert"
+      ]
+    }
+  ]
+}
