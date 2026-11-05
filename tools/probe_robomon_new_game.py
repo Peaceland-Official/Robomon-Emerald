@@ -1185,24 +1185,34 @@ def main():
                     f"etty_wall_map_approach_{n:02d}_{direction.lower()}", previous)
             press_key(wall_facing, hold=0.09, settle=0.55)
             previous = snapshot("etty_wall_map_face_north", previous)
-            # First A opens the standard wall-map dialogue. A second A
-            # dismisses "took a closer look", allowing the field special
-            # to fade into the actual interactive WORLD MAP. Run 42072612785
-            # proved that comparing the dialogue screenshot was a false
-            # negative: it showed the text box, not the map renderer.
-            press_key("x", hold=0.25, settle=1.2)
+            # Run 42088156881 proved the first A began PRINTING the
+            # two-line wall message, while the second A only finished
+            # printing it: the second screenshot still showed the textbox.
+            # A further fresh A press is needed to dismiss the message.
+            # Capture every step and stop only on a visually matched map.
+            press_key("x", hold=0.25, settle=2.5)
             previous = snapshot("etty_wall_map_dialogue", previous)
-            press_key("x", hold=0.25, settle=3.0)
-            previous = snapshot("etty_wall_map_opened", previous)
-            # The Xvfb root screenshot is 800x600; mGBA's 2x GBA screen
-            # occupies (160,140)-(640,460). Match the APPROVED pixel art.
             from probe_robomon_world_map import map_similarity
             reference = Image.open("graphics/robomon/world_map.png").convert("RGB")
-            game_screen = previous.crop((160, 140, 640, 460))
-            dark, light, stripes = map_similarity(game_screen, reference)
+            verified = False
+            report["etty_wall_map_live"]["dialogue_advance_attempts"] = []
+            for attempt in range(1, 5):
+                press_key("x", hold=0.20, settle=2.4)
+                previous = snapshot(
+                    f"etty_wall_map_advance_{attempt:02d}", previous)
+                # The Xvfb root screenshot is 800x600; mGBA's 2x
+                # GBA screen occupies (160,140)-(640,460).
+                game_screen = previous.crop((160, 140, 640, 460))
+                dark, light, stripes = map_similarity(game_screen, reference)
+                verified = dark > 0.75 and light > 0.75 and stripes < 0.025
+                report["etty_wall_map_live"]["dialogue_advance_attempts"].append({
+                    "attempt": attempt, "dark": dark, "light": light,
+                    "red_stripes": stripes, "map_visible": verified})
+                if verified:
+                    previous = snapshot("etty_wall_map_opened", previous)
+                    break
             report["etty_wall_map_live"]["artwork_match"] = {
                 "dark": dark, "light": light, "red_stripes": stripes}
-            verified = dark > 0.75 and light > 0.75 and stripes < 0.025
             report["etty_wall_map_live"]["verified"] = verified
             print("ETTY WALL MAP actual A-button interaction:",
                   "CONFIRMED" if verified else "NOT VERIFIED",
