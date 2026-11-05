@@ -47,6 +47,15 @@ def changed_pixels(before, after):
 VISUAL_REVIEW_FRAMES = {
     *(f"new_game_probe_{n:03d}.png" for n in
       (48, 50, 51, 52, 53, 58, 59, 60, 61, 62, 63, 65)),
+    "new_game_probe_049.png",
+    "new_game_female_gender_highlight.png",
+    "new_game_mom_west_dialogue_1.png",
+    "new_game_mom_west_dialogue_3.png",
+    "new_game_mom_west_dialogue_5.png",
+    "new_game_controller_dialogue_or_battle_17.png",
+    "new_game_controller_dialogue_or_battle_20.png",
+    "new_game_post_whiteout_fade_wait_01.png",
+    "new_game_post_whiteout_fade_wait_02.png",
     "new_game_post_whiteout_downstairs_route_04_right.png",
     "new_game_post_whiteout_downstairs_route_05_up.png",
     "new_game_post_whiteout_downstairs_route_06_up.png",
@@ -72,6 +81,8 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--baseline", type=Path, required=True)
     parser.add_argument("--presses", type=int, default=85)
+    parser.add_argument("--gender", choices=("male", "female"), default="male",
+                        help="Gender selected in the actual live new-game menu")
     parser.add_argument("--route", type=Path, required=True,
                         help="JSON collision-aware route generated after Etty installation")
     args = parser.parse_args()
@@ -95,8 +106,26 @@ def main():
                           for fraction in (0.12, 0.3, 0.53, 0.76, 1.0)})
     report = {"method": "live mGBA SDL emulator; XTest A-button presses",
               "scope": "exploratory screenshots only, NOT encounter verification",
-              "presses_requested": args.presses, "screenshots": []}
+              "presses_requested": args.presses,
+              "gender_requested": args.gender, "screenshots": []}
     for number in range(1, args.presses + 1):
+        # Actual screenshot 41947940878/new_game_probe_049.png shows
+        # the gender menu OPEN, MALE highlighted and FEMALE immediately
+        # below. Change selection with Down BEFORE the 50th A press.
+        # This is an evidence-based input, not a sprite or ROM modification.
+        if args.gender == "female" and number == 50:
+            run("xdotool", "keydown", "Down")
+            time.sleep(0.16)
+            run("xdotool", "keyup", "Down")
+            time.sleep(0.5)
+            selected = args.out / "new_game_female_gender_highlight.png"
+            digest, current = capture(selected)
+            emit_visual_review_frame(selected)
+            report["female_menu_selection"] = {
+                "source": "41947940878 real mGBA gender menu at A press 49",
+                "file": selected.name, "sha256": digest,
+                "note": "Visual confirmation of FEMALE highlight still required",
+            }
         # SDL polls buttons once per GBA frame. Keep each press down long
         # enough to be registered, but release it between dialogue advances.
         run("xdotool", "keydown", "x")
@@ -1046,6 +1075,32 @@ def main():
     # inspect the 1F NPCs: only Etty_PlayerHouse_1F has Mom at (2, 6);
     # Rouse_1F has no object events. A screenshot of the same 2F bedroom
     # must NEVER be reported as confirmed Etty whiteout.
+    # Run 41947940878 captured a completely BLACK frame at A press 36.
+    # The first two attempted Right inputs occurred DURING the respawn fade
+    # (first frame black, second bright); they did not move the player.
+    # Wait for the *actual game pixels* to become bright before issuing
+    # any movement, rather than counting fade inputs as successful steps.
+    report["post_whiteout_fade_evidence"] = []
+    fade_bright = 0
+    for fade_step in range(1, 8):
+        time.sleep(0.65)
+        previous = snapshot(f"post_whiteout_fade_wait_{fade_step:02d}", previous)
+        fade_bright = sum(max(px) > 135 for px in
+                          previous.crop((260, 220, 545, 445)).getdata())
+        report["post_whiteout_fade_evidence"].append({
+            "step": fade_step, "bright_pixels": fade_bright,
+            "source": "real mGBA screenshot",
+        })
+        if fade_bright > 30000:
+            break
+    if fade_bright <= 30000:
+        report["scope"] = ("Real mGBA: whiteout fade did not visibly finish; "
+                           "downstairs and Etty destination NOT verified")
+        (args.out / "new_game_probe_report.json").write_text(
+            json.dumps(report, indent=2) + "\\n", encoding="utf-8")
+        print("NOT VERIFIED: whiteout still dark after fade wait", flush=True)
+        return
+
     report["post_whiteout_map_disambiguation"] = {
         "source_run": 41923861778,
         "whiteout_text_observed": True,
@@ -1055,12 +1110,11 @@ def main():
         "route_from_heal_tile": ["Right", "Right", "Right", "Right", "Up", "Up"],
         "etty_mom_npc_verified": False,
         "route_correction_evidence": (
-            "41936238475 live mGBA: first Right changed only 676 pixels "
-            "(facing turn), next two Right inputs moved 41340 and 41832 "
-            "pixels, first Up changed only 644 pixels (facing turn); "
-            "the last Up screenshot matched the waiting frame. "
-            "From expected (4,2), move three actual tiles east to (7,2) "
-            "and one north to (7,1) for stairs. No downstairs proof yet."
+            "41947940878 actual frame 36 is BLACK after whiteout; "
+            "first two Right presses were consumed by fade, third turned "
+            "and fourth moved one tile. Now wait for a bright frame "
+            "BEFORE the four-Right/two-Up movement sequence. "
+            "Do not assert Etty without downstairs Mom screenshot."
         ),
         "note": "Review actual 1F screenshots and identify Mom; 2F art is identical.",
     }
