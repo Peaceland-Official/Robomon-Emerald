@@ -7,7 +7,9 @@ test must inspect the screenshots and identify the actual game state before
 making any gameplay claims.
 """
 import argparse
+import base64
 import hashlib
+import io
 import json
 import subprocess
 import time
@@ -35,6 +37,33 @@ def changed_pixels(before, after):
     area = (width // 5, height // 5, 4 * width // 5, 4 * height // 5)
     diff = ImageChops.difference(before.crop(area), after.crop(area))
     return sum(max(rgb) > 24 for rgb in diff.getdata())
+
+
+
+# The artifact ZIP is retained as the full-resolution evidence. Emit only a
+# handful of resized PNGs in Actions logs so the actual pixels can be inspected
+# even when a downloaded artifact cannot be opened by the analysis runtime.
+# This is a diagnostic transport, NOT an OCR claim or automated gameplay pass.
+VISUAL_REVIEW_FRAMES = {
+    *(f"new_game_probe_{n:03d}.png" for n in
+      (48, 50, 51, 52, 53, 58, 59, 60, 61, 62, 63, 65)),
+    "new_game_post_whiteout_downstairs_route_04_right.png",
+    "new_game_post_whiteout_downstairs_route_05_up.png",
+    "new_game_post_whiteout_downstairs_route_06_up.png",
+    "new_game_post_whiteout_downstairs_settled.png",
+}
+
+
+def emit_visual_review_frame(path):
+    if path.name not in VISUAL_REVIEW_FRAMES:
+        return
+    with Image.open(path) as img:
+        frame = img.convert("RGB")
+        frame.thumbnail((600, 450), Image.Resampling.NEAREST)
+        buffer = io.BytesIO()
+        frame.save(buffer, format="PNG", optimize=True)
+    encoded = base64.b64encode(buffer.getvalue()).decode("ascii")
+    print(f"ROBOMON_VISUAL_PNG:{path.name}:{encoded}", flush=True)
 
 
 def main():
@@ -78,6 +107,7 @@ def main():
             time.sleep(0.8)
             filename = args.out / f"new_game_probe_{number:03d}.png"
             digest, current = capture(filename)
+            emit_visual_review_frame(filename)
             changed = changed_pixels(previous, current)
             entry = {"a_presses": number, "file": filename.name,
                      "sha256": digest, "changed_pixels_from_previous": changed}
@@ -128,6 +158,7 @@ def main():
         time.sleep(0.9)
         filename = args.out / f"new_game_{stage}.png"
         digest, frame = capture(filename)
+        emit_visual_review_frame(filename)
         entry = {"stage": stage, "file": filename.name,
                  "sha256": digest,
                  "changed_pixels_from_previous": changed_pixels(previous_frame, frame)}
