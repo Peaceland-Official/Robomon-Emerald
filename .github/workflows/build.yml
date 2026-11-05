@@ -71,6 +71,22 @@ jobs:
           python3 -m py_compile tools/install_robomon_eree.py
           python3 tools/install_robomon_eree.py
 
+      - name: Inspect Etty bedroom wall-map tile without changing room geometry
+        run: |
+          python3 - <<'PY'
+          import base64
+          from pathlib import Path
+          raw = Path("data/layouts/LittlerootTown_BrendansHouse_2F/map.bin").read_bytes()
+          assert len(raw) >= 9 * 8 * 2
+          room = bytearray(raw[:9 * 8 * 2])
+          pos = 2 * (0 * 9 + 4)
+          old = int.from_bytes(room[pos:pos + 2], "little")
+          new = (old & ~0x3ff) | (0x200 + 85)
+          room[pos:pos + 2] = new.to_bytes(2, "little")
+          print(f"ETTY_WALL_MAP_TILE: {old:#06x} -> {new:#06x}")
+          print("ETTY_WALL_MAP_LAYOUT_B64:" + base64.b64encode(room).decode())
+          PY
+
       - name: Install approved WORLD MAP thumbnails on every physical wall map
         run: |
           python3 -m py_compile tools/install_robomon_wall_maps.py
