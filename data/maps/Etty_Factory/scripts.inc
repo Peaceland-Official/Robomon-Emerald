@@ -1,10 +1,44 @@
 Etty_Factory_MapScripts::
 	.byte 0
 
+@ The Etty Factory heals ROBOMON; Eree's Lab is a different map.
 Etty_Factory_Scientist::
 	lock
 	faceplayer
-	msgbox Etty_Factory_ScientistText, MSGBOX_DEFAULT
+	msgbox Etty_Factory_HealQuestion, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Etty_Factory_HealDeclined
+	special HealPlayerParty
+	msgbox Etty_Factory_HealComplete, MSGBOX_DEFAULT
+	release
+	end
+
+Etty_Factory_HealDeclined::
+	msgbox Etty_Factory_HealDeclinedText, MSGBOX_DEFAULT
+	release
+	end
+
+@ A unique, non-discardable key item. A full bag does not mark it obtained.
+Etty_Factory_MysteriousMan::
+	lock
+	faceplayer
+	goto_if_set FLAG_ROBOMON_WORLD_MAP_RECEIVED, Etty_Factory_MysteriousManRepeat
+	msgbox Etty_Factory_MysteriousManGreeting, MSGBOX_DEFAULT
+	additem ITEM_WORLD_MAP, 1
+	goto_if_eq VAR_RESULT, FALSE, Etty_Factory_MysteriousManBagFull
+	setflag FLAG_ROBOMON_WORLD_MAP_RECEIVED
+	playfanfare MUS_OBTAIN_ITEM
+	msgbox Etty_Factory_MysteriousManGivesMap, MSGBOX_DEFAULT
+	waitfanfare
+	release
+	end
+
+Etty_Factory_MysteriousManBagFull::
+	msgbox Etty_Factory_MysteriousManBagFullText, MSGBOX_DEFAULT
+	release
+	end
+
+Etty_Factory_MysteriousManRepeat::
+	msgbox Etty_Factory_MysteriousManRepeatText, MSGBOX_DEFAULT
 	release
 	end
 
@@ -12,9 +46,32 @@ Etty_Factory_Machinery::
 	msgbox Etty_Factory_MachineryText, MSGBOX_SIGN
 	end
 
-Etty_Factory_ScientistText:
-	.string "Welcome to the Factory!\n"
-	.string "We're working on Roboboards.$"
+Etty_Factory_HealQuestion:
+	.string "Welcome to the Factory!\\p"
+	.string "Shall I heal your ROBOMON?$"
+
+Etty_Factory_HealComplete:
+	.string "Your ROBOMON are all healed!$"
+
+Etty_Factory_HealDeclinedText:
+	.string "Come back whenever you need\\n"
+	.string "a heal!$"
+
+Etty_Factory_MysteriousManGreeting:
+	.string "Hey, kid, I got somethin'\\n"
+	.string "for ya.$"
+
+Etty_Factory_MysteriousManGivesMap:
+	.string "Mysterious Man gave you\\n"
+	.string "a WORLD MAP!$"
+
+Etty_Factory_MysteriousManBagFullText:
+	.string "Your Bag is full! Come back\\n"
+	.string "when you've made room.$"
+
+Etty_Factory_MysteriousManRepeatText:
+	.string "Keep that WORLD MAP handy,\\n"
+	.string "kid!$"
 
 Etty_Factory_MachineryText:
 	.string "A humming machine is running.$"
