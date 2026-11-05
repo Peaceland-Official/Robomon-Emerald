@@ -290,7 +290,7 @@ jobs:
           assert match.get("dark", 0) > 0.75, match
           assert match.get("light", 0) > 0.75, match
           assert match.get("red_stripes", 1) < 0.025, match
-          names = {entry["stage"]: entry for entry in report["screenshots"]}
+          names = {entry["stage"]: entry for entry in report["screenshots"] if "stage" in entry}
           opened = names["etty_wall_map_opened"]
           after_b = names["etty_wall_map_after_b"]
           assert (folder / opened["file"]).is_file(), opened
