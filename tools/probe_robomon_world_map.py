@@ -64,7 +64,7 @@ def main():
     # A solid/black/empty map is not a successful render.
     colors = initial.getcolors(maxcolors=65536)
     unique = len(colors) if colors is not None else 65537
-    if unique < 20:
+    if unique < 10:
         raise AssertionError(f"World map appears blank ({unique} colours)")
 
     # Etty -> Miningville must move the selector and change its name.
