@@ -275,7 +275,10 @@ jobs:
               --route etty-lab-route.json \
               --presses 85 | tee emulator-diagnostics/new_game_probe.log
           '
-          python3 tools/check_emulator_boot_frame.py emulator-diagnostics/boot.png
+          python3 tools/check_emulator_boot_frame.py \
+            emulator-diagnostics/boot.png emulator-diagnostics/title.png \
+            emulator-diagnostics/after_start.png \
+            emulator-diagnostics/after_title_start.png emulator-diagnostics/after_confirm.png
           python3 tools/check_emulator_progress_frames.py \
             emulator-diagnostics/boot.png emulator-diagnostics/title.png \
             emulator-diagnostics/after_start.png \
