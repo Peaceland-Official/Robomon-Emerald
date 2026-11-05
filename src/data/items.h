@@ -3254,8 +3254,7 @@ const struct Item gItems[] =
         .registrability = TRUE,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
-        // The custom interactive world map screen will replace this handler.
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .fieldUseFunc = ItemUseOutOfBattle_WorldMap,
     },
 
     [ITEM_WAILMER_PAIL] =

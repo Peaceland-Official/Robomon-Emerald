@@ -1,215 +1,298 @@
 #include "global.h"
 #include "bg.h"
+#include "decompress.h"
 #include "gpu_regs.h"
-#include "international_string_util.h"
 #include "main.h"
 #include "malloc.h"
 #include "menu.h"
 #include "palette.h"
-#include "region_map.h"
-#include "strings.h"
+#include "sprite.h"
 #include "text.h"
 #include "text_window.h"
 #include "window.h"
 #include "constants/rgb.h"
 
 /*
- *  This is the type of map shown when interacting with the metatiles for
- *  a wall-mounted Region Map (on the wall of the Pokemon Centers near the PC)
- *  It does not zoom, and pressing A or B closes the map
+ * ROBOMON WORLD MAP
  *
- *  For the region map in the pokenav, see pokenav_region_map.c
- *  For the region map in the pokedex, see pokdex_area_screen.c/pokedex_area_region_map.c
- *  For the fly map, and utility functions all of the maps use, see region_map.c
+ * Every wall-map interaction already calls FieldInitRegionMap through
+ * FieldShowRegionMap. The WORLD MAP key item calls the same screen.
+ * Artwork: user-approved IMG_0189(1).jpeg, reduced to a GBA 16-colour
+ * 240x160 indexed image without moving/redrawing its icons or paths.
+ *
+ * The original region map engine remains available for Fly/Pokenav.
  */
 
+#define CURSOR_TILE 0x1F0
+#define MAP_TILE_COUNT (30 * 20)
+
 enum {
-    WIN_MAPSEC_NAME,
-    WIN_TITLE,
+    WIN_LOCATION,
 };
 
 enum {
-    TAG_PLAYER_ICON,
-    TAG_CURSOR,
+    NODE_ETTY,
+    NODE_MININGVILLE,
+    NODE_SKYLANDS,
+    NODE_KRITTY,
+    NODE_RUSTY_REALM,
+    NODE_FOOD_REALM,
+    NODE_CHIBI_VERSE,
+    NODE_UNDERWORLD,
+    NODE_INFERNAL_DESERT,
+    NODE_CORRUPTED_REALM,
+    NODE_COUNT,
 };
 
-static EWRAM_DATA struct {
-    MainCallback callback;
-    u32 unused;
-    struct RegionMap regionMap;
-    u16 state;
-} *sFieldRegionMapHandler = NULL;
+enum {
+    NAV_UP,
+    NAV_DOWN,
+    NAV_LEFT,
+    NAV_RIGHT,
+};
 
-static void MCB2_InitRegionMapRegisters(void);
-static void VBCB_FieldUpdateRegionMap(void);
-static void MCB2_FieldUpdateRegionMap(void);
-static void FieldUpdateRegionMap(void);
-static void PrintRegionMapSecName(void);
+static const u32 sWorldMapGfx[] = INCGFX_U32("graphics/robomon/world_map.png", ".4bpp.lz");
+static const u16 sWorldMapPal[] = INCGFX_U16("graphics/robomon/world_map.png", ".gbapal");
 
-static const struct BgTemplate sFieldRegionMapBgTemplates[] = {
+static const u32 sCursorTile[] = {
+    0x00002000, 0x00021200, 0x00211120, 0x02111112,
+    0x00211120, 0x00021200, 0x00002000, 0x00000000
+};
+static const u16 sCursorPal[16] = {
+    RGB_BLACK, RGB(31, 27, 0), RGB_BLACK
+};
+
+static const u8 sNameEtty[] = _("ETTY");
+static const u8 sNameMiningville[] = _("MININGVILLE");
+static const u8 sNameSkylands[] = _("SKYLANDS");
+static const u8 sNameKritty[] = _("KRITTY");
+static const u8 sNameRustyRealm[] = _("RUSTY REALM");
+static const u8 sNameFoodRealm[] = _("FOOD REALM");
+static const u8 sNameChibiVerse[] = _("CHIBI VERSE");
+static const u8 sNameUnderworld[] = _("UNDERWORLD");
+static const u8 sNameInfernalDesert[] = _("INFERNAL DESERT");
+static const u8 sNameCorruptedRealm[] = _("CORRUPTED REALM");
+
+static const u8 *const sNodeNames[NODE_COUNT] = {
+    sNameEtty, sNameMiningville, sNameSkylands, sNameKritty,
+    sNameRustyRealm, sNameFoodRealm, sNameChibiVerse, sNameUnderworld,
+    sNameInfernalDesert, sNameCorruptedRealm,
+};
+
+/* Selector positions (8x8 tile coordinates) match the approved art. */
+static const u8 sCursorPos[NODE_COUNT][2] = {
+    { 5,  1},  // Etty, Billy
+    {12,  1},  // Miningville, pickaxe
+    {20,  1},  // Skylands, winged sun
+    {12,  5},  // Kritty, crown
+    { 4,  6},  // Rusty Realm, gear
+    {10,  9},  // Food Realm, burger
+    {17,  9},  // Chibi Verse, green face
+    { 5, 13},  // Underworld, skull
+    {22,  6},  // Infernal Desert, cactus
+    {21, 13},  // Corrupted Realm, purple face
+};
+
+/*
+ * Each direction follows one of the original drawn paths. Underworld
+ * DOWN follows the lower U-shaped path to Corrupted Realm, whereas
+ * RIGHT follows the curved path to Food Realm.
+ * -1 means there is no connected node in that direction.
+ */
+static const s8 sNavigation[NODE_COUNT][4] = {
+    /* up,                 down,                 left,               right */
+    {-1,                    -1,                   -1,                 NODE_MININGVILLE}, // Etty
+    {-1,                    NODE_KRITTY,          NODE_ETTY,          -1}, // Miningville
+    {-1,                    NODE_CHIBI_VERSE,     NODE_KRITTY,        -1}, // Skylands
+    { NODE_MININGVILLE,     -1,                   -1,                 NODE_SKYLANDS}, // Kritty
+    {-1,                    NODE_UNDERWORLD,      -1,                 -1}, // Rusty Realm
+    {-1,                    NODE_UNDERWORLD,      NODE_UNDERWORLD,    NODE_CHIBI_VERSE}, // Food Realm
+    { NODE_SKYLANDS,       -1,                    NODE_FOOD_REALM,    -1}, // Chibi Verse
+    { NODE_RUSTY_REALM,     NODE_CORRUPTED_REALM,-1,                 NODE_FOOD_REALM}, // Underworld
+    {-1,                    NODE_CORRUPTED_REALM,-1,                 -1}, // Infernal Desert
+    { NODE_INFERNAL_DESERT,-1,                    NODE_UNDERWORLD,    -1}, // Corrupted Realm
+};
+
+static const struct BgTemplate sBgTemplates[] = {
     {
         .bg = 0,
         .charBaseIndex = 0,
-        .mapBaseIndex = 31,
+        .mapBaseIndex = 30,
+        .screenSize = 0,
+        .paletteMode = 0,
+        .priority = 1,
+        .baseTile = 0
+    },
+    {
+        .bg = 1,
+        .charBaseIndex = 2,
+        .mapBaseIndex = 29,
         .screenSize = 0,
         .paletteMode = 0,
         .priority = 0,
         .baseTile = 0
-    }, {
-        .bg = 2,
-        .charBaseIndex = 2,
-        .mapBaseIndex = 28,
-        .screenSize = 2,
-        .paletteMode = 1,
-        .priority = 2,
-        .baseTile = 0
     }
 };
 
-static const struct WindowTemplate sFieldRegionMapWindowTemplates[] =
-{
-    [WIN_MAPSEC_NAME] = {
-        .bg = 0,
-        .tilemapLeft = 17,
-        .tilemapTop = 17,
-        .width = 12,
+static const struct WindowTemplate sWindowTemplates[] = {
+    [WIN_LOCATION] = {
+        .bg = 1,
+        .tilemapLeft = 0,
+        .tilemapTop = 18,
+        .width = 30,
         .height = 2,
         .paletteNum = 15,
         .baseBlock = 1
     },
-    [WIN_TITLE] = {
-        .bg = 0,
-        .tilemapLeft = 22,
-        .tilemapTop = 1,
-        .width = 7,
-        .height = 2,
-        .paletteNum = 15,
-        .baseBlock = 25
-    },
     DUMMY_WIN_TEMPLATE
 };
+
+static EWRAM_DATA u16 sBg0Map[32 * 32];
+static EWRAM_DATA struct {
+    MainCallback callback;
+    u8 state;
+    u8 selected;
+} *sMapHandler = NULL;
+
+static void InitWorldMapScreen(void);
+static void VBlankCB_WorldMap(void);
+static void CB2_WorldMap(void);
+static void UpdateWorldMap(void);
+static void PrintSelectedName(void);
+static void DrawCursor(bool8 clearOld, u8 oldNode);
 
 void FieldInitRegionMap(MainCallback callback)
 {
     SetVBlankCallback(NULL);
-    sFieldRegionMapHandler = Alloc(sizeof(*sFieldRegionMapHandler));
-    sFieldRegionMapHandler->state = 0;
-    sFieldRegionMapHandler->callback = callback;
-    SetMainCallback2(MCB2_InitRegionMapRegisters);
+    sMapHandler = AllocZeroed(sizeof(*sMapHandler));
+    if (sMapHandler == NULL)
+    {
+        SetMainCallback2(callback);
+        return;
+    }
+    sMapHandler->callback = callback;
+    sMapHandler->selected = NODE_ETTY;
+    SetMainCallback2(InitWorldMapScreen);
 }
 
-static void MCB2_InitRegionMapRegisters(void)
+static void InitWorldMapScreen(void)
 {
+    u16 x, y;
+
     SetGpuReg(REG_OFFSET_DISPCNT, 0);
-    SetGpuReg(REG_OFFSET_BG0HOFS, 0);
-    SetGpuReg(REG_OFFSET_BG0VOFS, 0);
-    SetGpuReg(REG_OFFSET_BG1HOFS, 0);
-    SetGpuReg(REG_OFFSET_BG1VOFS, 0);
-    SetGpuReg(REG_OFFSET_BG2HOFS, 0);
-    SetGpuReg(REG_OFFSET_BG2VOFS, 0);
-    SetGpuReg(REG_OFFSET_BG3HOFS, 0);
-    SetGpuReg(REG_OFFSET_BG3VOFS, 0);
     ResetSpriteData();
     FreeAllSpritePalettes();
     ResetBgsAndClearDma3BusyFlags(0);
-    InitBgsFromTemplates(1, sFieldRegionMapBgTemplates, ARRAY_COUNT(sFieldRegionMapBgTemplates));
-    InitWindows(sFieldRegionMapWindowTemplates);
+    InitBgsFromTemplates(0, sBgTemplates, ARRAY_COUNT(sBgTemplates));
+    SetBgTilemapBuffer(0, sBg0Map);
+    InitWindows(sWindowTemplates);
     DeactivateAllTextPrinters();
-    LoadUserWindowBorderGfx(0, 0x27, BG_PLTT_ID(13));
-    ClearScheduledBgCopiesToVram();
-    SetMainCallback2(MCB2_FieldUpdateRegionMap);
-    SetVBlankCallback(VBCB_FieldUpdateRegionMap);
+
+    LZ77UnCompVram(sWorldMapGfx, (void *)BG_CHAR_ADDR(0));
+    LoadPalette(sWorldMapPal, BG_PLTT_ID(0), PLTT_SIZE_4BPP);
+    LoadPalette(gStandardMenuPalette, BG_PLTT_ID(15), PLTT_SIZE_4BPP);
+    LoadPalette(sCursorPal, BG_PLTT_ID(14), PLTT_SIZE_4BPP);
+    CpuCopy32(sCursorTile, (void *)((u8 *)BG_CHAR_ADDR(2) + CURSOR_TILE * 32), sizeof(sCursorTile));
+
+    CpuFill16(0, sBg0Map, sizeof(sBg0Map));
+    for (y = 0; y < 20; y++)
+        for (x = 0; x < 30; x++)
+            sBg0Map[y * 32 + x] = y * 30 + x;
+    CopyBgTilemapBufferToVram(0);
+
+    PutWindowTilemap(WIN_LOCATION);
+    PrintSelectedName();
+    DrawCursor(FALSE, NODE_ETTY);
+    SetGpuReg(REG_OFFSET_DISPCNT, 0);
+    ShowBg(0);
+    ShowBg(1);
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
+    SetVBlankCallback(VBlankCB_WorldMap);
+    SetMainCallback2(CB2_WorldMap);
 }
 
-static void VBCB_FieldUpdateRegionMap(void)
+static void VBlankCB_WorldMap(void)
 {
     LoadOam();
     ProcessSpriteCopyRequests();
     TransferPlttBuffer();
 }
 
-static void MCB2_FieldUpdateRegionMap(void)
+static void CB2_WorldMap(void)
 {
-    FieldUpdateRegionMap();
+    UpdateWorldMap();
     AnimateSprites();
     BuildOamBuffer();
     UpdatePaletteFade();
     DoScheduledBgTilemapCopiesToVram();
 }
 
-static void FieldUpdateRegionMap(void)
+static void PrintSelectedName(void)
 {
-    u8 offset;
+    const u8 *name = sNodeNames[sMapHandler->selected];
+    u8 x = GetStringCenterAlignXOffset(FONT_NORMAL, name, 240);
 
-    switch (sFieldRegionMapHandler->state)
-    {
-        case 0:
-            InitRegionMap(&sFieldRegionMapHandler->regionMap, FALSE);
-            CreateRegionMapPlayerIcon(TAG_PLAYER_ICON, TAG_PLAYER_ICON);
-            CreateRegionMapCursor(TAG_CURSOR, TAG_CURSOR);
-            sFieldRegionMapHandler->state++;
-            break;
-        case 1:
-            DrawStdFrameWithCustomTileAndPalette(WIN_TITLE, FALSE, 0x27, 0xd);
-            offset = GetStringCenterAlignXOffset(FONT_NORMAL, gText_Hoenn, 0x38);
-            AddTextPrinterParameterized(WIN_TITLE, FONT_NORMAL, gText_Hoenn, offset, 1, 0, NULL);
-            ScheduleBgCopyTilemapToVram(0);
-            DrawStdFrameWithCustomTileAndPalette(WIN_MAPSEC_NAME, FALSE, 0x27, 0xd);
-            PrintRegionMapSecName();
-            BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
-            sFieldRegionMapHandler->state++;
-            break;
-        case 2:
-            SetGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_OBJ_1D_MAP | DISPCNT_OBJ_ON);
-            ShowBg(0);
-            ShowBg(2);
-            sFieldRegionMapHandler->state++;
-            break;
-        case 3:
-            if (!gPaletteFade.active)
-            {
-                sFieldRegionMapHandler->state++;
-            }
-            break;
-        case 4:
-            switch (DoRegionMapInputCallback())
-            {
-                case MAP_INPUT_MOVE_END:
-                    PrintRegionMapSecName();
-                    break;
-                case MAP_INPUT_A_BUTTON:
-                case MAP_INPUT_B_BUTTON:
-                    sFieldRegionMapHandler->state++;
-                    break;
-            }
-            break;
-        case 5:
-            BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
-            sFieldRegionMapHandler->state++;
-            break;
-        case 6:
-            if (!gPaletteFade.active)
-            {
-                FreeRegionMapIconResources();
-                SetMainCallback2(sFieldRegionMapHandler->callback);
-                TRY_FREE_AND_SET_NULL(sFieldRegionMapHandler);
-                FreeAllWindowBuffers();
-            }
-            break;
-    }
+    FillWindowPixelBuffer(WIN_LOCATION, PIXEL_FILL(1));
+    AddTextPrinterParameterized(WIN_LOCATION, FONT_NORMAL, name, x, 0, 0, NULL);
+    CopyWindowToVram(WIN_LOCATION, COPYWIN_FULL);
 }
 
-static void PrintRegionMapSecName(void)
+static void DrawCursor(bool8 clearOld, u8 oldNode)
 {
-    if (sFieldRegionMapHandler->regionMap.mapSecType != MAPSECTYPE_NONE)
+    u8 node = sMapHandler->selected;
+
+    if (clearOld)
+        FillBgTilemapBufferRect(1, 0, sCursorPos[oldNode][0], sCursorPos[oldNode][1], 1, 1, 0);
+    FillBgTilemapBufferRect(1, CURSOR_TILE, sCursorPos[node][0], sCursorPos[node][1], 1, 1, 14);
+    CopyBgTilemapBufferToVram(1);
+}
+
+static void UpdateWorldMap(void)
+{
+    u8 oldNode;
+    s8 next = -1;
+
+    switch (sMapHandler->state)
     {
-        FillWindowPixelBuffer(WIN_MAPSEC_NAME, PIXEL_FILL(1));
-        AddTextPrinterParameterized(WIN_MAPSEC_NAME, FONT_NORMAL, sFieldRegionMapHandler->regionMap.mapSecName, 0, 1, 0, NULL);
-        ScheduleBgCopyTilemapToVram(WIN_MAPSEC_NAME);
-    }
-    else
-    {
-        FillWindowPixelBuffer(WIN_MAPSEC_NAME, PIXEL_FILL(1));
-        CopyWindowToVram(WIN_MAPSEC_NAME, COPYWIN_FULL);
+    case 0:
+        if (!gPaletteFade.active)
+            sMapHandler->state = 1;
+        break;
+    case 1:
+        if (gMain.newKeys & B_BUTTON)
+        {
+            BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+            sMapHandler->state = 2;
+            break;
+        }
+
+        if (gMain.newAndRepeatedKeys & DPAD_UP)
+            next = sNavigation[sMapHandler->selected][NAV_UP];
+        else if (gMain.newAndRepeatedKeys & DPAD_DOWN)
+            next = sNavigation[sMapHandler->selected][NAV_DOWN];
+        else if (gMain.newAndRepeatedKeys & DPAD_LEFT)
+            next = sNavigation[sMapHandler->selected][NAV_LEFT];
+        else if (gMain.newAndRepeatedKeys & DPAD_RIGHT)
+            next = sNavigation[sMapHandler->selected][NAV_RIGHT];
+
+        if (next >= 0 && next < NODE_COUNT)
+        {
+            oldNode = sMapHandler->selected;
+            sMapHandler->selected = next;
+            DrawCursor(TRUE, oldNode);
+            PrintSelectedName();
+        }
+        break;
+    case 2:
+        if (!gPaletteFade.active)
+        {
+            MainCallback callback = sMapHandler->callback;
+            SetVBlankCallback(NULL);
+            FreeAllWindowBuffers();
+            UnsetBgTilemapBuffer(0);
+            TRY_FREE_AND_SET_NULL(sMapHandler);
+            SetMainCallback2(callback);
+        }
+        break;
     }
 }

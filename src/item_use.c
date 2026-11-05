@@ -27,6 +27,10 @@
 #include "metatile_behavior.h"
 #include "overworld.h"
 #include "palette.h"
+#include "region_map.h"
+
+// Shared wall-map / portable WORLD MAP screen.
+void FieldInitRegionMap(MainCallback callback);
 #include "party_menu.h"
 #include "pokeblock.h"
 #include "pokemon.h"
@@ -1093,6 +1097,41 @@ void ItemUseInBattle_EnigmaBerry(u8 taskId)
     default:
         ItemUseOutOfBattle_CannotUse(taskId);
         break;
+    }
+}
+
+// WORLD MAP opens the same interactive screen as every wall map.
+static void CB2_OpenWorldMapFromBag(void)
+{
+    FieldInitRegionMap(CB2_ReturnToBagMenuPocket);
+}
+
+static void Task_OpenRegisteredWorldMap(u8 taskId)
+{
+    if (!gPaletteFade.active)
+    {
+        CleanupOverworldWindowsAndTilemaps();
+        FieldInitRegionMap(CB2_ReturnToField);
+        DestroyTask(taskId);
+    }
+}
+
+void ItemUseOutOfBattle_WorldMap(u8 taskId)
+{
+    if (MenuHelpers_IsLinkActive())
+    {
+        DisplayDadsAdviceCannotUseItemMessage(taskId, gTasks[taskId].tUsingRegisteredKeyItem);
+    }
+    else if (gTasks[taskId].tUsingRegisteredKeyItem != TRUE)
+    {
+        gBagMenu->newScreenCallback = CB2_OpenWorldMapFromBag;
+        Task_FadeAndCloseBagMenu(taskId);
+    }
+    else
+    {
+        gFieldCallback = FieldCB_ReturnToFieldNoScript;
+        FadeScreen(FADE_TO_BLACK, 0);
+        gTasks[taskId].func = Task_OpenRegisteredWorldMap;
     }
 }
 
