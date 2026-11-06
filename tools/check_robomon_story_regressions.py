@@ -236,13 +236,15 @@ require("Hey, kid, I got somethin'" in factory_scripts and
         "for ya.$" in factory_scripts,
         "Mysterious Man's approved greeting was changed")
 bedroom = json.loads(source("data/maps/Etty_PlayerHouse_2F/map.json"))
-require(any(e.get("script") == "EventScript_RegionMap" and
-            (e["x"], e["y"]) == (2, 1) for e in bedroom["bg_events"]),
-        "Bedroom wall-map event must target the existing reachable map tile")
+# The player requested removal of the bedroom's hanging wall map.
+# The portable WORLD MAP is still obtained from the Factory.
+require(not any(e.get("script") == "EventScript_RegionMap"
+                for e in bedroom["bg_events"]),
+        "Removed bedroom wall-map interaction must not return")
 world_map = source("src/field_region_map.c")
 bag_use = source("src/item_use.c")
 require("void FieldInitRegionMap(MainCallback callback)" in world_map and
         "FieldInitRegionMap(CB2_ReturnToBagMenuPocket)" in bag_use,
-        "Portable WORLD MAP must open the same renderer as the wall map")
-print("PASS: Mom/Factory map distinction, healing, one-time gift, and bedroom wall interaction")
+        "Portable WORLD MAP must continue opening the region map renderer")
+print("PASS: Mom/Factory map distinction, healing, one-time gift, and no bedroom wall-map interaction")
 print("NOTE: These are static regression checks, not emulator gameplay verification.")
