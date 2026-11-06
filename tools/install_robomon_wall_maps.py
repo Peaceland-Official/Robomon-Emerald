@@ -168,6 +168,60 @@ def install(tileset: Path, approved: Image.Image):
     return processed
 
 
+def remove_etty_bedroom_wall_map():
+    """Remove ONLY the upstairs Etty wall-map metatiles, not its framed picture.
+
+    The original Brendan/May upstairs blockdata is shared with other maps.
+    Copy it to Etty's dedicated layout and replace the actual MB_REGION_MAP
+    metatiles with an existing wall metatile from that same room. Never edit
+    shared tile graphics or other maps, and preserve all non-map furniture.
+    """
+    import json
+
+    layouts = json.loads((ROOT / "data/layouts/layouts.json").read_text())["layouts"]
+    room = next(layout for layout in layouts
+                if layout["id"] == "LAYOUT_ETTY_PLAYER_HOUSE_2F")
+    assert (room["width"], room["height"]) == (9, 8)
+    assert room["blockdata_filepath"] == "data/layouts/Etty_PlayerHouse_2F/map.bin", (
+        "Etty upstairs must use private blockdata, not shared Brendan/May data")
+
+    source = ROOT / "data/layouts/LittlerootTown_BrendansHouse_2F/map.bin"
+    raw = source.read_bytes()
+    assert len(raw) == 9 * 8 * 2
+    cells = list(struct.unpack("<72H", raw))
+    attributes = (ROOT / "data/tilesets/secondary/brendans_mays_house"
+                  / "metatile_attributes.bin").read_bytes()
+    assert len(attributes) % 2 == 0
+
+    def is_hanging_map(tile):
+        metatile = tile & 0x3FF
+        if metatile < 0x200:
+            return False
+        offset = (metatile - 0x200) * 2
+        return offset + 1 < len(attributes) and attributes[offset] == REGION_MAP_BEHAVIOR
+
+    positions = [(x, y) for y in range(8) for x in range(9)
+                 if is_hanging_map(cells[y * 9 + x])]
+    assert 1 <= len(positions) <= 4, (
+        "Expected 1-4 upstairs hanging-map tiles, found", positions)
+    # Use an existing plain wall tile, not new artwork. The upper-left
+    # bedroom wall is a safe reference; its original metatile stays intact.
+    wall = cells[1 * 9 + 1]
+    assert not is_hanging_map(wall), "Replacement must not itself be a wall map"
+    for x, y in positions:
+        cells[y * 9 + x] = wall
+    destination = ROOT / room["blockdata_filepath"]
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_bytes(struct.pack("<72H", *cells))
+    # Verify the framed picture, furniture and all other tiles are unchanged.
+    updated = list(struct.unpack("<72H", destination.read_bytes()))
+    assert all(updated[i] == original for i, original in enumerate(
+        struct.unpack("<72H", raw)) if (i % 9, i // 9) not in positions)
+    assert not any(is_hanging_map(tile) for tile in updated)
+    print(f"Etty upstairs: removed {len(positions)} visual wall-map tiles "
+          f"at {positions}; framed picture and shared maps untouched.")
+
+
 def main():
     approved = Image.open(SOURCE).convert("RGB")
     assert approved.size == (240, 160), "Use the approved indexed GBA artwork"
@@ -175,6 +229,7 @@ def main():
                 if folder.is_dir())
     if total < 3:
         raise AssertionError(f"Expected at least 3 wall-map metatiles, got {total}")
+    remove_etty_bedroom_wall_map()
     print(f"Physical WORLD MAP thumbnails installed in {total} metatiles.")
 
 
