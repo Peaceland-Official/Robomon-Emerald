@@ -68,10 +68,20 @@ xvfb-run -a -s "-screen 0 800x600x24" bash -c '
 # source-level requirement and that the post-whiteout mGBA screenshot really
 # identified Mom downstairs; the Factory Bag USE test below remains mandatory.
 python3 - <<'PY'
+import hashlib
 import json
 from pathlib import Path
 folder = Path("emulator-diagnostics")
 report = json.loads((folder / "new_game_probe_report.json").read_text())
+# The probe records screenshot metadata in report["screenshots"], not in a
+# separate global `names`. Build the index from real captured frames so a
+# successful Factory/Bag playthrough cannot fail with NameError here.
+names = {}
+for entry in report.get("screenshots", []):
+    stage = entry.get("stage")
+    if stage:
+        assert stage not in names, f"Duplicate live screenshot stage: {stage}"
+        names[stage] = entry
 bedroom = json.loads(Path("data/maps/Etty_PlayerHouse_2F/map.json").read_text())
 assert not any(e.get("script") == "EventScript_RegionMap"
                for e in bedroom["bg_events"]), "Removed bedroom wall map returned"
@@ -101,8 +111,11 @@ required = (
     "factory_bag_world_map_after_b",
 )
 for stage in required:
+    assert stage in names, f"Missing live screenshot stage: {stage}"
     entry = names[stage]
-    assert (folder / entry["file"]).is_file(), entry
+    screenshot = folder / entry["file"]
+    assert screenshot.is_file(), f"Missing live screenshot: {screenshot}"
+    assert hashlib.sha256(screenshot.read_bytes()).hexdigest() == entry["sha256"], (stage, "Screenshot SHA256 mismatch")
 assert names["factory_bag_world_map_use_attempt"]["sha256"] != (
     names["factory_bag_world_map_after_b"]["sha256"]
 ), "B did not visibly return to Bag"
