@@ -139,20 +139,22 @@ for dest_x in (21, 28):
     for source_y in range(12, 17):
         for dx in range(7):
             expanded[(source_y + 5) * width + dest_x + dx] = town[source_y * 20 + 3 + dx]
-# Continue the original forest edge using whole metatile rows, not a
-# single repeated tree-top tile (which rendered as random floating leaves).
-# Keep the new town's interior open and its southern buildings untouched.
-for y in range(4):
-    for x in range(20, width):
-        expanded[y * width + x] = town[y * 20 + (x - 20)]
-# The east edge is a collision-bearing grass verge, not a stray canopy.
+# Preserve the original 20x20 town's real bushes, flowers and trees,
+# but do NOT copy fragments of its forest tiles into the added north/east
+# or south margins. Those repeated canopy/grass fragments appeared as
+# random floating textures disconnected from the original landscape.
+# The expanded town already starts with the existing, valid grass tile
+# 0x3001; keep those new margins clear instead of inventing new artwork.
+# Make the outer edge solid grass to prevent walking off the map.
 solid_grass = 0x3001 | 0x400
-for y in range(4, height - 3):
-    expanded[y * width + width - 1] = solid_grass
-# Use complete rows of the original forest to form a coherent south edge.
-for y in range(height - 3, height):
-    for x in range(width):
-        expanded[y * width + x] = town[(y - (height - 3)) * 20 + (x % 20)]
+for x in range(20, width):
+    expanded[x] = solid_grass  # Northern boundary of the expanded area
+for y in range(1, height):
+    expanded[y * width + width - 1] = solid_grass  # Eastern boundary
+for x in range(width):
+    expanded[(height - 1) * width + x] = solid_grass  # Southern boundary
+# Ensure only the new, non-decorative margins were cleaned; the original
+# town's landscaping and every house/lab/facility footprint stay intact.
 write_map(ROOT / "data/layouts/Etty/map.bin", expanded)
 shutil.copyfile(ROOT / "data/layouts/LittlerootTown/border.bin",
                 ROOT / "data/layouts/Etty/border.bin")
