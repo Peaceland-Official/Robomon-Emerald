@@ -1197,136 +1197,23 @@ def main():
     print(f"ETTY WHITEOUT: Mom NPC visually {'CONFIRMED' if mom_visible else 'NOT VERIFIED'} "
           f"(hair={mom_hair}, pink={mom_pink})", flush=True)
 
-    # Continue the SAME real save after confirming Mom downstairs. The
-    # Etty bedroom has the approved physical wall map at (2,1), reachable
-    # from the tile (2,2). This tests the actual overworld A interaction,
-    # not the separate CI-only direct renderer hook.
-    report["etty_wall_map_live"] = {
-        "entry": "actual Etty PlayerHouse 2F wall interaction",
-        "verified": False,
-        "note": "Exploratory mGBA screenshots; never substitute direct renderer hook",
-    }
-    if mom_visible:
-        try:
-            # We are one step below the downstairs staircase in the actual
-            # Mom-confirmation screenshot. Step north to warp upstairs.
-            press_key("Up", hold=0.24, settle=1.6)
-            previous = snapshot("etty_wall_map_return_upstairs", previous)
-            wall_path, wall_facing = indoor_route(
-                "Etty_PlayerHouse_2F", (7, 2), [((2, 2), "Up")])
-            report["etty_wall_map_live"]["planned_route"] = wall_path
-            for n, direction in enumerate(wall_path, 1):
-                press_key(direction, hold=0.24, settle=0.7)
-                previous = snapshot(
-                    f"etty_wall_map_approach_{n:02d}_{direction.lower()}", previous)
-            # Run 42148630295 shows the post-whiteout staircase warp can
-            # deposit the avatar ONE tile west of the assumed (7,2) origin.
-            # Five planned Left steps then stop at (1,2), beside the actual
-            # (2,1) WORLD MAP: repeated A presses leave the screen unchanged.
-            # Measure the violet cabinet one tile EAST of the map against
-            # the player's hair in real screenshots. When standing directly
-            # below the map, the cabinet is about 32 screen pixels to the
-            # right of the avatar; in the failed run it was about 65px.
-            def bedroom_map_alignment(frame):
-                rgb = frame.convert("RGB")
-                violet = [x for y in range(260, 315) for x in range(350, 615)
-                          if rgb.getpixel((x, y)) == (156, 140, 239)]
-                hair_colour = ((66, 41, 49) if args.gender == "female"
-                               else (49, 16, 0))
-                hair = [x for y in range(265, 320) for x in range(350, 455)
-                        if rgb.getpixel((x, y)) == hair_colour]
-                if len(violet) < 20 or len(hair) < 30:
-                    return None
-                return sum(violet) / len(violet) - sum(hair) / len(hair)
-
-            offset = bedroom_map_alignment(previous)
-            report["etty_wall_map_live"]["alignment_corrections"] = []
-            for retry in range(1, 4):
-                if offset is None:
-                    raise RuntimeError("Cannot visually locate bedroom map cabinet and player")
-                if 16 <= offset <= 48:
-                    break
-                direction = "Right" if offset > 48 else "Left"
-                press_key(direction, hold=0.20, settle=0.75)
-                previous = snapshot(
-                    f"etty_wall_map_align_{retry:02d}_{direction.lower()}", previous)
-                new_offset = bedroom_map_alignment(previous)
-                report["etty_wall_map_live"]["alignment_corrections"].append({
-                    "direction": direction, "before": offset, "after": new_offset})
-                offset = new_offset
-            report["etty_wall_map_live"]["cabinet_offset_pixels"] = offset
-            if offset is None or not 16 <= offset <= 48:
-                raise RuntimeError(f"Bedroom map alignment not verified: {offset}")
-            press_key(wall_facing, hold=0.09, settle=0.55)
-            previous = snapshot("etty_wall_map_face_north", previous)
-            # Run 42088156881 proved the first A began PRINTING the
-            # two-line wall message, while the second A only finished
-            # printing it: the second screenshot still showed the textbox.
-            # A further fresh A press is needed to dismiss the message.
-            # Capture every step and stop only on a visually matched map.
-            press_key("x", hold=0.25, settle=2.5)
-            previous = snapshot("etty_wall_map_dialogue", previous)
-            from probe_robomon_world_map import map_similarity
-            reference = Image.open("graphics/robomon/world_map.png").convert("RGB")
-            verified = False
-            report["etty_wall_map_live"]["dialogue_advance_attempts"] = []
-            for attempt in range(1, 5):
-                press_key("x", hold=0.20, settle=2.4)
-                previous = snapshot(
-                    f"etty_wall_map_advance_{attempt:02d}", previous)
-                # The Xvfb root screenshot is 800x600; mGBA's 2x
-                # GBA screen occupies (160,140)-(640,460).
-                game_screen = previous.crop((160, 140, 640, 460))
-                dark, light, stripes = map_similarity(game_screen, reference)
-                verified = dark > 0.75 and light > 0.75 and stripes < 0.025
-                report["etty_wall_map_live"]["dialogue_advance_attempts"].append({
-                    "attempt": attempt, "dark": dark, "light": light,
-                    "red_stripes": stripes, "map_visible": verified})
-                if verified:
-                    previous = snapshot("etty_wall_map_opened", previous)
-                    break
-            report["etty_wall_map_live"]["artwork_match"] = {
-                "dark": dark, "light": light, "red_stripes": stripes}
-            report["etty_wall_map_live"]["verified"] = verified
-            print("ETTY WALL MAP actual A-button interaction:",
-                  "CONFIRMED" if verified else "NOT VERIFIED",
-                  f"dark={dark:.3f} light={light:.3f} stripes={stripes:.3f}",
-                  flush=True)
-            if verified:
-                press_key("z", hold=0.20, settle=2.0)
-                previous = snapshot("etty_wall_map_after_b", previous)
-        except Exception as exc:
-            report["etty_wall_map_live"]["error"] = str(exc)
-            print("ETTY WALL MAP actual interaction NOT VERIFIED:", exc,
-                  flush=True)
-
-    # Optional live extension: after the REAL wall-map interaction, travel
-    # through the house exit to ETTY FACTORY, speak to its Mysterious Man,
-    # and explore the normal Bag UI. This never enters Eree's Lab and does
-    # not change the distributed ROM. The screenshots, not planned routes,
-    # determine what is actually verified.
+    # The bedroom's hanging wall map was removed at the player's request.
+    # The only approved portable WORLD MAP acquisition is the Factory gift.
+    # Continue from the REAL post-whiteout downstairs Mom screenshot rather
+    # than attempting a deleted wall interaction or faking a map success.
     report["factory_portable_map_live"] = {
         "verified": False, "factory_gift_verified": False,
-        "note": "Exploratory actual mGBA navigation, no CI entry hook"}
-    if report["etty_wall_map_live"].get("verified"):
+        "post_whiteout_mom_visible": mom_visible,
+        "note": "Real Factory gift/Bag navigation; no bedroom wall-map shortcut"}
+    if mom_visible:
         try:
-            return_path, _ = indoor_route(
-                "Etty_PlayerHouse_2F", (2, 2), [((7, 2), "Up")])
-            report["factory_portable_map_live"]["bedroom_exit_route"] = return_path
-            for n, direction in enumerate(return_path, 1):
-                press_key(direction, hold=0.20, settle=0.60)
-                if n == len(return_path):
-                    previous = snapshot("factory_route_bedroom_stairs", previous)
-            press_key("Up", hold=0.23, settle=1.8)
-            previous = snapshot("factory_route_downstairs_warp", previous)
-            if not confirmed_house_interior(previous):
-                raise RuntimeError("House interior not visible after upstairs stairs")
-            # The stair warp deposits the player near (8,2) on the 1F map.
-            # Do not reuse the earlier Mom-dialogue exit hypothesis.
+            # The staircase transition should leave the player near (8,2)
+            # in Etty PlayerHouse 1F. This is a route hypothesis, not proof:
+            # the live probe MUST observe the outdoor grass transition.
             lower_path, _ = indoor_route(
                 "Etty_PlayerHouse_1F", (8, 2), [((8, 7), "Down")])
             report["factory_portable_map_live"]["downstairs_exit_route"] = lower_path
-            # The upstairs warp may place the avatar one tile beyond the
+            # The staircase warp may place the avatar one tile beyond the
             # source warp coordinate. Detect the ACTUAL grass transition
             # after every step to avoid walking an extra tile outside.
             outside = False

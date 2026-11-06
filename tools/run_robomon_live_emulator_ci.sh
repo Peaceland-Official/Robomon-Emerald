@@ -64,28 +64,21 @@ xvfb-run -a -s "-screen 0 800x600x24" bash -c '
     --route etty-lab-route.json \
     --presses 85 | tee emulator-diagnostics/new_game_probe.log
 '
-# This is the real overworld wall interaction, NOT the title-screen
-# renderer hook. Do not let a successful ROM build conceal a broken
-# or unverified bedroom wall-map event.
+# The hanging bedroom wall map was intentionally removed. Verify that
+# source-level requirement and that the post-whiteout mGBA screenshot really
+# identified Mom downstairs; the Factory Bag USE test below remains mandatory.
 python3 - <<'PY'
 import json
 from pathlib import Path
 folder = Path("emulator-diagnostics")
 report = json.loads((folder / "new_game_probe_report.json").read_text())
-wall = report.get("etty_wall_map_live", {})
-assert wall.get("entry") == "actual Etty PlayerHouse 2F wall interaction", wall
-assert wall.get("verified") is True, f"Real Etty wall map not verified: {wall}"
-match = wall.get("artwork_match", {})
-assert match.get("dark", 0) > 0.75, match
-assert match.get("light", 0) > 0.75, match
-assert match.get("red_stripes", 1) < 0.025, match
-names = {entry["stage"]: entry for entry in report["screenshots"] if "stage" in entry}
-opened = names["etty_wall_map_opened"]
-after_b = names["etty_wall_map_after_b"]
-assert (folder / opened["file"]).is_file(), opened
-assert (folder / after_b["file"]).is_file(), after_b
-assert opened["sha256"] != after_b["sha256"], "B did not visibly exit the wall map"
-print("PASS: real mGBA bedroom wall interaction opened approved WORLD MAP; B exited.")
+bedroom = json.loads(Path("data/maps/Etty_PlayerHouse_2F/map.json").read_text())
+assert not any(e.get("script") == "EventScript_RegionMap"
+               for e in bedroom["bg_events"]), "Removed bedroom wall map returned"
+whiteout = report.get("post_whiteout_map_disambiguation", {})
+assert whiteout.get("etty_mom_npc_verified") is True, (
+    "Real mGBA post-whiteout Mom downstairs not confirmed", whiteout)
+print("PASS: removed bedroom wall map stays removed; real Etty 1F Mom identified.")
 # Independently gate the Factory NPC -> Key Items -> USE path.
 # A successful ROM build or direct renderer test cannot substitute
 # for these screenshots from an actual new-game mGBA session.
