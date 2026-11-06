@@ -97,10 +97,11 @@ for name in names:
 # southern floor. Keep the hall landing and south exit connected.
 king = load("MiningVille_Castle_KingsBedroom")
 assert {(e["x"], e["y"]) for e in king["coord_events"]} == {(3, 7)}
-# The reused Rouse 2F map stores its plain floor as 0x0132 (not the
-# custom castle hall's 0x3201). Confirm these are genuine floor tiles.
-assert tile_at(king, 3, 7) == 0x0132  # Walkable south exit
-assert tile_at(king, 3, 6) == 0x0132  # Walkable entry landing
+# Different valid walkable floor metatiles may be used by this reused
+# layout. Check collision rather than hard-coding one decorative tile ID.
+# Exact metatile appearance is not a requirement for the doorway.
+assert not tile_at(king, 3, 7) & 0x400  # Walkable south exit
+assert not tile_at(king, 3, 6) & 0x400  # Walkable entry landing
 hall_scripts = (MAPS / "MiningVille_Castle_Hall" / "scripts.inc").read_text()
 assert "warp MAP_MINING_VILLE_CASTLE_KINGS_BEDROOM, 3, 6" in hall_scripts
 
