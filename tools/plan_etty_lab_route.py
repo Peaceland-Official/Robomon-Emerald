@@ -114,6 +114,50 @@ def main():
                        "note": "Source collision route, NOT emulator gameplay proof"}
     print("ETTY ROUSE ROUTE:", len(rouse_path), "tiles:",
           " ".join(step["direction"][0] for step in rouse_path), flush=True)
+    # Plan the next REAL gameplay test: leave Mom's house and visit the
+    # Factory (never Eree's Lab). Keep the route separate from the Rouse
+    # encounter so it can be replayed after the bedroom wall-map check.
+    # Roof tiles may have zero collision bits: exclude their known footprint
+    # from the test planner rather than changing any game artwork.
+    factory_start, factory_goal = START, (32, 22)
+    factory_warps = [e for e in town["warp_events"]
+                     if e["dest_map"] == "MAP_ETTY_FACTORY"]
+    if len(factory_warps) != 1 or (factory_warps[0]["x"], factory_warps[0]["y"]) != (32, 21):
+        raise AssertionError("Etty Factory warp moved; inspect actual map")
+    def factory_walkable(pos):
+        x, y = pos
+        return (walkable(pos)
+                and not (11 <= x <= 17 and 12 <= y <= 16)
+                and not (22 <= x <= 27 and 18 <= y <= 21)
+                and not (29 <= x <= 35 and 18 <= y <= 20))
+    if not factory_walkable(factory_goal):
+        raise AssertionError("Factory approach tile blocked")
+    queue = deque([factory_start])
+    parents = {factory_start: None}
+    while queue and factory_goal not in parents:
+        pos = queue.popleft()
+        for dx, dy, name in directions:
+            nxt = (pos[0] + dx, pos[1] + dy)
+            if nxt not in parents and factory_walkable(nxt):
+                parents[nxt] = (pos, name)
+                queue.append(nxt)
+    if factory_goal not in parents:
+        raise AssertionError("No collision-aware Etty route to the Factory")
+    factory_path = []
+    cursor = factory_goal
+    while cursor != factory_start:
+        parent, direction = parents[cursor]
+        factory_path.append({"direction": direction,
+                             "from": list(parent), "to": list(cursor)})
+        cursor = parent
+    factory_path.reverse()
+    route["factory"] = {
+        "start": list(factory_start), "goal": list(factory_goal),
+        "steps": factory_path, "door_facing": "Up",
+        "door_warp": [32, 21], "dest_map": "MAP_ETTY_FACTORY",
+        "note": "Static collision path only; live Factory/Bag behaviour unverified"}
+    print("ETTY FACTORY ROUTE:", len(factory_path), "tiles:",
+          " ".join(step["direction"][0] for step in factory_path), flush=True)
     OUTPUT.write_text(json.dumps(route, indent=2) + "\n", encoding="utf-8")
     print("ETTY LAB ROUTE:", len(path), "tiles:",
           " ".join(step["direction"][0] for step in path), flush=True)
