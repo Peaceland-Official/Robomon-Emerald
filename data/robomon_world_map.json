@@ -92,8 +92,8 @@
       ]
     },
     {
-      "id": "infernal_desert",
-      "label": "INFERNAL DESERT",
+      "id": "eternal_desert",
+      "label": "ETERNAL DESERT",
       "icon": "Cactus and tumbleweed",
       "x": 1270,
       "y": 565,
@@ -109,7 +109,7 @@
       "y": 1000,
       "connections": [
         "underworld",
-        "infernal_desert"
+        "eternal_desert"
       ]
     }
   ]
