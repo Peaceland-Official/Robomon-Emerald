@@ -1370,8 +1370,10 @@ def main():
             previous = snapshot("factory_start_menu", previous)
             if wem_textbox_open(previous):
                 raise RuntimeError("Start did not open: Factory healer textbox still visible")
-            for _ in range(2):
-                press_key("Down", hold=0.16, settle=0.35)
+            # Real mGBA run 42144678603 shows that the Start menu opens
+            # with BAG *already selected*. Moving Down twice selected SAVE,
+            # and the following input opened the save confirmation instead
+            # of the Bag. Keep the initial BAG selection and press A once.
             previous = snapshot("factory_start_menu_bag_highlight", previous)
             press_key("x", hold=0.23, settle=1.4)
             previous = snapshot("factory_bag_open_attempt", previous)
