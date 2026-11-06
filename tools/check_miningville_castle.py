@@ -54,11 +54,18 @@ for event in hall["coord_events"]:
     assert p in reachable, f"Hallway door unreachable: {p}"
 
 factory = load("Etty_Factory")
-assert any(o["script"] == "MiningVille_Castle_PreviewGuide" for o in factory["object_events"])
+# The temporary preview guide has been removed from the Factory by request.
+# Never require or restore it: the Factory must remain a healing centre
+# with the Mysterious Man's one-time WORLD MAP gift.
+factory_scripts = {obj["script"] for obj in factory["object_events"]}
+assert "MiningVille_Castle_PreviewGuide" not in factory_scripts, (
+    "Removed castle preview NPC unexpectedly returned to Etty Factory")
+assert {"Etty_Factory_Scientist", "Etty_Factory_MysteriousMan"} <= factory_scripts, (
+    "Factory healer or WORLD MAP giver is missing")
 script_index = (ROOT / "data/event_scripts.s").read_text()
 for name in names + ["MiningVille_Castle_Guests"]:
     assert f'data/maps/{name}/scripts.inc' in script_index
-print("MiningVille Castle: eight maps, connected hall, seven NPCs, and Factory preview entry verified.")
+print("MiningVille Castle: eight maps, connected hall, seven NPCs, and Factory healer/WORLD MAP NPCs preserved; preview guide absent.")
 
 
 # Validate every castle event against its map bounds and script labels.
