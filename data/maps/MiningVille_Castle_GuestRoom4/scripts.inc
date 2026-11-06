@@ -4,6 +4,6 @@ MiningVille_Castle_GuestRoom4_MapScripts::
 
 MiningVille_Castle_Room4_Exit::
     lockall
-    warp MAP_MINING_VILLE_CASTLE_HALL, 32, 7
+    warp MAP_MINING_VILLE_CASTLE_HALL, 32, 8
     waitstate
     end
