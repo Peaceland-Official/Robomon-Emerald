@@ -1349,13 +1349,27 @@ def main():
             previous = snapshot("factory_healer_question", previous)
             press_key("x", hold=0.22, settle=1.4)
             previous = snapshot("factory_healer_yes_attempt", previous)
-            for n in range(1, 5):
+            # Real mGBA run 42138142846 showed that the third follow-up
+            # A closed the healer textbox. A blind fourth A immediately
+            # re-opened the scientist's "Welcome to the Factory!" dialogue.
+            # Subsequent Start/Bag inputs were swallowed by that textbox.
+            # Stop on the *observed* closed frame instead of blindly
+            # pressing A four times (or claiming a Bag bug).
+            for n in range(1, 9):
                 press_key("x", hold=0.20, settle=0.7)
                 previous = snapshot(f"factory_healer_page_{n:02d}", previous)
-            # Only visual screenshots are captured here; party HP changes
-            # are not yet measured, so do not assert successful healing.
+                if not wem_textbox_open(previous):
+                    break
+            healer_closed = not wem_textbox_open(previous)
+            report["factory_portable_map_live"]["healer_dialogue_closed"] = healer_closed
+            if not healer_closed:
+                raise RuntimeError("Factory healer dialogue did not close; refusing Bag navigation")
+            # These frames prove the healing script's dialogue, but do not
+            # measure party HP before/after, so do not claim HP verification.
             press_key("Return", hold=0.23, settle=1.4)
             previous = snapshot("factory_start_menu", previous)
+            if wem_textbox_open(previous):
+                raise RuntimeError("Start did not open: Factory healer textbox still visible")
             for _ in range(2):
                 press_key("Down", hold=0.16, settle=0.35)
             previous = snapshot("factory_start_menu_bag_highlight", previous)
