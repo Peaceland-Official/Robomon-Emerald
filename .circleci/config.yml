@@ -31,12 +31,21 @@ jobs:
       - run:
           name: Verify maps, story and sprites
           command: |
-            python3 tools/check_starter_orientation.py
-            python3 tools/check_eree_encounter.py
-            python3 tools/check_etty_maps.py
-            python3 tools/check_miningville_castle.py
-            python3 tools/check_robomon_story_regressions.py
-            python3 tools/plan_etty_lab_route.py
+            # Keep the real failing assertion visible; never mask its exit code.
+            set -o pipefail
+            {
+              python3 tools/check_starter_orientation.py
+              python3 tools/check_eree_encounter.py
+              python3 tools/check_etty_maps.py
+              python3 tools/check_miningville_castle.py
+              python3 tools/check_robomon_story_regressions.py
+              python3 tools/plan_etty_lab_route.py
+            } 2>&1 | tee robomon-static-checks.log
+      # CircleCI uploads artifacts even if an earlier step failed. This
+      # preserves the precise Python traceback when compilation is skipped.
+      - store_artifacts:
+          path: robomon-static-checks.log
+          destination: diagnostics/static-checks.txt
       - run:
           name: Compile ROBOMON GBA
           no_output_timeout: 20m
