@@ -1436,14 +1436,21 @@ def main():
             verified = dark > 0.75 and light > 0.75 and stripes < 0.025
             report["factory_portable_map_live"]["artwork_match"] = {
                 "dark": dark, "light": light, "red_stripes": stripes}
-            report["factory_portable_map_live"]["verified"] = verified
             print("FACTORY PORTABLE WORLD MAP actual Bag UI:",
                   "CONFIRMED" if verified else "NOT VERIFIED",
                   f"dark={dark:.3f} light={light:.3f} stripes={stripes:.3f}",
                   flush=True)
-            if verified:
-                press_key("z", hold=0.20, settle=1.5)
-                previous = snapshot("factory_bag_world_map_after_b", previous)
+            if not verified:
+                raise RuntimeError("WORLD MAP did not open through actual Bag USE")
+            press_key("z", hold=0.20, settle=1.5)
+            previous = snapshot("factory_bag_world_map_after_b", previous)
+            after_b = previous.crop((160, 140, 640, 460))
+            exit_dark, exit_light, _ = map_similarity(after_b, reference)
+            exit_verified = not (exit_dark > 0.75 and exit_light > 0.75)
+            report["factory_portable_map_live"]["b_returns_to_bag"] = exit_verified
+            if not exit_verified:
+                raise RuntimeError("B did not exit portable WORLD MAP back to Bag")
+            report["factory_portable_map_live"]["verified"] = True
         except Exception as exc:
             report["factory_portable_map_live"]["error"] = str(exc)
             print("FACTORY / PORTABLE WORLD MAP live probe NOT VERIFIED:",
@@ -1455,6 +1462,14 @@ def main():
                        "sleeves, female Mom dialogue or Etty whiteout.")
     (args.out / "new_game_probe_report.json").write_text(
         json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    # A successful build must not conceal a failed real-world Bag path.
+    # This is the actual Factory gift -> Start -> Bag -> Key Items -> USE
+    # interaction, not the separate CI-only renderer entry hook.
+    if not report.get("factory_portable_map_live", {}).get("verified"):
+        raise RuntimeError(
+            "Real mGBA portable WORLD MAP Bag entry/B exit was not verified; "
+            "inspect new_game_factory_bag_* screenshots and probe report")
+    print("Real mGBA WORLD MAP Bag entry and B exit VERIFIED.", flush=True)
     print("Probe captured Controller/Rouse exploration screenshots; "
           "battle and name NOT automatically verified.", flush=True)
 
