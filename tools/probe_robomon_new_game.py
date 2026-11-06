@@ -1377,7 +1377,10 @@ def main():
             previous = snapshot("factory_start_menu_bag_highlight", previous)
             press_key("x", hold=0.23, settle=1.4)
             previous = snapshot("factory_bag_open_attempt", previous)
-            press_key("Left", hold=0.18, settle=0.8)
+            # A new game starts in ITEMS_POCKET (src/item_menu.c);
+            # KEYITEMS_POCKET is immediately to its RIGHT. Left wraps
+            # around to BERRIES_POCKET, which cannot contain WORLD MAP.
+            press_key("Right", hold=0.18, settle=0.8)
             previous = snapshot("factory_bag_key_items_attempt", previous)
             press_key("Down", hold=0.18, settle=0.55)
             previous = snapshot("factory_bag_world_map_highlight_attempt", previous)
