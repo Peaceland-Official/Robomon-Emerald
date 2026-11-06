@@ -119,10 +119,10 @@ assert not tile_at(factory, 7, 7) & 0x400, "Castle return blocked in Factory"
 assert (7, 7) not in {(w["x"], w["y"]) for w in factory["warp_events"]}, (
     "Castle return must not immediately trigger Factory's outdoor exit")
 castle_return = re.search(
-    r"(?ms)^MiningVille_Castle_ExitToFactory::\\s*\\n(.*?)(?=^[A-Za-z_][A-Za-z_0-9]*::|\\Z)",
+    r"(?ms)^MiningVille_Castle_ExitToFactory::\s*\n(.*?)(?=^[A-Za-z_][A-Za-z_0-9]*::|\Z)",
     hall_scripts)
 assert castle_return is not None, "Castle return script missing"
-assert re.search(r"(?m)^\\s*warp MAP_ETTY_FACTORY, 7, 7\\s*$",
+assert re.search(r"(?m)^\s*warp MAP_ETTY_FACTORY, 7, 7\s*$",
                  castle_return.group(1)), "Castle return must land at (7,7)"
 # Regression guard for the reported guest-room re-entry loop: after leaving
 # a guest room, the player must land south of the northern doorway trigger.
