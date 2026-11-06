@@ -103,6 +103,19 @@ assert {(e["x"], e["y"]) for e in king["coord_events"]} == {(3, 7)}
 assert not tile_at(king, 3, 7) & 0x400  # Walkable south exit
 assert not tile_at(king, 3, 6) & 0x400  # Walkable entry landing
 hall_scripts = (MAPS / "MiningVille_Castle_Hall" / "scripts.inc").read_text()
+# Regression guard for the reported guest-room re-entry loop: after leaving
+# a guest room, the player must land south of the northern doorway trigger.
+# Continuing to hold Down must move away from the doorway, not re-enter it.
+for room_number in range(1, 5):
+    exit_script = (MAPS / f"MiningVille_Castle_GuestRoom{room_number}" /
+                   "scripts.inc").read_text()
+    door_x = room_number * 8
+    door_events = [event for event in hall["coord_events"]
+                   if event["x"] == door_x and event["y"] == 6]
+    assert len(door_events) == 1, ("missing hall guest door", room_number)
+    assert (f"warp MAP_MINING_VILLE_CASTLE_HALL, {door_x}, 8"
+            in exit_script), ("unsafe guest-room exit landing", room_number)
+    assert open_tile(door_x, 8), ("blocked guest-room exit landing", room_number)
 assert "warp MAP_MINING_VILLE_CASTLE_KINGS_BEDROOM, 3, 6" in hall_scripts
 
 # Check guest accessibility from the actual entry tile while treating
