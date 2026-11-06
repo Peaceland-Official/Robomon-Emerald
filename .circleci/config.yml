@@ -17,7 +17,7 @@ jobs:
           command: |
             python3 -m venv /tmp/robomon-venv
             /tmp/robomon-venv/bin/python -m pip install 'Pillow>=10,<13'
-            echo 'export PATH=/tmp/robomon-venv/bin:$PATH' >> "$BASH_ENV"
+            echo 'export PATH=/tmp/robomon-venv/bin:/usr/games:$PATH' >> "$BASH_ENV"
       - run:
           name: Prepare approved ROBOMON artwork
           command: |
@@ -75,7 +75,7 @@ jobs:
             sudo DEBIAN_FRONTEND=noninteractive apt-get install -y mgba-sdl xvfb xauth imagemagick xdotool python3-venv
             python3 -m venv /tmp/robomon-venv
             /tmp/robomon-venv/bin/python -m pip install 'Pillow>=10,<13'
-            echo 'export PATH=/tmp/robomon-venv/bin:$PATH' >> "$BASH_ENV"
+            echo 'export PATH=/tmp/robomon-venv/bin:/usr/games:$PATH' >> "$BASH_ENV"
       - run:
           name: Verify bedroom WORLD MAP and Factory gift in live mGBA
           no_output_timeout: 30m
