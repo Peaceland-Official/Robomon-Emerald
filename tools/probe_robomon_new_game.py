@@ -1276,16 +1276,24 @@ def main():
             lower_path, _ = indoor_route(
                 "Etty_PlayerHouse_1F", (8, 2), [((8, 7), "Down")])
             report["factory_portable_map_live"]["downstairs_exit_route"] = lower_path
+            # The upstairs warp may place the avatar one tile beyond the
+            # source warp coordinate. Detect the ACTUAL grass transition
+            # after every step to avoid walking an extra tile outside.
+            outside = False
             for n, direction in enumerate(lower_path, 1):
                 press_key(direction, hold=0.20, settle=0.6)
-                if n == len(lower_path):
-                    previous = snapshot("factory_route_exit_mat", previous)
-            for attempt in range(1, 4):
-                press_key("Down", hold=0.22, settle=1.4)
-                previous = snapshot(
-                    f"factory_route_exit_arrow_{attempt:02d}", previous)
+                previous = snapshot(f"factory_route_exit_leg_{n:02d}", previous)
                 if confirmed_etty_outdoors(previous):
+                    outside = True
                     break
+            if not outside:
+                for attempt in range(1, 4):
+                    press_key("Down", hold=0.22, settle=1.4)
+                    previous = snapshot(
+                        f"factory_route_exit_arrow_{attempt:02d}", previous)
+                    if confirmed_etty_outdoors(previous):
+                        outside = True
+                        break
             if not confirmed_etty_outdoors(previous):
                 raise RuntimeError("No positively identified Etty outdoor frame")
             route_to_factory = json.loads(args.route.read_text())["factory"]
