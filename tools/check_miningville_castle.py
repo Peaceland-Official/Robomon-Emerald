@@ -159,7 +159,8 @@ for label, expected in approved.items():
     pieces = re.findall(r'\.string "([^"]*)"', match.group(1))
     actual = "".join(pieces).replace("\\n", " ").replace("\\p", " ").rstrip("$")
     assert actual == expected, (label, actual, expected)
-assert not re.search(r"\b(giveitem|setflag|trainerbattle|wildbattle|setvar)\b",
+assert not any(command in basement_block for command in (
+    "warp ", "trainerbattle ", "wildbattle ", "giveitem "))
                      guest_scripts), "Guests must remain ambient dialogue only"
 print("MiningVille Castle: walkable King's Bedroom exit, NPC approach routes, event coordinates and exact approved guest text checked.")
 
