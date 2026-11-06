@@ -1327,6 +1327,25 @@ def main():
                     break
                 press_key("x", hold=0.19, settle=0.6)
                 _, previous = capture(args.out / "factory_dialogue_clear.png")
+            # Interact with the Factory scientist separately: healing must
+            # not be confused with the map gift or Eree's laboratory.
+            healer_path, healer_face = indoor_route(
+                "Etty_Factory", (4, 10), [((9, 9), "Up")])
+            report["factory_portable_map_live"]["healer_route"] = healer_path
+            for n, direction in enumerate(healer_path, 1):
+                press_key(direction, hold=0.19, settle=0.6)
+                if n == len(healer_path):
+                    previous = snapshot("factory_healer_approach", previous)
+            press_key(healer_face, hold=0.08, settle=0.6)
+            press_key("x", hold=0.22, settle=1.5)
+            previous = snapshot("factory_healer_question", previous)
+            press_key("x", hold=0.22, settle=1.4)
+            previous = snapshot("factory_healer_yes_attempt", previous)
+            for n in range(1, 5):
+                press_key("x", hold=0.20, settle=0.7)
+                previous = snapshot(f"factory_healer_page_{n:02d}", previous)
+            # Only visual screenshots are captured here; party HP changes
+            # are not yet measured, so do not assert successful healing.
             press_key("Return", hold=0.23, settle=1.4)
             previous = snapshot("factory_start_menu", previous)
             for _ in range(2):
