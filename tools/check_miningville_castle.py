@@ -144,7 +144,7 @@ for label, expected in approved.items():
                       + r":\n((?:[ \t]+\.string [^\n]+\n?)+)", guest_scripts)
     assert match, f"Missing guest dialogue: {label}"
     pieces = re.findall(r'\.string "([^"]*)"', match.group(1))
-    actual = "".join(pieces).replace("\\n", " ").replace("\\p", " ").removesuffix("$")
+    actual = "".join(pieces).replace("\\n", " ").replace("\\p", " ").rstrip("$")
     assert actual == expected, (label, actual, expected)
 assert not re.search(r"\b(giveitem|setflag|trainerbattle|wildbattle|setvar)\b",
                      guest_scripts), "Guests must remain ambient dialogue only"
