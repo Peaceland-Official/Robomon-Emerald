@@ -51,13 +51,14 @@ Etty_PlayerHouse_1F_Text_MomStaySafe:
 	.string "Stay safe, {PLAYER}!$"
 
 Etty_PlayerHouse_1F_Text_MomChickenCooking:
-	.string "This chicken will take long\n"
-	.string "to cook...$"
+	.string "This chicken I'm cooking?\\n"
+	.string "It smells sooooo good!$"
 
 @ Future quest dialogue (not activated until guard + chicken state exist).
 Etty_PlayerHouse_1F_Text_MomChickenReady:
-	.string "Just in time! I cooked\n"
-	.string "something for you!$"
+	.string "{PLAYER}! Just in time!\\n"
+	.string "I cooked a DELICIOUS\\n"
+	.string "chicken drumstick!$"
 
 Etty_PlayerHouse_1F_Text_MomChickenAfter:
 	.string "Hope you enjoyed that chicken!$"
