@@ -1,6 +1,16 @@
 # Miningville chapter and footsteps — approved design
 
-DESIGN ONLY; not implemented or emulator tested.
+APPROVED DESIGN + INITIAL IMPLEMENTATION. A castle exploration prototype is committed in code (9b660468), but ROM compilation, CircleCI results, and real emulator gameplay remain UNVERIFIED. This is not a finished MiningVille chapter.
+
+## Implementation status (2026-11-06)
+- Added eight actual map definitions: hall, four guest rooms, throne room, King's bedroom, cafeteria.
+- Added a 40x30-tile walkable corridor layout (temporary Building/Brendan's House tileset) with nine scripted doorway/exit triggers.
+- Connected seven distinct NPC objects to the seven approved guest dialogues. Room 2 contains no guest NPC.
+- Added a temporary Castle Preview guide inside Etty's Factory, so the castle can be entered before MiningVille's exterior town map is built. Hall exit returns to Factory.
+- Throne room has a temporary existing NPC sprite stand-in for King Prower, with the approved throne dialogue. The supplied seated King Prower art has NOT been imported.
+- Basement entrance is visibly OFF LIMITS; dungeon, rescue, Beast Prower battle and capture are NOT implemented yet.
+- Added tools/check_miningville_castle.py to CircleCI static checks; the actual CircleCI build and mGBA gameplay are NOT verified. Existing Etty/Eree/Controller code is preserved.
+- Current map graphics are placeholders and do NOT yet reproduce the approved detailed red-carpet/gold throne room or final original floor-plan geometry. They are an exploration prototype only.
 
 ## Artwork and maps
 Use user's supplied angry King Prower, Beast Prower, and seated Prower illustrations. No AI image generation. Build a walkable throne room with red carpet, gold pillars/decorations and brown throne; player walks to seated Prower and presses A. Guards may get new sprites; Juswer and servants use existing NPCs.
@@ -35,8 +45,9 @@ If all party ROBOMON faint: servants say 'We’re not letting you die! You’ve 
 Original, subtle Minecraft-style surface-specific step sounds, not copied Minecraft samples. Grass rustle, stone taps, wood knocks, gravel crunch, sand shuffle, carpet muffled, water splashes, metal clinks. Alternate variants at step cadence, low volume, preserve other SFX, no music. Implement via GBA metatile surface behavior and sound engine; test in mGBA.
 
 ## Remaining work
-- [ ] Implement maps, story events, species, evolution and capture.
+- [x] Add eight exploration map definitions, registered map group, connected guest scripts and preview entry (pending build/emulator verification).
+- [ ] Finish original castle floor-plan geometry and interior graphics; implement remaining story events, species, evolution and capture.
 - [ ] Import approved sprites.
 - [ ] Implement global footsteps and GBA audio assets.
-- [ ] Compile in Actions and verify gameplay in emulator.
+- [ ] Compile in CircleCI (never GitHub Actions) and verify gameplay in mGBA, including all seven NPCs and room exits.
 - [ ] Preserve Etty, Eree Lab, Controller, starters and existing sprite fixes.
