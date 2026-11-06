@@ -263,6 +263,28 @@ bedroom = json.loads(source("data/maps/Etty_PlayerHouse_2F/map.json"))
 require(not any(e.get("script") == "EventScript_RegionMap"
                 for e in bedroom["bg_events"]),
         "Removed bedroom wall-map interaction must not return")
+# The map's background interaction is NOT its visible wall tile. Check the
+# committed 9x8 private layout byte-for-byte against the original shared
+# room: exactly the MB_REGION_MAP tile at (2,1) is replaced with the
+# existing wall tile at (1,1). The framed picture and every other tile
+# must remain unchanged. This check also catches an invalid-length map.bin.
+shared_room = (ROOT / "data/layouts/LittlerootTown_BrendansHouse_2F/map.bin").read_bytes()
+private_room = (ROOT / "data/layouts/Etty_PlayerHouse_2F/map.bin").read_bytes()
+require(bedroom["layout"] == "LAYOUT_ETTY_PLAYER_HOUSE_2F",
+        "Etty upstairs must use its own private layout")
+require(len(shared_room) == len(private_room) == 9 * 8 * 2,
+        "Etty upstairs map.bin must contain exactly 9x8 two-byte metatiles")
+expected_room = bytearray(shared_room)
+map_offset = (1 * 9 + 2) * 2
+wall_offset = (1 * 9 + 1) * 2
+require(int.from_bytes(shared_room[map_offset:map_offset + 2], "little") == 0x0655,
+        "Original upstairs hanging-map metatile moved; review artwork before editing")
+require(int.from_bytes(shared_room[wall_offset:wall_offset + 2], "little") == 0x065B,
+        "Original upstairs replacement wall metatile moved; review before editing")
+expected_room[map_offset:map_offset + 2] = shared_room[wall_offset:wall_offset + 2]
+require(private_room == bytes(expected_room),
+        "Etty upstairs visual wall map must be removed without changing framed picture or furniture")
+print("PASS: Etty upstairs wall-map metatile removed; other 71 metatiles preserved")
 world_map = source("src/field_region_map.c")
 bag_use = source("src/item_use.c")
 require("void FieldInitRegionMap(MainCallback callback)" in world_map and
