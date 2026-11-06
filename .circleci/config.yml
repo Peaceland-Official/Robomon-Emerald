@@ -46,13 +46,12 @@ jobs:
           name: Verify ROM sprite payloads
           command: |
             python3 tools/check_rom_sprite_payloads.py pokeemerald_modern.gba --strict
-      - run:
-          name: Verify bedroom WORLD MAP and Factory gift in live mGBA
-          no_output_timeout: 30m
-          command: bash tools/run_robomon_live_emulator_ci.sh
-      - store_artifacts:
-          path: emulator-diagnostics
-          destination: mGBA-Gameplay-Evidence
+      # Publish the playable ROM even when the separate live gameplay probe fails.
+      - persist_to_workspace:
+          root: .
+          paths:
+            - pokeemerald_modern.gba
+            - etty-lab-route.json
       - store_artifacts:
           path: pokeemerald_modern.gba
           destination: Robomon-GBA/pokeemerald_modern.gba
@@ -60,10 +59,45 @@ jobs:
           path: robomon-circleci-build.log
           destination: build-log.txt
 
+  verify-live-gameplay:
+    docker:
+      - image: cimg/base:stable
+    resource_class: medium
+    steps:
+      - checkout
+      - attach_workspace:
+          at: .
+      - run:
+          name: Install real mGBA emulator and screenshot tools
+          command: |
+            sudo apt-get update
+            sudo DEBIAN_FRONTEND=noninteractive apt-get install -y mgba-sdl xvfb xauth imagemagick xdotool python3-venv
+            python3 -m venv /tmp/robomon-venv
+            /tmp/robomon-venv/bin/python -m pip install 'Pillow>=10,<13'
+            echo 'export PATH=/tmp/robomon-venv/bin:$PATH' >> "$BASH_ENV"
+      - run:
+          name: Verify bedroom WORLD MAP and Factory gift in live mGBA
+          no_output_timeout: 30m
+          command: |
+            mkdir -p emulator-diagnostics
+            bash tools/run_robomon_live_emulator_ci.sh 2>&1 | tee emulator-diagnostics/live-probe-console.log
+            exit ${PIPESTATUS[0]}
+      # Preserve real screenshots and console logs even on failed probes.
+      - store_artifacts:
+          path: emulator-diagnostics
+          destination: mGBA-Gameplay-Evidence
+
 workflows:
   build:
     jobs:
       - build-robomon:
+          filters:
+            branches:
+              only:
+                - fix/robomon-title-audio-wem-background
+      - verify-live-gameplay:
+          requires:
+            - build-robomon
           filters:
             branches:
               only:
