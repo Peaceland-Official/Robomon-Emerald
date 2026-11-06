@@ -835,6 +835,18 @@ def main():
         press_key("Up", hold=0.09, settle=0.45)
         press_key("x", hold=0.26, settle=1.5)
         previous = snapshot("rouse_door_realign_interaction", previous)
+        if confirmed_etty_outdoors(previous):
+            # CircleCI screenshot from 2026-11-06 still shows the player
+            # one tile EAST of the visible doorway after this attempt.
+            # Test a further westward tile alignment, then interact north.
+            # Preserve frames so we can distinguish a blocked movement
+            # from a genuinely broken BG_EVENT entrance.
+            press_key("Left", hold=0.18, settle=0.65)
+            previous = snapshot("rouse_door_second_left", previous)
+            press_key("Up", hold=0.09, settle=0.45)
+            previous = snapshot("rouse_door_second_face_north", previous)
+            press_key("x", hold=0.26, settle=1.5)
+            previous = snapshot("rouse_door_second_interaction", previous)
     if confirmed_etty_outdoors(previous):
         report["scope"] = ("Real mGBA: Rouse door interaction did not "
                            "produce a confirmed interior; Controller "
