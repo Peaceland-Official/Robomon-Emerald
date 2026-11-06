@@ -2,7 +2,7 @@ name: Build Robomon
 
 on:
   push:
-    branches: [main, fix/robomon-title-audio-wem-background]
+    branches: [main]
   workflow_dispatch:
 
 concurrency:
