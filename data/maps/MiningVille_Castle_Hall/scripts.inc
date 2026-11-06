@@ -50,7 +50,7 @@ MiningVille_Castle_ToCafeteria::
 
 MiningVille_Castle_ExitToFactory::
     lockall
-    warp MAP_ETTY_FACTORY, 7, 9
+    warp MAP_ETTY_FACTORY, 7, 7
     waitstate
     end
 
