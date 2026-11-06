@@ -110,6 +110,20 @@ assert {(e["x"], e["y"]) for e in king["coord_events"]} == {(3, 7)}
 assert not tile_at(king, 3, 7) & 0x400  # Walkable south exit
 assert not tile_at(king, 3, 6) & 0x400  # Walkable entry landing
 hall_scripts = (MAPS / "MiningVille_Castle_Hall" / "scripts.inc").read_text()
+# Castle's return portal must land on a real, accessible Factory floor tile.
+# The previous (7,9) destination was outside the 14x9 healing centre.
+# Keep the return away from the Factory's walk-on door warps at y=8.
+factory_width, factory_height, _ = layout_tiles(factory)
+assert 0 <= 7 < factory_width and 0 <= 7 < factory_height
+assert not tile_at(factory, 7, 7) & 0x400, "Castle return blocked in Factory"
+assert (7, 7) not in {(w["x"], w["y"]) for w in factory["warp_events"]}, (
+    "Castle return must not immediately trigger Factory's outdoor exit")
+castle_return = re.search(
+    r"(?ms)^MiningVille_Castle_ExitToFactory::\\s*\\n(.*?)(?=^[A-Za-z_][A-Za-z_0-9]*::|\\Z)",
+    hall_scripts)
+assert castle_return is not None, "Castle return script missing"
+assert re.search(r"(?m)^\\s*warp MAP_ETTY_FACTORY, 7, 7\\s*$",
+                 castle_return.group(1)), "Castle return must land at (7,7)"
 # Regression guard for the reported guest-room re-entry loop: after leaving
 # a guest room, the player must land south of the northern doorway trigger.
 # Continuing to hold Down must move away from the doorway, not re-enter it.
