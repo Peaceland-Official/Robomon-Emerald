@@ -1450,6 +1450,11 @@ def main():
             report["factory_portable_map_live"]["b_returns_to_bag"] = exit_verified
             if not exit_verified:
                 raise RuntimeError("B did not exit portable WORLD MAP back to Bag")
+            # The only WORLD MAP acquisition in this clean new-game route
+            # is the Mysterious Man's Factory gift. Reaching its Bag USE
+            # action after his dialogue confirms actual item acquisition,
+            # not merely a screenshot of the gift text.
+            report["factory_portable_map_live"]["factory_gift_verified"] = True
             report["factory_portable_map_live"]["verified"] = True
         except Exception as exc:
             report["factory_portable_map_live"]["error"] = str(exc)
