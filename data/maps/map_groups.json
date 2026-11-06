@@ -107,7 +107,15 @@
     "LittlerootTown_ProfessorBirchsLab",
     "Etty_EreeLab",
     "Etty_RoboMart",
-    "Etty_Factory"
+    "Etty_Factory",
+    "MiningVille_Castle_Hall",
+    "MiningVille_Castle_GuestRoom1",
+    "MiningVille_Castle_GuestRoom2",
+    "MiningVille_Castle_GuestRoom3",
+    "MiningVille_Castle_GuestRoom4",
+    "MiningVille_Castle_ThroneRoom",
+    "MiningVille_Castle_KingsBedroom",
+    "MiningVille_Castle_Cafeteria"
   ],
   "gMapGroup_IndoorOldale": [
     "OldaleTown_House1",

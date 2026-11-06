@@ -34,6 +34,7 @@ jobs:
             python3 tools/check_starter_orientation.py
             python3 tools/check_eree_encounter.py
             python3 tools/check_etty_maps.py
+            python3 tools/check_miningville_castle.py
             python3 tools/check_robomon_story_regressions.py
             python3 tools/plan_etty_lab_route.py
       - run:

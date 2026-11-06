@@ -1,8 +1,5 @@
-@ MiningVille Castle: seven approved ambient guest dialogues.
-@ Room 1 has four NPCs, Room 2 is the player's room,
-@ Room 3 has two NPCs, and Room 4 has one NPC.
-@ Map object events should reference these script labels when rooms are built.
-@ These conversations do not grant items, set flags, or reveal clues.
+@ MiningVille Castle ambient guests: no flags, items, clues or battles.
+@ Room 1: four; Room 2: player's bedroom (none); Room 3: two; Room 4: one.
 
 MiningVille_GuestRoom1_Npc1::
     msgbox MiningVille_GuestRoom1_Text1, MSGBOX_NPC
@@ -33,22 +30,30 @@ MiningVille_GuestRoom4_Npc1::
     end
 
 MiningVille_GuestRoom1_Text1:
-    .string "I feel like something is up\\nwith the King...$"
+    .string "I feel like something is up\n"
+    .string "with the King...$"
 
 MiningVille_GuestRoom1_Text2:
-    .string "Something about King Prower\\ndoesn't seem right.$"
+    .string "Something about King Prower\n"
+    .string "doesn't seem right.$"
 
 MiningVille_GuestRoom1_Text3:
-    .string "Have you noticed how strangely\\nthe King behaves?$"
+    .string "Have you noticed how strangely\n"
+    .string "the King behaves?$"
 
 MiningVille_GuestRoom1_Text4:
-    .string "I don't know why, but I don't\\ntrust that King.$"
+    .string "I don't know why, but I don't\n"
+    .string "trust that King.$"
 
 MiningVille_GuestRoom3_Text1:
-    .string "The King gives me a really\\nbad feeling...$"
+    .string "The King gives me a really\n"
+    .string "bad feeling...$"
 
 MiningVille_GuestRoom3_Text2:
-    .string "Everyone acts like everything's\\nnormal around here. Weird...$"
+    .string "Everyone acts like everything's\n"
+    .string "normal around here. Weird...$"
 
 MiningVille_GuestRoom4_Text1:
-    .string "I wonder what the King is\\nreally like...$"
+    .string "I wonder what the King is\n"
+    .string "really like...$"
+
