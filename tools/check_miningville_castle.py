@@ -162,3 +162,84 @@ for label, expected in approved.items():
 assert not re.search(r"\b(giveitem|setflag|trainerbattle|wildbattle|setvar)\b",
                      guest_scripts), "Guests must remain ambient dialogue only"
 print("MiningVille Castle: walkable King's Bedroom exit, NPC approach routes, event coordinates and exact approved guest text checked.")
+
+
+# Verify reciprocal travel for EVERY accessible room, not just the four
+# guest-room return warps. This is source/layout evidence only; real mGBA
+# still needs to exercise each door and confirm the engine's metatile rules.
+castle_routes = {
+    "MiningVille_Castle_GuestRoom1": ((8, 7), (8, 8), (8, 8)),
+    "MiningVille_Castle_GuestRoom2": ((8, 7), (8, 8), (16, 8)),
+    "MiningVille_Castle_GuestRoom3": ((8, 7), (8, 8), (24, 8)),
+    "MiningVille_Castle_GuestRoom4": ((8, 7), (8, 8), (32, 8)),
+    "MiningVille_Castle_ThroneRoom": ((6, 11), (6, 12), (8, 14)),
+    "MiningVille_Castle_KingsBedroom": ((3, 6), (3, 7), (21, 14)),
+    "MiningVille_Castle_Cafeteria": ((5, 7), (5, 8), (32, 14)),
+}
+hall_triggers = {(e["x"], e["y"]) for e in hall["coord_events"]}
+for name, (entry, exit_tile, hall_landing) in castle_routes.items():
+    room = load(name)
+    width, height, cells = layout_tiles(room)
+    occupied = {(npc["x"], npc["y"]) for npc in room["object_events"]}
+
+    def passable(point):
+        x, y = point
+        return (0 <= x < width and 0 <= y < height
+                and not cells[y * width + x] & 0x400
+                and point not in occupied)
+
+    assert passable(entry), (name, "entry blocked", entry)
+    visited = {entry}
+    pending = deque([entry])
+    while pending:
+        x, y = pending.popleft()
+        for point in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+            if point not in visited and passable(point):
+                visited.add(point)
+                pending.append(point)
+    exits = {(e["x"], e["y"]) for e in room["coord_events"]}
+    assert exit_tile in exits, (name, "expected exit trigger missing", exit_tile)
+    assert exits <= visited, (name, "exit unreachable from entry", exits - visited)
+    scripts = (MAPS / name / "scripts.inc").read_text()
+    expected_warp = (f"warp MAP_MINING_VILLE_CASTLE_HALL, "
+                     f"{hall_landing[0]}, {hall_landing[1]}")
+    assert expected_warp in scripts, (name, "return destination changed")
+    assert hall_landing not in hall_triggers, (
+        name, "return lands on another door trigger", hall_landing)
+    assert open_tile(*hall_landing), (
+        name, "return lands on blocked hall tile", hall_landing)
+
+# The stand-in King Prower must be interactable from a floor tile; do not
+# confuse the existence of his NPC object with an accessible throne.
+throne = load("MiningVille_Castle_ThroneRoom")
+assert len(throne["object_events"]) == 1
+prower = throne["object_events"][0]
+assert prower["script"] == "MiningVille_Castle_Prower"
+prower_tile = (prower["x"], prower["y"])
+# Recompute from the throne entrance while treating Prower as an obstacle.
+width, height, cells = layout_tiles(throne)
+def throne_passable(point):
+    x, y = point
+    return (0 <= x < width and 0 <= y < height
+            and not cells[y * width + x] & 0x400
+            and point != prower_tile)
+visited = {(6, 11)}
+pending = deque(visited)
+while pending:
+    x, y = pending.popleft()
+    for point in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+        if point not in visited and throne_passable(point):
+            visited.add(point)
+            pending.append(point)
+assert any((prower_tile[0] + dx, prower_tile[1] + dy) in visited
+           for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))), (
+               "King Prower cannot be approached for dialogue")
+throne_scripts = (MAPS / "MiningVille_Castle_ThroneRoom" / "scripts.inc").read_text()
+assert "Just.. not the basement :)$" in throne_scripts
+# The basement is intentionally OFF LIMITS in this preview; no warp or
+# premature rescue/battle should be attached to its trigger.
+basement_block = hall_scripts.split("MiningVille_Castle_BasementLocked::", 1)[1].split(
+    "MiningVille_Castle_BasementLockedText:", 1)[0]
+assert "msgbox MiningVille_Castle_BasementLockedText" in basement_block
+assert not re.search(r"\\b(warp|trainerbattle|wildbattle|giveitem)\\b", basement_block)
+print("MiningVille Castle: seven reciprocal room routes, Prower approach and locked basement statically checked; mGBA still required.")
