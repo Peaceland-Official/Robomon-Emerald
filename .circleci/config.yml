@@ -11,7 +11,13 @@ jobs:
           name: Install GBA compiler, image tools and emulator
           command: |
             sudo apt-get update
-            sudo DEBIAN_FRONTEND=noninteractive apt-get install -y build-essential gcc-arm-none-eabi binutils-arm-none-eabi libpng-dev zlib1g-dev python3-pil mgba-sdl xvfb xauth imagemagick xdotool
+            sudo DEBIAN_FRONTEND=noninteractive apt-get install -y build-essential gcc-arm-none-eabi binutils-arm-none-eabi libpng-dev zlib1g-dev python3-venv mgba-sdl xvfb xauth imagemagick xdotool
+      - run:
+          name: Install compatible Pillow for artwork tools
+          command: |
+            python3 -m venv /tmp/robomon-venv
+            /tmp/robomon-venv/bin/python -m pip install 'Pillow>=10,<13'
+            echo 'export PATH=/tmp/robomon-venv/bin:$PATH' >> "$BASH_ENV"
       - run:
           name: Prepare approved ROBOMON artwork
           command: |
