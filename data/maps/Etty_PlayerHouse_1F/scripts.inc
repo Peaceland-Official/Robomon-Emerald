@@ -29,7 +29,7 @@ Etty_PlayerHouse_1F_EventScript_MomGiveMap::
 	end
 
 Etty_PlayerHouse_1F_EventScript_MomRepeat::
-	msgbox Etty_PlayerHouse_1F_Text_MomChickenGuard, MSGBOX_DEFAULT
+	msgbox Etty_PlayerHouse_1F_Text_MomChickenCooking, MSGBOX_DEFAULT
 	release
 	end
 
@@ -51,13 +51,13 @@ Etty_PlayerHouse_1F_Text_MomStaySafe:
 	.string "Stay safe, {PLAYER}!$"
 
 Etty_PlayerHouse_1F_Text_MomChickenCooking:
-	.string "This chicken I'm cooking?\\n"
+	.string "This chicken I'm cooking?\n"
 	.string "It smells sooooo good!$"
 
 @ Future quest dialogue (not activated until guard + chicken state exist).
 Etty_PlayerHouse_1F_Text_MomChickenReady:
-	.string "{PLAYER}! Just in time!\\n"
-	.string "I cooked a DELICIOUS\\n"
+	.string "{PLAYER}! Just in time!\n"
+	.string "I cooked a DELICIOUS\n"
 	.string "chicken drumstick!$"
 
 Etty_PlayerHouse_1F_Text_MomChickenAfter:
