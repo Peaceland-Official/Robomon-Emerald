@@ -1207,6 +1207,44 @@ def main():
                 press_key(direction, hold=0.24, settle=0.7)
                 previous = snapshot(
                     f"etty_wall_map_approach_{n:02d}_{direction.lower()}", previous)
+            # Run 42148630295 shows the post-whiteout staircase warp can
+            # deposit the avatar ONE tile west of the assumed (7,2) origin.
+            # Five planned Left steps then stop at (1,2), beside the actual
+            # (2,1) WORLD MAP: repeated A presses leave the screen unchanged.
+            # Measure the violet cabinet one tile EAST of the map against
+            # the player's hair in real screenshots. When standing directly
+            # below the map, the cabinet is about 32 screen pixels to the
+            # right of the avatar; in the failed run it was about 65px.
+            def bedroom_map_alignment(frame):
+                rgb = frame.convert("RGB")
+                violet = [x for y in range(260, 315) for x in range(350, 615)
+                          if rgb.getpixel((x, y)) == (156, 140, 239)]
+                hair_colour = ((66, 41, 49) if args.gender == "female"
+                               else (49, 16, 0))
+                hair = [x for y in range(265, 320) for x in range(350, 455)
+                        if rgb.getpixel((x, y)) == hair_colour]
+                if len(violet) < 20 or len(hair) < 30:
+                    return None
+                return sum(violet) / len(violet) - sum(hair) / len(hair)
+
+            offset = bedroom_map_alignment(previous)
+            report["etty_wall_map_live"]["alignment_corrections"] = []
+            for retry in range(1, 4):
+                if offset is None:
+                    raise RuntimeError("Cannot visually locate bedroom map cabinet and player")
+                if 16 <= offset <= 48:
+                    break
+                direction = "Right" if offset > 48 else "Left"
+                press_key(direction, hold=0.20, settle=0.75)
+                previous = snapshot(
+                    f"etty_wall_map_align_{retry:02d}_{direction.lower()}", previous)
+                new_offset = bedroom_map_alignment(previous)
+                report["etty_wall_map_live"]["alignment_corrections"].append({
+                    "direction": direction, "before": offset, "after": new_offset})
+                offset = new_offset
+            report["etty_wall_map_live"]["cabinet_offset_pixels"] = offset
+            if offset is None or not 16 <= offset <= 48:
+                raise RuntimeError(f"Bedroom map alignment not verified: {offset}")
             press_key(wall_facing, hold=0.09, settle=0.55)
             previous = snapshot("etty_wall_map_face_north", previous)
             # Run 42088156881 proved the first A began PRINTING the
