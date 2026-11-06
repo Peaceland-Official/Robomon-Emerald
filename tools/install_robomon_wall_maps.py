@@ -47,6 +47,41 @@ def quantize_to_palette(source: Image.Image, colors):
     return out
 
 
+
+def palette_error(source: Image.Image, colors):
+    """Penalize lost dark paths as well as colour mismatch.
+
+    A wall-map miniature needs dark outlines and a light background. Reusing
+    the old wall tile's palette can turn the approved black paths into pink
+    speckles when that palette lacks white/black.
+    """
+    total = 0
+    for r, g, b in source.convert("RGB").getdata():
+        distance = min(
+            3 * (r - cr) ** 2 + 4 * (g - cg) ** 2 + 2 * (b - cb) ** 2
+            for cr, cg, cb in colors[1:16]
+        )
+        total += distance * (3 if max(r, g, b) < 160 else 1)
+    return total
+
+
+def choose_palette(tileset: Path, miniature: Image.Image):
+    """Use the existing tileset palette that best preserves approved map art.
+
+    This changes only the map's upper-layer palette selector. No shared
+    palette, neighbouring tile, original icon or original path is redrawn.
+    A multi-metatile map shares one palette so its colours stay continuous.
+    """
+    choices = []
+    for path in sorted((tileset / "palettes").glob("??.pal")):
+        colors = read_palette(path)
+        choices.append((palette_error(miniature, colors), int(path.stem), colors))
+    if not choices:
+        raise AssertionError(f"{tileset}: no available palette for wall map")
+    _, palette_num, colors = min(choices, key=lambda choice: (choice[0], choice[1]))
+    return palette_num, colors
+
+
 def groups_of_adjacent(indices):
     groups = []
     for index in indices:
@@ -96,14 +131,13 @@ def install(tileset: Path, approved: Image.Image):
         fitted = ImageOps.contain(approved, miniature.size, Image.Resampling.LANCZOS)
         miniature.paste(fitted, ((width - fitted.width) // 2,
                                 (16 - fitted.height) // 2))
+        palette_num, colors = choose_palette(tileset, miniature)
         for group_x, index in enumerate(group):
             offset = index * 8
             top = words[offset + 4:offset + 8]
             existing = [word for word in top if word != 0]
             if not existing:
                 raise AssertionError(f"{tileset}: region map {index} lacks palette")
-            palette_num = collections.Counter(word >> 12 for word in existing).most_common(1)[0][0]
-            colors = read_palette(tileset / "palettes" / f"{palette_num:02d}.pal")
             chunk = miniature.crop((group_x * 16, 0, (group_x + 1) * 16, 16))
             indexed = quantize_to_palette(chunk, colors)
             for cell in range(4):
@@ -130,7 +164,7 @@ def install(tileset: Path, approved: Image.Image):
     atlas.save(tiles_path)
     metatiles_path.write_bytes(struct.pack("<" + "H" * len(words), *words))
     print(f"{tileset.name}: updated {processed} physical WORLD MAP metatiles; "
-          f"{allocations} new private tiles")
+          f"{allocations} new private tiles; best-fit existing palette used")
     return processed
 
 
