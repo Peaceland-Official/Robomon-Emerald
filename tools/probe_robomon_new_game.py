@@ -1250,6 +1250,118 @@ def main():
             print("ETTY WALL MAP actual interaction NOT VERIFIED:", exc,
                   flush=True)
 
+    # Optional live extension: after the REAL wall-map interaction, travel
+    # through the house exit to ETTY FACTORY, speak to its Mysterious Man,
+    # and explore the normal Bag UI. This never enters Eree's Lab and does
+    # not change the distributed ROM. The screenshots, not planned routes,
+    # determine what is actually verified.
+    report["factory_portable_map_live"] = {
+        "verified": False, "factory_gift_verified": False,
+        "note": "Exploratory actual mGBA navigation, no CI entry hook"}
+    if report["etty_wall_map_live"].get("verified"):
+        try:
+            return_path, _ = indoor_route(
+                "Etty_PlayerHouse_2F", (2, 2), [((7, 2), "Up")])
+            report["factory_portable_map_live"]["bedroom_exit_route"] = return_path
+            for n, direction in enumerate(return_path, 1):
+                press_key(direction, hold=0.20, settle=0.60)
+                if n == len(return_path):
+                    previous = snapshot("factory_route_bedroom_stairs", previous)
+            press_key("Up", hold=0.23, settle=1.8)
+            previous = snapshot("factory_route_downstairs_warp", previous)
+            if not confirmed_house_interior(previous):
+                raise RuntimeError("House interior not visible after upstairs stairs")
+            # The stair warp deposits the player near (8,2) on the 1F map.
+            # Do not reuse the earlier Mom-dialogue exit hypothesis.
+            lower_path, _ = indoor_route(
+                "Etty_PlayerHouse_1F", (8, 2), [((8, 7), "Down")])
+            report["factory_portable_map_live"]["downstairs_exit_route"] = lower_path
+            for n, direction in enumerate(lower_path, 1):
+                press_key(direction, hold=0.20, settle=0.6)
+                if n == len(lower_path):
+                    previous = snapshot("factory_route_exit_mat", previous)
+            for attempt in range(1, 4):
+                press_key("Down", hold=0.22, settle=1.4)
+                previous = snapshot(
+                    f"factory_route_exit_arrow_{attempt:02d}", previous)
+                if confirmed_etty_outdoors(previous):
+                    break
+            if not confirmed_etty_outdoors(previous):
+                raise RuntimeError("No positively identified Etty outdoor frame")
+            route_to_factory = json.loads(args.route.read_text())["factory"]
+            if (route_to_factory["start"] != [5, 9] or
+                    route_to_factory["goal"] != [32, 22] or
+                    route_to_factory["dest_map"] != "MAP_ETTY_FACTORY"):
+                raise RuntimeError("Unexpected Factory route plan")
+            report["factory_portable_map_live"]["outside_route"] = route_to_factory
+            for n, step in enumerate(route_to_factory["steps"], 1):
+                press_key(step["direction"], hold=0.18, settle=0.45)
+                if n % 5 == 0 or n == len(route_to_factory["steps"]):
+                    previous = snapshot(f"factory_route_outside_{n:03d}", previous)
+            press_key("Up", hold=0.23, settle=1.8)
+            previous = snapshot("factory_route_entrance", previous)
+            press_key("Up", hold=0.20, settle=1.2)
+            previous = snapshot("factory_route_entrance_followup", previous)
+            # First photograph the interior. Do not identify the room as
+            # Factory solely because a static path said it should be there.
+            # If the entrance failed, subsequent NPC and Bag frames will
+            # expose the mistake rather than creating a false pass.
+            man_path, man_face = indoor_route(
+                "Etty_Factory", (6, 11), [((4, 10), "Up")])
+            report["factory_portable_map_live"]["man_route"] = man_path
+            for n, direction in enumerate(man_path, 1):
+                press_key(direction, hold=0.20, settle=0.65)
+                previous = snapshot(f"factory_man_approach_{n:02d}", previous)
+            press_key(man_face, hold=0.08, settle=0.6)
+            press_key("x", hold=0.23, settle=1.6)
+            previous = snapshot("factory_man_greeting", previous)
+            for n in range(1, 9):
+                press_key("x", hold=0.20, settle=0.8)
+                previous = snapshot(f"factory_man_gift_page_{n:02d}", previous)
+            # Probe normal Start -> Bag -> Key Items -> USE, not a direct
+            # call to FieldInitRegionMap. UI positions are hypotheses until
+            # the captured frames are inspected; only artwork matching can
+            # mark the portable map as verified.
+            for n in range(12):
+                if not wem_textbox_open(previous):
+                    break
+                press_key("x", hold=0.19, settle=0.6)
+                _, previous = capture(args.out / "factory_dialogue_clear.png")
+            press_key("Return", hold=0.23, settle=1.4)
+            previous = snapshot("factory_start_menu", previous)
+            for _ in range(2):
+                press_key("Down", hold=0.16, settle=0.35)
+            previous = snapshot("factory_start_menu_bag_highlight", previous)
+            press_key("x", hold=0.23, settle=1.4)
+            previous = snapshot("factory_bag_open_attempt", previous)
+            press_key("Left", hold=0.18, settle=0.8)
+            previous = snapshot("factory_bag_key_items_attempt", previous)
+            press_key("Down", hold=0.18, settle=0.55)
+            previous = snapshot("factory_bag_world_map_highlight_attempt", previous)
+            press_key("x", hold=0.23, settle=0.85)
+            previous = snapshot("factory_bag_world_map_context_attempt", previous)
+            press_key("x", hold=0.23, settle=2.2)
+            previous = snapshot("factory_bag_world_map_use_attempt", previous)
+            from probe_robomon_world_map import map_similarity
+            reference = Image.open("graphics/robomon/world_map.png").convert("RGB")
+            game_screen = previous.crop((160, 140, 640, 460))
+            dark, light, stripes = map_similarity(game_screen, reference)
+            verified = dark > 0.75 and light > 0.75 and stripes < 0.025
+            report["factory_portable_map_live"]["artwork_match"] = {
+                "dark": dark, "light": light, "red_stripes": stripes}
+            report["factory_portable_map_live"]["verified"] = verified
+            print("FACTORY PORTABLE WORLD MAP actual Bag UI:",
+                  "CONFIRMED" if verified else "NOT VERIFIED",
+                  f"dark={dark:.3f} light={light:.3f} stripes={stripes:.3f}",
+                  flush=True)
+            if verified:
+                press_key("z", hold=0.20, settle=1.5)
+                previous = snapshot("factory_bag_world_map_after_b", previous)
+        except Exception as exc:
+            report["factory_portable_map_live"]["error"] = str(exc)
+            print("FACTORY / PORTABLE WORLD MAP live probe NOT VERIFIED:",
+                  exc, flush=True)
+
     report["scope"] = ("Real mGBA screenshots include Rouse entry/exit, "
                        "Controller battle and post-battle A-button probe. "
                        "Review actual frames before claiming Mei's live "
