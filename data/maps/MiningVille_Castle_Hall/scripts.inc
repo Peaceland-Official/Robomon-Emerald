@@ -38,7 +38,7 @@ MiningVille_Castle_ToThrone::
 
 MiningVille_Castle_ToKingsBedroom::
     lockall
-    warp MAP_MINING_VILLE_CASTLE_KINGS_BEDROOM, 7, 2
+    warp MAP_MINING_VILLE_CASTLE_KINGS_BEDROOM, 3, 6
     waitstate
     end
 
