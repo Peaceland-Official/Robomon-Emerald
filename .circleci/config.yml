@@ -35,6 +35,7 @@ jobs:
             python3 tools/check_eree_encounter.py
             python3 tools/check_etty_maps.py
             python3 tools/check_robomon_story_regressions.py
+            python3 tools/plan_etty_lab_route.py
       - run:
           name: Compile ROBOMON GBA
           no_output_timeout: 20m
@@ -45,6 +46,13 @@ jobs:
           name: Verify ROM sprite payloads
           command: |
             python3 tools/check_rom_sprite_payloads.py pokeemerald_modern.gba --strict
+      - run:
+          name: Verify bedroom WORLD MAP and Factory gift in live mGBA
+          no_output_timeout: 30m
+          command: bash tools/run_robomon_live_emulator_ci.sh
+      - store_artifacts:
+          path: emulator-diagnostics
+          destination: mGBA-Gameplay-Evidence
       - store_artifacts:
           path: pokeemerald_modern.gba
           destination: Robomon-GBA/pokeemerald_modern.gba
