@@ -217,6 +217,28 @@ require(any(e.get("script") == "Etty_Factory_Scientist"
         any(e.get("script") == "Etty_Factory_MysteriousMan"
             for e in factory["object_events"]),
         "Factory healer or Mysterious Man NPC is missing")
+# Use the existing single-floor healing-centre tileset/layout, not Wem's lab.
+# The standard nurse position is behind its central counter. Preserve the
+# original Etty exterior warp (index 3) and the map-gift NPC beside the desk.
+require(factory["layout"] == "LAYOUT_POKEMON_CENTER_1F",
+        "Factory must use the approved healing-centre interior")
+factory_npcs = {e["script"]: e for e in factory["object_events"]}
+require(set(factory_npcs) == {"Etty_Factory_Scientist",
+                              "Etty_Factory_MysteriousMan"},
+        "Factory must contain only the healer and WORLD MAP giver")
+require((factory_npcs["Etty_Factory_Scientist"]["x"],
+         factory_npcs["Etty_Factory_Scientist"]["y"]) == (7, 2) and
+        factory_npcs["Etty_Factory_Scientist"]["graphics_id"] == "OBJ_EVENT_GFX_NURSE",
+        "Factory nurse must remain behind the healing desk")
+require((factory_npcs["Etty_Factory_MysteriousMan"]["x"],
+         factory_npcs["Etty_Factory_MysteriousMan"]["y"]) == (4, 4),
+        "Mysterious Man must remain accessible inside Factory")
+require({(e["x"], e["y"], e["dest_map"], e["dest_warp_id"])
+         for e in factory["warp_events"]} ==
+        {(6, 8, "MAP_ETTY", "3"), (7, 8, "MAP_ETTY", "3")},
+        "Factory exits must return to the Etty Factory entrance")
+require(factory["music"] == "MUS_DUMMY",
+        "Factory must preserve ROBOMON's no-music rule")
 factory_scripts = source("data/maps/Etty_Factory/scripts.inc")
 require("special HealPlayerParty" in
         block(factory_scripts, "Etty_Factory_Scientist"),
