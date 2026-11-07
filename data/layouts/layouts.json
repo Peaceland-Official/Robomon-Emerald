@@ -4452,6 +4452,16 @@
       "blockdata_filepath": "data/layouts/LittlerootTown_BrendansHouse_1F/map.bin"
     },
     {
+      "id": "LAYOUT_ETTY_FACTORY",
+      "name": "LAYOUT_ETTY_FACTORY_Layout",
+      "width": 14,
+      "height": 9,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_PokemonCenter",
+      "border_filepath": "data/layouts/PokemonCenter_1F/border.bin",
+      "blockdata_filepath": "data/layouts/Etty_Factory/map.bin"
+    },
+    {
       "id": "LAYOUT_ETTY_ROUSE_2F",
       "name": "LAYOUT_ETTY_ROUSE_2F_Layout",
       "width": 9,
