@@ -50,6 +50,7 @@ Etty_Factory_MysteriousManRepeat::
 @ Bookshelves in the Factory are Billy The Robot comics, not generic books.
 Etty_Factory_ComicsShelf::
 	msgbox Etty_Factory_ComicsShelfText, MSGBOX_SIGN
+	closemessage
 	end
 
 Etty_Factory_ComicsShelfText:
@@ -63,6 +64,7 @@ Etty_Factory_ComicsShelfText:
 
 Etty_Factory_Machinery::
 	msgbox Etty_Factory_MachineryText, MSGBOX_SIGN
+	closemessage
 	end
 
 Etty_Factory_HealQuestion:
