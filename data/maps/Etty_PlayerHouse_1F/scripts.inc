@@ -11,6 +11,7 @@ Etty_PlayerHouse_1F_OnTransition:
 
 Etty_PlayerHouse_1F_MomAtKitchen:
 	setobjectxyperm LOCALID_ETTY_MOM, 2, 3
+	setobjectmovementtype LOCALID_ETTY_MOM, MOVEMENT_TYPE_FACE_UP
 	end
 
 @ Opening: Mom gives the Town Map once. Chicken quest stages will be
@@ -36,10 +37,12 @@ Etty_PlayerHouse_1F_EventScript_MomGiveMap::
 	msgbox Etty_PlayerHouse_1F_Text_MomReceivedMap, MSGBOX_DEFAULT
 	setvar VAR_LITTLEROOT_INTRO_STATE, 8
 	msgbox Etty_PlayerHouse_1F_Text_MomStaySafe, MSGBOX_DEFAULT
-	@ Walk from the dining area to Riku's pictured spot in front of the sink.
+	@ Go AROUND the TV at (2,4), not straight through its collision tile.
+	@ Route: (2,6) -> (1,6) -> (1,5) -> (1,4) -> (1,3) -> (2,3).
 	applymovement LOCALID_ETTY_MOM, Etty_PlayerHouse_1F_MomWalkToKitchen
 	waitmovement 0
 	setobjectxyperm LOCALID_ETTY_MOM, 2, 3
+	setobjectmovementtype LOCALID_ETTY_MOM, MOVEMENT_TYPE_FACE_UP
 	release
 	end
 
@@ -54,9 +57,11 @@ Etty_PlayerHouse_1F_EventScript_MomRepeat::
 	end
 
 Etty_PlayerHouse_1F_MomWalkToKitchen:
+	walk_left
 	walk_up
 	walk_up
 	walk_up
+	walk_right
 	face_up
 	step_end
 
