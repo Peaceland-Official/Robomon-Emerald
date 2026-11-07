@@ -293,6 +293,12 @@ require(private_room == bytes(expected_room),
         "Etty upstairs visual wall map must be removed without changing framed picture or furniture")
 print("PASS: Etty upstairs wall-map metatile removed; other 71 metatiles preserved")
 world_map = source("src/field_region_map.c")
+# The cactus location is named Eternal Desert on the approved portable map.
+# Keep the original internal node ID so navigation and cursor positions stay intact.
+require('static const u8 sNameInfernalDesert[] = _("ETERNAL DESERT");' in world_map and
+        'sNameInfernalDesert, sNameCorruptedRealm' in world_map and
+        '_("INFERNAL DESERT")' not in world_map,
+        "Portable WORLD MAP must display ETERNAL DESERT at the cactus node")
 bag_use = source("src/item_use.c")
 require("void FieldInitRegionMap(MainCallback callback)" in world_map and
         "FieldInitRegionMap(CB2_ReturnToBagMenuPocket)" in bag_use,
