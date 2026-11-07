@@ -28,6 +28,7 @@ jobs:
             python3 tools/install_robomon_rivals.py
             python3 tools/install_robomon_eree.py
             python3 tools/install_robomon_wall_maps.py
+            python3 tools/remove_factory_wall_map.py
       - run:
           name: Verify maps, story and sprites
           command: |
