@@ -257,6 +257,13 @@ require("goto_if_set FLAG_ROBOMON_WORLD_MAP_RECEIVED" in giver and
 require("Hey, kid, I got somethin'" in factory_scripts and
         "for ya.$" in factory_scripts,
         "Mysterious Man's approved greeting was changed")
+# The ROBOMON soundtrack is SFX-only. Item fanfares are musical tracks,
+# so the Factory WORLD MAP gift must use an existing sound effect instead.
+require("playse SE_SUCCESS" in giver and
+        "playfanfare" not in giver and "waitfanfare" not in giver and
+        giver.index("setflag FLAG_ROBOMON_WORLD_MAP_RECEIVED") <
+        giver.index("playse SE_SUCCESS"),
+        "Factory WORLD MAP gift must use SFX, not musical item fanfare")
 bedroom = json.loads(source("data/maps/Etty_PlayerHouse_2F/map.json"))
 # The player requested removal of the bedroom's hanging wall map.
 # The portable WORLD MAP is still obtained from the Factory.
