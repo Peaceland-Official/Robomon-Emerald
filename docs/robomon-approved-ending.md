@@ -1,6 +1,6 @@
 # ROBOMON — Approved Ending: The Betrayal of Lee
 
-Status: **User-approved story canon, not yet implemented or gameplay-tested**. Approved November 7, 2026. Preserve dialogue wording; wrap lines only for GBA textboxes. Do not invent Lee's ROBOMON team, Force roster, character artwork, or unspecified NPC dialogue.
+Status: **User-approved story canon, not yet implemented or gameplay-tested**. Approved November 7, 2026. Preserve dialogue wording; wrap lines only for GBA textboxes. Lee's six-member ROBOMON team is confirmed below; do not invent moves, abilities, held items, Force roster, character artwork, or unspecified NPC dialogue.
 
 ## Jaden, secretly Lee
 After the player saves MiningVille, they first meet Jaden. Jaden appears friendly, offers occasional useful journey items at selected locations, and does **not** follow the player. His identity as Lee must remain secret until the castle reveal.
@@ -29,7 +29,7 @@ While facing away, change Jaden's sprite to his **Lee outfit**; then animate his
 
 > “Traitor Lee challenges you!”
 
-Lee fights with **his own ROBOMON team**, NOT the Forces. **Every member is level 100**. Exact lineup, species, abilities and moves **TBD with user**. Do not generate unapproved sprites.
+Lee fights with **his own ROBOMON team**, NOT the Forces. **Every member is level 100**. **Approved team lineup (all level 100): Leon, Boqueen, ShadowMaw, Prowstaff, The Corrupted One, The Sands of Time.** Moves, abilities and held items remain TBD with user. Do not generate unapproved sprites.
 
 ## Special loss sequence and rematch
 If the player loses to Traitor Lee, fade to a completely black screen:
