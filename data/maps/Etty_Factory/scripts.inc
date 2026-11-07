@@ -56,7 +56,7 @@ Etty_Factory_ComicsShelfText:
 	.string "The shelves are full of\n"
 	.string "Billy The Robot comics…\p"
 	.string "Billy The Robot 3:\n"
-	.string "A Cat's Claw,\p"
+	.string "A Cat’s Claw,\p"
 	.string "Billy The Robot 6:\n"
 	.string "Welcome The Baddies\n"
 	.string "and more!$"
