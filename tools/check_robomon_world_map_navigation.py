@@ -72,6 +72,31 @@ required = {
 for (origin, direction), target in required.items():
     assert nav[origin][direction] == target, (origin, direction, target)
 
+# Exhaustive 10x4 specification: a route to the wrong *reachable* region
+# is still a bug, even if the graph is strongly connected. These are the
+# current approved on-screen directional neighbors, including blocked keys.
+# Teleportation is a separate All-Forces progression mechanic.
+expected_neighbors = {
+    "NODE_ETTY":              (None, None, None, "NODE_MININGVILLE"),
+    "NODE_MININGVILLE":       (None, "NODE_KRITTY", "NODE_ETTY", "NODE_SKYLANDS"),
+    "NODE_SKYLANDS":          (None, "NODE_CHIBI_VERSE", "NODE_MININGVILLE", "NODE_INFERNAL_DESERT"),
+    "NODE_KRITTY":            ("NODE_MININGVILLE", None, None, "NODE_SKYLANDS"),
+    "NODE_RUSTY_REALM":       (None, "NODE_UNDERWORLD", None, None),
+    "NODE_FOOD_REALM":        (None, "NODE_UNDERWORLD", "NODE_UNDERWORLD", "NODE_CHIBI_VERSE"),
+    "NODE_CHIBI_VERSE":       ("NODE_SKYLANDS", None, "NODE_FOOD_REALM", "NODE_INFERNAL_DESERT"),
+    "NODE_UNDERWORLD":        ("NODE_RUSTY_REALM", "NODE_CORRUPTED_REALM", None, "NODE_FOOD_REALM"),
+    "NODE_INFERNAL_DESERT":   ("NODE_SKYLANDS", "NODE_CORRUPTED_REALM", "NODE_CHIBI_VERSE", None),
+    "NODE_CORRUPTED_REALM":   ("NODE_INFERNAL_DESERT", None, "NODE_UNDERWORLD", None),
+}
+assert set(expected_neighbors) == set(names)
+for origin, neighbors in expected_neighbors.items():
+    assert tuple(nav[origin][direction] for direction in directions) == neighbors, (
+        f"Unexpected or blocked WORLD MAP direction at {origin}: "
+        f"{nav[origin]} != {neighbors}")
+assert sum(target is not None for neighbors in expected_neighbors.values()
+           for target in neighbors) == 25
+print("PASS: all 40 WORLD MAP direction slots match the approved adjacency table.")
+
 # Cursor directions should agree with the actual approved artwork geometry.
 # The approved Underworld->Corrupted Realm route follows a lower U-shaped
 # path, so pressing DOWN intentionally ends at the same y coordinate.
