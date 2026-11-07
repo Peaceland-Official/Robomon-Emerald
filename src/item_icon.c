@@ -10,6 +10,30 @@
 EWRAM_DATA u8 *gItemIconDecompressionBuffer = NULL;
 EWRAM_DATA u8 *gItemIcon4x4Buffer = NULL;
 
+// Sprite::template remains live until the sprite is destroyed. The original
+// code freed its heap template immediately after CreateSprite, leaving a
+// dangling pointer used by FreeSpriteTiles/FreeSpritePalette. Keep templates
+// in a reusable EWRAM pool and never overwrite one referenced by a live sprite.
+static EWRAM_DATA struct SpriteTemplate sItemIconTemplates[MAX_SPRITES];
+
+static struct SpriteTemplate *GetFreeItemIconTemplate(void)
+{
+    u8 i, j;
+
+    for (i = 0; i < MAX_SPRITES; i++)
+    {
+        for (j = 0; j < MAX_SPRITES; j++)
+        {
+            if (gSprites[j].inUse && gSprites[j].template == &sItemIconTemplates[i])
+                break;
+        }
+        if (j == MAX_SPRITES)
+            return &sItemIconTemplates[i];
+    }
+    return NULL;
+}
+
+
 // const rom data
 #include "data/item_icon_table.h"
 
@@ -116,10 +140,8 @@ u8 AddItemIconSprite(u16 tilesTag, u16 paletteTag, u16 itemId)
         u8 spriteId;
         struct SpriteSheet spriteSheet;
         struct CompressedSpritePalette spritePalette;
-        // A stack-local template avoids an extra heap allocation every time
-        // the RoboMart Buy screen or Bag draws an icon. The sprite engine
-        // consumes the template synchronously in CreateSprite.
-        struct SpriteTemplate spriteTemplate;
+        // The engine retains sprite->template after CreateSprite returns.
+        struct SpriteTemplate *spriteTemplate;
 
         if (!CopyItemIconToSpriteBuffer(GetItemIconPicOrPalette(itemId, 0)))
         {
@@ -135,10 +157,23 @@ u8 AddItemIconSprite(u16 tilesTag, u16 paletteTag, u16 itemId)
         spritePalette.tag = paletteTag;
         LoadCompressedSpritePalette(&spritePalette);
 
-        CpuCopy16(&gItemIconSpriteTemplate, &spriteTemplate, sizeof(spriteTemplate));
-        spriteTemplate.tileTag = tilesTag;
-        spriteTemplate.paletteTag = paletteTag;
-        spriteId = CreateSprite(&spriteTemplate, 0, 0, 0);
+        spriteTemplate = GetFreeItemIconTemplate();
+        if (spriteTemplate == NULL)
+        {
+            FreeSpriteTilesByTag(tilesTag);
+            FreeSpritePaletteByTag(paletteTag);
+            FreeItemIconTemporaryBuffers();
+            return MAX_SPRITES;
+        }
+        CpuCopy16(&gItemIconSpriteTemplate, spriteTemplate, sizeof(*spriteTemplate));
+        spriteTemplate->tileTag = tilesTag;
+        spriteTemplate->paletteTag = paletteTag;
+        spriteId = CreateSprite(spriteTemplate, 0, 0, 0);
+        if (spriteId == MAX_SPRITES)
+        {
+            FreeSpriteTilesByTag(tilesTag);
+            FreeSpritePaletteByTag(paletteTag);
+        }
 
         FreeItemIconTemporaryBuffers();
 
@@ -157,10 +192,8 @@ u8 AddCustomItemIconSprite(const struct SpriteTemplate *customSpriteTemplate, u1
         u8 spriteId;
         struct SpriteSheet spriteSheet;
         struct CompressedSpritePalette spritePalette;
-        // A stack-local template avoids an extra heap allocation every time
-        // the RoboMart Buy screen or Bag draws an icon. The sprite engine
-        // consumes the template synchronously in CreateSprite.
-        struct SpriteTemplate spriteTemplate;
+        // The engine retains sprite->template after CreateSprite returns.
+        struct SpriteTemplate *spriteTemplate;
 
         if (!CopyItemIconToSpriteBuffer(GetItemIconPicOrPalette(itemId, 0)))
         {
@@ -176,10 +209,23 @@ u8 AddCustomItemIconSprite(const struct SpriteTemplate *customSpriteTemplate, u1
         spritePalette.tag = paletteTag;
         LoadCompressedSpritePalette(&spritePalette);
 
-        CpuCopy16(customSpriteTemplate, &spriteTemplate, sizeof(spriteTemplate));
-        spriteTemplate.tileTag = tilesTag;
-        spriteTemplate.paletteTag = paletteTag;
-        spriteId = CreateSprite(&spriteTemplate, 0, 0, 0);
+        spriteTemplate = GetFreeItemIconTemplate();
+        if (spriteTemplate == NULL)
+        {
+            FreeSpriteTilesByTag(tilesTag);
+            FreeSpritePaletteByTag(paletteTag);
+            FreeItemIconTemporaryBuffers();
+            return MAX_SPRITES;
+        }
+        CpuCopy16(customSpriteTemplate, spriteTemplate, sizeof(*spriteTemplate));
+        spriteTemplate->tileTag = tilesTag;
+        spriteTemplate->paletteTag = paletteTag;
+        spriteId = CreateSprite(spriteTemplate, 0, 0, 0);
+        if (spriteId == MAX_SPRITES)
+        {
+            FreeSpriteTilesByTag(tilesTag);
+            FreeSpritePaletteByTag(paletteTag);
+        }
 
         FreeItemIconTemporaryBuffers();
 
