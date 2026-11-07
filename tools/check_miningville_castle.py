@@ -33,12 +33,12 @@ for fragment in ["I feel like something is up", "Something about King Prower",
 
 hall = load("MiningVille_Castle_Hall")
 assert len(hall["coord_events"]) == 9
-width, height = 40, 30
+hall_width, hall_height = 40, 30
 raw = (ROOT / "data/layouts/MiningVille_Castle_Hall/map.bin").read_bytes()
-assert len(raw) == width * height * 2
-tiles = struct.unpack("<" + "H" * (width * height), raw)
+assert len(raw) == hall_width * hall_height * 2
+tiles = struct.unpack("<" + "H" * (hall_width * hall_height), raw)
 def open_tile(x, y):
-    return 0 <= x < width and 0 <= y < height and tiles[y * width + x] == 0x3201
+    return 0 <= x < hall_width and 0 <= y < hall_height and tiles[y * hall_width + x] == 0x3201
 start = (32, 26)
 assert open_tile(*start)
 reachable = {start}
