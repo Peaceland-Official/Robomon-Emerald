@@ -6,6 +6,7 @@ have been played through in Delta or mGBA.
 """
 import json
 import re
+import struct
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -279,11 +280,30 @@ require(any(e.get("script") == "Etty_Factory_Scientist"
         any(e.get("script") == "Etty_Factory_MysteriousMan"
             for e in factory["object_events"]),
         "Factory healer or Mysterious Man NPC is missing")
-# Use the existing single-floor healing-centre tileset/layout, not Wem's lab.
-# The standard nurse position is behind its central counter. Preserve the
-# original Etty exterior warp (index 3) and the map-gift NPC beside the desk.
-require(factory["layout"] == "LAYOUT_POKEMON_CENTER_1F",
-        "Factory must use the approved healing-centre interior")
+# Use a PRIVATE copy of the existing single-floor healing-centre layout.
+# Only the unwanted hanging map poster may change; the standard nurse
+# position, central desk and map-gift NPC must stay in place.
+require(factory["layout"] == "LAYOUT_ETTY_FACTORY",
+        "Factory must use its poster-free private healing-centre layout")
+original_factory = (ROOT / "data/layouts/PokemonCenter_1F/map.bin").read_bytes()
+private_factory = (ROOT / "data/layouts/Etty_Factory/map.bin").read_bytes()
+require(len(original_factory) == len(private_factory) == 14 * 9 * 2,
+        "Factory map must retain its original 14x9 dimensions")
+old_cells = struct.unpack("<126H", original_factory)
+new_cells = struct.unpack("<126H", private_factory)
+factory_attrs = (ROOT / "data/tilesets/secondary/pokemon_center"
+                 / "metatile_attributes.bin").read_bytes()
+def is_factory_wall_map(tile):
+    metatile = tile & 0x3FF
+    offset = (metatile - 0x200) * 2
+    return (metatile >= 0x200 and offset + 1 < len(factory_attrs)
+            and factory_attrs[offset] == 0x85)
+require(all(old == new or is_factory_wall_map(old)
+            for old, new in zip(old_cells, new_cells)),
+        "Factory furniture/desk changed beyond the unwanted wall poster")
+require(not any(is_factory_wall_map(tile) for tile in new_cells),
+        "Factory still contains a physical WORLD MAP overlay")
+
 factory_npcs = {e["script"]: e for e in factory["object_events"]}
 require(set(factory_npcs) == {"Etty_Factory_Scientist",
                               "Etty_Factory_MysteriousMan"},
