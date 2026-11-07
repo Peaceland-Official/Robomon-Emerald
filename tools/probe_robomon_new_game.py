@@ -903,6 +903,10 @@ def main():
             x, y = pos
             return 0 <= x < w and 0 <= y < h and not (
                 cells[y * w + x] & 0x400)
+        if not free(origin):
+            raise RuntimeError(
+                f"Invalid indoor route origin in {map_dir}: {origin} "
+                f"outside {w}x{h} or blocked by furniture")
         frontier = deque([origin])
         parents = {origin: None}
         while frontier:
@@ -1251,8 +1255,12 @@ def main():
             # Factory solely because a static path said it should be there.
             # If the entrance failed, subsequent NPC and Bag frames will
             # expose the mistake rather than creating a false pass.
+            # Factory is a 14x9 Pokemon Center layout, NOT the 14x12
+            # coordinates used by the old probe. The entrance warp is
+            # (7,8), with the extra Up input settling near (7,6).
+            # Gentleman (4,4): speak from (4,5), facing north.
             man_path, man_face = indoor_route(
-                "Etty_Factory", (6, 11), [((4, 10), "Up")])
+                "Etty_Factory", (7, 6), [((4, 5), "Up")])
             report["factory_portable_map_live"]["man_route"] = man_path
             for n, direction in enumerate(man_path, 1):
                 press_key(direction, hold=0.20, settle=0.65)
@@ -1274,8 +1282,9 @@ def main():
                 _, previous = capture(args.out / "factory_dialogue_clear.png")
             # Interact with the Factory scientist separately: healing must
             # not be confused with the map gift or Eree's laboratory.
+            # Scientist (7,2): approach from (7,3), facing north.
             healer_path, healer_face = indoor_route(
-                "Etty_Factory", (4, 10), [((9, 9), "Up")])
+                "Etty_Factory", (4, 5), [((7, 3), "Up")])
             report["factory_portable_map_live"]["healer_route"] = healer_path
             for n, direction in enumerate(healer_path, 1):
                 press_key(direction, hold=0.19, settle=0.6)
