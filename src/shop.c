@@ -915,6 +915,12 @@ static void BuyMenuDrawObjectEvents(void)
             (u16)sShopData->viewportObjects[i][Y_COORD] * 16 + 48 - graphicsInfo->height / 2,
             2);
 
+        // Custom ROBOMON overworld sprites can exhaust the sprite slots.
+        // Never index gSprites[MAX_SPRITES] when the shop preview cannot
+        // allocate an object; the Buy Menu must still remain usable.
+        if (spriteId == MAX_SPRITES)
+            continue;
+
         if (BuyMenuCheckIfObjectEventOverlapsMenuBg(sShopData->viewportObjects[i]) == TRUE)
         {
             gSprites[spriteId].subspriteTableNum = 4;
