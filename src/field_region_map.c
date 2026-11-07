@@ -70,7 +70,7 @@ static const u8 sNameRustyRealm[] = _("RUSTY REALM");
 static const u8 sNameFoodRealm[] = _("FOOD REALM");
 static const u8 sNameChibiVerse[] = _("CHIBI VERSE");
 static const u8 sNameUnderworld[] = _("UNDERWORLD");
-static const u8 sNameInfernalDesert[] = _("INFERNAL DESERT");
+static const u8 sNameInfernalDesert[] = _("ETERNAL DESERT");
 static const u8 sNameCorruptedRealm[] = _("CORRUPTED REALM");
 
 static const u8 *const sNodeNames[NODE_COUNT] = {
@@ -89,7 +89,7 @@ static const u8 sCursorPos[NODE_COUNT][2] = {
     { 9, 11},  // Food Realm, burger
     {18, 11},  // Chibi Verse, green face
     { 2, 15},  // Underworld, skull
-    {24,  7},  // Infernal Desert, cactus
+    {24,  7},  // Eternal Desert, cactus
     {22, 15},  // Corrupted Realm, purple face
 };
 
@@ -109,7 +109,7 @@ static const s8 sNavigation[NODE_COUNT][4] = {
     {-1,                    NODE_UNDERWORLD,      NODE_UNDERWORLD,    NODE_CHIBI_VERSE}, // Food Realm
     { NODE_SKYLANDS,       -1,                    NODE_FOOD_REALM,    -1}, // Chibi Verse
     { NODE_RUSTY_REALM,     NODE_CORRUPTED_REALM,-1,                 NODE_FOOD_REALM}, // Underworld
-    {-1,                    NODE_CORRUPTED_REALM,-1,                 -1}, // Infernal Desert
+    {-1,                    NODE_CORRUPTED_REALM,-1,                 -1}, // Eternal Desert
     { NODE_INFERNAL_DESERT,-1,                    NODE_UNDERWORLD,    -1}, // Corrupted Realm
 };
 
