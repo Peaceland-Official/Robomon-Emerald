@@ -58,12 +58,46 @@ jobs:
           name: Verify ROM sprite payloads
           command: |
             python3 tools/check_rom_sprite_payloads.py pokeemerald_modern.gba --strict
+      # Build a separate, temporary direct-entry WORLD MAP probe ROM.
+      # Restore the normal playable ROM before publishing any artifacts.
+      - run:
+          name: Prepare isolated WORLD MAP mGBA probe ROM
+          no_output_timeout: 20m
+          command: |
+            set -euo pipefail
+            mkdir -p world-map-probe
+            cp pokeemerald_modern.gba /tmp/robomon-playable-before-probe.gba
+            trap 'cp /tmp/robomon-playable-before-probe.gba pokeemerald_modern.gba; git checkout -- src/title_screen.c' EXIT
+            python3 - <<'PY'
+            from pathlib import Path
+            path = Path("src/title_screen.c")
+            source = path.read_text()
+            needle = "void CB2_InitTitleScreen(void)\\n{"
+            assert source.count(needle) == 1, "Title screen entry point changed"
+            replacement = (
+                "extern void FieldInitRegionMap(MainCallback callback);\\n"
+                "static bool8 sCIWorldMapShown = FALSE;\\n"
+                "void CB2_InitTitleScreen(void)\\n"
+                "{\\n"
+                "    if (!sCIWorldMapShown)\\n"
+                "    {\\n"
+                "        sCIWorldMapShown = TRUE;\\n"
+                "        FieldInitRegionMap(CB2_InitTitleScreen);\\n"
+                "        return;\\n"
+                "    }\\n"
+            )
+            path.write_text(source.replace(needle, replacement, 1))
+            PY
+            make -j2 modern > world-map-probe/probe-build.log 2>&1
+            cp pokeemerald_modern.gba world-map-probe/world-map-probe.gba
+            python3 -m py_compile tools/probe_robomon_world_map.py
       # Publish the playable ROM even when the separate live gameplay probe fails.
       - persist_to_workspace:
           root: .
           paths:
             - pokeemerald_modern.gba
             - etty-lab-route.json
+            - world-map-probe/world-map-probe.gba
       - store_artifacts:
           path: pokeemerald_modern.gba
           destination: Robomon-GBA/pokeemerald_modern.gba
@@ -99,10 +133,54 @@ jobs:
           path: emulator-diagnostics
           destination: mGBA-Gameplay-Evidence
 
+  verify-world-map:
+    docker:
+      - image: cimg/base:stable
+    resource_class: medium
+    steps:
+      - checkout
+      - attach_workspace:
+          at: .
+      - run:
+          name: Install mGBA screenshot and input tools
+          command: |
+            sudo apt-get update
+            sudo DEBIAN_FRONTEND=noninteractive apt-get install -y mgba-sdl xvfb xauth imagemagick xdotool python3-venv
+            python3 -m venv /tmp/robomon-venv
+            /tmp/robomon-venv/bin/python -m pip install 'Pillow>=10,<13'
+            echo 'export PATH=/tmp/robomon-venv/bin:/usr/games:$PATH' >> "$BASH_ENV"
+      - run:
+          name: Test all ten WORLD MAP nodes in real mGBA
+          no_output_timeout: 30m
+          command: |
+            mkdir -p emulator-diagnostics/world-map
+            export WORLD_MAP_ROM=world-map-probe/world-map-probe.gba
+            xvfb-run -a -s "-screen 0 800x600x24" bash -c '
+              set -euo pipefail
+              SDL_VIDEODRIVER=x11 SDL_AUDIODRIVER=dummy mgba -2 "$WORLD_MAP_ROM" > emulator-diagnostics/world-map/mgba.log 2>&1 &
+              emulator_pid=$!
+              trap "kill $emulator_pid 2>/dev/null || true" EXIT
+              sleep 35
+              kill -0 "$emulator_pid"
+              window=$(xdotool search --onlyvisible --name "mGBA" | head -n 1 || true)
+              test -n "$window"
+              python3 tools/probe_robomon_world_map.py --window "$window" --out emulator-diagnostics/world-map
+            '
+      - store_artifacts:
+          path: emulator-diagnostics/world-map
+          destination: mGBA-WORLD-MAP-Evidence
+
 workflows:
   build:
     jobs:
       - build-robomon:
+          filters:
+            branches:
+              only:
+                - fix/robomon-title-audio-wem-background
+      - verify-world-map:
+          requires:
+            - build-robomon
           filters:
             branches:
               only:
