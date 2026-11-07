@@ -203,9 +203,20 @@ require("setflag FLAG_ETTY_EREE_DEFEATED" in
 print("PASS: Eree battle callback and defeat respawn source checks")
 # Keep Mom's TOWN MAP and the Factory's WORLD MAP separate.
 mom = source("data/maps/Etty_PlayerHouse_1F/scripts.inc")
-require("giveitem ITEM_TOWN_MAP, 1" in
-        block(mom, "Etty_PlayerHouse_1F_EventScript_MomGiveMap"),
-        "Mom must give the TOWN MAP, not the portable WORLD MAP")
+mom_gift = block(mom, "Etty_PlayerHouse_1F_EventScript_MomGiveMap")
+require("additem ITEM_TOWN_MAP, 1" in mom_gift and
+        "goto_if_eq VAR_RESULT, FALSE, Etty_PlayerHouse_1F_EventScript_MomBagFull" in mom_gift and
+        "playse SE_SUCCESS" in mom_gift and
+        "msgbox Etty_PlayerHouse_1F_Text_MomReceivedMap" in mom_gift and
+        mom_gift.index("additem ITEM_TOWN_MAP, 1") <
+        mom_gift.index("setvar VAR_LITTLEROOT_INTRO_STATE, 8") and
+        "giveitem " not in mom_gift and "playfanfare" not in mom_gift,
+        "Mom must award TOWN MAP without music and advance only after successful bag add")
+require("msgbox Etty_PlayerHouse_1F_Text_MomBagFull" in
+        block(mom, "Etty_PlayerHouse_1F_EventScript_MomBagFull") and
+        "setvar VAR_LITTLEROOT_INTRO_STATE" not in
+        block(mom, "Etty_PlayerHouse_1F_EventScript_MomBagFull"),
+        "Full bag must not consume Mom\'s one-time TOWN MAP gift")
 require(mom.count("ROBOMON Trainer!$") >= 2,
         "Mom's complete ROBOMON Trainer! dialogue must remain for both players")
 factory = json.loads(source("data/maps/Etty_Factory/map.json"))
