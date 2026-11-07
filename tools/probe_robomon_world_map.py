@@ -191,6 +191,90 @@ def main():
         raise AssertionError(
             f"Full WORLD MAP route did not return to Etty ({final_delta} px)")
 
+    # Check ALL 40 direction inputs against the approved directional table,
+    # including blocked directions. The initial tour above captures a real
+    # screenshot signature for every region, so a wrong destination cannot
+    # pass merely because *something* changed on the screen.
+    expected_nav = {
+        "Etty": (None, None, None, "Miningville"),
+        "Miningville": (None, "Kritty", "Etty", "Skylands"),
+        "Skylands": (None, "Chibi Verse", "Miningville", "Eternal Desert"),
+        "Kritty": ("Miningville", None, None, "Skylands"),
+        "Rusty Realm": (None, "Underworld", None, None),
+        "Food Realm": (None, "Underworld", "Underworld", "Chibi Verse"),
+        "Chibi Verse": ("Skylands", None, "Food Realm", "Eternal Desert"),
+        "Underworld": ("Rusty Realm", "Corrupted Realm", None, "Food Realm"),
+        "Eternal Desert": ("Skylands", "Corrupted Realm", "Chibi Verse", None),
+        "Corrupted Realm": ("Eternal Desert", None, "Underworld", None),
+    }
+    keys = ("Up", "Down", "Left", "Right")
+    # Every reference is an actual emulator screenshot taken while following
+    # the user-approved 15-step route, never an invented replacement image.
+    references = {"Etty": initial}
+    for step, (name, _) in enumerate(route, 1):
+        with Image.open(args.out / f"world_map_route_{step:02d}.png") as frame:
+            image = frame.convert("RGB")
+        if name in references:
+            delta = diff_pixels(references[name], image)
+            assert delta <= 1200, f"Inconsistent WORLD MAP image for {name}: {delta} pixels"
+        else:
+            references[name] = image
+    assert set(references) == set(expected_nav), "Missing screenshot reference for a WORLD MAP location"
+
+    def shortest_route(origin, destination):
+        if origin == destination:
+            return []
+        queue = [(origin, [])]
+        seen = {origin}
+        for node, steps in queue:
+            for key, neighbor in zip(keys, expected_nav[node]):
+                if neighbor is None or neighbor in seen:
+                    continue
+                path = steps + [(key, neighbor)]
+                if neighbor == destination:
+                    return path
+                seen.add(neighbor)
+                queue.append((neighbor, path))
+        raise AssertionError(f"No path from {origin} to {destination}")
+
+    current_node = "Etty"
+    exhaustive = []
+    frame_index = 0
+
+    def check_transition(key, target, label):
+        nonlocal current_node, frame_index
+        before = references[current_node]
+        press(key)
+        frame_index += 1
+        actual = stable_shot(args.out / f"world_map_exhaustive_{frame_index:03d}.png", args.window)
+        expected_node = target if target is not None else current_node
+        mismatch = diff_pixels(references[expected_node], actual)
+        changed = diff_pixels(before, actual)
+        if mismatch > 1200 or (target is None and changed > 1200) or (target is not None and changed < 50):
+            visual_log(f"unexpected_{label}_{key}_{expected_node}", actual)
+            raise AssertionError(
+                f"WORLD MAP {label}: {current_node} + {key} expected {expected_node}, "
+                f"actual differs from its screenshot by {mismatch} pixels "
+                f"(changed {changed})")
+        exhaustive.append({"origin": current_node, "key": key,
+                           "expected": expected_node, "blocked": target is None,
+                           "signature_difference": mismatch, "changed_pixels": changed})
+        current_node = expected_node
+
+    for origin in expected_nav:
+        for key, target in shortest_route(current_node, origin):
+            check_transition(key, target, "route_to_test")
+        for key, target in zip(keys, expected_nav[origin]):
+            check_transition(key, target, "direction_audit")
+            for return_key, return_node in shortest_route(current_node, origin):
+                check_transition(return_key, return_node, "return_to_test")
+    for key, target in shortest_route(current_node, "Etty"):
+        check_transition(key, target, "return_to_etty")
+    assert sum(x["blocked"] for x in exhaustive if x.get("origin") in expected_nav) > 0
+    assert len([x for x in exhaustive if x.get("blocked") or x["expected"] != x["origin"]]) >= 40
+    previous = stable_shot(args.out / "world_map_exhaustive_final.png", args.window)
+    assert diff_pixels(initial, previous) <= 1200, "WORLD MAP did not return to Etty after exhaustive audit"
+
     # CI-only hook resumes normal title screen on B; no saved game is altered.
     press("z")
     time.sleep(2.0)
@@ -209,6 +293,8 @@ def main():
               "exit_changed_pixels": exit_delta,
               "route_visited": sorted(visited),
               "route_steps": route_deltas,
+              "direction_audit": exhaustive,
+              "direction_audit_count": len([x for x in exhaustive if x["origin"] in expected_nav]),
               "full_route_return_difference_pixels": final_delta,
               "result": "passed"}
     (args.out / "world_map_probe.json").write_text(
