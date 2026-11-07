@@ -109,7 +109,7 @@ for start in names:
 # The real renderer must leave BG0 (approved map artwork) and BG1
 # (cursor/location label) enabled. A previous initialization cleared
 # DISPCNT *after* ShowBg and silently blanked both layers in mGBA.
-init = src.split("static void InitWorldMapScreen(void)\\n{", 1)
+init = src.split("static void InitWorldMapScreen(void)\n{", 1)
 assert len(init) == 2, "WORLD MAP initializer definition missing"
 display = init[1].split("static void VBlankCB_WorldMap(void)", 1)[0]
 assert "ShowBg(0);" in display and "ShowBg(1);" in display
