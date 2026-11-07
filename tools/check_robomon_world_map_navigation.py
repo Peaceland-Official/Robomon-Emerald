@@ -106,5 +106,13 @@ for start in names:
         f"Cannot reach {sorted(set(names) - seen)} starting at {start}")
     print(f"{start}: all {len(names)} locations reachable")
 
+# The approved WORLD MAP uses BG0 for artwork and BG1 for cursor/text.
+# A prior DISPCNT reset after ShowBg hid both layers in real gameplay.
+reset = "SetGpuReg(REG_OFFSET_DISPCNT, 0);"
+assert src.count(reset) == 1, "WORLD MAP display reset more than once"
+assert src.index(reset) < src.index("ShowBg(0);") < src.index("ShowBg(1);"), (
+    "WORLD MAP backgrounds must remain visible after initialization")
+print("PASS: WORLD MAP BG0/BG1 are not disabled after ShowBg.")
+
 print("PASS: all ten map locations have directional, collision-free selector "
       "graph routes from every start; no trapped nodes, self-loops or wraps.")
