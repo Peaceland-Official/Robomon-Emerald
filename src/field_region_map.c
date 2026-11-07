@@ -102,14 +102,14 @@ static const u8 sCursorPos[NODE_COUNT][2] = {
 static const s8 sNavigation[NODE_COUNT][4] = {
     /* up,                 down,                 left,               right */
     {-1,                    -1,                   -1,                 NODE_MININGVILLE}, // Etty
-    {-1,                    NODE_KRITTY,          NODE_ETTY,          -1}, // Miningville
-    {-1,                    NODE_CHIBI_VERSE,     NODE_KRITTY,        -1}, // Skylands
+    {-1,                    NODE_KRITTY,          NODE_ETTY,          NODE_SKYLANDS}, // Miningville
+    {-1,                    NODE_CHIBI_VERSE,     NODE_MININGVILLE,   NODE_INFERNAL_DESERT}, // Skylands
     { NODE_MININGVILLE,     -1,                   -1,                 NODE_SKYLANDS}, // Kritty
     {-1,                    NODE_UNDERWORLD,      -1,                 -1}, // Rusty Realm
     {-1,                    NODE_UNDERWORLD,      NODE_UNDERWORLD,    NODE_CHIBI_VERSE}, // Food Realm
-    { NODE_SKYLANDS,       -1,                    NODE_FOOD_REALM,    -1}, // Chibi Verse
+    { NODE_SKYLANDS,       -1,                    NODE_FOOD_REALM,    NODE_INFERNAL_DESERT}, // Chibi Verse
     { NODE_RUSTY_REALM,     NODE_CORRUPTED_REALM,-1,                 NODE_FOOD_REALM}, // Underworld
-    {-1,                    NODE_CORRUPTED_REALM,-1,                 -1}, // Eternal Desert
+    { NODE_SKYLANDS,       NODE_CORRUPTED_REALM,NODE_CHIBI_VERSE,   -1}, // Eternal Desert
     { NODE_INFERNAL_DESERT,-1,                    NODE_UNDERWORLD,    -1}, // Corrupted Realm
 };
 
