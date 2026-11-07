@@ -57,12 +57,24 @@ xvfb-run -a -s "-screen 0 800x600x24" bash -c '
   # Continue with real A-button presses and record screenshots at
   # milestones. This is diagnostic exploration only: do not claim
   # Etty navigation or Eree gameplay until frames are inspected.
-  python3 tools/probe_robomon_new_game.py \
+  # The long new-game route can fail before the Factory/Bag assertions.
+  # Print the real probe's recorded stage and error into the CI console
+  # while still failing the job; screenshots and JSON remain artifacts.
+  if ! python3 tools/probe_robomon_new_game.py \
     --window "$window" \
     --out emulator-diagnostics \
     --baseline emulator-diagnostics/after_confirm.png \
     --route etty-lab-route.json \
-    --presses 85 | tee emulator-diagnostics/new_game_probe.log
+    --presses 85 | tee emulator-diagnostics/new_game_probe.log; then
+    echo "FAIL: real mGBA Factory/Bag gameplay probe did not complete."
+    if [ -f emulator-diagnostics/new_game_probe_report.json ]; then
+      echo "Last recorded gameplay probe state (JSON):"
+      python3 -m json.tool emulator-diagnostics/new_game_probe_report.json | tail -n 150
+    else
+      echo "No gameplay JSON report was written; inspect mGBA logs and screenshots."
+    fi
+    exit 1
+  fi
 '
 # The hanging bedroom wall map was intentionally removed. Verify that
 # source-level requirement and that the post-whiteout mGBA screenshot really
