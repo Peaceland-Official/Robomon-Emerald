@@ -106,5 +106,18 @@ for start in names:
         f"Cannot reach {sorted(set(names) - seen)} starting at {start}")
     print(f"{start}: all {len(names)} locations reachable")
 
+# The real renderer must leave BG0 (approved map artwork) and BG1
+# (cursor/location label) enabled. A previous initialization cleared
+# DISPCNT *after* ShowBg and silently blanked both layers in mGBA.
+init = src.split("static void InitWorldMapScreen(void)\\n{", 1)
+assert len(init) == 2, "WORLD MAP initializer definition missing"
+display = init[1].split("static void VBlankCB_WorldMap(void)", 1)[0]
+assert "ShowBg(0);" in display and "ShowBg(1);" in display
+after_visible = display.split("ShowBg(1);", 1)[1]
+assert "SetGpuReg(REG_OFFSET_DISPCNT, 0)" not in after_visible, (
+    "WORLD MAP BG0/BG1 disabled after ShowBg: blank artwork/cursor")
+assert "SetVBlankCallback(VBlankCB_WorldMap)" in after_visible
+print("PASS: WORLD MAP artwork and cursor backgrounds remain enabled.")
+
 print("PASS: all ten map locations have directional, collision-free selector "
       "graph routes from every start; no trapped nodes, self-loops or wraps.")
