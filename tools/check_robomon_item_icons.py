@@ -47,3 +47,19 @@ for name, item in items.items():
             f"{name}: icon palette and .pal disagree")
     print(f"PASS: {name} 32x32/4bpp/transparent + correct Bag item mapping")
 print("PASS: all six original ROBOMON drawings preserved")
+
+# The item-icon decoder is shared by the Bag AND the RoboMart Buy screen.
+# Our six approved icons are 32x32 (512 bytes, 0x200), whereas Emerald's
+# original icons are 24x24 (288 bytes, 0x120). Decoding a 0x200 icon into
+# the original 0x120 temporary buffer corrupted the heap when selecting Buy.
+decoder = (ROOT / "src/item_icon.c").read_text()
+assert "gItemIconDecompressionBuffer = Alloc(0x200);" in decoder, (
+    "RoboMart regression: icon LZ buffer must hold a 32x32/4bpp image")
+assert "size != 0x120 && size != 0x200" in decoder, (
+    "RoboMart regression: reject malformed icon decompression sizes")
+assert "if (size == 0x200)" in decoder and (
+    "CpuCopy16(gItemIconDecompressionBuffer, gItemIcon4x4Buffer, 0x200);" in decoder), (
+    "RoboMart regression: full-size 32x32 icons must not be cropped as 24x24")
+assert decoder.count("if (!CopyItemIconToSpriteBuffer(GetItemIconPicOrPalette(itemId, 0)))") == 2, (
+    "Both ordinary and custom item icon sprites must use the safe decoder")
+print("PASS: RoboMart Buy and Bag decode both 24x24 and 32x32 item icons safely")
