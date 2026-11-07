@@ -29,7 +29,7 @@ While facing away, change Jaden's sprite to his **Lee outfit**; then animate his
 
 > “Traitor Lee challenges you!”
 
-Lee fights with **his own ROBOMON team**, NOT the Forces. **Every member is level 100**. **Approved team lineup (all level 100): Leon, Boqueen, ShadowMaw, Prowstaff, The Corrupted One, The Sands of Time.** Moves, abilities and held items remain TBD with user. Do not generate unapproved sprites.
+Lee fights with **his own ROBOMON team**, NOT the Forces. **Every member is level 100**. **Approved EXACT SEND-OUT ORDER (all level 100): 1. Leon; 2. Boqueen; 3. ShadowMaw; 4. Prowstaff; 5. The Corrupted One; 6. The Sands of Time.** Moves, abilities and held items remain TBD with user. Do not generate unapproved sprites.
 
 ## Special loss sequence and rematch
 If the player loses to Traitor Lee, fade to a completely black screen:
