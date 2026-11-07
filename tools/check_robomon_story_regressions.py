@@ -118,6 +118,32 @@ for sign in (
             f"{sign} must explicitly dismiss its message box")
 print("PASS: Etty exterior building signs dismiss their text windows")
 
+# Eree's Lair guard is NOT the hungry chicken guard. His Normal Oil reward
+# must remain a real one-time inventory item, with no musical item fanfare.
+# Both the A-button door and the guard NPC can give the reward; whichever
+# is used first must set the same flag only after additem succeeds.
+for label, bag_full in (
+    ("Etty_EreeLabDoor", "Etty_EreeLabDoor_BagFull"),
+    ("Etty_EreeGuard", "Etty_EreeGuard_BagFull"),
+):
+    reward = block(etty_scripts, label)
+    required = (
+        "additem ITEM_POTION, 1",
+        f"goto_if_eq VAR_RESULT, FALSE, {bag_full}",
+        "setflag FLAG_ETTY_EREE_GUARD_OIL_GIVEN",
+        "playse SE_SUCCESS",
+    )
+    require(all(command in reward for command in required),
+            f"{label}: Normal Oil reward or SFX-only handling missing")
+    require(all(reward.index(a) < reward.index(b)
+                for a, b in zip(required, required[1:])),
+            f"{label}: reward flag must follow successful Bag add")
+    require("giveitem " not in reward and "playfanfare" not in reward,
+            f"{label}: musical item fanfare must not return")
+    require("CHICKEN" not in reward.upper(),
+            f"{label}: Eree's guard must not become the hungry chicken guard")
+print("PASS: Eree guard Normal Oil is bag-safe and SFX-only at both entrances")
+
 
 
 rouse = source("data/maps/Etty_Rouse_2F/scripts.inc")
