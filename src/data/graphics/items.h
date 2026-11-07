@@ -736,3 +736,13 @@ const u32 gItemIconPalette_MagmaEmblem[] = INCGFX_U32("graphics/items/icon_palet
 
 const u32 gItemIcon_OldSeaMap[] = INCGFX_U32("graphics/items/icons/old_sea_map.png", ".4bpp.lz");
 const u32 gItemIconPalette_OldSeaMap[] = INCGFX_U32("graphics/items/icon_palettes/old_sea_map.pal", ".gbapal.lz");
+
+// User-approved ROBOMON Bag icons and their independent GBA palettes.
+const u32 gItemIcon_GoodOil[] = INCGFX_U32("graphics/robomon/item_icons/good_oil.png", ".4bpp.lz");
+const u32 gItemIconPalette_GoodOil[] = INCGFX_U32("graphics/robomon/item_icons/good_oil.pal", ".gbapal.lz");
+const u32 gItemIcon_DeliciousOil[] = INCGFX_U32("graphics/robomon/item_icons/delicious_oil.png", ".4bpp.lz");
+const u32 gItemIconPalette_DeliciousOil[] = INCGFX_U32("graphics/robomon/item_icons/delicious_oil.pal", ".gbapal.lz");
+const u32 gItemIcon_DeRuster[] = INCGFX_U32("graphics/robomon/item_icons/de_ruster.png", ".4bpp.lz");
+const u32 gItemIconPalette_DeRuster[] = INCGFX_U32("graphics/robomon/item_icons/de_ruster.pal", ".gbapal.lz");
+const u32 gItemIcon_Gear[] = INCGFX_U32("graphics/robomon/item_icons/gear.png", ".4bpp.lz");
+const u32 gItemIconPalette_Gear[] = INCGFX_U32("graphics/robomon/item_icons/gear.pal", ".gbapal.lz");

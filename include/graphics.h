@@ -5085,4 +5085,15 @@ extern const u32 gMailTilemap_Retro[];
 extern const u8 gMonMarkingsMenu_Gfx[];
 extern const u16 gMonMarkingsMenu_Pal[];
 
+
+// User-approved ROBOMON Bag icons.
+extern const u32 gItemIcon_GoodOil[];
+extern const u32 gItemIconPalette_GoodOil[];
+extern const u32 gItemIcon_DeliciousOil[];
+extern const u32 gItemIconPalette_DeliciousOil[];
+extern const u32 gItemIcon_DeRuster[];
+extern const u32 gItemIconPalette_DeRuster[];
+extern const u32 gItemIcon_Gear[];
+extern const u32 gItemIconPalette_Gear[];
+
 #endif //GUARD_GRAPHICS_H
