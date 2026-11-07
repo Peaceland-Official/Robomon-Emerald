@@ -353,6 +353,14 @@ require(int.from_bytes(shared_room[wall_offset:wall_offset + 2], "little") == 0x
 expected_room[map_offset:map_offset + 2] = shared_room[wall_offset:wall_offset + 2]
 require(private_room == bytes(expected_room),
         "Etty upstairs visual wall map must be removed without changing framed picture or furniture")
+# The Rouse upstairs previously reused the unedited Littleroot layout and
+# therefore still displayed the unwanted original hanging wall map.
+layouts = json.loads(source("data/layouts/layouts.json"))
+rouse_upstairs = next(x for x in layouts["layouts"]
+                     if x["id"] == "LAYOUT_ETTY_ROUSE_2F")
+require(rouse_upstairs["blockdata_filepath"] ==
+        "data/layouts/Etty_PlayerHouse_2F/map.bin",
+        "Rouse upstairs must use the wall-map-free layout")
 print("PASS: Etty upstairs wall-map metatile removed; other 71 metatiles preserved")
 world_map = source("src/field_region_map.c")
 # The cactus location is named Eternal Desert on the approved portable map.
