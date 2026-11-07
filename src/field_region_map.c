@@ -212,7 +212,8 @@ static void InitWorldMapScreen(void)
     PutWindowTilemap(WIN_LOCATION);
     PrintSelectedName();
     DrawCursor(FALSE, NODE_ETTY);
-    SetGpuReg(REG_OFFSET_DISPCNT, 0);
+    // ShowBg updates DISPCNT to make both artwork and cursor visible.
+    // Never clear DISPCNT after ShowBg: that hides the entire WORLD MAP.
     ShowBg(0);
     ShowBg(1);
     BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
