@@ -31,9 +31,9 @@ Etty_Factory_MysteriousMan::
 	additem ITEM_WORLD_MAP, 1
 	goto_if_eq VAR_RESULT, FALSE, Etty_Factory_MysteriousManBagFull
 	setflag FLAG_ROBOMON_WORLD_MAP_RECEIVED
-	playfanfare MUS_OBTAIN_ITEM
+	@ ROBOMON uses sound effects only; never play the item fanfare music.
+	playse SE_SUCCESS
 	msgbox Etty_Factory_MysteriousManGivesMap, MSGBOX_DEFAULT
-	waitfanfare
 	release
 	end
 
