@@ -47,7 +47,7 @@ for label, (expected_steps, player_positions) in routes.items():
     marker = label + ":"
     assert marker in script, f"Missing {label}"
     movement = script.split(marker, 1)[1].split("step_end", 1)[0]
-    steps = re.findall(r"^\\s*(walk_(?:up|down|left|right))\\s*$", movement, re.M)
+    steps = re.findall(r"^\s*(walk_(?:up|down|left|right))\s*$", movement, re.M)
     assert steps == expected_steps, (label, steps)
     for player_pos in player_positions:
         x, y = start
