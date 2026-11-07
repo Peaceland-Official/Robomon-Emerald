@@ -256,7 +256,7 @@ def main():
                 f"WORLD MAP {label}: {current_node} + {key} expected {expected_node}, "
                 f"actual differs from its screenshot by {mismatch} pixels "
                 f"(changed {changed})")
-        exhaustive.append({"origin": current_node, "key": key,
+        exhaustive.append({"phase": label, "origin": current_node, "key": key,
                            "expected": expected_node, "blocked": target is None,
                            "signature_difference": mismatch, "changed_pixels": changed})
         current_node = expected_node
@@ -270,8 +270,10 @@ def main():
                 check_transition(return_key, return_node, "return_to_test")
     for key, target in shortest_route(current_node, "Etty"):
         check_transition(key, target, "return_to_etty")
-    assert sum(x["blocked"] for x in exhaustive if x.get("origin") in expected_nav) > 0
-    assert len([x for x in exhaustive if x.get("blocked") or x["expected"] != x["origin"]]) >= 40
+    direction_audits = [x for x in exhaustive if x["phase"] == "direction_audit"]
+    assert len(direction_audits) == 40, "Must test exactly 4 directions at each of 10 locations"
+    assert any(x["blocked"] for x in direction_audits), "Missing blocked-direction tests"
+    assert any(not x["blocked"] for x in direction_audits), "Missing movement tests"
     previous = stable_shot(args.out / "world_map_exhaustive_final.png", args.window)
     assert diff_pixels(initial, previous) <= 1200, "WORLD MAP did not return to Etty after exhaustive audit"
 
@@ -294,7 +296,7 @@ def main():
               "route_visited": sorted(visited),
               "route_steps": route_deltas,
               "direction_audit": exhaustive,
-              "direction_audit_count": len([x for x in exhaustive if x["origin"] in expected_nav]),
+              "direction_audit_count": len(direction_audits),
               "full_route_return_difference_pixels": final_delta,
               "result": "passed"}
     (args.out / "world_map_probe.json").write_text(
