@@ -361,6 +361,12 @@ require('static const u8 sNameInfernalDesert[] = _("ETERNAL DESERT");' in world_
         'sNameInfernalDesert, sNameCorruptedRealm' in world_map and
         '_("INFERNAL DESERT")' not in world_map,
         "Portable WORLD MAP must display ETERNAL DESERT at the cactus node")
+# Nov 7: top-row map travel must work directly from MiningVille to Skylands.
+# The Eternal Desert must also have intuitive neighbouring selector routes.
+require("NODE_ETTY,          NODE_SKYLANDS}, // Miningville" in world_map and
+        "NODE_MININGVILLE,   NODE_INFERNAL_DESERT}, // Skylands" in world_map and
+        "NODE_CORRUPTED_REALM,NODE_CHIBI_VERSE,   -1}, // Eternal Desert" in world_map,
+        "WORLD MAP navigation lost MiningVille/Skylands or Eternal Desert routes")
 bag_use = source("src/item_use.c")
 require("void FieldInitRegionMap(MainCallback callback)" in world_map and
         "FieldInitRegionMap(CB2_ReturnToBagMenuPocket)" in bag_use,
