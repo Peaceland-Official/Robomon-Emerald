@@ -404,7 +404,13 @@ require("The shelves are full of\\n" in factory_scripts and
         any(e.get("script") == "Etty_Factory_ComicsShelf"
             for e in factory["bg_events"]),
         "Factory Billy The Robot comics interaction or dialogue missing")
-print("PASS: RoboMart parts and Factory comics displays have linked scripts")
+for label in ("Etty_Factory_ComicsShelf", "Etty_Factory_Machinery"):
+    interaction = block(factory_scripts, label)
+    require("MSGBOX_SIGN" in interaction and "closemessage" in interaction
+            and interaction.index("MSGBOX_SIGN") < interaction.index("closemessage"),
+            f"{label}: sign textbox must close after reading")
+print("PASS: RoboMart parts and Factory comics displays have linked scripts; "
+      "Factory sign windows close")
 
 print("PASS: Mom/Factory map distinction, healing, one-time gift, and no bedroom wall-map interaction")
 print("NOTE: These are static regression checks, not emulator gameplay verification.")
@@ -432,4 +438,14 @@ for origin, target, script_name, facing in (
             f"Live Factory probe {target} does not face {script_name}")
 require("if not free(origin):" in factory_probe,
         "Live indoor route must reject impossible starting coordinates")
-print("PASS: Factory live mGBA probe routes stay in-bounds and face the actual NPCs")
+# Never blindly press A through the WORLD MAP gift and reopen the same NPC:
+# an extra interaction can block the planned healer/Bag route.
+giver_probe = factory_probe.split('previous = snapshot("factory_man_greeting"', 1)[1].split(
+    '# Interact with the Factory scientist separately:', 1)[0]
+require('if not wem_textbox_open(previous):' in giver_probe and
+        'giver_dialogue_closed' in giver_probe and
+        'if not man_closed:' in giver_probe and
+        'for n in range(12):' not in giver_probe,
+        "Factory mGBA probe must stop at first closed gift dialogue")
+print("PASS: Factory live mGBA probe routes stay in-bounds, face actual NPCs "
+      "and do not reopen the WORLD MAP giver")
