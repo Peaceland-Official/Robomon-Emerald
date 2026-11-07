@@ -22,9 +22,19 @@ Etty_PlayerHouse_1F_EventScript_MomSon::
 	msgbox Etty_PlayerHouse_1F_Text_MomSon, MSGBOX_DEFAULT
 
 Etty_PlayerHouse_1F_EventScript_MomGiveMap::
-	giveitem ITEM_TOWN_MAP, 1
+	@ Do not consume the one-time Town Map gift if the Key Items pocket is full.
+	@ additem avoids Emerald's musical item-obtained fanfare.
+	additem ITEM_TOWN_MAP, 1
+	goto_if_eq VAR_RESULT, FALSE, Etty_PlayerHouse_1F_EventScript_MomBagFull
+	playse SE_SUCCESS
+	msgbox Etty_PlayerHouse_1F_Text_MomReceivedMap, MSGBOX_DEFAULT
 	setvar VAR_LITTLEROOT_INTRO_STATE, 8
 	msgbox Etty_PlayerHouse_1F_Text_MomStaySafe, MSGBOX_DEFAULT
+	release
+	end
+
+Etty_PlayerHouse_1F_EventScript_MomBagFull::
+	msgbox Etty_PlayerHouse_1F_Text_MomBagFull, MSGBOX_DEFAULT
 	release
 	end
 
@@ -49,6 +59,13 @@ Etty_PlayerHouse_1F_Text_MomDaughter:
 
 Etty_PlayerHouse_1F_Text_MomStaySafe:
 	.string "Stay safe, {PLAYER}!$"
+
+Etty_PlayerHouse_1F_Text_MomReceivedMap:
+	.string "MOM gave you the TOWN MAP!$"
+
+Etty_PlayerHouse_1F_Text_MomBagFull:
+	.string "Your BAG is full! Come back\\n"
+	.string "when you've made room.$"
 
 Etty_PlayerHouse_1F_Text_MomChickenCooking:
 	.string "This chicken I'm cooking?\n"
