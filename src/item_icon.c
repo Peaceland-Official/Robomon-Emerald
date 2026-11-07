@@ -116,7 +116,10 @@ u8 AddItemIconSprite(u16 tilesTag, u16 paletteTag, u16 itemId)
         u8 spriteId;
         struct SpriteSheet spriteSheet;
         struct CompressedSpritePalette spritePalette;
-        struct SpriteTemplate *spriteTemplate;
+        // A stack-local template avoids an extra heap allocation every time
+        // the RoboMart Buy screen or Bag draws an icon. The sprite engine
+        // consumes the template synchronously in CreateSprite.
+        struct SpriteTemplate spriteTemplate;
 
         if (!CopyItemIconToSpriteBuffer(GetItemIconPicOrPalette(itemId, 0)))
         {
@@ -132,14 +135,12 @@ u8 AddItemIconSprite(u16 tilesTag, u16 paletteTag, u16 itemId)
         spritePalette.tag = paletteTag;
         LoadCompressedSpritePalette(&spritePalette);
 
-        spriteTemplate = Alloc(sizeof(*spriteTemplate));
-        CpuCopy16(&gItemIconSpriteTemplate, spriteTemplate, sizeof(*spriteTemplate));
-        spriteTemplate->tileTag = tilesTag;
-        spriteTemplate->paletteTag = paletteTag;
-        spriteId = CreateSprite(spriteTemplate, 0, 0, 0);
+        CpuCopy16(&gItemIconSpriteTemplate, &spriteTemplate, sizeof(spriteTemplate));
+        spriteTemplate.tileTag = tilesTag;
+        spriteTemplate.paletteTag = paletteTag;
+        spriteId = CreateSprite(&spriteTemplate, 0, 0, 0);
 
         FreeItemIconTemporaryBuffers();
-        Free(spriteTemplate);
 
         return spriteId;
     }
@@ -156,7 +157,10 @@ u8 AddCustomItemIconSprite(const struct SpriteTemplate *customSpriteTemplate, u1
         u8 spriteId;
         struct SpriteSheet spriteSheet;
         struct CompressedSpritePalette spritePalette;
-        struct SpriteTemplate *spriteTemplate;
+        // A stack-local template avoids an extra heap allocation every time
+        // the RoboMart Buy screen or Bag draws an icon. The sprite engine
+        // consumes the template synchronously in CreateSprite.
+        struct SpriteTemplate spriteTemplate;
 
         if (!CopyItemIconToSpriteBuffer(GetItemIconPicOrPalette(itemId, 0)))
         {
@@ -172,14 +176,12 @@ u8 AddCustomItemIconSprite(const struct SpriteTemplate *customSpriteTemplate, u1
         spritePalette.tag = paletteTag;
         LoadCompressedSpritePalette(&spritePalette);
 
-        spriteTemplate = Alloc(sizeof(*spriteTemplate));
-        CpuCopy16(customSpriteTemplate, spriteTemplate, sizeof(*spriteTemplate));
-        spriteTemplate->tileTag = tilesTag;
-        spriteTemplate->paletteTag = paletteTag;
-        spriteId = CreateSprite(spriteTemplate, 0, 0, 0);
+        CpuCopy16(customSpriteTemplate, &spriteTemplate, sizeof(spriteTemplate));
+        spriteTemplate.tileTag = tilesTag;
+        spriteTemplate.paletteTag = paletteTag;
+        spriteId = CreateSprite(&spriteTemplate, 0, 0, 0);
 
         FreeItemIconTemporaryBuffers();
-        Free(spriteTemplate);
 
         return spriteId;
     }
