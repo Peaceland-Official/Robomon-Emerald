@@ -5096,4 +5096,9 @@ extern const u32 gItemIconPalette_DeRuster[];
 extern const u32 gItemIcon_Gear[];
 extern const u32 gItemIconPalette_Gear[];
 
+extern const u32 gItemIcon_NormalOil[];
+extern const u32 gItemIconPalette_NormalOil[];
+extern const u32 gItemIcon_Roboboard[];
+extern const u32 gItemIconPalette_Roboboard[];
+
 #endif //GUARD_GRAPHICS_H

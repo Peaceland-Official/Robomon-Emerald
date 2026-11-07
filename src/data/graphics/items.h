@@ -746,3 +746,9 @@ const u32 gItemIcon_DeRuster[] = INCGFX_U32("graphics/robomon/item_icons/de_rust
 const u32 gItemIconPalette_DeRuster[] = INCGFX_U32("graphics/robomon/item_icons/de_ruster.pal", ".gbapal.lz");
 const u32 gItemIcon_Gear[] = INCGFX_U32("graphics/robomon/item_icons/gear.png", ".4bpp.lz");
 const u32 gItemIconPalette_Gear[] = INCGFX_U32("graphics/robomon/item_icons/gear.pal", ".gbapal.lz");
+
+// Original user artwork: ROBOMON's Normal Oil and Roboboard.
+const u32 gItemIcon_NormalOil[] = INCGFX_U32("graphics/robomon/item_icons/normal_oil.png", ".4bpp.lz");
+const u32 gItemIconPalette_NormalOil[] = INCGFX_U32("graphics/robomon/item_icons/normal_oil.pal", ".gbapal.lz");
+const u32 gItemIcon_Roboboard[] = INCGFX_U32("graphics/robomon/item_icons/roboboard.png", ".4bpp.lz");
+const u32 gItemIconPalette_Roboboard[] = INCGFX_U32("graphics/robomon/item_icons/roboboard.pal", ".gbapal.lz");

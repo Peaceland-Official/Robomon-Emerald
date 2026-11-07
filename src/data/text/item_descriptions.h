@@ -18,9 +18,9 @@ static const u8 sGreatBallDesc[] = _(
     "than a POKé BALL.");
 
 static const u8 sPokeBallDesc[] = _(
-    "A tool used for\n"
+    "A ROBOBOARD for\n"
     "catching wild\n"
-    "POKéMON.");
+    "ROBOMON.");
 
 static const u8 sSafariBallDesc[] = _(
     "A special BALL that\n"
@@ -65,7 +65,7 @@ static const u8 sPremierBallDesc[] = _(
 // Medicine
 static const u8 sPotionDesc[] = _(
     "Restores the HP of\n"
-    "a POKéMON by\n"
+    "a ROBOMON by\n"
     "20 points.");
 
 static const u8 sAntidoteDesc[] = _(

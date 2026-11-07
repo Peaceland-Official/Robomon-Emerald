@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Validate the four approved ROBOMON Bag icons before the GBA build.
+"""Validate the six approved ROBOMON Bag icons before the GBA build.
 
 This checks the actual compiled icon paths and palettes, not just filenames.
-The original supplied RGBA drawings remain unchanged in graphics/items/icons/.
+The original supplied drawings remain unchanged at their reference paths.
 """
 from pathlib import Path
 from PIL import Image
@@ -13,6 +13,8 @@ items = {
     "delicious_oil": "ITEM_HYPER_POTION",
     "de_ruster": "ITEM_REVIVE",
     "gear": "ITEM_RARE_CANDY",
+    "normal_oil": "ITEM_POTION",
+    "roboboard": "ITEM_POKE_BALL",
 }
 table = (ROOT / "src/data/item_icon_table.h").read_text()
 gfx = (ROOT / "src/data/graphics/items.h").read_text()
@@ -21,7 +23,9 @@ for name, item in items.items():
     symbol = "".join(part.capitalize() for part in name.split("_"))
     icon = ROOT / f"graphics/robomon/item_icons/{name}.png"
     palette_file = ROOT / f"graphics/robomon/item_icons/{name}.pal"
-    original = ROOT / f"graphics/items/icons/{name}.png"
+    original = (ROOT / "graphics/robomon/item_sources/normal_oil.png" if name == "normal_oil"
+                else ROOT / "graphics/Roboboard.png" if name == "roboboard"
+                else ROOT / f"graphics/items/icons/{name}.png")
     assert original.exists(), f"Missing preserved user artwork: {original}"
     assert icon.read_bytes() != original.read_bytes(), f"Indexed output missing: {name}"
     assert f"[{item}] = {{gItemIcon_{symbol}, gItemIconPalette_{symbol}}}" in table
@@ -42,4 +46,4 @@ for name, item in items.items():
         assert image.getpalette()[:48] == [component for color in rgb for component in color], (
             f"{name}: icon palette and .pal disagree")
     print(f"PASS: {name} 32x32/4bpp/transparent + correct Bag item mapping")
-print("PASS: all four original ROBOMON drawings preserved")
+print("PASS: all six original ROBOMON drawings preserved")
