@@ -63,10 +63,13 @@ assert "if (size == 0x200)" in decoder and (
 assert decoder.count("if (!CopyItemIconToSpriteBuffer(GetItemIconPicOrPalette(itemId, 0)))") == 2, (
     "Both ordinary and custom item icon sprites must use the safe decoder")
 print("PASS: RoboMart Buy and Bag decode both 24x24 and 32x32 item icons safely")
-# Sprite-template heap allocation was unnecessary: a low-memory Buy screen
-# could dereference NULL when the tiny extra Alloc failed. Both icon entry
-# points now use stack-local templates consumed synchronously by CreateSprite.
-assert "struct SpriteTemplate *spriteTemplate" not in decoder
-assert decoder.count("struct SpriteTemplate spriteTemplate;") == 2
-assert decoder.count("CreateSprite(&spriteTemplate, 0, 0, 0)") == 2
-print("PASS: RoboMart Buy and Bag create icon sprites without template heap allocations")
+# CreateSprite stores the template pointer in Sprite::template; a temporary
+# heap template freed immediately (or a stack-local template) is unsafe when
+# the sprite is later destroyed. Both entry points must use a persistent pool.
+assert "sItemIconTemplates[MAX_SPRITES]" in decoder
+assert "gSprites[j].inUse && gSprites[j].template == &sItemIconTemplates[i]" in decoder
+assert decoder.count("spriteTemplate = GetFreeItemIconTemplate();") == 2
+assert decoder.count("CreateSprite(spriteTemplate, 0, 0, 0)") == 2
+assert "Free(spriteTemplate)" not in decoder
+assert "struct SpriteTemplate spriteTemplate;" not in decoder
+print("PASS: RoboMart Buy and Bag retain valid sprite-template pointers until sprite destruction")
