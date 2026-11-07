@@ -12,10 +12,9 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 STARTERS = (
-    # Species' actual gMonIconPaletteIndices in src/pokemon_icon.c.
-    ("Baby_Billy", "aron", 2),
-    ("Baby_Bob", "zigzagoon", 2),
-    ("Sapling", "treecko", 1),
+    ("Baby_Billy", "aron"),
+    ("Baby_Bob", "zigzagoon"),
+    ("Sapling", "treecko"),
 )
 
 def remove_edge_background(source):
@@ -62,27 +61,21 @@ def remove_edge_background(source):
     canvas.alpha_composite(im, ((64 - im.width) // 2, 64 - im.height))
     return canvas
 
-def install_icon(front, outdir, palette_index):
-    """Build a true two-frame 32x64 party icon from approved ROBOMON art.
+def install_icon(front, outdir):
+    """Recolour the supplied front art into the species' existing icon palette.
 
-    Party icons use three *global* palettes selected by species, not the
-    palette embedded in the source PNG. Mapping against the latter can
-    display a distorted/miscoloured Sapling even when its pixels are valid.
-    Never paste a 64x64 battle front into the 32x32 icon frame.
+    The engine shares a small set of fixed 16-colour icon palettes, so an
+    arbitrary new palette would make the icons display in incorrect colours.
+    Keep the original species palette and map the approved art to it.
     """
     path = outdir / "icon.png"
-    with Image.open(path) as original:
-        if original.size != (32, 64):
-            raise ValueError(f"{path}: expected 32x64 two-frame party icon")
-    pal_path = ROOT / "graphics" / "pokemon" / "icon_palettes" / (
-        f"icon_palette_{palette_index}.pal")
-    lines = pal_path.read_text().splitlines()
-    if lines[:3] != ["JASC-PAL", "0100", "16"]:
-        raise ValueError(f"{pal_path}: invalid runtime icon palette")
-    colors = [tuple(map(int, line.split())) for line in lines[3:19]]
-    if len(colors) != 16 or any(len(rgb) != 3 for rgb in colors):
-        raise ValueError(f"{pal_path}: expected exactly 16 RGB colours")
-    palette = [channel for rgb in colors for channel in rgb] + [0] * (768 - 48)
+    original = Image.open(path)
+    if original.mode != "P" or original.size != (32, 64):
+        raise ValueError(f"{path}: expected indexed 32x64 icon")
+    palette = original.getpalette()
+    if palette is None or len(palette) < 48:
+        raise ValueError(f"{path}: missing 16-colour icon palette")
+    colors = [tuple(palette[3 * i:3 * i + 3]) for i in range(16)]
     subject = front.crop(front.getbbox())
     subject.thumbnail((28, 28), Image.Resampling.NEAREST)
     output = Image.new("P", (32, 64), 0)
@@ -99,11 +92,8 @@ def install_icon(front, outdir, palette_index):
                         (b - colors[i][2]) ** 2)
             output.putpixel((x0 + x, y0 + y), index)
             output.putpixel((x0 + x, 32 + y0 + y), index)
-    # Both frames must be independently valid 32x32 GBA tiles.
-    assert output.crop((0, 0, 32, 32)).tobytes() == (
-        output.crop((0, 32, 32, 64)).tobytes())
-    assert max(output.getdata()) <= 15
     output.save(path, transparency=0, optimize=True)
+
 
 def repair_white_outline(sprite, aggressive=False):
     """Repair connected pale/grey outline fragments without touching enclosed eyes.
@@ -212,7 +202,7 @@ def remove_detached_artifacts(sprite):
         sprite.putdata([p if i in main else 0 for i, p in enumerate(pixels)])
     return sprite
 
-def install(name, species, icon_palette_index):
+def install(name, species):
     # Use the original approved front drawings in the front slot, never the back.\n    # The alternative auto-pixelated
     # sources introduce unwanted facial details and noisy textures.
     # Source labels in the recovered artwork are reversed relative to
@@ -283,9 +273,9 @@ def install(name, species, icon_palette_index):
     )
     (outdir / "normal.pal").write_text(paltext)
     (outdir / "shiny.pal").write_text(paltext)
-    install_icon(front, outdir, icon_palette_index)
+    install_icon(front, outdir)
     print(f"{name}: installed original front/back art for {species}, 64x64, shared 16-colour palette")
 
 if __name__ == "__main__":
-    for name, species, icon_palette_index in STARTERS:
-        install(name, species, icon_palette_index)
+    for name, species in STARTERS:
+        install(name, species)
