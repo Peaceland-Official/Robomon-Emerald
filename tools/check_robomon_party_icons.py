@@ -1,0 +1,94 @@
+#!/usr/bin/env python3
+"""Check real 32x64 ROBOMON party icons, runtime palette and compiled ROM.
+
+Uses the existing approved character drawings only. A 64x64 battle sprite
+is NOT a valid 32x32 party icon; both 32x32 animation frames must be
+present and must use the icon palette selected by src/pokemon_icon.c.
+"""
+import argparse
+import struct
+from pathlib import Path
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[1]
+ICONS = (
+    ("Baby Billy", "aron", 382, 2),
+    ("Baby Bob", "zigzagoon", 288, 2),
+    ("Sapling", "treecko", 277, 1),
+)
+
+
+def gba_tiles(im):
+    pixels = list(im.getdata())
+    width, height = im.size
+    result = bytearray()
+    for ty in range(0, height, 8):
+        for tx in range(0, width, 8):
+            for dy in range(8):
+                for dx in range(0, 8, 2):
+                    i = (ty + dy) * width + tx + dx
+                    result.append(pixels[i] | (pixels[i + 1] << 4))
+    return bytes(result)
+
+
+def all_offsets(haystack, needle):
+    result, offset = [], -1
+    while True:
+        offset = haystack.find(needle, offset + 1)
+        if offset == -1:
+            return result
+        result.append(offset)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--rom", type=Path)
+    args = parser.parse_args()
+    rom = args.rom.read_bytes() if args.rom else None
+    common_table_bases = []
+    for name, species, species_id, palette_index in ICONS:
+        path = ROOT / "graphics/pokemon" / species / "icon.png"
+        with Image.open(path) as im:
+            assert im.size == (32, 64) and im.mode == "P", (
+                f"{name}: party icon must be indexed 32x64, not battle art")
+            pixels = list(im.getdata())
+            assert max(pixels) <= 15 and min(pixels) >= 0
+            first, second = pixels[:1024], pixels[1024:]
+            assert first == second, f"{name}: invalid second animation frame"
+            assert sum(x != 0 for x in first) > 40, (
+                f"{name}: missing/blank icon silhouette")
+            palette = im.getpalette()
+            lines = (ROOT / "graphics/pokemon/icon_palettes" /
+                     f"icon_palette_{palette_index}.pal").read_text().splitlines()
+            expected_rgb = [int(channel) for line in lines[3:19]
+                            for channel in line.split()]
+            assert palette[:48] == expected_rgb, (
+                f"{name}: icon palette does not match engine's palette "
+                f"{palette_index}; this causes incorrect colours")
+            payload = gba_tiles(im)
+        assert len(payload) == 1024, f"{name}: expected 1024-byte 4bpp icon"
+        print(f"PASS {name}: two 32x32 icon frames, runtime palette "
+              f"{palette_index}, 4bpp tile layout")
+        if rom is not None:
+            matches = all_offsets(rom, payload)
+            assert matches, f"{name}: exact party icon tiles missing from ROM"
+            table_bases = set()
+            for offset in matches:
+                pointer = struct.pack("<I", 0x08000000 + offset)
+                for pointer_at in all_offsets(rom, pointer):
+                    table_bases.add(pointer_at - 4 * species_id)
+            assert table_bases, f"{name}: icon ROM data has no pointer"
+            common_table_bases.append(table_bases)
+    if rom is not None:
+        common = set.intersection(*common_table_bases)
+        assert common, (
+            "Starter icons not referenced by the same species-indexed "
+            "gMonIconTable (4-byte pointer stride)")
+        print("PASS: compiled ROM references all three icons in the correct "
+              f"species table at {[hex(x) for x in sorted(common)]}")
+    print("NOTE: icon payload checks do not prove the party menu was opened "
+          "in real mGBA.")
+
+
+if __name__ == "__main__":
+    main()
