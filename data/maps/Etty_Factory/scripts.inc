@@ -47,6 +47,20 @@ Etty_Factory_MysteriousManRepeat::
 	release
 	end
 
+@ Bookshelves in the Factory are Billy The Robot comics, not generic books.
+Etty_Factory_ComicsShelf::
+	msgbox Etty_Factory_ComicsShelfText, MSGBOX_SIGN
+	end
+
+Etty_Factory_ComicsShelfText:
+	.string "The shelves are full of\n"
+	.string "Billy The Robot comics…\p"
+	.string "Billy The Robot 3:\n"
+	.string "A Cat's Claw,\p"
+	.string "Billy The Robot 6:\n"
+	.string "Welcome The Baddies\n"
+	.string "and more!$"
+
 Etty_Factory_Machinery::
 	msgbox Etty_Factory_MachineryText, MSGBOX_SIGN
 	end
