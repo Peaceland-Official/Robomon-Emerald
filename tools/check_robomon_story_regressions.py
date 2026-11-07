@@ -408,3 +408,28 @@ print("PASS: RoboMart parts and Factory comics displays have linked scripts")
 
 print("PASS: Mom/Factory map distinction, healing, one-time gift, and no bedroom wall-map interaction")
 print("NOTE: These are static regression checks, not emulator gameplay verification.")
+
+# The live Factory/Bag mGBA probe previously used coordinates (6,11),
+# (4,10), and (9,9) in a room that is only 14x9 tiles. Its BFS could
+# never reach the Mysterious Man or the healing scientist. Guard the
+# *actual probe inputs* against this regression before launching mGBA.
+factory_layout = next(x for x in layouts["layouts"]
+                      if x["id"] == factory["layout"])
+require((factory_layout["width"], factory_layout["height"]) == (14, 9),
+        "Factory room geometry changed; revisit live probe routing")
+factory_probe = source("tools/probe_robomon_new_game.py")
+for origin, target, script_name, facing in (
+    ((7, 6), (4, 5), "Etty_Factory_MysteriousMan", "Up"),
+    ((4, 5), (7, 3), "Etty_Factory_Scientist", "Up"),
+):
+    require(f'"Etty_Factory", {origin}, [({target}, "{facing}")]' in factory_probe,
+            f"Live Factory probe route {origin}->{target} missing")
+    require(all(0 <= p[0] < factory_layout["width"] and
+                0 <= p[1] < factory_layout["height"] for p in (origin, target)),
+            f"Live Factory probe route outside map: {origin}->{target}")
+    npc = next(e for e in factory["object_events"] if e["script"] == script_name)
+    require((npc["x"], npc["y"]) == (target[0], target[1] - 1),
+            f"Live Factory probe {target} does not face {script_name}")
+require("if not free(origin):" in factory_probe,
+        "Live indoor route must reject impossible starting coordinates")
+print("PASS: Factory live mGBA probe routes stay in-bounds and face the actual NPCs")
