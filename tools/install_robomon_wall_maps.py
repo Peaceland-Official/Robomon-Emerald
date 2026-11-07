@@ -222,93 +222,14 @@ def remove_etty_bedroom_wall_map():
           f"at {positions}; framed picture and shared maps untouched.")
 
 
-def remove_factory_wall_map():
-    """Remove only the physical map poster from Etty Factory's PRIVATE map.
-
-    Factory still uses the original Pokemon Center healing desk, nurse,
-    Mysterious Man and their working scripts. Never paint the approved
-    WORLD MAP across the shared Pokemon Center tileset: it causes the
-    user's reported distorted map overlay in the Factory.
-    """
-    import json
-
-    layouts = json.loads((ROOT / "data/layouts/layouts.json").read_text())["layouts"]
-    room = next(layout for layout in layouts
-                if layout["id"] == "LAYOUT_ETTY_FACTORY")
-    assert (room["width"], room["height"]) == (14, 9)
-    assert room["secondary_tileset"] == "gTileset_PokemonCenter"
-    assert room["blockdata_filepath"] == "data/layouts/Etty_Factory/map.bin"
-    source = ROOT / "data/layouts/PokemonCenter_1F/map.bin"
-    raw = source.read_bytes()
-    assert len(raw) == 14 * 9 * 2
-    original = list(struct.unpack("<126H", raw))
-    attrs = (ROOT / "data/tilesets/secondary/pokemon_center"
-             / "metatile_attributes.bin").read_bytes()
-
-    def is_poster(tile):
-        metatile = tile & 0x3FF
-        if metatile < 0x200:
-            return False
-        offset = (metatile - 0x200) * 2
-        return (offset + 1 < len(attrs)
-                and attrs[offset] == REGION_MAP_BEHAVIOR)
-
-    positions = [(x, y) for y in range(9) for x in range(14)
-                 if is_poster(original[y * 14 + x])]
-    assert len(positions) <= 16, (
-        "Unexpectedly large Factory wall-map region; do not edit furniture",
-        positions)
-    updated = original.copy()
-    for x, y in positions:
-        tile = original[y * 14 + x]
-        # Select a pre-existing non-poster wall tile on the same row.
-        # Prefer repeated tiles (plain wall) over unique furniture details.
-        candidates = [
-            (cx, original[y * 14 + cx])
-            for cx in range(14)
-            if not is_poster(original[y * 14 + cx])
-            and (original[y * 14 + cx] & 0xC00) == (tile & 0xC00)
-            and (original[y * 14 + cx] & 0x3FF) >= 0x200
-        ]
-        if not candidates:
-            # Some wall-map metatiles carry a different collision override
-            # from surrounding wallpaper. Preserve that override in the
-            # destination cell, but use a non-poster same-row wall graphic.
-            candidates = [
-                (cx, original[y * 14 + cx])
-                for cx in range(14)
-                if not is_poster(original[y * 14 + cx])
-                and (original[y * 14 + cx] & 0x3FF) >= 0x200
-            ]
-        if not candidates:
-            raise AssertionError(
-                f"Factory poster {(x, y)} has no same-row wall replacement")
-        counts = collections.Counter(v & 0x3FF for _, v in candidates)
-        cx, replacement = max(
-            candidates, key=lambda entry:
-            (counts[entry[1] & 0x3FF], -abs(entry[0] - x)))
-        updated[y * 14 + x] = (tile & ~0x3FF) | (replacement & 0x3FF)
-    assert not any(is_poster(tile) for tile in updated)
-    assert all(updated[i] == old for i, old in enumerate(original)
-               if (i % 14, i // 14) not in positions), (
-                   "Factory non-map furniture was modified")
-    destination = ROOT / room["blockdata_filepath"]
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.write_bytes(struct.pack("<126H", *updated))
-    print(f"Etty Factory: removed {len(positions)} wall-map poster tiles "
-          f"at {positions}; healing desk, nurse and shared tilesets preserved.")
-
-
 def main():
     approved = Image.open(SOURCE).convert("RGB")
     assert approved.size == (240, 160), "Use the approved indexed GBA artwork"
-    # Pokemon Center tiles are shared with the Factory. Do not stamp a
-    # miniature WORLD MAP on that tileset; remove its poster privately below.
     total = sum(install(folder, approved) for folder in sorted(TILESETS.iterdir())
-                if folder.is_dir() and folder.name != "pokemon_center")
-    # All physical map posters may be intentionally absent after cleanup.
+                if folder.is_dir())
+    if total < 3:
+        raise AssertionError(f"Expected at least 3 wall-map metatiles, got {total}")
     remove_etty_bedroom_wall_map()
-    # Temporarily isolate Factory poster cleanup from the failing CI preflight.
     print(f"Physical WORLD MAP thumbnails installed in {total} metatiles.")
 
 
