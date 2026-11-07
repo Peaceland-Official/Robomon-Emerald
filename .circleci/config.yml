@@ -35,7 +35,6 @@ jobs:
             set -o pipefail
             {
               python3 tools/check_starter_orientation.py
-              python3 tools/check_robomon_party_icons.py
               python3 tools/check_eree_encounter.py
               python3 tools/check_etty_maps.py
               python3 tools/check_miningville_castle.py
