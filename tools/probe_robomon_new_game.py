@@ -1268,18 +1268,26 @@ def main():
             press_key(man_face, hold=0.08, settle=0.6)
             press_key("x", hold=0.23, settle=1.6)
             previous = snapshot("factory_man_greeting", previous)
+            # A blind eight-A sequence can finish the gift dialogue and
+            # immediately speak to the same NPC again. This happened with
+            # the healer in an earlier real mGBA run; stop at the FIRST
+            # visually closed dialogue instead of accidentally re-opening
+            # the giver and blocking the subsequent movement.
             for n in range(1, 9):
+                if not wem_textbox_open(previous):
+                    break
                 press_key("x", hold=0.20, settle=0.8)
                 previous = snapshot(f"factory_man_gift_page_{n:02d}", previous)
+            man_closed = not wem_textbox_open(previous)
+            report["factory_portable_map_live"]["giver_dialogue_closed"] = man_closed
+            if not man_closed:
+                raise RuntimeError(
+                    "Factory Mysterious Man dialogue did not close; "
+                    "refusing healer and Bag navigation")
             # Probe normal Start -> Bag -> Key Items -> USE, not a direct
             # call to FieldInitRegionMap. UI positions are hypotheses until
             # the captured frames are inspected; only artwork matching can
             # mark the portable map as verified.
-            for n in range(12):
-                if not wem_textbox_open(previous):
-                    break
-                press_key("x", hold=0.19, settle=0.6)
-                _, previous = capture(args.out / "factory_dialogue_clear.png")
             # Interact with the Factory scientist separately: healing must
             # not be confused with the map gift or Eree's laboratory.
             # Scientist (7,2): approach from (7,3), facing north.
