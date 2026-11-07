@@ -68,26 +68,7 @@ jobs:
             mkdir -p world-map-probe
             cp pokeemerald_modern.gba /tmp/robomon-playable-before-probe.gba
             trap 'cp /tmp/robomon-playable-before-probe.gba pokeemerald_modern.gba; git checkout -- src/title_screen.c' EXIT
-            python3 - <<'PY'
-            from pathlib import Path
-            path = Path("src/title_screen.c")
-            source = path.read_text()
-            needle = "void CB2_InitTitleScreen(void)\n{"
-            assert source.count(needle) == 1, "Title screen entry point changed"
-            replacement = (
-                "extern void FieldInitRegionMap(MainCallback callback);\n"
-                "static bool8 sCIWorldMapShown = FALSE;\n"
-                "void CB2_InitTitleScreen(void)\n"
-                "{\n"
-                "    if (!sCIWorldMapShown)\n"
-                "    {\n"
-                "        sCIWorldMapShown = TRUE;\n"
-                "        FieldInitRegionMap(CB2_InitTitleScreen);\n"
-                "        return;\n"
-                "    }\n"
-            )
-            path.write_text(source.replace(needle, replacement, 1))
-            PY
+            python3 tools/prepare_world_map_probe.py
             make -j2 modern > world-map-probe/probe-build.log 2>&1
             cp pokeemerald_modern.gba world-map-probe/world-map-probe.gba
             python3 -m py_compile tools/probe_robomon_world_map.py
