@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Check that every approved ROBOMON WORLD MAP node is reachable via D-pad.
+"""Exhaustively validate the REAL ROBOMON WORLD MAP D-pad navigation table.
 
-Reads the actual navigation table compiled into the game. No simulated
-connections from the design JSON are substituted for the playable routes.
+This parses src/field_region_map.c, the code compiled into the ROM. It checks
+every starting location, every direction, expected key routes, artwork cursor
+geometry, and traps/wraps. Static check only; live mGBA still required.
 """
 import json
 import re
@@ -11,34 +12,99 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 src = (ROOT / "src/field_region_map.c").read_text()
-data = json.loads((ROOT / "data/robomon_world_map.json").read_text())
-nodes = data["nodes"]
-ids = [node["id"] for node in nodes]
-assert len(ids) == len(set(ids)) == 10
-enum_text = src.split("enum {", 2)[1].split("};", 1)[0]
-names = re.findall(r"\bNODE_[A-Z_]+\b", enum_text)
+nodes = json.loads((ROOT / "data/robomon_world_map.json").read_text())["nodes"]
+assert len(nodes) == len({n["id"] for n in nodes}) == 10
+
+match = re.search(r"enum\s*\{\s*(NODE_ETTY.*?)\};", src, re.S)
+assert match, "Missing WORLD MAP node enum"
+names = re.findall(r"\bNODE_[A-Z_]+\b", match.group(1))
 names = [n for n in names if n != "NODE_COUNT"]
-assert len(names) == len(ids), (names, ids)
-table = src.split("static const s8 sNavigation[NODE_COUNT][4] = {", 1)[1].split("};", 1)[0]
-rows = re.findall(r"^\s*\{([^}]+)\}\s*,?\s*//.*$", table, re.M)
-assert len(rows) == len(names), f"Expected {len(names)} rows, found {len(rows)}"
-directions = ["UP", "DOWN", "LEFT", "RIGHT"]
-adj = {}
-for name, row in zip(names, rows):
-    targets = [token.strip() for token in row.split(",")]
-    assert len(targets) == 4, (name, targets)
-    assert all(t == "-1" or t in names for t in targets), (name, targets)
-    adj[name] = [None if t == "-1" else t for t in targets]
-assert names[0] == "NODE_ETTY", "Initial selector should be Etty"
+assert len(names) == len(nodes), (names, nodes)
+assert names[0] == "NODE_ETTY", "Map should open with Etty selected"
+
+def table_rows(declaration):
+    assert declaration in src, f"Missing compiled table {declaration}"
+    block = src.split(declaration, 1)[1].split("};", 1)[0]
+    rows = re.findall(r"^\s*\{([^}]+)\}\s*,?\s*//.*$", block, re.M)
+    assert len(rows) == len(names), (declaration, len(rows), len(names))
+    return rows
+
+nav_rows = table_rows("static const s8 sNavigation[NODE_COUNT][4] = {")
+pos_rows = table_rows("static const u8 sCursorPos[NODE_COUNT][2] = {")
+positions = {}
+nav = {}
+directions = ("UP", "DOWN", "LEFT", "RIGHT")
+for name, row in zip(names, pos_rows):
+    xy = [int(s.strip()) for s in row.split(",")]
+    assert len(xy) == 2 and 0 <= xy[0] < 30 and 0 <= xy[1] < 20, (name, xy)
+    positions[name] = tuple(xy)
+assert len(set(positions.values())) == len(names), "Two locations share a cursor tile"
+
+for name, row in zip(names, nav_rows):
+    values = [s.strip() for s in row.split(",")]
+    assert len(values) == 4, (name, values)
+    assert all(v == "-1" or v in names for v in values), (name, values)
+    nav[name] = dict(zip(directions, (None if v == "-1" else v for v in values)))
+    assert name not in nav[name].values(), f"Self-loop at {name}"
+    assert any(v is not None for v in nav[name].values()), f"Trapped node {name}"
+
+# Important user-confirmed paths must not regress. These are D-pad directions,
+# NOT teleportation; teleporting is a separate post-All-Forces unlock.
+required = {
+    ("NODE_ETTY", "RIGHT"): "NODE_MININGVILLE",
+    ("NODE_MININGVILLE", "LEFT"): "NODE_ETTY",
+    ("NODE_MININGVILLE", "RIGHT"): "NODE_SKYLANDS",
+    ("NODE_SKYLANDS", "LEFT"): "NODE_MININGVILLE",
+    ("NODE_MININGVILLE", "DOWN"): "NODE_KRITTY",
+    ("NODE_KRITTY", "UP"): "NODE_MININGVILLE",
+    ("NODE_SKYLANDS", "DOWN"): "NODE_CHIBI_VERSE",
+    ("NODE_CHIBI_VERSE", "UP"): "NODE_SKYLANDS",
+    ("NODE_RUSTY_REALM", "DOWN"): "NODE_UNDERWORLD",
+    ("NODE_UNDERWORLD", "UP"): "NODE_RUSTY_REALM",
+    ("NODE_FOOD_REALM", "RIGHT"): "NODE_CHIBI_VERSE",
+    ("NODE_CHIBI_VERSE", "LEFT"): "NODE_FOOD_REALM",
+    ("NODE_CHIBI_VERSE", "RIGHT"): "NODE_INFERNAL_DESERT",
+    ("NODE_INFERNAL_DESERT", "LEFT"): "NODE_CHIBI_VERSE",
+    ("NODE_INFERNAL_DESERT", "DOWN"): "NODE_CORRUPTED_REALM",
+    ("NODE_CORRUPTED_REALM", "UP"): "NODE_INFERNAL_DESERT",
+    ("NODE_CORRUPTED_REALM", "LEFT"): "NODE_UNDERWORLD",
+}
+for (origin, direction), target in required.items():
+    assert nav[origin][direction] == target, (origin, direction, target)
+
+# Cursor directions should agree with the actual approved artwork geometry.
+# The approved Underworld->Corrupted Realm route follows a lower U-shaped
+# path, so pressing DOWN intentionally ends at the same y coordinate.
+u_turn = ("NODE_UNDERWORLD", "DOWN", "NODE_CORRUPTED_REALM")
+for origin in names:
+    x, y = positions[origin]
+    for direction, target in nav[origin].items():
+        if target is None:
+            continue
+        tx, ty = positions[target]
+        if (origin, direction, target) == u_turn:
+            assert tx > x and ty == y
+        elif direction == "UP":
+            assert ty < y, (origin, direction, target)
+        elif direction == "DOWN":
+            assert ty > y, (origin, direction, target)
+        elif direction == "LEFT":
+            assert tx < x, (origin, direction, target)
+        elif direction == "RIGHT":
+            assert tx > x, (origin, direction, target)
+
 for start in names:
     seen = {start}
     queue = deque([start])
     while queue:
-        for target in adj[queue.popleft()]:
+        origin = queue.popleft()
+        for target in nav[origin].values():
             if target is not None and target not in seen:
                 seen.add(target)
                 queue.append(target)
     assert seen == set(names), (
-        f"Cursor trapped starting at {start}; cannot reach {sorted(set(names) - seen)}")
+        f"Cannot reach {sorted(set(names) - seen)} starting at {start}")
     print(f"{start}: all {len(names)} locations reachable")
-print("PASS: all 10 WORLD MAP locations are reachable from every starting node.")
+
+print("PASS: all ten map locations have directional, collision-free selector "
+      "graph routes from every start; no trapped nodes, self-loops or wraps.")
