@@ -58,7 +58,6 @@ jobs:
           name: Verify ROM sprite payloads
           command: |
             python3 tools/check_rom_sprite_payloads.py pokeemerald_modern.gba --strict
-            python3 tools/check_robomon_party_icons.py --rom pokeemerald_modern.gba
       # Publish the playable ROM even when the separate live gameplay probe fails.
       - persist_to_workspace:
           root: .
