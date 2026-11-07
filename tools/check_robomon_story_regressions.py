@@ -217,6 +217,9 @@ require("msgbox Etty_PlayerHouse_1F_Text_MomBagFull" in
         "setvar VAR_LITTLEROOT_INTRO_STATE" not in
         block(mom, "Etty_PlayerHouse_1F_EventScript_MomBagFull"),
         "Full bag must not consume Mom\'s one-time TOWN MAP gift")
+bag_full_text = block(mom, "Etty_PlayerHouse_1F_Text_MomBagFull")
+require(r'Come back\n"' in bag_full_text and r'Come back\\n"' not in bag_full_text,
+        "Mom full-bag text must use one Emerald newline escape, not two")
 require(mom.count("ROBOMON Trainer!$") >= 2,
         "Mom's complete ROBOMON Trainer! dialogue must remain for both players")
 factory = json.loads(source("data/maps/Etty_Factory/map.json"))
