@@ -159,6 +159,59 @@ jobs:
           path: emulator-diagnostics/world-map
           destination: mGBA-WORLD-MAP-Evidence
 
+  verify-robomart:
+    docker:
+      - image: cimg/base:stable
+    resource_class: medium
+    steps:
+      - checkout
+      - run:
+          name: Install GBA toolchain and real mGBA
+          command: |
+            sudo apt-get update
+            sudo DEBIAN_FRONTEND=noninteractive apt-get install -y build-essential gcc-arm-none-eabi binutils-arm-none-eabi libpng-dev zlib1g-dev python3-venv mgba-sdl xvfb xauth imagemagick xdotool
+            python3 -m venv /tmp/robomon-venv
+            /tmp/robomon-venv/bin/python -m pip install 'Pillow>=10,<13'
+            echo 'export PATH=/tmp/robomon-venv/bin:/usr/games:$PATH' >> "$BASH_ENV"
+      - run:
+          name: Prepare original approved graphics
+          command: |
+            python3 tools/fix_mei_battle_back.py
+            python3 tools/install_robomon_starter_fronts.py
+            python3 tools/install_robomon_controller.py
+            python3 tools/install_robomon_board.py
+            python3 tools/install_robomon_rivals.py
+            python3 tools/install_robomon_eree.py
+            python3 tools/install_robomon_wall_maps.py
+            python3 tools/remove_factory_wall_map.py
+      - run:
+          name: Compile isolated Etty RoboMart direct-entry probe
+          no_output_timeout: 20m
+          command: |
+            set -euo pipefail
+            mkdir -p emulator-diagnostics/robomart
+            python3 tools/prepare_robomart_probe.py
+            make -j2 modern 2>&1 | tee emulator-diagnostics/robomart/probe-build.log
+            cp pokeemerald_modern.gba emulator-diagnostics/robomart/robomart-probe.gba
+      - run:
+          name: Test RoboMart Buy and item-icon scrolling in real mGBA
+          no_output_timeout: 20m
+          command: |
+            xvfb-run -a -s "-screen 0 800x600x24" bash -c '
+              set -euo pipefail
+              SDL_VIDEODRIVER=x11 SDL_AUDIODRIVER=dummy mgba -2 emulator-diagnostics/robomart/robomart-probe.gba > emulator-diagnostics/robomart/mgba.log 2>&1 &
+              emulator_pid=$!
+              trap "kill $emulator_pid 2>/dev/null || true" EXIT
+              sleep 22
+              kill -0 "$emulator_pid"
+              window=$(xdotool search --onlyvisible --name "mGBA" | head -n 1 || true)
+              test -n "$window"
+              python3 tools/probe_robomart_buy.py --window "$window" --out emulator-diagnostics/robomart
+            '
+      - store_artifacts:
+          path: emulator-diagnostics/robomart
+          destination: mGBA-RoboMart-Buy-Evidence
+
 workflows:
   build:
     jobs:
@@ -168,6 +221,13 @@ workflows:
               only:
                 - fix/robomon-title-audio-wem-background
       - verify-world-map:
+          requires:
+            - build-robomon
+          filters:
+            branches:
+              only:
+                - fix/robomon-title-audio-wem-background
+      - verify-robomart:
           requires:
             - build-robomon
           filters:
