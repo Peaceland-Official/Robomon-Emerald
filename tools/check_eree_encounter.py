@@ -305,11 +305,14 @@ require(victory.index("setflag FLAG_ETTY_EREE_DEFEATED") <
         victory.index("addobject LOCALID_ETTY_EREE_REWARD"),
         "Victory must persist boss defeat before revealing the Fire Stone")
 reward = script.split("Etty_EreeLab_EventScript_FireStone::", 1)[1].split("Etty_EreeLab_EventScript_BagFull::", 1)[0]
-require(reward.index("giveitem ITEM_FIRE_STONE") <
+require(reward.index("additem ITEM_FIRE_STONE, 1") <
         reward.index("goto_if_eq VAR_RESULT, FALSE, Etty_EreeLab_EventScript_BagFull") <
         reward.index("setflag FLAG_ETTY_EREE_FIRE_STONE_TAKEN") <
-        reward.index("removeobject LOCALID_ETTY_EREE_REWARD"),
-        "Fire Stone must remain collectible if bag is full and disappear only after pickup")
+        reward.index("removeobject LOCALID_ETTY_EREE_REWARD") <
+        reward.index("playse SE_SUCCESS"),
+        "Fire Stone must remain collectible if bag is full and disappear only after pickup with SFX")
+require("giveitem ITEM_FIRE_STONE" not in reward and "playfanfare" not in reward,
+        "Fire Stone pickup must not use a musical item fanfare")
 require("setrespawn HEAL_LOCATION_ETTY_PLAYER_HOUSE_2F" in
         script.split("Etty_EreeLab_SetHomeMale::", 1)[1].split("Etty_EreeLab_SetHomeFemale::", 1)[0] and
         "setrespawn HEAL_LOCATION_ETTY_PLAYER_HOUSE_2F" in
