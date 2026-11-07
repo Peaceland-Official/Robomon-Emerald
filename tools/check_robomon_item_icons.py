@@ -73,3 +73,15 @@ assert decoder.count("CreateSprite(spriteTemplate, 0, 0, 0)") == 2
 assert "Free(spriteTemplate)" not in decoder
 assert "struct SpriteTemplate spriteTemplate;" not in decoder
 print("PASS: RoboMart Buy and Bag retain valid sprite-template pointers until sprite destruction")
+
+# Tile/palette allocations may fail under heavy custom overworld graphics.
+# Both Bag and RoboMart entry points must refuse to create an icon sprite
+# when OBJ VRAM or a palette slot is unavailable, rather than showing a
+# corrupt icon or writing through an invalid sprite resource.
+assert decoder.count("if (GetSpriteTileStartByTag(tilesTag) == 0xFFFF)") == 2, (
+    "Both icon constructors must handle exhausted OBJ tile memory")
+assert decoder.count("if (IndexOfSpritePaletteTag(paletteTag) == 0xFF)") == 2, (
+    "Both icon constructors must handle exhausted sprite palette slots")
+assert decoder.count("FreeSpriteTilesByTag(tilesTag);") >= 4, (
+    "Failed icon palette allocations must release allocated OBJ tiles")
+print("PASS: Bag and RoboMart icons handle exhausted sprite tiles/palettes safely")
