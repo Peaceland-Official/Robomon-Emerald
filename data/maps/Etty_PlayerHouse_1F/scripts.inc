@@ -37,9 +37,18 @@ Etty_PlayerHouse_1F_EventScript_MomGiveMap::
 	msgbox Etty_PlayerHouse_1F_Text_MomReceivedMap, MSGBOX_DEFAULT
 	setvar VAR_LITTLEROOT_INTRO_STATE, 8
 	msgbox Etty_PlayerHouse_1F_Text_MomStaySafe, MSGBOX_DEFAULT
-	@ Go AROUND the TV at (2,4), not straight through its collision tile.
-	@ Route: (2,6) -> (1,6) -> (1,5) -> (1,4) -> (1,3) -> (2,3).
+	@ A player speaking from Mom's LEFT stands on (1,6). Avoid walking
+	@ into the player: take the north-first path instead of the left-first path.
+	@ Both routes avoid the solid TV at (2,4) and reach the approved (2,3).
+	specialvar VAR_RESULT, GetPlayerFacingDirection
+	goto_if_eq VAR_RESULT, DIR_EAST, Etty_PlayerHouse_1F_MomWalkNorthFirst
 	applymovement LOCALID_ETTY_MOM, Etty_PlayerHouse_1F_MomWalkToKitchen
+	goto Etty_PlayerHouse_1F_MomWalkFinish
+
+Etty_PlayerHouse_1F_MomWalkNorthFirst:
+	applymovement LOCALID_ETTY_MOM, Etty_PlayerHouse_1F_MomWalkToKitchenNorthFirst
+
+Etty_PlayerHouse_1F_MomWalkFinish:
 	waitmovement 0
 	setobjectxyperm LOCALID_ETTY_MOM, 2, 3
 	setobjectmovementtype LOCALID_ETTY_MOM, MOVEMENT_TYPE_FACE_UP
@@ -59,6 +68,15 @@ Etty_PlayerHouse_1F_EventScript_MomRepeat::
 Etty_PlayerHouse_1F_MomWalkToKitchen:
 	walk_left
 	walk_up
+	walk_up
+	walk_up
+	walk_right
+	face_up
+	step_end
+
+Etty_PlayerHouse_1F_MomWalkToKitchenNorthFirst:
+	walk_up
+	walk_left
 	walk_up
 	walk_up
 	walk_right
