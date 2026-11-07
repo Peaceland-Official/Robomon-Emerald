@@ -227,6 +227,28 @@ require("setflag FLAG_ETTY_EREE_DEFEATED" in
         block(eree, "Etty_EreeLab_EventScript_FleeDone"),
         "Eree victory must persist")
 print("PASS: Eree battle callback and defeat respawn source checks")
+# The boss's Fire Stone is collected from a visible object after victory.
+# Preserve the approved pickup line, full-Bag retry and no-music rules.
+stone = block(eree, "Etty_EreeLab_EventScript_FireStone")
+stone_steps = (
+    "additem ITEM_FIRE_STONE, 1",
+    "goto_if_eq VAR_RESULT, FALSE, Etty_EreeLab_EventScript_BagFull",
+    "setflag FLAG_ETTY_EREE_FIRE_STONE_TAKEN",
+    "setflag FLAG_ETTY_EREE_REWARD_HIDDEN",
+    "removeobject LOCALID_ETTY_EREE_REWARD",
+    "playse SE_SUCCESS",
+    "msgbox Etty_EreeFireStoneText, MSGBOX_DEFAULT",
+)
+require(all(command in stone for command in stone_steps) and
+        all(stone.index(a) < stone.index(b)
+            for a, b in zip(stone_steps, stone_steps[1:])),
+        "Eree's Fire Stone must be awarded once, then hidden, with SFX")
+require("giveitem " not in stone and "playfanfare" not in stone,
+        "Eree's Fire Stone must not play musical item fanfare")
+require("You got a Fire Stone!$" in
+        block(etty_scripts, "Etty_EreeFireStoneText"),
+        "Approved Eree Fire Stone pickup dialogue missing")
+print("PASS: Eree Fire Stone pickup is one-time and SFX-only")
 # Keep Mom's TOWN MAP and the Factory's WORLD MAP separate.
 mom = source("data/maps/Etty_PlayerHouse_1F/scripts.inc")
 mom_gift = block(mom, "Etty_PlayerHouse_1F_EventScript_MomGiveMap")
