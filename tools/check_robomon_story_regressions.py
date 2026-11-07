@@ -6,7 +6,6 @@ have been played through in Delta or mGBA.
 """
 import json
 import re
-import struct
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -280,7 +279,12 @@ require(any(e.get("script") == "Etty_Factory_Scientist"
         any(e.get("script") == "Etty_Factory_MysteriousMan"
             for e in factory["object_events"]),
         "Factory healer or Mysterious Man NPC is missing")
-require(factory["layout"] == "LAYOUT_POKEMON_CENTER_1F",\n        "Factory must use the healing-centre interior")\nfactory_npcs = {e["script"]: e for e in factory["object_events"]}
+# Use the existing single-floor healing-centre tileset/layout, not Wem's lab.
+# The standard nurse position is behind its central counter. Preserve the
+# original Etty exterior warp (index 3) and the map-gift NPC beside the desk.
+require(factory["layout"] == "LAYOUT_POKEMON_CENTER_1F",
+        "Factory must use the approved healing-centre interior")
+factory_npcs = {e["script"]: e for e in factory["object_events"]}
 require(set(factory_npcs) == {"Etty_Factory_Scientist",
                               "Etty_Factory_MysteriousMan"},
         "Factory must contain only the healer and WORLD MAP giver")
