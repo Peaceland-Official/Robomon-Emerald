@@ -341,6 +341,40 @@ def main():
                 print(f"ROUSE CONSOLE REACHABILITY: {len(seen)} connected floor tiles; "
                       f"approach tiles: {sorted(set(neighbors) & seen)}")
 
+    # Factory must not display the distorted physical WORLD MAP on its wall.
+    # The Bag WORLD MAP is independent and must remain available.
+    if "MAP_ETTY_FACTORY" in maps:
+        import struct
+        factory = maps["MAP_ETTY_FACTORY"][0]
+        check(factory["layout"] == "LAYOUT_ETTY_FACTORY",
+              "Factory must use a private layout, not the shared Pokemon Center map")
+        factory_layout = layouts.get(factory["layout"])
+        if factory_layout:
+            block_path = ROOT / factory_layout["blockdata_filepath"]
+            if block_path.exists():
+                raw = block_path.read_bytes()
+                check(len(raw) == 14 * 9 * 2, "Factory blockdata must be exactly 14x9")
+                original = (ROOT / "data/layouts/PokemonCenter_1F/map.bin").read_bytes()
+                attrs = (ROOT / "data/tilesets/secondary/pokemon_center"
+                         / "metatile_attributes.bin").read_bytes()
+                if len(raw) == 14 * 9 * 2 and len(original) >= len(raw):
+                    current = struct.unpack("<126H", raw)
+                    source_cells = struct.unpack_from("<126H", original)
+                    def is_wall_map(cell):
+                        tile_id = (cell & 0x3ff) - 512
+                        return (0 <= tile_id < len(attrs) // 2 and
+                                (struct.unpack_from("<H", attrs, tile_id * 2)[0] & 0xff) == 0x85)
+                    changed = [i for i, (a, b) in enumerate(zip(source_cells, current))
+                               if a != b]
+                    check(changed == [25, 26],
+                          f"Factory should remove only two map panels: {changed}")
+                    check(not any(is_wall_map(tile) for tile in current),
+                          "Factory still contains physical WORLD MAP panels")
+                    check(all(current[i] == source_cells[24] for i in changed),
+                          "Factory wall-map replacements must use existing plain wall")
+            else:
+                check(False, "Factory private blockdata not generated")
+
     # Standard MSGBOX_DEFAULT leaves the text box open on standalone signs.
     town_source = (MAPS / "Etty" / "scripts.inc").read_text(encoding="utf-8")
     for label in ("Etty_PlayersHouseSign", "Etty_RouseSign", "Etty_WemsLabSign",
