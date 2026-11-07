@@ -78,11 +78,14 @@ Etty_EreeLab_EventScript_FireStone::
 	lock
 	faceplayer
 	msgbox Etty_EreeLab_Text_ShinyObject, MSGBOX_DEFAULT
-	giveitem ITEM_FIRE_STONE
+	@ The Fire Stone is a real inventory reward, without item fanfare music.
+	additem ITEM_FIRE_STONE, 1
 	goto_if_eq VAR_RESULT, FALSE, Etty_EreeLab_EventScript_BagFull
 	setflag FLAG_ETTY_EREE_FIRE_STONE_TAKEN
 	setflag FLAG_ETTY_EREE_REWARD_HIDDEN
 	removeobject LOCALID_ETTY_EREE_REWARD
+	playse SE_SUCCESS
+	msgbox Etty_EreeFireStoneText, MSGBOX_DEFAULT
 	release
 	end
 
