@@ -216,9 +216,11 @@ Etty_EreeLabDoor::
 	goto_if_eq VAR_RESULT, 0, Etty_EreeLabDoor_NoRobomon
 	goto_if_set FLAG_ETTY_EREE_GUARD_OIL_GIVEN, Etty_EreeLabDoor_Enter
 	msgbox Etty_EreeGuardOfferOilText, MSGBOX_DEFAULT
-	giveitem ITEM_POTION
+	@ Award the same real Normal Oil item without Emerald's musical fanfare.
+	additem ITEM_POTION, 1
 	goto_if_eq VAR_RESULT, FALSE, Etty_EreeLabDoor_BagFull
 	setflag FLAG_ETTY_EREE_GUARD_OIL_GIVEN
+	playse SE_SUCCESS
 
 Etty_EreeLabDoor_Enter::
 	@ Do not release controls before entering the lab.
@@ -246,9 +248,11 @@ Etty_EreeGuard::
 	goto_if_eq VAR_RESULT, 0, Etty_EreeGuard_BeforeStarter
 	goto_if_set FLAG_ETTY_EREE_GUARD_OIL_GIVEN, Etty_EreeGuard_AfterOil
 	msgbox Etty_EreeGuardOfferOilText, MSGBOX_DEFAULT
-	giveitem ITEM_POTION
+	@ Spoken-to guard and door must share the same one-time reward flag.
+	additem ITEM_POTION, 1
 	goto_if_eq VAR_RESULT, FALSE, Etty_EreeGuard_BagFull
 	setflag FLAG_ETTY_EREE_GUARD_OIL_GIVEN
+	playse SE_SUCCESS
 	release
 	end
 
