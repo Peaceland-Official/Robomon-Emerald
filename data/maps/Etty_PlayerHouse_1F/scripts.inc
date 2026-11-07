@@ -5,6 +5,12 @@ Etty_PlayerHouse_1F_MapScripts::
 @ Etty is the player's hometown. Never white out into the original Littleroot map.
 Etty_PlayerHouse_1F_OnTransition:
 	setrespawn HEAL_LOCATION_ETTY_PLAYER_HOUSE_2F
+	@ After the TOWN MAP gift, Mom stays at the kitchen counter on re-entry.
+	goto_if_ge VAR_LITTLEROOT_INTRO_STATE, 8, Etty_PlayerHouse_1F_MomAtKitchen
+	end
+
+Etty_PlayerHouse_1F_MomAtKitchen:
+	setobjectxyperm LOCALID_ETTY_MOM, 2, 3
 	end
 
 @ Opening: Mom gives the Town Map once. Chicken quest stages will be
@@ -30,6 +36,10 @@ Etty_PlayerHouse_1F_EventScript_MomGiveMap::
 	msgbox Etty_PlayerHouse_1F_Text_MomReceivedMap, MSGBOX_DEFAULT
 	setvar VAR_LITTLEROOT_INTRO_STATE, 8
 	msgbox Etty_PlayerHouse_1F_Text_MomStaySafe, MSGBOX_DEFAULT
+	@ Walk from the dining area to Riku's pictured spot in front of the sink.
+	applymovement LOCALID_ETTY_MOM, Etty_PlayerHouse_1F_MomWalkToKitchen
+	waitmovement 0
+	setobjectxyperm LOCALID_ETTY_MOM, 2, 3
 	release
 	end
 
@@ -42,6 +52,13 @@ Etty_PlayerHouse_1F_EventScript_MomRepeat::
 	msgbox Etty_PlayerHouse_1F_Text_MomChickenCooking, MSGBOX_DEFAULT
 	release
 	end
+
+Etty_PlayerHouse_1F_MomWalkToKitchen:
+	walk_up
+	walk_up
+	walk_up
+	face_up
+	step_end
 
 Etty_PlayerHouse_1F_Text_MomSon:
 	.string "Awww, I can't believe my son\n"
