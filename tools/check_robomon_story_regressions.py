@@ -279,11 +279,19 @@ require(any(e.get("script") == "Etty_Factory_Scientist"
         any(e.get("script") == "Etty_Factory_MysteriousMan"
             for e in factory["object_events"]),
         "Factory healer or Mysterious Man NPC is missing")
-# Use the existing single-floor healing-centre tileset/layout, not Wem's lab.
-# The standard nurse position is behind its central counter. Preserve the
-# original Etty exterior warp (index 3) and the map-gift NPC beside the desk.
-require(factory["layout"] == "LAYOUT_POKEMON_CENTER_1F",
-        "Factory must use the approved healing-centre interior")
+# The Factory uses a private *blockdata* copy of the approved healing
+# centre, so its physical wall map can be removed without changing shared
+# Pokemon Center artwork or the portable WORLD MAP. Tilesets and dimensions
+# must remain identical to the original healing-centre layout.
+layouts = {entry["id"]: entry for entry in
+           json.loads(source("data/layouts/layouts.json"))["layouts"]}
+require(factory["layout"] == "LAYOUT_ETTY_FACTORY",
+        "Factory must use the approved map-free healing-centre interior")
+for field in ("width", "height", "primary_tileset", "secondary_tileset",
+              "border_filepath"):
+    require(layouts["LAYOUT_ETTY_FACTORY"][field] ==
+            layouts["LAYOUT_POKEMON_CENTER_1F"][field],
+            f"Factory healing-centre geometry/tileset changed: {field}")
 factory_npcs = {e["script"]: e for e in factory["object_events"]}
 require(set(factory_npcs) == {"Etty_Factory_Scientist",
                               "Etty_Factory_MysteriousMan"},
