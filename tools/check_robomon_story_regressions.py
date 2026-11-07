@@ -390,7 +390,7 @@ require("There's so many robot fixing\\n" in robomart_scripts and
 require("The shelves are full of\\n" in factory_scripts and
         "Billy The Robot comics…" in factory_scripts and
         "Billy The Robot 3:" in factory_scripts and
-        "A Cat's Claw" in factory_scripts and
+        "A Cat’s Claw" in factory_scripts and
         "Billy The Robot 6:" in factory_scripts and
         "Welcome The Baddies" in factory_scripts and
         any(e.get("script") == "Etty_Factory_ComicsShelf"
