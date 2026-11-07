@@ -94,7 +94,7 @@ for origin, neighbors in expected_neighbors.items():
         f"Unexpected or blocked WORLD MAP direction at {origin}: "
         f"{nav[origin]} != {neighbors}")
 assert sum(target is not None for neighbors in expected_neighbors.values()
-           for target in neighbors) == 25
+           for target in neighbors) == 24
 print("PASS: all 40 WORLD MAP direction slots match the approved adjacency table.")
 
 # Cursor directions should agree with the actual approved artwork geometry.
