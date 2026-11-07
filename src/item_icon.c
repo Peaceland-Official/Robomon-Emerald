@@ -152,10 +152,25 @@ u8 AddItemIconSprite(u16 tilesTag, u16 paletteTag, u16 itemId)
         spriteSheet.size = 0x200;
         spriteSheet.tag = tilesTag;
         LoadSpriteSheet(&spriteSheet);
+        // If OBJ VRAM is full, LoadSpriteSheet silently returns 0 and
+        // registers no tile tag. Do not create a sprite with missing tiles.
+        if (GetSpriteTileStartByTag(tilesTag) == 0xFFFF)
+        {
+            FreeItemIconTemporaryBuffers();
+            return MAX_SPRITES;
+        }
 
         spritePalette.data = GetItemIconPicOrPalette(itemId, 1);
         spritePalette.tag = paletteTag;
         LoadCompressedSpritePalette(&spritePalette);
+        // A failed palette allocation is equally unsafe: the sprite would
+        // otherwise use an unrelated palette or an invalid palette index.
+        if (IndexOfSpritePaletteTag(paletteTag) == 0xFF)
+        {
+            FreeSpriteTilesByTag(tilesTag);
+            FreeItemIconTemporaryBuffers();
+            return MAX_SPRITES;
+        }
 
         spriteTemplate = GetFreeItemIconTemplate();
         if (spriteTemplate == NULL)
@@ -204,10 +219,25 @@ u8 AddCustomItemIconSprite(const struct SpriteTemplate *customSpriteTemplate, u1
         spriteSheet.size = 0x200;
         spriteSheet.tag = tilesTag;
         LoadSpriteSheet(&spriteSheet);
+        // If OBJ VRAM is full, LoadSpriteSheet silently returns 0 and
+        // registers no tile tag. Do not create a sprite with missing tiles.
+        if (GetSpriteTileStartByTag(tilesTag) == 0xFFFF)
+        {
+            FreeItemIconTemporaryBuffers();
+            return MAX_SPRITES;
+        }
 
         spritePalette.data = GetItemIconPicOrPalette(itemId, 1);
         spritePalette.tag = paletteTag;
         LoadCompressedSpritePalette(&spritePalette);
+        // A failed palette allocation is equally unsafe: the sprite would
+        // otherwise use an unrelated palette or an invalid palette index.
+        if (IndexOfSpritePaletteTag(paletteTag) == 0xFF)
+        {
+            FreeSpriteTilesByTag(tilesTag);
+            FreeItemIconTemporaryBuffers();
+            return MAX_SPRITES;
+        }
 
         spriteTemplate = GetFreeItemIconTemplate();
         if (spriteTemplate == NULL)
