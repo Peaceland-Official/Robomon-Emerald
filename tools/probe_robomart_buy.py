@@ -2,8 +2,9 @@
 """Smoke-test the REAL RoboMart Buy screen in real mGBA.
 
 The ROM is an isolated CI-only direct-entry probe, not the playable game.
-Check the actual Buy menu, then scroll from Roboboard to Normal Oil; both
-icons are user-approved 32x32 graphics that previously corrupted memory.
+Check that the actual Buy menu opens and responds to scrolling between
+Roboboard and Normal Oil, whose 32x32 icon data previously corrupted memory.
+This screen-change test does not independently prove icon pixels are correct.
 Screenshots are preserved whether the assertions pass or fail.
 """
 import argparse
@@ -84,7 +85,7 @@ def main():
         "Moving from Roboboard to Normal Oil did not visibly update Buy")
     assert report["b_changed_pixels"] > 800, (
         "B did not visibly return from the Buy list")
-    print("PASS: RoboMart Buy opens, both 32x32 item icons scroll, B exits in real mGBA")
+    print("PASS: RoboMart Buy opens, item list responds to Down, B exits in real mGBA")
 
 if __name__ == "__main__":
     main()
