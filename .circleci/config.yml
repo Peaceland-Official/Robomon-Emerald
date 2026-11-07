@@ -61,6 +61,7 @@ jobs:
           name: Verify ROM sprite payloads
           command: |
             python3 tools/check_rom_sprite_payloads.py pokeemerald_modern.gba --strict
+            python3 tools/check_rom_item_icons.py pokeemerald_modern.gba
             python3 tools/check_robomon_party_icons.py --rom pokeemerald_modern.gba
       # Build a separate, temporary direct-entry WORLD MAP probe ROM.
       # Restore the normal playable ROM before publishing any artifacts.
