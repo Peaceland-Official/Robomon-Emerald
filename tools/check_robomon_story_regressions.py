@@ -365,5 +365,24 @@ bag_use = source("src/item_use.c")
 require("void FieldInitRegionMap(MainCallback callback)" in world_map and
         "FieldInitRegionMap(CB2_ReturnToBagMenuPocket)" in bag_use,
         "Portable WORLD MAP must continue opening the region map renderer")
+# Nov 7 Delta playtest: item shelves and comics must be reachable, not just text.
+robomart = json.loads(source("data/maps/Etty_RoboMart/map.json"))
+robomart_scripts = source("data/maps/Etty_RoboMart/scripts.inc")
+require("There's so many robot fixing\\n" in robomart_scripts and
+        "parts here!$" in robomart_scripts and
+        any(e.get("script") == "Etty_RoboMart_PartsDisplay"
+            for e in robomart["bg_events"]),
+        "RoboMart parts-display interaction or exact dialogue missing")
+require("The shelves are full of\\n" in factory_scripts and
+        "Billy The Robot comics…" in factory_scripts and
+        "Billy The Robot 3:" in factory_scripts and
+        "A Cat's Claw" in factory_scripts and
+        "Billy The Robot 6:" in factory_scripts and
+        "Welcome The Baddies" in factory_scripts and
+        any(e.get("script") == "Etty_Factory_ComicsShelf"
+            for e in factory["bg_events"]),
+        "Factory Billy The Robot comics interaction or dialogue missing")
+print("PASS: RoboMart parts and Factory comics displays have linked scripts")
+
 print("PASS: Mom/Factory map distinction, healing, one-time gift, and no bedroom wall-map interaction")
 print("NOTE: These are static regression checks, not emulator gameplay verification.")
