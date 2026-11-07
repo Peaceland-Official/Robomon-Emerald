@@ -17,6 +17,15 @@ Etty_RoboMart_Stock:
 	.2byte ITEM_ANTIDOTE
 	pokemartlistend
 
+@ Interacting with RoboMart's display shelves, not the clerk's stock menu.
+Etty_RoboMart_PartsDisplay::
+	msgbox Etty_RoboMart_PartsDisplayText, MSGBOX_SIGN
+	end
+
+Etty_RoboMart_PartsDisplayText:
+	.string "There's so many robot fixing\n"
+	.string "parts here!$"
+
 Etty_RoboMart_Welcome:
 	.string "Welcome to the RoboMart!\n"
 	.string "Need Roboboards or supplies?$"
