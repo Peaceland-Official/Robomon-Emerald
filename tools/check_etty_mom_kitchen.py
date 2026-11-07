@@ -30,20 +30,38 @@ start = (mom["x"], mom["y"])
 target = (2, 3)
 assert start == (2, 6), f"Mom spawn changed: {start}"
 assert tile(2, 4) & 0xC00, "Expected the TV/furniture at (2,4) to block movement"
-label = "Etty_PlayerHouse_1F_MomWalkToKitchen:"
-assert label in script
-movement = script.split(label, 1)[1].split("step_end", 1)[0]
-steps = re.findall(r"^\s*(walk_(?:up|down|left|right))\s*$", movement, re.M)
-assert steps == ["walk_left", "walk_up", "walk_up", "walk_up", "walk_right"], steps
 offsets = {"walk_up": (0, -1), "walk_down": (0, 1),
            "walk_left": (-1, 0), "walk_right": (1, 0)}
-x, y = start
-for step in steps:
-    dx, dy = offsets[step]
-    x, y = x + dx, y + dy
-    assert tile(x, y) & 0xC00 == 0, (
-        f"Mom's {step} hits a blocked map tile at {(x, y)}")
-assert (x, y) == target, (x, y)
+# Mom can be approached from three accessible sides. The original left-first
+# path is blocked by the PLAYER when they stand at (1,6) to speak to her.
+# That approach must use the north-first alternative.
+routes = {
+    "Etty_PlayerHouse_1F_MomWalkToKitchen": (
+        ["walk_left", "walk_up", "walk_up", "walk_up", "walk_right"],
+        {(2, 5), (2, 7)}),
+    "Etty_PlayerHouse_1F_MomWalkToKitchenNorthFirst": (
+        ["walk_up", "walk_left", "walk_up", "walk_up", "walk_right"],
+        {(1, 6)}),
+}
+for label, (expected_steps, player_positions) in routes.items():
+    marker = label + ":"
+    assert marker in script, f"Missing {label}"
+    movement = script.split(marker, 1)[1].split("step_end", 1)[0]
+    steps = re.findall(r"^\\s*(walk_(?:up|down|left|right))\\s*$", movement, re.M)
+    assert steps == expected_steps, (label, steps)
+    for player_pos in player_positions:
+        x, y = start
+        for step in steps:
+            dx, dy = offsets[step]
+            x, y = x + dx, y + dy
+            assert tile(x, y) & 0xC00 == 0, (
+                f"{label}: {step} hits blocked tile at {(x, y)}")
+            assert (x, y) != player_pos, (
+                f"{label}: {step} walks into player at {player_pos}")
+        assert (x, y) == target, (label, x, y)
+assert "specialvar VAR_RESULT, GetPlayerFacingDirection" in script
+assert "goto_if_eq VAR_RESULT, DIR_EAST, Etty_PlayerHouse_1F_MomWalkNorthFirst" in script
+assert "applymovement LOCALID_ETTY_MOM, Etty_PlayerHouse_1F_MomWalkToKitchenNorthFirst" in script
 assert "applymovement LOCALID_ETTY_MOM, Etty_PlayerHouse_1F_MomWalkToKitchen" in script
 assert "waitmovement 0" in script
 assert script.count("setobjectxyperm LOCALID_ETTY_MOM, 2, 3") == 2
@@ -51,5 +69,5 @@ assert script.count("setobjectmovementtype LOCALID_ETTY_MOM, MOVEMENT_TYPE_FACE_
 assert "goto_if_ge VAR_LITTLEROOT_INTRO_STATE, 8, Etty_PlayerHouse_1F_MomAtKitchen" in script
 assert "This chicken I'm cooking?" in script
 assert "It smells sooooo good!" in script
-print(f"PASS: Mom walks from {start} around the TV to {target}, "
-      "all traversed map tiles collision-clear, kitchen pose persists.")
+print(f"PASS: Mom walks from {start} to {target} without crossing the TV or "
+      "the player on any accessible interaction side; kitchen pose persists.")
