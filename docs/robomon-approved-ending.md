@@ -36,8 +36,8 @@ If the player loses to Traitor Lee, fade to a completely black screen:
 > Lee: “Really? Down so fast?”
 
 Present exactly two choices:
-- **Get back up:** The player gets up in the throne room, their **entire ROBOMON party is fully healed**, and Lee says “ARGH YOU NEVER FALL, DO YOU?!” Immediately rematch. **Lee's individual ROBOMON retain their remaining lower HP** from the previous attempt, so repeated battles are winnable. Repeat after every loss.
-- **Castle Entrance:** Return to the castle entrance. On re-entry, the Jaden-to-Lee betrayal cutscene **repeats**. Resetting Lee's HP on fresh re-entry is a proposed default, **not yet explicitly approved**.
+- **Get back up:** The player gets up in the throne room, their **entire ROBOMON party is fully healed**, and Lee says “ARGH YOU NEVER FALL, DO YOU?!” Immediately rematch. **Lee's individual ROBOMON retain their remaining lower HP** from the previous attempt, including any fainted team members; NEVER heal or reset Lee's party when choosing Get back up. This is explicitly approved, so repeated battles are winnable. Repeat after every loss.
+- **Castle Entrance:** Return to the castle entrance. On re-entry, the Jaden-to-Lee betrayal cutscene **repeats**. **Lee's entire ROBOMON team is restored to full HP ONLY when the player chooses Castle Entrance and re-enters for a fresh attempt.** This is explicitly approved.
 
 Do not apply normal whiteout/return-to-house handling. Preserve player items and Forces. Handle special battle callbacks and persisted enemy HP without softlocks.
 
