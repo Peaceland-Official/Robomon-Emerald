@@ -91,6 +91,9 @@ jobs:
             make -j2 modern > world-map-probe/probe-build.log 2>&1
             cp pokeemerald_modern.gba world-map-probe/world-map-probe.gba
             python3 -m py_compile tools/probe_robomon_world_map.py
+      - store_artifacts:
+          path: world-map-probe/probe-build.log
+          destination: diagnostics/world-map-probe-build.txt
       # Publish the playable ROM even when the separate live gameplay probe fails.
       - persist_to_workspace:
           root: .
