@@ -27,7 +27,8 @@ def difference(generated, original):
             total += sum(abs(p[i] - q[i]) for i in range(3))
     return total / (64 * 64 * 3)
 
-for name, species in STARTERS:
+for starter in STARTERS:
+    name, species = starter[:2]
     # These filenames are backwards in the recovered source material.
     face = remove_edge_background(ROOT / "graphics" / (name + "_back.png"))
     rear = remove_edge_background(ROOT / "graphics" / (name + "_front.png"))
