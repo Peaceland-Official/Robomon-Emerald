@@ -64,7 +64,7 @@ Etty_PlayerHouse_1F_Text_MomReceivedMap:
 	.string "MOM gave you the TOWN MAP!$"
 
 Etty_PlayerHouse_1F_Text_MomBagFull:
-	.string "Your BAG is full! Come back\\n"
+	.string "Your BAG is full! Come back\n"
 	.string "when you've made room.$"
 
 Etty_PlayerHouse_1F_Text_MomChickenCooking:
