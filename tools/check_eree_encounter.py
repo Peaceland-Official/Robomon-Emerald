@@ -198,9 +198,11 @@ for text in ("getpartysize", "Etty_EreeGuardNoStarterText", "ITEM_POTION",
 guard = town_script.split("Etty_EreeGuard::", 1)[1].split("Etty_EreeLabDoor_BagFullText:", 1)[0]
 require("goto_if_set FLAG_ETTY_EREE_GUARD_OIL_GIVEN, Etty_EreeGuard_AfterOil" in guard,
         "Guard repeats the Normal Oil gift or gives premature after-gift dialogue")
-require("giveitem ITEM_POTION" in guard and
-        "goto_if_eq VAR_RESULT, FALSE, Etty_EreeGuard_BagFull" in guard,
-        "Talking to Eree guard does not give oil or handle a full bag")
+require("additem ITEM_POTION, 1" in guard and
+        "goto_if_eq VAR_RESULT, FALSE, Etty_EreeGuard_BagFull" in guard and
+        "playse SE_SUCCESS" in guard and
+        "giveitem ITEM_POTION" not in guard and "playfanfare" not in guard,
+        "Talking to Eree guard must give oil, handle a full bag, and use SFX only")
 require(guard.index("goto_if_eq VAR_RESULT, FALSE, Etty_EreeGuard_BagFull") <
         guard.index("setflag FLAG_ETTY_EREE_GUARD_OIL_GIVEN"),
         "Guard consumes its one-time oil gift even if the bag is full")
