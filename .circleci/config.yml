@@ -36,6 +36,7 @@ jobs:
             set -o pipefail
             {
               python3 tools/check_starter_orientation.py
+              python3 tools/check_robomon_party_icons.py
               python3 tools/check_eree_encounter.py
               python3 tools/check_etty_maps.py
               python3 tools/check_miningville_castle.py
@@ -59,6 +60,7 @@ jobs:
           name: Verify ROM sprite payloads
           command: |
             python3 tools/check_rom_sprite_payloads.py pokeemerald_modern.gba --strict
+            python3 tools/check_robomon_party_icons.py --rom pokeemerald_modern.gba
       # Build a separate, temporary direct-entry WORLD MAP probe ROM.
       # Restore the normal playable ROM before publishing any artifacts.
       - run:
