@@ -146,6 +146,51 @@ def main():
     if return_delta > 1200:
         raise AssertionError(f"Left did not return to Etty ({return_delta} px); inspect initial/right/left screenshots")
 
+    # Exercise EVERY location in the approved ten-node map, not merely
+    # Etty <-> Miningville. These are the exact D-pad moves from the compiled
+    # sNavigation table, beginning at Etty after the Right/Left smoke test.
+    # Distinct selection cursor AND location-name text must visibly change.
+    route = [
+        ("Miningville", "Right"),
+        ("Kritty", "Down"),
+        ("Miningville", "Up"),
+        ("Skylands", "Right"),
+        ("Chibi Verse", "Down"),
+        ("Eternal Desert", "Right"),
+        ("Corrupted Realm", "Down"),
+        ("Underworld", "Left"),
+        ("Rusty Realm", "Up"),
+        ("Underworld", "Down"),
+        ("Food Realm", "Right"),
+        ("Chibi Verse", "Right"),
+        ("Skylands", "Up"),
+        ("Miningville", "Left"),
+        ("Etty", "Left"),
+    ]
+    visited = {"Etty"}
+    route_deltas = []
+    previous = left
+    for step_number, (expected, key) in enumerate(route, 1):
+        press(key)
+        current = stable_shot(
+            args.out / f"world_map_route_{step_number:02d}.png", args.window)
+        delta = diff_pixels(previous, current)
+        if delta < 50:
+            visual_log(f"route_stuck_{step_number}_{expected}", current)
+            raise AssertionError(
+                f"WORLD MAP D-pad {key} did not move to {expected} "
+                f"at step {step_number} ({delta} changed pixels)")
+        visited.add(expected)
+        route_deltas.append({"step": step_number, "direction": key,
+                             "expected_node": expected, "changed_pixels": delta})
+        previous = current
+    assert len(visited) == 10, f"Missing WORLD MAP nodes: {visited}"
+    final_delta = diff_pixels(initial, previous)
+    if final_delta > 1200:
+        visual_log("route_failed_to_return_etty", previous)
+        raise AssertionError(
+            f"Full WORLD MAP route did not return to Etty ({final_delta} px)")
+
     # CI-only hook resumes normal title screen on B; no saved game is altered.
     press("z")
     time.sleep(2.0)
@@ -162,6 +207,9 @@ def main():
               "right_changed_pixels": move_delta,
               "left_return_difference_pixels": return_delta,
               "exit_changed_pixels": exit_delta,
+              "route_visited": sorted(visited),
+              "route_steps": route_deltas,
+              "full_route_return_difference_pixels": final_delta,
               "result": "passed"}
     (args.out / "world_map_probe.json").write_text(
         json.dumps(report, indent=2) + "\n")
