@@ -85,3 +85,18 @@ assert decoder.count("if (IndexOfSpritePaletteTag(paletteTag) == 0xFF)") == 2, (
 assert decoder.count("FreeSpriteTilesByTag(tilesTag);") >= 4, (
     "Failed icon palette allocations must release allocated OBJ tiles")
 print("PASS: Bag and RoboMart icons handle exhausted sprite tiles/palettes safely")
+
+# The Buy menu needs ~8 KiB of tilemap buffers plus list/name storage.
+# Under memory pressure a NULL allocation must never be dereferenced:
+# return safely to the field/shop prompt instead of black-screening.
+shop = (ROOT / "src/shop.c").read_text()
+assert "if (sShopData == NULL)" in shop, (
+    "RoboMart Buy must guard its large tilemap allocation")
+assert "if (!BuyMenuBuildListMenuTemplate())" in shop, (
+    "RoboMart Buy must guard its item list/name allocations")
+assert "if (sListMenuItems == NULL || sItemNames == NULL)" in shop, (
+    "RoboMart Buy must reject partial item-list allocations")
+assert shop.count("gFieldCallback = MapPostLoadHook_ReturnToShopMenu;") >= 2, (
+    "RoboMart Buy allocation failure must restore the overworld/shop menu")
+assert "static bool8 BuyMenuBuildListMenuTemplate(void)" in shop
+print("PASS: RoboMart Buy allocation failures return safely to the field")
