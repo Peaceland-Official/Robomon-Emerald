@@ -109,3 +109,9 @@ return_from_purchase = shop.split("static void Task_ReturnToItemListAfterItemPur
 assert "AddBagItem(ITEM_PREMIER_BALL" not in shop, "Vanilla Premier Ball bonus remains"
 assert "BuyMenuReturnToItemList(taskId);" in return_from_purchase
 print("PASS: RoboMart bulk Roboboard purchases cannot award Premier Balls")
+
+# No remaining vanilla NPC gift sources should introduce Premier Balls.
+for gift_source in ("data/maps/RustboroCity_Flat2_2F/scripts.inc",
+                    "src/data/lilycove_lady.h"):
+    assert "ITEM_PREMIER_BALL" not in (ROOT / gift_source).read_text(), gift_source
+print("PASS: No remaining vanilla NPC gift sources award Premier Balls")
