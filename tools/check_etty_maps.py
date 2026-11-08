@@ -54,6 +54,43 @@ def main():
                       and cells[1 * fw + 12] == cells[1 * fw + 10],
                       "Factory hanging WORLD MAP panels were not removed")
 
+    # Rouse now has private wall-map-free blockdata. Mom's working 1F layout
+    # must remain untouched, and the custom upstairs map is shared safely.
+    import struct
+    rouse = layouts.get("LAYOUT_ETTY_ROUSE_1F")
+    check(rouse is not None, "Rouse 1F layout missing")
+    if rouse:
+        check(rouse["blockdata_filepath"] == "data/layouts/Etty_Rouse_1F/map.bin",
+              "Rouse private layout must not share Mom's working house")
+        rouse_bin = ROOT / rouse["blockdata_filepath"]
+        check(rouse_bin.is_file(), "Rouse wall-map-free blockdata not generated")
+        if rouse_bin.is_file():
+            original = ROOT / "data/layouts/LittlerootTown_BrendansHouse_1F/map.bin"
+            old, new = original.read_bytes(), rouse_bin.read_bytes()
+            check(len(old) == len(new) == 11 * 9 * 2, "Rouse blockdata size changed")
+            if len(old) == len(new) == 11 * 9 * 2:
+                old_cells = struct.unpack("<99H", old)
+                new_cells = struct.unpack("<99H", new)
+                check(all((a & 0xFC00) == (b & 0xFC00)
+                          for a, b in zip(old_cells, new_cells)),
+                      "Rouse collision/elevation changed when removing wall maps")
+
+    house_attrs = ROOT / "data/tilesets/secondary/brendans_mays_house/metatile_attributes.bin"
+    house_attr_bytes = house_attrs.read_bytes()
+    for path, count in (("data/layouts/Etty_Rouse_1F/map.bin", 99),
+                        ("data/layouts/Etty_PlayerHouse_2F/map.bin", 72)):
+        block = ROOT / path
+        if not block.is_file() or block.stat().st_size != count * 2:
+            check(False, f"{path}: wall-map-free layout missing or wrong size")
+            continue
+        cells = struct.unpack("<" + "H" * count, block.read_bytes())
+        hanging = [i for i, cell in enumerate(cells)
+                   if (cell & 0x3FF) >= 512
+                   and (cell & 0x3FF) - 512 < len(house_attr_bytes) // 2
+                   and (struct.unpack_from("<H", house_attr_bytes,
+                                           2 * ((cell & 0x3FF) - 512))[0] & 0xFF) == 0x85]
+        check(not hanging, f"{path}: visible hanging WORLD MAP remains at {hanging}")
+
     for mid, (m, path) in maps.items():
         if mid not in {"MAP_ETTY", "MAP_ETTY_EREE_LAB", "MAP_ETTY_PLAYER_HOUSE_1F", "MAP_ETTY_PLAYER_HOUSE_2F", "MAP_ETTY_ROUSE_1F", "MAP_ETTY_ROUSE_2F", "MAP_ETTY_ROBO_MART", "MAP_ETTY_FACTORY", "MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB"}:
             continue
