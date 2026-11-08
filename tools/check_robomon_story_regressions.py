@@ -319,20 +319,22 @@ require("setrespawn HEAL_LOCATION_ETTY_FACTORY" in
         block(factory_scripts, "Etty_Factory_OnTransition"),
         "Factory respawn must remain configured")
 giver = block(factory_scripts, "Etty_Factory_MysteriousMan")
-require("goto_if_set FLAG_ROBOMON_WORLD_MAP_RECEIVED" in giver and
-        "additem ITEM_WORLD_MAP, 1" in giver and
-        "goto_if_eq VAR_RESULT, FALSE" in giver and
+require("additem ITEM_WORLD_MAP, 1" in giver and
+        "goto_if_eq VAR_RESULT, FALSE, Etty_Factory_MysteriousManBagFull" in giver and
         "setflag FLAG_ROBOMON_WORLD_MAP_RECEIVED" in giver and
         giver.index("additem ITEM_WORLD_MAP, 1") <
         giver.index("setflag FLAG_ROBOMON_WORLD_MAP_RECEIVED"),
-        "Factory WORLD MAP must be given only once and only after successful add")
-# A legacy save may already contain the WORLD MAP without the new story flag.
-# Check the actual key item before granting another copy; only set the flag
-# on the normal path after additem succeeds, or after confirming ownership.
+        "Factory WORLD MAP flag must follow a successful Bag add")
+# Bag ownership, not a possibly stale gift flag, determines whether the
+# player needs the WORLD MAP. This also repairs a flag-set / item-missing
+# save without handing out duplicates when the item is already owned.
 require("checkitem ITEM_WORLD_MAP" in giver and
         "goto_if_eq VAR_RESULT, TRUE, Etty_Factory_MysteriousManAlreadyHasMap" in giver and
-        giver.index("checkitem ITEM_WORLD_MAP") < giver.index("additem ITEM_WORLD_MAP, 1"),
-        "Factory gift must detect an already-owned WORLD MAP before adding")
+        "goto_if_set FLAG_ROBOMON_WORLD_MAP_RECEIVED" not in giver and
+        giver.index("checkitem ITEM_WORLD_MAP") <
+        giver.index("goto_if_eq VAR_RESULT, TRUE, Etty_Factory_MysteriousManAlreadyHasMap") <
+        giver.index("additem ITEM_WORLD_MAP, 1"),
+        "Factory gift must trust Bag ownership and repair missing-map saves")
 already_owned = block(factory_scripts, "Etty_Factory_MysteriousManAlreadyHasMap")
 require("setflag FLAG_ROBOMON_WORLD_MAP_RECEIVED" in already_owned and
         "goto Etty_Factory_MysteriousManRepeat" in already_owned and
