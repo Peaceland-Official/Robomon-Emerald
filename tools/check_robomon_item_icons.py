@@ -115,3 +115,13 @@ for gift_source in ("data/maps/RustboroCity_Flat2_2F/scripts.inc",
                     "src/data/lilycove_lady.h"):
     assert "ITEM_PREMIER_BALL" not in (ROOT / gift_source).read_text(), gift_source
 print("PASS: No remaining vanilla NPC gift sources award Premier Balls")
+
+# Both the shop and Bag preview panels are centered at GBA screen (20,88).
+# A previous (40,80) offset moved the 32px ROBOMON icon outside its border.
+shop_icons = (ROOT / "src/shop.c").read_text()
+bag_icons = (ROOT / "src/item_menu_icons.c").read_text()
+assert "gSprites[spriteId].x2 = 20;" in shop_icons
+assert "gSprites[spriteId].y2 = 88;" in shop_icons
+assert "gSprites[iconSpriteId].x2 = 20;" in bag_icons
+assert "gSprites[iconSpriteId].y2 = 88;" in bag_icons
+print("PASS: Shop and Bag icon preview centers match their panel geometry")
