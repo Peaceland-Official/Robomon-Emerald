@@ -432,6 +432,25 @@ for label in ("Etty_Factory_ComicsShelf", "Etty_Factory_Machinery"):
     require("MSGBOX_SIGN" in interaction and "closemessage" in interaction
             and interaction.index("MSGBOX_SIGN") < interaction.index("closemessage"),
             f"{label}: sign textbox must close after reading")
+# Do not let inherited vanilla sign/background events pre-empt ROBOMON
+# merchandise or comic shelf scripts. NPC object events remain higher priority.
+field_avatar = source("src/field_control_avatar.c")
+interaction = field_avatar.split(
+    "static const u8 *GetInteractionScript(struct MapPosition *position, "
+    "u8 metatileBehavior, u8 direction)\n{", 1)[1].split(
+    "\nstatic const u8 *GetInteracted", 1)[0]
+assert interaction.index("GetInteractedObjectEventScript(position") < interaction.index(
+    "return Etty_RoboMart_PartsDisplay;") < interaction.index(
+    "return Etty_Factory_ComicsShelf;") < interaction.index(
+    "GetInteractedBackgroundEventScript(position"), (
+    "ROBOMON shelves must override inherited vanilla background text "
+    "without intercepting clerk/Factory NPC interactions")
+assert "MetatileBehavior_IsShopShelf(metatileBehavior)" in interaction
+for shelf_type in ("IsPictureBookShelf", "IsBookShelf", "IsPokeCenterBookShelf"):
+    assert f"MetatileBehavior_{shelf_type}(metatileBehavior)" in interaction
+print("PASS: RoboMart and Factory shelves override vanilla background "
+      "scripts while NPCs retain priority")
+
 print("PASS: RoboMart parts and Factory comics displays have linked scripts; "
       "Factory sign windows close")
 
