@@ -372,12 +372,12 @@ static const u8 *GetInteractedMetatileScript(struct MapPosition *position, u8 me
     // ROBOMON: some shelf graphics have built-in vanilla Emerald dialogue.
     // Background sign events cover individual tiles, but the metatile fallback
     // must also be scoped to the ROBOMON location to prevent Pokemon text.
-    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(ETTY_ROBO_MART)
-     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(ETTY_ROBO_MART)
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_ETTY_ROBO_MART)
+     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_ETTY_ROBO_MART)
      && MetatileBehavior_IsShopShelf(metatileBehavior))
         return Etty_RoboMart_PartsDisplay;
-    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(ETTY_FACTORY)
-     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(ETTY_FACTORY)
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_ETTY_FACTORY)
+     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_ETTY_FACTORY)
      && (MetatileBehavior_IsPictureBookShelf(metatileBehavior)
       || MetatileBehavior_IsBookShelf(metatileBehavior)
       || MetatileBehavior_IsPokeCenterBookShelf(metatileBehavior)))
