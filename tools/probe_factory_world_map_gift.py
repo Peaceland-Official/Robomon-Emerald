@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Exercise the real Etty Factory WORLD MAP giver in real mGBA.
+"""Probe the real Etty Factory WORLD MAP giver in real mGBA.
 
-This verifies a visible NPC dialogue sequence and repeat interaction,
+This checks visible NPC dialogue advancement and a possible repeat interaction,
 not yet Bag WORLD MAP USE or the full new-game travel route. All images
 are retained for visual review; no OCR or invented success claims.
 """
@@ -72,7 +72,7 @@ def main():
     }
     report = {
         "scope": "real mGBA, isolated direct entry to original Factory NPC",
-        "limitations": "not proof of Bag USE, gift inventory quantity or full Etty route",
+        "limitations": "pixel changes do not identify dialogue text, prove item receipt, Bag USE, or full Etty route",
         "frames": {name: stats(frame) for name, frame in frames.items()},
         "greeting_changed": changed(facing, greeting),
         "gift_changed": changed(greeting, gift),
@@ -90,7 +90,7 @@ def main():
     assert report["gift_changed"] > 40, "Second A did not advance NPC dialogue"
     assert report["dismiss_changed"] > 800, "Gift dialogue did not visibly dismiss"
     assert report["repeat_changed"] > 800, "Repeat NPC dialogue did not visibly open"
-    print("PASS: real Factory NPC dialogue advances, dismisses and repeats in mGBA")
+    print("PASS: Factory NPC A-button sequence visibly advances in real mGBA; inspect PNGs before claiming gift or repeat dialogue verified")
 
 
 if __name__ == "__main__":
