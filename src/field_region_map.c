@@ -195,6 +195,9 @@ static s8 GetCurrentWorldMapNode(void)
     case MAP_ETTY_EREE_LAB:
     case MAP_ETTY_ROBO_MART:
     case MAP_ETTY_FACTORY:
+    // Professor Wem's laboratory is physically in Etty but retains its
+    // original Emerald map ID. Keep the red pin on Etty while inside.
+    case MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB:
         return NODE_ETTY;
     case MAP_MINING_VILLE_CASTLE_HALL:
     case MAP_MINING_VILLE_CASTLE_GUEST_ROOM1:
