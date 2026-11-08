@@ -548,7 +548,7 @@ void AddBagItemIconSprite(u16 itemId, u8 id)
             *spriteId = iconSpriteId;
             // Bag preview is centered at (20, 88), not x=40 outside its border.
             gSprites[iconSpriteId].x2 = 20;
-            gSprites[iconSpriteId].y2 = 88;
+            gSprites[iconSpriteId].y2 = 84;
         }
     }
 }
