@@ -27,6 +27,10 @@ Etty_Factory_MysteriousMan::
 	lock
 	faceplayer
 	goto_if_set FLAG_ROBOMON_WORLD_MAP_RECEIVED, Etty_Factory_MysteriousManRepeat
+	@ An older save can already own the key item without the new gift flag.
+	@ Do not create duplicate WORLD MAPs or consume another Bag slot.
+	checkitem ITEM_WORLD_MAP
+	goto_if_eq VAR_RESULT, TRUE, Etty_Factory_MysteriousManAlreadyHasMap
 	msgbox Etty_Factory_MysteriousManGreeting, MSGBOX_DEFAULT
 	additem ITEM_WORLD_MAP, 1
 	goto_if_eq VAR_RESULT, FALSE, Etty_Factory_MysteriousManBagFull
@@ -36,6 +40,11 @@ Etty_Factory_MysteriousMan::
 	msgbox Etty_Factory_MysteriousManGivesMap, MSGBOX_DEFAULT
 	release
 	end
+
+@ Reconcile older saves: owning the key item means the gift is complete.
+Etty_Factory_MysteriousManAlreadyHasMap::
+	setflag FLAG_ROBOMON_WORLD_MAP_RECEIVED
+	goto Etty_Factory_MysteriousManRepeat
 
 Etty_Factory_MysteriousManBagFull::
 	msgbox Etty_Factory_MysteriousManBagFullText, MSGBOX_DEFAULT
