@@ -26,9 +26,10 @@ Etty_Factory_HealDeclined::
 Etty_Factory_MysteriousMan::
 	lock
 	faceplayer
-	goto_if_set FLAG_ROBOMON_WORLD_MAP_RECEIVED, Etty_Factory_MysteriousManRepeat
-	@ An older save can already own the key item without the new gift flag.
-	@ Do not create duplicate WORLD MAPs or consume another Bag slot.
+	@ The Bag is authoritative: a saved gift flag without the key item
+	@ must not permanently strand the player without their WORLD MAP.
+	@ Also reconcile older saves that own the item without the flag.
+	@ Key items cannot normally be discarded; this repairs inconsistent saves.
 	checkitem ITEM_WORLD_MAP
 	goto_if_eq VAR_RESULT, TRUE, Etty_Factory_MysteriousManAlreadyHasMap
 	msgbox Etty_Factory_MysteriousManGreeting, MSGBOX_DEFAULT
