@@ -719,7 +719,7 @@ static void BuyMenuAddItemIcon(u16 item, u8 iconSlot)
             // The preview panel is centered at (20, 88); x=40 would put
             // the 32px icon outside the panel on the right.
             gSprites[spriteId].x2 = 20;
-            gSprites[spriteId].y2 = 88;
+            gSprites[spriteId].y2 = 84;
         }
     }
     else
