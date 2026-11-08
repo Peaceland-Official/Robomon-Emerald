@@ -23,9 +23,8 @@ expected_size = width * height * 2
 # checkout changes, so gameplay geometry cannot be accidentally shifted.
 assert len(raw) == expected_size, "Factory source map.bin must be exactly 14x9x2 binary bytes"
 cells = list(struct.unpack("<" + "H" * (width * height), raw))
-# These two metatiles were previously displaced by the UTF-8 expansion.
-# Both the giver's standing tile and the player's approach must have
-# normal indoor elevation (3) and no collision.
+# Guard the original giver's standing tile and the player's approach.
+# Both must retain normal indoor elevation (3) and no collision.
 assert cells[4 * width + 4] == 0x3260, "Factory giver tile changed"
 assert cells[5 * width + 4] == 0x3202, "Factory giver approach floor is corrupted"
 attrs = attrs_path.read_bytes()
