@@ -1,6 +1,7 @@
 #include "global.h"
 #include "bg.h"
 #include "decompress.h"
+#include "event_data.h"
 #include "gpu_regs.h"
 #include "main.h"
 #include "malloc.h"
@@ -24,6 +25,7 @@
  */
 
 #define CURSOR_TILE 0x1F0
+#define LOCATION_PIN_TILE 0x1F1
 #define MAP_TILE_COUNT (30 * 20)
 
 enum {
@@ -60,6 +62,16 @@ static const u32 sCursorTile[] = {
 };
 static const u16 sCursorPal[16] = {
     RGB_BLACK, RGB(31, 27, 0), RGB_BLACK
+};
+
+// A small red map pin above the actual location, distinct from the yellow
+// movable selection cursor. This draws on BG1, leaving user map art intact.
+static const u32 sLocationPinTile[8] = {
+    0x00011000, 0x00122100, 0x01233210, 0x01233210,
+    0x00122100, 0x00011000, 0x00011000, 0x00010000
+};
+static const u16 sLocationPinPal[16] = {
+    RGB_BLACK, RGB(22, 0, 0), RGB(31, 0, 0), RGB(31, 28, 28)
 };
 
 static const u8 sNameEtty[] = _("ETTY");
@@ -153,6 +165,7 @@ static EWRAM_DATA struct {
     MainCallback callback;
     u8 state;
     u8 selected;
+    s8 currentNode;
 } *sMapHandler = NULL;
 
 static void InitWorldMapScreen(void);
@@ -161,6 +174,56 @@ static void CB2_WorldMap(void);
 static void UpdateWorldMap(void);
 static void PrintSelectedName(void);
 static void DrawCursor(bool8 clearOld, u8 oldNode);
+static void DrawCurrentLocationPin(void);
+static s8 GetCurrentWorldMapNode(void);
+
+// Use the player's actual saved map, not the selector position. The other
+// world regions do not yet have approved playable maps: show no pin rather
+// than falsely reporting Etty when the player is on an unmapped area.
+static s8 GetCurrentWorldMapNode(void)
+{
+    u16 currentMap = ((u16)(u8)gSaveBlock1Ptr->location.mapGroup << 8)
+                   | (u8)gSaveBlock1Ptr->location.mapNum;
+
+    switch (currentMap)
+    {
+    case MAP_ETTY:
+    case MAP_ETTY_PLAYER_HOUSE_1F:
+    case MAP_ETTY_PLAYER_HOUSE_2F:
+    case MAP_ETTY_ROUSE_1F:
+    case MAP_ETTY_ROUSE_2F:
+    case MAP_ETTY_EREE_LAB:
+    case MAP_ETTY_ROBO_MART:
+    case MAP_ETTY_FACTORY:
+        return NODE_ETTY;
+    case MAP_MINING_VILLE_CASTLE_HALL:
+    case MAP_MINING_VILLE_CASTLE_GUEST_ROOM1:
+    case MAP_MINING_VILLE_CASTLE_GUEST_ROOM2:
+    case MAP_MINING_VILLE_CASTLE_GUEST_ROOM3:
+    case MAP_MINING_VILLE_CASTLE_GUEST_ROOM4:
+    case MAP_MINING_VILLE_CASTLE_THRONE_ROOM:
+    case MAP_MINING_VILLE_CASTLE_KINGS_BEDROOM:
+    case MAP_MINING_VILLE_CASTLE_CAFETERIA:
+        return NODE_MININGVILLE;
+    default:
+        return -1;
+    }
+}
+
+static void DrawCurrentLocationPin(void)
+{
+    s8 node = sMapHandler->currentNode;
+
+    if (node >= 0 && node < NODE_COUNT && sCursorPos[node][1] > 0)
+    {
+        // The pin points down at the actual location. Its tile is separate
+        // from the cursor tile, so D-pad movement cannot erase the marker.
+        FillBgTilemapBufferRect(1, LOCATION_PIN_TILE,
+                                sCursorPos[node][0], sCursorPos[node][1] - 1,
+                                1, 1, 13);
+        CopyBgTilemapBufferToVram(1);
+    }
+}
 
 void FieldInitRegionMap(MainCallback callback)
 {
@@ -172,7 +235,9 @@ void FieldInitRegionMap(MainCallback callback)
         return;
     }
     sMapHandler->callback = callback;
-    sMapHandler->selected = NODE_ETTY;
+    sMapHandler->currentNode = GetCurrentWorldMapNode();
+    sMapHandler->selected = sMapHandler->currentNode >= 0
+                          ? sMapHandler->currentNode : NODE_ETTY;
     SetMainCallback2(InitWorldMapScreen);
 }
 
@@ -201,7 +266,9 @@ static void InitWorldMapScreen(void)
     LoadPalette(sWorldMapPal, BG_PLTT_ID(0), PLTT_SIZE_4BPP);
     LoadPalette(gStandardMenuPalette, BG_PLTT_ID(15), PLTT_SIZE_4BPP);
     LoadPalette(sCursorPal, BG_PLTT_ID(14), PLTT_SIZE_4BPP);
+    LoadPalette(sLocationPinPal, BG_PLTT_ID(13), PLTT_SIZE_4BPP);
     CpuCopy32(sCursorTile, (void *)((u8 *)BG_CHAR_ADDR(2) + CURSOR_TILE * 32), sizeof(sCursorTile));
+    CpuCopy32(sLocationPinTile, (void *)((u8 *)BG_CHAR_ADDR(2) + LOCATION_PIN_TILE * 32), sizeof(sLocationPinTile));
 
     CpuFill16(0, sBg0Map, sizeof(sBg0Map));
     for (y = 0; y < 20; y++)
@@ -212,6 +279,7 @@ static void InitWorldMapScreen(void)
     PutWindowTilemap(WIN_LOCATION);
     PrintSelectedName();
     DrawCursor(FALSE, NODE_ETTY);
+    DrawCurrentLocationPin();
     // ShowBg updates DISPCNT to make both artwork and cursor visible.
     // Never clear DISPCNT after ShowBg: that hides the entire WORLD MAP.
     ShowBg(0);
