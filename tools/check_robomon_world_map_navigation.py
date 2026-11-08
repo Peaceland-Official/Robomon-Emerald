@@ -141,3 +141,20 @@ print("PASS: WORLD MAP BG0/BG1 are not disabled after ShowBg.")
 
 print("PASS: all ten map locations have directional, collision-free selector "
       "graph routes from every start; no trapped nodes, self-loops or wraps.")
+
+# The red location pin is separate from the movable yellow selector. Confirm
+# that opening the map uses the player's real saved map ID and that every
+# implemented ROBOMON location resolves to the appropriate node.
+assert "#define LOCATION_PIN_TILE 0x1F1" in src
+assert "static void DrawCurrentLocationPin(void)" in src
+assert "DrawCurrentLocationPin();" in src
+assert "sCursorPos[node][1] - 1" in src, "Pin must not be erased by cursor movement"
+assert "LoadPalette(sLocationPinPal, BG_PLTT_ID(13)" in src
+assert "RGB(31, 0, 0)" in src, "Current-location pin must be visibly red"
+assert "sMapHandler->currentNode = GetCurrentWorldMapNode();" in src
+assert "sMapHandler->selected = sMapHandler->currentNode >= 0" in src
+assert "case MAP_ETTY:" in src and "return NODE_ETTY;" in src
+assert "case MAP_MINING_VILLE_CASTLE_HALL:" in src and "return NODE_MININGVILLE;" in src
+assert "default:\\n        return -1;" in src, "Unknown locations must not show a false Etty pin"
+assert 0x1F1 * 32 + 32 <= 0x4000, "Pin tile overflows BG1 character memory"
+print("PASS: persistent red current-location pin and Etty/MiningVille saved-map routing.")
