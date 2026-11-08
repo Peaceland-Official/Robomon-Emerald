@@ -715,16 +715,15 @@ static void BuyMenuAddItemIcon(u16 item, u8 iconSlot)
         if (spriteId != MAX_SPRITES)
         {
             *spriteIdPtr = spriteId;
-            // Center the 32x32 ROBOMON icon within the left preview panel.
-            // The preview panel is centered at (20, 88); x=40 would put
-            // the 32px icon outside the panel on the right.
+            // Preserve vanilla 24x24 icon placement. Only full-size 32x32
+            // ROBOMON icons need the small upward adjustment in this panel.
             gSprites[spriteId].x2 = 20;
-            gSprites[spriteId].y2 = 84;
+            gSprites[spriteId].y2 = IsItemIcon32x32(item) ? 84 : 88;
         }
     }
     else
     {
-        spriteId = AddDecorationIconObject(item, 20, 84, 1, iconSlot + TAG_ITEM_ICON_BASE, iconSlot + TAG_ITEM_ICON_BASE);
+        spriteId = AddDecorationIconObject(item, 20, 88, 1, iconSlot + TAG_ITEM_ICON_BASE, iconSlot + TAG_ITEM_ICON_BASE);
         if (spriteId != MAX_SPRITES)
             *spriteIdPtr = spriteId;
     }

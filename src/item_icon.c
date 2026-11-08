@@ -272,3 +272,12 @@ const void *GetItemIconPicOrPalette(u16 itemId, u8 which)
 
     return gItemIconTable[itemId][which];
 }
+
+// Keep the approved 32x32 ROBOMON item drawings inside the smaller Bag and
+// RoboMart preview panels without shifting vanilla 24x24 icons. Read the
+// uncompressed size from the existing LZ77 header; no sprite data is changed.
+bool8 IsItemIcon32x32(u16 itemId)
+{
+    const u8 *pic = GetItemIconPicOrPalette(itemId, 0);
+    return pic[0] == 0x10 && pic[1] == 0x00 && pic[2] == 0x02 && pic[3] == 0x00;
+}

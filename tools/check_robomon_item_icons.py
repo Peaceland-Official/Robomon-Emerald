@@ -116,14 +116,19 @@ for gift_source in ("data/maps/RustboroCity_Flat2_2F/scripts.inc",
     assert "ITEM_PREMIER_BALL" not in (ROOT / gift_source).read_text(), gift_source
 print("PASS: No remaining vanilla NPC gift sources award Premier Balls")
 
-# Both the shop and Bag icon previews are centered horizontally at x=20.
-# Position y=84 (four pixels above the former y=88) keeps the approved
-# 32x32 ROBOMON artwork fully inside the small left-hand preview frame.
-# Do not change x: the former x=40 pushed the icon outside its border.
+# Both shop and Bag previews remain at x=20. Only full-size 32x32
+# ROBOMON icons move four pixels up (y=84); original 24x24 icons and
+# decoration previews retain their standard y=88 position.
 shop_icons = (ROOT / "src/shop.c").read_text()
 bag_icons = (ROOT / "src/item_menu_icons.c").read_text()
+icon_code = (ROOT / "src/item_icon.c").read_text()
+icon_header = (ROOT / "include/item_icon.h").read_text()
+assert "bool8 IsItemIcon32x32(u16 itemId);" in icon_header
+assert "bool8 IsItemIcon32x32(u16 itemId)" in icon_code
+assert "pic[0] == 0x10 && pic[1] == 0x00 && pic[2] == 0x02 && pic[3] == 0x00" in icon_code
 assert "gSprites[spriteId].x2 = 20;" in shop_icons
-assert "gSprites[spriteId].y2 = 84;" in shop_icons
+assert "gSprites[spriteId].y2 = IsItemIcon32x32(item) ? 84 : 88;" in shop_icons
+assert "AddDecorationIconObject(item, 20, 88, 1," in shop_icons
 assert "gSprites[iconSpriteId].x2 = 20;" in bag_icons
-assert "gSprites[iconSpriteId].y2 = 84;" in bag_icons
-print("PASS: Shop and Bag icon preview centers match their panel geometry")
+assert "gSprites[iconSpriteId].y2 = IsItemIcon32x32(itemId) ? 84 : 88;" in bag_icons
+print("PASS: Only 32x32 item icons are raised in Shop/Bag; vanilla icons and decorations stay centered")
