@@ -546,8 +546,9 @@ void AddBagItemIconSprite(u16 itemId, u8 id)
         if (iconSpriteId != MAX_SPRITES)
         {
             *spriteId = iconSpriteId;
-            gSprites[iconSpriteId].x2 = 24;
-            gSprites[iconSpriteId].y2 = 88;
+            // Keep 32x32 ROBOMON icons centered inside the Bag preview.
+            gSprites[iconSpriteId].x2 = 40;
+            gSprites[iconSpriteId].y2 = 80;
         }
     }
 }
