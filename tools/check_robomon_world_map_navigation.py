@@ -156,7 +156,7 @@ assert "sMapHandler->selected = sMapHandler->currentNode >= 0" in src
 assert "case MAP_ETTY:" in src and "return NODE_ETTY;" in src
 # The reused Emerald Professor Birch laboratory is Professor Wem's Etty lab;
 # it must not lose the current-location pin simply because its map ID is old.
-etty_cases = src.split("static s8 GetCurrentWorldMapNode(void)", 1)[1].split("return NODE_ETTY;", 1)[0]
+etty_cases = src.split("static s8 GetCurrentWorldMapNode(void)\n{", 1)[1].split("return NODE_ETTY;", 1)[0]
 assert "case MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB:" in etty_cases, (
     "Professor Wem's lab must display Etty as the current WORLD MAP location")
 assert "case MAP_MINING_VILLE_CASTLE_HALL:" in src and "return NODE_MININGVILLE;" in src
