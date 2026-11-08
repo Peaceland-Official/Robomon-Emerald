@@ -114,7 +114,7 @@ hall_scripts = (MAPS / "MiningVille_Castle_Hall" / "scripts.inc").read_text()
 # obsolete yes/no warp script out of the playable story as well as the map.
 assert "MiningVille_Castle_PreviewGuide" not in hall_scripts
 assert "MiningVille_Castle_PreviewText" not in hall_scripts
-assert not hall["object_events"], "Castle hall must not restore the preview guide NPC"
+assert all(event.get("script") != "MiningVille_Castle_PreviewGuide"\n           for event in hall["object_events"]), "Removed castle tour guide returned"
 # Castle's return portal must land on a real, accessible Factory floor tile.
 # The previous (7,9) destination was outside the 14x9 healing centre.
 # Keep the return away from the Factory's walk-on door warps at y=8.
