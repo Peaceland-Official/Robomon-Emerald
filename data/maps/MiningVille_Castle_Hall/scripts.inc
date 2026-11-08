@@ -56,6 +56,7 @@ MiningVille_Castle_ExitToFactory::
 
 MiningVille_Castle_BasementLocked::
     msgbox MiningVille_Castle_BasementLockedText, MSGBOX_SIGN
+    closemessage
     end
 
 MiningVille_Castle_BasementLockedText:
