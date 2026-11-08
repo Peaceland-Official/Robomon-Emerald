@@ -27,10 +27,10 @@ def main():
         m = load(path)
         maps[m["id"]] = (m, path)
 
-    # The Factory's shared source layout contains CP1252 bytes that were
-    # accidentally UTF-8-expanded. Its generated private blockdata must be
-    # repaired BEFORE map compilation, not merely truncated at 252 bytes.
-    # A shifted tile row breaks the giver approach and distorts furniture.
+    # Validate the Factory's private binary blockdata against the original
+    # checked-in 252-byte layout. GitHub text decoding can misleadingly
+    # inflate binary CP1252 bytes, but the Git blob itself is intact.
+    # Never accept shifted floor rows or changed NPC approach tiles.
     factory_layout = layouts.get("LAYOUT_ETTY_FACTORY")
     if factory_layout:
         import struct
@@ -47,9 +47,9 @@ def main():
                 check(cells[4 * fw + 4] == 0x3260,
                       "Factory giver's standing tile corrupted")
                 check(cells[5 * fw + 4] == 0x3202,
-                      "Factory NPC approach floor corrupted by UTF-8 byte expansion")
+                      "Factory NPC approach floor differs from original binary layout")
                 check(cells[7 * fw + 4] == 0x3202,
-                      "Factory lower floor row shifted by UTF-8 byte expansion")
+                      "Factory lower floor row differs from original binary layout")
                 check(cells[1 * fw + 11] == cells[1 * fw + 10]
                       and cells[1 * fw + 12] == cells[1 * fw + 10],
                       "Factory hanging WORLD MAP panels were not removed")
