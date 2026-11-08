@@ -326,6 +326,19 @@ require("goto_if_set FLAG_ROBOMON_WORLD_MAP_RECEIVED" in giver and
         giver.index("additem ITEM_WORLD_MAP, 1") <
         giver.index("setflag FLAG_ROBOMON_WORLD_MAP_RECEIVED"),
         "Factory WORLD MAP must be given only once and only after successful add")
+# A legacy save may already contain the WORLD MAP without the new story flag.
+# Check the actual key item before granting another copy; only set the flag
+# on the normal path after additem succeeds, or after confirming ownership.
+require("checkitem ITEM_WORLD_MAP" in giver and
+        "goto_if_eq VAR_RESULT, TRUE, Etty_Factory_MysteriousManAlreadyHasMap" in giver and
+        giver.index("checkitem ITEM_WORLD_MAP") < giver.index("additem ITEM_WORLD_MAP, 1"),
+        "Factory gift must detect an already-owned WORLD MAP before adding")
+already_owned = block(factory_scripts, "Etty_Factory_MysteriousManAlreadyHasMap")
+require("setflag FLAG_ROBOMON_WORLD_MAP_RECEIVED" in already_owned and
+        "goto Etty_Factory_MysteriousManRepeat" in already_owned and
+        "additem" not in already_owned,
+        "Legacy saves must reconcile the flag without duplicating the key item")
+
 require("Hey, kid, I got somethin'" in factory_scripts and
         "for ya.$" in factory_scripts,
         "Mysterious Man's approved greeting was changed")
