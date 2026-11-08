@@ -74,18 +74,22 @@ Etty_OldLadysHouseSign::
 
 Etty_ProfessionalNappersHouseSign::
     msgbox Etty_ProfessionalNappersHouseText, MSGBOX_SIGN
+    closemessage
     end
 
 Etty_BreadEnthusiastsHouseSign::
     msgbox Etty_BreadEnthusiastsHouseText, MSGBOX_SIGN
+    closemessage
     end
 
 Etty_RetiredRobotsHouseSign::
     msgbox Etty_RetiredRobotsHouseText, MSGBOX_SIGN
+    closemessage
     end
 
 Etty_MissingSockCollectorsHouseSign::
     msgbox Etty_MissingSockCollectorsHouseText, MSGBOX_SIGN
+    closemessage
     end
 
 Etty_WemsLabSign::
