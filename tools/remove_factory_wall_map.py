@@ -14,10 +14,35 @@ dest = ROOT / "data/layouts/Etty_Factory/map.bin"
 attrs_path = ROOT / "data/tilesets/secondary/pokemon_center/metatile_attributes.bin"
 width, height = 14, 9
 raw = source.read_bytes()
-# Some upstream layouts have trailing bytes beyond the declared dimensions;
-# do not copy them into the private layout.
-assert len(raw) >= width * height * 2, "Pokemon Center layout truncated"
-cells = list(struct.unpack_from("<" + "H" * (width * height), raw))
+expected_size = width * height * 2
+# The checked-in shared Pokemon Center blockdata has six CP1252 bytes
+# accidentally expanded into UTF-8 sequences (261 instead of 252 bytes).
+# Truncating to 252 bytes used to shift every tile after the first expansion:
+# the Factory floor, NPC approach and lower furniture became corrupted.
+# Repair ONLY our private Factory copy. Never overwrite the shared layout
+# or redraw any original/user-approved tile artwork.
+if len(raw) != expected_size:
+    cp1252_expansions = (
+        (b"\\xe2\\x82\\xac", b"\\x80"),  # 0x80
+        (b"\\xc2\\x81", b"\\x81"),      # 0x81
+        (b"\\xcb\\x86", b"\\x88"),      # 0x88
+        (b"\\xe2\\x80\\xb0", b"\\x89"),  # 0x89
+        (b"\\xc2\\x90", b"\\x90"),      # 0x90
+        (b"\\xe2\\x80\\x98", b"\\x91"),  # 0x91
+    )
+    assert len(raw) == expected_size + 9, (
+        "Unexpected Factory source blockdata length; inspect before repair", len(raw))
+    for expanded, original in cp1252_expansions:
+        assert raw.count(expanded) == 1, (
+            "Factory source tile encoding differs; inspect original binary", expanded)
+        raw = raw.replace(expanded, original, 1)
+assert len(raw) == expected_size, "Factory tile repair must restore 14x9x2 bytes"
+cells = list(struct.unpack("<" + "H" * (width * height), raw))
+# These two metatiles were previously displaced by the UTF-8 expansion.
+# Both the giver's standing tile and the player's approach must have
+# normal indoor elevation (3) and no collision.
+assert cells[4 * width + 4] == 0x3260, "Factory giver tile changed"
+assert cells[5 * width + 4] == 0x3202, "Factory giver approach floor is corrupted"
 attrs = attrs_path.read_bytes()
 assert len(attrs) % 2 == 0
 def is_region_map(cell):
