@@ -155,6 +155,6 @@ assert "sMapHandler->currentNode = GetCurrentWorldMapNode();" in src
 assert "sMapHandler->selected = sMapHandler->currentNode >= 0" in src
 assert "case MAP_ETTY:" in src and "return NODE_ETTY;" in src
 assert "case MAP_MINING_VILLE_CASTLE_HALL:" in src and "return NODE_MININGVILLE;" in src
-assert "default:\\n        return -1;" in src, "Unknown locations must not show a false Etty pin"
+assert "default:\n        return -1;" in src, "Unknown locations must not show a false Etty pin"
 assert 0x1F1 * 32 + 32 <= 0x4000, "Pin tile overflows BG1 character memory"
 print("PASS: persistent red current-location pin and Etty/MiningVille saved-map routing.")
