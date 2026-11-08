@@ -129,6 +129,20 @@ def main():
     if unique < 10:
         raise AssertionError(f"World map appears blank ({unique} colours)")
 
+    # The temporary probe starts at saved Etty. A separate, bright red pin
+    # must appear above its node and remain there when the yellow cursor moves.
+    # Use a broad upper-left region to tolerate emulator-window scaling.
+    scaled = initial.resize((240, 160), Image.Resampling.NEAREST)
+    pin_region = [scaled.getpixel((x, y)) for y in range(0, 24)
+                  for x in range(28, 62)]
+    red_pixels = sum(r > 165 and r > g * 1.7 and r > b * 1.7
+                     for r, g, b in pin_region)
+    if red_pixels < 3:
+        visual_log("missing_red_location_pin", initial)
+        raise AssertionError(
+            f"Current-location pin not visibly red near Etty ({red_pixels} pixels)")
+    print(f"PASS: mGBA renders red Etty current-location pin ({red_pixels} pixels)")
+
     # Etty -> Miningville must move the selector and change its name.
     press("Right")
     right = stable_shot(args.out / "world_map_right.png", args.window)
