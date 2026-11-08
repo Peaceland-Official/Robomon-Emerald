@@ -4,7 +4,12 @@
 Only the CI checkout is modified. The normal playable ROM and approved
 Factory map, NPC artwork, dialogue and WORLD MAP item are not changed.
 """
+import argparse
 from pathlib import Path
+
+parser = argparse.ArgumentParser()
+parser.add_argument("--auto", action="store_true", help="CI-only: invoke the original gift body from a map script")
+args = parser.parse_args()
 
 title = Path("src/title_screen.c")
 source = title.read_text()
@@ -30,4 +35,40 @@ source = source.replace(needle, (
     "MAP_NUM(MAP_ETTY_FACTORY), WARP_ID_NONE, 4, 5);"
 ), 1)
 newgame.write_text(source)
-print("Prepared isolated real-Factory NPC gift probe at (4,5).")
+if args.auto:
+    # Disposable CI checkout only. A second probe invokes the SAME real
+    # WORLD MAP gift body without requiring an A-button NPC collision.
+    # Comparing this result with the normal NPC probe isolates input/approach
+    # failures from item/script failures; neither replaces the playable ROM.
+    factory = Path("data/maps/Etty_Factory/scripts.inc")
+    scripts = factory.read_text()
+    transition = "\tmap_script MAP_SCRIPT_ON_TRANSITION, Etty_Factory_OnTransition\n"
+    assert scripts.count(transition) == 1
+    scripts = scripts.replace(
+        transition,
+        transition + "\tmap_script MAP_SCRIPT_ON_FRAME_TABLE, Etty_Factory_ProbeOnFrame\n",
+        1,
+    )
+    entry = "Etty_Factory_MysteriousMan::\n\tlock\n\tfaceplayer\n"
+    assert scripts.count(entry) == 1
+    scripts = scripts.replace(
+        entry,
+        entry + "\tgoto Etty_Factory_ProbeGiftCore\n\n"
+        "Etty_Factory_ProbeGiftCore::\n",
+        1,
+    )
+    scripts += """
+@ CI-ONLY: no change to the published Factory map or player-facing script.
+Etty_Factory_ProbeOnFrame:
+\tmap_script_2 VAR_TEMP_1, 0, Etty_Factory_ProbeGift
+\t.2byte 0
+
+Etty_Factory_ProbeGift::
+\tsetvar VAR_TEMP_1, 1
+\tlock
+\tgoto Etty_Factory_ProbeGiftCore
+"""
+    factory.write_text(scripts)
+    print("Prepared CI-only Factory auto-gift core probe (no NPC interaction required).")
+else:
+    print("Prepared isolated real-Factory NPC gift probe at (4,5).")

@@ -213,6 +213,60 @@ jobs:
           destination: mGBA-RoboMart-Buy-Evidence
 
 
+  verify-factory-script:
+    docker:
+      - image: cimg/base:stable
+    resource_class: medium
+    steps:
+      - checkout
+      - run:
+          name: Install GBA toolchain and real mGBA
+          command: |
+            sudo apt-get update
+            sudo DEBIAN_FRONTEND=noninteractive apt-get install -y build-essential gcc-arm-none-eabi binutils-arm-none-eabi libpng-dev zlib1g-dev python3-venv mgba-sdl xvfb xauth imagemagick xdotool
+            python3 -m venv /tmp/robomon-venv
+            /tmp/robomon-venv/bin/python -m pip install 'Pillow>=10,<13'
+            echo 'export PATH=/tmp/robomon-venv/bin:/usr/games:$PATH' >> "$BASH_ENV"
+      - run:
+          name: Prepare approved graphics (no new artwork)
+          command: |
+            python3 tools/fix_mei_battle_back.py
+            python3 tools/install_robomon_starter_fronts.py
+            python3 tools/install_robomon_controller.py
+            python3 tools/install_robomon_board.py
+            python3 tools/install_robomon_rivals.py
+            python3 tools/install_robomon_eree.py
+            python3 tools/install_robomon_wall_maps.py
+            python3 tools/remove_factory_wall_map.py
+      - run:
+          name: Compile disposable Factory gift-core probe
+          no_output_timeout: 20m
+          command: |
+            set -euo pipefail
+            mkdir -p emulator-diagnostics/factory-script
+            python3 tools/prepare_factory_probe.py --auto
+            python3 -m py_compile tools/probe_factory_autogift.py
+            make -j2 modern 2>&1 | tee emulator-diagnostics/factory-script/probe-build.log
+            cp pokeemerald_modern.gba emulator-diagnostics/factory-script/factory-script-probe.gba
+      - run:
+          name: Isolate Factory gift script from NPC collision in real mGBA
+          no_output_timeout: 20m
+          command: |
+            xvfb-run -a -s "-screen 0 800x600x24" bash -c '
+              set -euo pipefail
+              SDL_VIDEODRIVER=x11 SDL_AUDIODRIVER=dummy mgba -2 emulator-diagnostics/factory-script/factory-script-probe.gba > emulator-diagnostics/factory-script/mgba.log 2>&1 &
+              emulator_pid=$!
+              trap "kill $emulator_pid 2>/dev/null || true" EXIT
+              sleep 22
+              kill -0 "$emulator_pid"
+              window=$(xdotool search --onlyvisible --name "mGBA" | head -n 1 || true)
+              test -n "$window"
+              python3 tools/probe_factory_autogift.py --window "$window" --out emulator-diagnostics/factory-script
+            '
+      - store_artifacts:
+          path: emulator-diagnostics/factory-script
+          destination: mGBA-Factory-Script-Evidence
+
   verify-factory:
     docker:
       - image: cimg/base:stable
@@ -283,6 +337,13 @@ workflows:
               only:
                 - fix/robomon-title-audio-wem-background
       - verify-factory:
+          requires:
+            - build-robomon
+          filters:
+            branches:
+              only:
+                - fix/robomon-title-audio-wem-background
+      - verify-factory-script:
           requires:
             - build-robomon
           filters:
