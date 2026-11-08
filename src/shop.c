@@ -716,10 +716,10 @@ static void BuyMenuAddItemIcon(u16 item, u8 iconSlot)
         {
             *spriteIdPtr = spriteId;
             // Center the 32x32 ROBOMON icon within the left preview panel.
-            // Original 24px artwork tolerated x=24; 32px icons sit too close
-            // to the panel edge and appear to spill outside the border.
-            gSprites[spriteId].x2 = 40;
-            gSprites[spriteId].y2 = 80;
+            // The preview panel is centered at (20, 88); x=40 would put
+            // the 32px icon outside the panel on the right.
+            gSprites[spriteId].x2 = 20;
+            gSprites[spriteId].y2 = 88;
         }
     }
     else
