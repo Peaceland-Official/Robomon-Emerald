@@ -376,7 +376,7 @@ static const u16 sFavorLadyAcceptedItems_Shiny[] =
     ITEM_SILVER_POWDER,
     ITEM_BRIGHT_POWDER,
     ITEM_LUXURY_BALL,
-    ITEM_PREMIER_BALL,
+    ITEM_POKE_BALL,
     ITEM_NONE
 };
 
