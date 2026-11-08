@@ -433,12 +433,16 @@ def main():
                                 (struct.unpack_from("<H", attrs, tile_id * 2)[0] & 0xff) == 0x85)
                     changed = [i for i, (a, b) in enumerate(zip(source_cells, current))
                                if a != b]
-                    check(changed == [25, 26],
-                          f"Factory should remove only two map panels: {changed}")
+                    panel_indices = [25, 26]
+                    stair_indices = [70, 71, 84, 85, 98, 99]
+                    check(changed == panel_indices + stair_indices,
+                          f"Factory should change two map panels and six staircase tiles: {changed}")
                     check(not any(is_wall_map(tile) for tile in current),
                           "Factory still contains physical WORLD MAP panels")
-                    check(all(current[i] == source_cells[24] for i in changed),
+                    check(all(current[i] == source_cells[24] for i in panel_indices),
                           "Factory wall-map replacements must use existing plain wall")
+                    check(all(current[i] == current[56 + i % 14] for i in stair_indices),
+                          "Factory unused staircase must match the existing left wall/floor tiles")
             else:
                 check(False, "Factory private blockdata not generated")
 
