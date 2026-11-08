@@ -78,22 +78,37 @@ def main():
     greeting = capture(args.out / "factory_giver_greeting.png")
     press("x", settle=1.8)
     gift = capture(args.out / "factory_world_map_gift.png")
-    # The gift script may need another A press to finish its last page.
-    # A fixed third press previously misclassified a still-open textbox as
-    # a broken Factory interaction. Retry only when the screenshot remains
-    # visually identical to the gift page; retain every real mGBA frame.
+    # A changed textbox is NOT the same as a dismissed textbox: a page
+    # transition can change thousands of pixels while dialogue stays open.
+    # Compare each actual emulator frame with the unobstructed Factory
+    # immediately after facing the NPC. This prevents a premature extra A
+    # press from being mistaken for the repeat interaction.
+    gift_overworld_difference = changed(facing, gift)
+    dismiss_threshold = max(1800, gift_overworld_difference // 5)
     dismiss_attempts = []
-    for attempt in range(1, 6):
+    dismissed = False
+    for attempt in range(1, 11):
         press("x", settle=1.8)
         after = capture(args.out / f"factory_after_gift_attempt_{attempt}.png")
-        difference = changed(gift, after)
-        dismiss_attempts.append({"attempt": attempt, "changed_from_gift": difference})
-        if difference > 800:
+        from_gift = changed(gift, after)
+        from_overworld = changed(facing, after)
+        dismiss_attempts.append({
+            "attempt": attempt,
+            "changed_from_gift": from_gift,
+            "changed_from_overworld": from_overworld,
+        })
+        if from_overworld <= dismiss_threshold:
+            dismissed = True
             break
     after.save(args.out / "factory_after_gift.png")
-    press("x", settle=1.8)
-    repeat = capture(args.out / "factory_giver_repeat.png")
-
+    # Do not press A into an unknown dialogue state; retain the screenshots
+    # and report a real failure instead of advancing unpredictably.
+    if dismissed:
+        press("x", settle=1.8)
+        repeat = capture(args.out / "factory_giver_repeat.png")
+    else:
+        repeat = after.copy()
+        repeat.save(args.out / "factory_giver_repeat.png")
     frames = {
         "initial": initial, "facing": facing, "greeting": greeting,
         "gift": gift, "after": after, "repeat": repeat,
@@ -106,6 +121,9 @@ def main():
         "gift_changed": changed(greeting, gift),
         "dismiss_changed": changed(gift, after),
         "dismiss_attempts": dismiss_attempts,
+        "dismiss_reached_overworld": dismissed,
+        "dismiss_overworld_threshold": dismiss_threshold,
+        "gift_overworld_difference": gift_overworld_difference,
         "repeat_changed": changed(after, repeat),
         "repeat_changed_from_initial": changed(initial, repeat),
     }
@@ -119,6 +137,8 @@ def main():
                 f"{name}: blank or black screen; see captured PNG")
         assert report["greeting_changed"] > 800, "A did not visibly open NPC dialogue"
         assert report["gift_changed"] > 40, "Second A did not advance NPC dialogue"
+        assert report["dismiss_reached_overworld"], (
+            "Gift dialogue never returned to unobstructed Factory after ten A presses")
         assert report["dismiss_changed"] > 800, "Gift dialogue did not visibly dismiss"
         assert report["repeat_changed"] > 800, "Repeat NPC interaction produced no visible change"
         assert report["repeat_changed_from_initial"] > 800, (
