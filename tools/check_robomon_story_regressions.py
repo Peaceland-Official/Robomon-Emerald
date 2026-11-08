@@ -109,7 +109,9 @@ print("PASS: Rouse staircase warp indices and destinations reciprocal")
 etty_scripts = source("data/maps/Etty/scripts.inc")
 for sign in (
     "Etty_PlayersHouseSign", "Etty_RandomPersonsHouseSign",
-    "Etty_OldLadysHouseSign", "Etty_RouseSign", "Etty_WemsLabSign",
+    "Etty_OldLadysHouseSign", "Etty_ProfessionalNappersHouseSign",
+    "Etty_BreadEnthusiastsHouseSign", "Etty_RetiredRobotsHouseSign",
+    "Etty_MissingSockCollectorsHouseSign", "Etty_RouseSign", "Etty_WemsLabSign",
     "Etty_RoboMartSign", "Etty_FactorySign", "Etty_EreesLairSign",
 ):
     commands = block(etty_scripts, sign)
