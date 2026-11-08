@@ -27,6 +27,33 @@ def main():
         m = load(path)
         maps[m["id"]] = (m, path)
 
+    # The Factory's shared source layout contains CP1252 bytes that were
+    # accidentally UTF-8-expanded. Its generated private blockdata must be
+    # repaired BEFORE map compilation, not merely truncated at 252 bytes.
+    # A shifted tile row breaks the giver approach and distorts furniture.
+    factory_layout = layouts.get("LAYOUT_ETTY_FACTORY")
+    if factory_layout:
+        import struct
+        fw, fh = factory_layout["width"], factory_layout["height"]
+        factory_bin = ROOT / factory_layout["blockdata_filepath"]
+        check(factory_bin.is_file(), "Factory private tile layout not generated")
+        if factory_bin.is_file():
+            raw = factory_bin.read_bytes()
+            check(len(raw) == 2 * fw * fh,
+                  f"Factory private tile layout has {len(raw)} bytes, expected {2 * fw * fh}")
+            if len(raw) == 2 * fw * fh:
+                cells = struct.unpack("<" + "H" * (fw * fh), raw)
+                check((fw, fh) == (14, 9), "Factory dimensions changed")
+                check(cells[4 * fw + 4] == 0x3260,
+                      "Factory giver's standing tile corrupted")
+                check(cells[5 * fw + 4] == 0x3202,
+                      "Factory NPC approach floor corrupted by UTF-8 byte expansion")
+                check(cells[7 * fw + 4] == 0x3202,
+                      "Factory lower floor row shifted by UTF-8 byte expansion")
+                check(cells[1 * fw + 11] == cells[1 * fw + 10]
+                      and cells[1 * fw + 12] == cells[1 * fw + 10],
+                      "Factory hanging WORLD MAP panels were not removed")
+
     for mid, (m, path) in maps.items():
         if mid not in {"MAP_ETTY", "MAP_ETTY_EREE_LAB", "MAP_ETTY_PLAYER_HOUSE_1F", "MAP_ETTY_PLAYER_HOUSE_2F", "MAP_ETTY_ROUSE_1F", "MAP_ETTY_ROUSE_2F", "MAP_ETTY_ROBO_MART", "MAP_ETTY_FACTORY", "MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB"}:
             continue
