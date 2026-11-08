@@ -262,6 +262,11 @@ assert "Just.. not the basement :)$" in throne_scripts
 basement_block = hall_scripts.split("MiningVille_Castle_BasementLocked::", 1)[1].split(
     "MiningVille_Castle_BasementLockedText:", 1)[0]
 assert "msgbox MiningVille_Castle_BasementLockedText" in basement_block
+# Standalone sign text needs explicit dismissal. Otherwise the warning
+# window can linger while the player walks through the castle hallway.
+assert "msgbox MiningVille_Castle_BasementLockedText, MSGBOX_SIGN" in basement_block
+assert "closemessage" in basement_block
+assert basement_block.index("MSGBOX_SIGN") < basement_block.index("closemessage")
 assert not any(command in basement_block for command in (
     "warp ", "trainerbattle ", "wildbattle ", "giveitem "))
 print("MiningVille Castle: seven reciprocal room routes, Prower approach and locked basement statically checked; mGBA still required.")
