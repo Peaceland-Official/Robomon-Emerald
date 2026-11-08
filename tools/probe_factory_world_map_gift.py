@@ -6,6 +6,8 @@ not yet Bag WORLD MAP USE or the full new-game travel route. All images
 are retained for visual review; no OCR or invented success claims.
 """
 import argparse
+import base64
+import io
 import json
 import subprocess
 import time
@@ -40,6 +42,21 @@ def stats(frame):
 
 def changed(a, b):
     return sum(max(p) > 24 for p in ImageChops.difference(a, b).getdata())
+
+
+def emit_failure_frames(frames):
+    """Publish downsized *actual* mGBA pixels when a probe assertion fails.
+
+    The retained full-resolution PNGs are authoritative. These console
+    previews are diagnostic only, not OCR or proof of a successful gift.
+    """
+    for name, frame in frames.items():
+        preview = frame.copy()
+        preview.thumbnail((240, 160), Image.Resampling.NEAREST)
+        buffer = io.BytesIO()
+        preview.save(buffer, format="PNG", optimize=True)
+        encoded = base64.b64encode(buffer.getvalue()).decode("ascii")
+        print(f"ROBOMON_FACTORY_FAILURE_PNG:{name}:{encoded}", flush=True)
 
 
 def main():
@@ -82,14 +99,20 @@ def main():
     (args.out / "factory_probe.json").write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps(report, indent=2), flush=True)
 
-    for name, frame in frames.items():
-        info = stats(frame)
-        assert info["bright_fraction"] > 0.03 and info["unique_colours"] > 12, (
-            f"{name}: blank or black screen; see captured PNG")
-    assert report["greeting_changed"] > 800, "A did not visibly open NPC dialogue"
-    assert report["gift_changed"] > 40, "Second A did not advance NPC dialogue"
-    assert report["dismiss_changed"] > 800, "Gift dialogue did not visibly dismiss"
-    assert report["repeat_changed"] > 800, "Repeat NPC dialogue did not visibly open"
+    try:
+        for name, frame in frames.items():
+            info = stats(frame)
+            assert info["bright_fraction"] > 0.03 and info["unique_colours"] > 12, (
+                f"{name}: blank or black screen; see captured PNG")
+        assert report["greeting_changed"] > 800, "A did not visibly open NPC dialogue"
+        assert report["gift_changed"] > 40, "Second A did not advance NPC dialogue"
+        assert report["dismiss_changed"] > 800, "Gift dialogue did not visibly dismiss"
+        assert report["repeat_changed"] > 800, "Repeat NPC dialogue did not visibly open"
+    except AssertionError as exc:
+        print(f"FAIL: Factory NPC live mGBA probe: {exc}", flush=True)
+        print("Publishing cropped, unaltered-scene previews of each real emulator checkpoint.", flush=True)
+        emit_failure_frames(frames)
+        raise
     print("PASS: Factory NPC A-button sequence visibly advances in real mGBA; inspect PNGs before claiming gift or repeat dialogue verified")
 
 
