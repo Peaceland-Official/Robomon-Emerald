@@ -45,10 +45,26 @@ assert not is_region_map(plain_wall), "Factory replacement is another wall map"
 for x, y in positions:
     cells[y * width + x] = plain_wall
 assert not any(is_region_map(tile) for tile in cells)
+
+# The Factory has no upstairs room or stair warp. The old Pokemon Center
+# escalator was decorative but looked like a usable staircase in Delta.
+# Replace its three two-tile rows with the existing left wall and floor,
+# without changing any door, healing station, NPC, or gift approach tile.
+old_stairs = {
+    (0, 5): 0x3280, (1, 5): 0x3281,
+    (0, 6): 0x3688, (1, 6): 0x4289,
+    (0, 7): 0x3290, (1, 7): 0x3291,
+}
+assert cells[4 * width] == 0x3220 and cells[4 * width + 1] == 0x3202
+for (x, y), expected in old_stairs.items():
+    assert cells[y * width + x] == expected, (x, y, hex(cells[y * width + x]))
+    cells[y * width + x] = cells[4 * width + x]
+
 dest.parent.mkdir(parents=True, exist_ok=True)
 dest.write_bytes(struct.pack("<" + "H" * len(cells), *cells))
 assert dest.stat().st_size == width * height * 2
-print(f"PASS: Factory wall map removed at {positions}; shared tiles and portable WORLD MAP untouched")
+print(f"PASS: Factory wall map removed at {positions}; unused staircase removed; "
+      "shared tiles and portable WORLD MAP untouched")
 
 
 # The Rouse uses its own layout so Mom's house (which works) is untouched.
