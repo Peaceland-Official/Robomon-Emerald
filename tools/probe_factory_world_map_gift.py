@@ -53,9 +53,9 @@ def main():
 
     initial = capture(args.out / "factory_before_interaction.png")
     # The CI-only new game starts directly south of the actual giver at
-    # (4,4). A short Up pulse faces him; the occupied tile prevents walking
+    # (4,4). An Up press faces him; the occupied tile prevents walking
     # through him. The NPC script itself is NOT modified for this probe.
-    press("Up", hold=0.10)
+    press("Up", hold=0.20)
     facing = capture(args.out / "factory_facing_mysterious_man.png")
     press("x", settle=1.8)
     greeting = capture(args.out / "factory_giver_greeting.png")
