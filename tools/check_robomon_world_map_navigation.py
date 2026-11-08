@@ -154,6 +154,11 @@ assert "RGB(31, 0, 0)" in src, "Current-location pin must be visibly red"
 assert "sMapHandler->currentNode = GetCurrentWorldMapNode();" in src
 assert "sMapHandler->selected = sMapHandler->currentNode >= 0" in src
 assert "case MAP_ETTY:" in src and "return NODE_ETTY;" in src
+# The reused Emerald Professor Birch laboratory is Professor Wem's Etty lab;
+# it must not lose the current-location pin simply because its map ID is old.
+etty_cases = src.split("static s8 GetCurrentWorldMapNode(void)", 1)[1].split("return NODE_ETTY;", 1)[0]
+assert "case MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB:" in etty_cases, (
+    "Professor Wem's lab must display Etty as the current WORLD MAP location")
 assert "case MAP_MINING_VILLE_CASTLE_HALL:" in src and "return NODE_MININGVILLE;" in src
 assert "default:\n        return -1;" in src, "Unknown locations must not show a false Etty pin"
 assert 0x1F1 * 32 + 32 <= 0x4000, "Pin tile overflows BG1 character memory"
