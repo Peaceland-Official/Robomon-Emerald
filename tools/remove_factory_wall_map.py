@@ -23,12 +23,12 @@ expected_size = width * height * 2
 # or redraw any original/user-approved tile artwork.
 if len(raw) != expected_size:
     cp1252_expansions = (
-        (b"\xe2\\x82\\xac", b"\x80"),  # 0x80
-        (b"\xc2\\x81", b"\x81"),      # 0x81
-        (b"\xcb\\x86", b"\x88"),      # 0x88
-        (b"\xe2\\x80\\xb0", b"\x89"),  # 0x89
-        (b"\xc2\\x90", b"\x90"),      # 0x90
-        (b"\xe2\\x80\\x98", b"\x91"),  # 0x91
+        (b"\xe2\x82\xac", b"\x80"),  # 0x80
+        (b"\xc2\x81", b"\x81"),      # 0x81
+        (b"\xcb\x86", b"\x88"),      # 0x88
+        (b"\xe2\x80\xb0", b"\x89"),  # 0x89
+        (b"\xc2\x90", b"\x90"),      # 0x90
+        (b"\xe2\x80\x98", b"\x91"),  # 0x91
     )
     assert len(raw) == expected_size + 9, (
         "Unexpected Factory source blockdata length; inspect before repair", len(raw))
