@@ -100,3 +100,12 @@ assert shop.count("gFieldCallback = MapPostLoadHook_ReturnToShopMenu;") >= 2, (
     "RoboMart Buy allocation failure must restore the overworld/shop menu")
 assert "static bool8 BuyMenuBuildListMenuTemplate(void)" in shop
 print("PASS: RoboMart Buy allocation failures return safely to the field")
+
+# A Roboboard is the replacement for a Poké Ball. Buying ten or more
+# Roboboards must never silently give a vanilla Premier Ball.
+shop = (ROOT / "src/shop.c").read_text()
+return_from_purchase = shop.split("static void Task_ReturnToItemListAfterItemPurchase(u8 taskId)", 1)[1].split(
+    "static void Task_ReturnToItemListAfterDecorationPurchase", 1)[0]
+assert "AddBagItem(ITEM_PREMIER_BALL" not in shop, "Vanilla Premier Ball bonus remains"
+assert "BuyMenuReturnToItemList(taskId);" in return_from_purchase
+print("PASS: RoboMart bulk Roboboard purchases cannot award Premier Balls")
