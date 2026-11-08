@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Remove the hanging WORLD MAP from the Etty Factory only.
+"""Remove physical hanging WORLD MAP panels from custom Etty interiors.
 
 The Factory shares PokemonCenter_1F artwork with other maps. Never change
 shared tiles or the Bag WORLD MAP: give Factory private blockdata and replace
@@ -49,3 +49,50 @@ dest.parent.mkdir(parents=True, exist_ok=True)
 dest.write_bytes(struct.pack("<" + "H" * len(cells), *cells))
 assert dest.stat().st_size == width * height * 2
 print(f"PASS: Factory wall map removed at {positions}; shared tiles and portable WORLD MAP untouched")
+
+
+# The Rouse uses its own layout so Mom's house (which works) is untouched.
+# The upstairs custom Etty map is shared by the player's upstairs and Rouse
+# upstairs. Clean only MB_REGION_MAP metatiles; never modify unrelated desks,
+# furniture, collision bits, tileset art or the portable Bag WORLD MAP.
+
+def remove_hanging_panels(source_path, destination_path, width, height):
+    house_attrs = ROOT / "data/tilesets/secondary/brendans_mays_house/metatile_attributes.bin"
+    house_data = house_attrs.read_bytes()
+    assert len(house_data) % 2 == 0
+    source_data = source_path.read_bytes()
+    assert len(source_data) == width * height * 2, (source_path, len(source_data))
+    original = list(struct.unpack("<" + "H" * (width * height), source_data))
+
+    def is_hanging_map(cell):
+        tile = cell & 0x3FF
+        if tile < 512 or tile - 512 >= len(house_data) // 2:
+            return False
+        return (struct.unpack_from("<H", house_data, 2 * (tile - 512))[0] & 0xFF) == 0x85
+
+    positions = [(x, y) for y in range(height) for x in range(width)
+                 if is_hanging_map(original[y * width + x])]
+    updated = original[:]
+    for x, y in positions:
+        current = original[y * width + x]
+        # Reuse the nearest non-map metatile in the same wall row. Retain
+        # elevation and collision bits from the original map panel.
+        candidates = sorted((xx for xx in range(width)
+                             if xx != x and not is_hanging_map(original[y * width + xx])),
+                            key=lambda xx: (abs(xx - x), xx > x))
+        assert candidates, f"No safe wall tile beside hanging map at {(x, y)}"
+        replacement = original[y * width + candidates[0]]
+        updated[y * width + x] = (current & 0xFC00) | (replacement & 0x03FF)
+    assert not any(is_hanging_map(cell) for cell in updated), destination_path
+    destination_path.parent.mkdir(parents=True, exist_ok=True)
+    destination_path.write_bytes(struct.pack("<" + "H" * len(updated), *updated))
+    assert destination_path.stat().st_size == width * height * 2
+    print(f"PASS: {destination_path.name}: removed {len(positions)} hanging map metatiles; "
+          "collision/elevation and user artwork preserved")
+
+remove_hanging_panels(
+    ROOT / "data/layouts/LittlerootTown_BrendansHouse_1F/map.bin",
+    ROOT / "data/layouts/Etty_Rouse_1F/map.bin", 11, 9)
+remove_hanging_panels(
+    ROOT / "data/layouts/Etty_PlayerHouse_2F/map.bin",
+    ROOT / "data/layouts/Etty_PlayerHouse_2F/map.bin", 9, 8)
