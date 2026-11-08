@@ -62,18 +62,3 @@ MiningVille_Castle_BasementLocked::
 MiningVille_Castle_BasementLockedText:
     .string "BASEMENT - OFF LIMITS.$"
 
-MiningVille_Castle_PreviewGuide::
-    lock
-    faceplayer
-    msgbox MiningVille_Castle_PreviewText, MSGBOX_YESNO
-    goto_if_eq VAR_RESULT, NO, MiningVille_Castle_PreviewDecline
-    warp MAP_MINING_VILLE_CASTLE_HALL, 32, 26
-    waitstate
-    end
-
-MiningVille_Castle_PreviewDecline::
-    release
-    end
-
-MiningVille_Castle_PreviewText:
-    .string "Visit MiningVille Castle preview?$"
