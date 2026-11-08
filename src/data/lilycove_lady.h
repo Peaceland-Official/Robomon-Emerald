@@ -284,7 +284,7 @@ static const u16 sQuizLadyPrizes[] =
     ITEM_STAR_PIECE,
     ITEM_RARE_CANDY,
     ITEM_RARE_CANDY,
-    ITEM_PREMIER_BALL
+    ITEM_POKE_BALL
 };
 
 // Favor Lady data
