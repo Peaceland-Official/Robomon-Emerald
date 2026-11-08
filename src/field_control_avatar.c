@@ -244,6 +244,21 @@ static const u8 *GetInteractionScript(struct MapPosition *position, u8 metatileB
     if (script != NULL)
         return script;
 
+    // ROBOMON shelves must win over inherited Emerald background scripts.
+    // A sign event on a shared layout can otherwise return vanilla POKEMON
+    // merchandise/comic dialogue before the metatile fallback is reached.
+    // Preserve object-event priority so the clerk and Factory NPCs still talk.
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_ETTY_ROBO_MART)
+     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_ETTY_ROBO_MART)
+     && MetatileBehavior_IsShopShelf(metatileBehavior))
+        return Etty_RoboMart_PartsDisplay;
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_ETTY_FACTORY)
+     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_ETTY_FACTORY)
+     && (MetatileBehavior_IsPictureBookShelf(metatileBehavior)
+      || MetatileBehavior_IsBookShelf(metatileBehavior)
+      || MetatileBehavior_IsPokeCenterBookShelf(metatileBehavior)))
+        return Etty_Factory_ComicsShelf;
+
     script = GetInteractedBackgroundEventScript(position, metatileBehavior, direction);
     if (script != NULL)
         return script;
