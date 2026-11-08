@@ -6,6 +6,8 @@ gift body. It does NOT prove the NPC interaction, Bag ownership or Bag USE.
 The normal verify-factory and full gameplay tests remain mandatory.
 """
 import argparse
+import base64
+import io
 import json
 import subprocess
 import time
@@ -45,6 +47,32 @@ def delta(a, b):
     return sum(max(rgb) > 24 for rgb in ImageChops.difference(a, b).getdata())
 
 
+def emit_failure_frames(out, step_count):
+    """Expose real emulator pixels when the Factory script probe fails.
+
+    The full-resolution PNG artifacts remain authoritative. These compact
+    console previews make a failing CI job diagnosable even when the artifact
+    download is unavailable; they do not count as successful gameplay proof.
+    """
+    names = [
+        "auto_gift_initial.png",
+        "auto_gift_after_a_01.png",
+        f"auto_gift_after_a_{step_count:02d}.png",
+        "auto_gift_start_menu.png",
+    ]
+    for name in dict.fromkeys(names):
+        path = out / name
+        if not path.is_file():
+            continue
+        with Image.open(path) as frame:
+            preview = frame.convert("RGB")
+            preview.thumbnail((240, 180), Image.Resampling.NEAREST)
+            data = io.BytesIO()
+            preview.save(data, format="PNG", optimize=True)
+        print("ROBOMON_FACTORY_AUTOGIFT_FAILURE_PNG:" + name + ":" +
+              base64.b64encode(data.getvalue()).decode("ascii"), flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--window", required=True)
@@ -78,13 +106,20 @@ def main():
     }
     (args.out / "auto_gift_report.json").write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps(report, indent=2), flush=True)
-    assert report["initial_textbox_open"], (
-        "Factory gift core did not open a visible greeting textbox on direct entry")
-    assert steps and steps[0]["changed_pixels"] > 40, (
-        "Factory auto-gift first A did not advance dialogue")
-    assert closed, "Factory auto-gift script did not release control after 12 A presses"
-    assert report["menu_changed_pixels"] > 800, (
-        "Start menu did not respond after Factory auto-gift dialogue closed")
+    try:
+        assert report["initial_textbox_open"], (
+            "Factory gift core did not open a visible greeting textbox on direct entry")
+        assert steps and steps[0]["changed_pixels"] > 40, (
+            "Factory auto-gift first A did not advance dialogue")
+        assert closed, "Factory auto-gift script did not release control after 12 A presses"
+        assert report["menu_changed_pixels"] > 800, (
+            "Start menu did not respond after Factory auto-gift dialogue closed")
+    except AssertionError as exc:
+        print(f"FAIL: Factory auto-gift live mGBA probe: {exc}", flush=True)
+        print("Inspect retained full-resolution PNGs and JSON; publishing "
+              "downsized actual emulator frames for diagnosis.", flush=True)
+        emit_failure_frames(args.out, len(steps))
+        raise
     print("PASS: actual Factory gift script body advances and releases player control in mGBA; NPC and Bag remain unverified")
 
 
