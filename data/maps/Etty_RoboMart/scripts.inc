@@ -20,6 +20,7 @@ Etty_RoboMart_Stock:
 @ Interacting with RoboMart's display shelves, not the clerk's stock menu.
 Etty_RoboMart_PartsDisplay::
 	msgbox Etty_RoboMart_PartsDisplayText, MSGBOX_SIGN
+	closemessage
 	end
 
 Etty_RoboMart_PartsDisplayText:
