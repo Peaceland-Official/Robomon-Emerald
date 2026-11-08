@@ -110,6 +110,11 @@ assert {(e["x"], e["y"]) for e in king["coord_events"]} == {(3, 7)}
 assert not tile_at(king, 3, 7) & 0x400  # Walkable south exit
 assert not tile_at(king, 3, 6) & 0x400  # Walkable entry landing
 hall_scripts = (MAPS / "MiningVille_Castle_Hall" / "scripts.inc").read_text()
+# The one-off castle preview/tour guide was removed by request. Keep its
+# obsolete yes/no warp script out of the playable story as well as the map.
+assert "MiningVille_Castle_PreviewGuide" not in hall_scripts
+assert "MiningVille_Castle_PreviewText" not in hall_scripts
+assert not hall["object_events"], "Castle hall must not restore the preview guide NPC"
 # Castle's return portal must land on a real, accessible Factory floor tile.
 # The previous (7,9) destination was outside the 14x9 healing centre.
 # Keep the return away from the Factory's walk-on door warps at y=8.
