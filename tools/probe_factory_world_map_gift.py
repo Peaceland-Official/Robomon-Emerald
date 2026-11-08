@@ -78,8 +78,19 @@ def main():
     greeting = capture(args.out / "factory_giver_greeting.png")
     press("x", settle=1.8)
     gift = capture(args.out / "factory_world_map_gift.png")
-    press("x", settle=1.8)
-    after = capture(args.out / "factory_after_gift.png")
+    # The gift script may need another A press to finish its last page.
+    # A fixed third press previously misclassified a still-open textbox as
+    # a broken Factory interaction. Retry only when the screenshot remains
+    # visually identical to the gift page; retain every real mGBA frame.
+    dismiss_attempts = []
+    for attempt in range(1, 6):
+        press("x", settle=1.8)
+        after = capture(args.out / f"factory_after_gift_attempt_{attempt}.png")
+        difference = changed(gift, after)
+        dismiss_attempts.append({"attempt": attempt, "changed_from_gift": difference})
+        if difference > 800:
+            break
+    after.save(args.out / "factory_after_gift.png")
     press("x", settle=1.8)
     repeat = capture(args.out / "factory_giver_repeat.png")
 
@@ -94,7 +105,9 @@ def main():
         "greeting_changed": changed(facing, greeting),
         "gift_changed": changed(greeting, gift),
         "dismiss_changed": changed(gift, after),
+        "dismiss_attempts": dismiss_attempts,
         "repeat_changed": changed(after, repeat),
+        "repeat_changed_from_initial": changed(initial, repeat),
     }
     (args.out / "factory_probe.json").write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps(report, indent=2), flush=True)
@@ -107,7 +120,9 @@ def main():
         assert report["greeting_changed"] > 800, "A did not visibly open NPC dialogue"
         assert report["gift_changed"] > 40, "Second A did not advance NPC dialogue"
         assert report["dismiss_changed"] > 800, "Gift dialogue did not visibly dismiss"
-        assert report["repeat_changed"] > 800, "Repeat NPC dialogue did not visibly open"
+        assert report["repeat_changed"] > 800, "Repeat NPC interaction produced no visible change"
+        assert report["repeat_changed_from_initial"] > 800, (
+            "After gift dismissal, repeat frame still resembles the empty Factory")
     except AssertionError as exc:
         print(f"FAIL: Factory NPC live mGBA probe: {exc}", flush=True)
         print("Publishing cropped, unaltered-scene previews of each real emulator checkpoint.", flush=True)
