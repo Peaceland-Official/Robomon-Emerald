@@ -32,6 +32,7 @@
 #include "constants/event_objects.h"
 #include "constants/field_poison.h"
 #include "constants/map_types.h"
+#include "constants/maps.h"
 #include "constants/songs.h"
 #include "constants/trainer_hill.h"
 
@@ -367,6 +368,20 @@ static const u8 *GetInteractedBackgroundEventScript(struct MapPosition *position
 static const u8 *GetInteractedMetatileScript(struct MapPosition *position, u8 metatileBehavior, u8 direction)
 {
     s8 elevation;
+
+    // ROBOMON: some shelf graphics have built-in vanilla Emerald dialogue.
+    // Background sign events cover individual tiles, but the metatile fallback
+    // must also be scoped to the ROBOMON location to prevent Pokemon text.
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(ETTY_ROBO_MART)
+     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(ETTY_ROBO_MART)
+     && MetatileBehavior_IsShopShelf(metatileBehavior))
+        return Etty_RoboMart_PartsDisplay;
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(ETTY_FACTORY)
+     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(ETTY_FACTORY)
+     && (MetatileBehavior_IsPictureBookShelf(metatileBehavior)
+      || MetatileBehavior_IsBookShelf(metatileBehavior)
+      || MetatileBehavior_IsPokeCenterBookShelf(metatileBehavior)))
+        return Etty_Factory_ComicsShelf;
 
     if (MetatileBehavior_IsPlayerFacingTVScreen(metatileBehavior, direction) == TRUE)
         return EventScript_TV;
