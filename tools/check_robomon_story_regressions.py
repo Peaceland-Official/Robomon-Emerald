@@ -395,6 +395,12 @@ require("There's so many robot fixing\\n" in robomart_scripts and
         any(e.get("script") == "Etty_RoboMart_PartsDisplay"
             for e in robomart["bg_events"]),
         "RoboMart parts-display interaction or exact dialogue missing")
+# Match the Factory and Etty sign convention: close the real sign textbox
+# before returning to the field, rather than leaving a stale display window.
+parts_display = block(robomart_scripts, "Etty_RoboMart_PartsDisplay")
+require("MSGBOX_SIGN" in parts_display and "closemessage" in parts_display
+        and parts_display.index("MSGBOX_SIGN") < parts_display.index("closemessage"),
+        "RoboMart parts-display sign must explicitly dismiss its textbox")
 require("The shelves are full of\\n" in factory_scripts and
         "Billy The Robot comics…" in factory_scripts and
         "Billy The Robot 3:" in factory_scripts and
