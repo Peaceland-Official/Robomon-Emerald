@@ -26,25 +26,28 @@ def press(key):
     time.sleep(1.5)
 
 
-def capture(path):
-    command("import", "-window", "root", str(path))
+def capture(path, window):
+    # The SDL window is not guaranteed to be centered within Xvfb.
+    # Measure the actual 2x GBA framebuffer, never root-desktop pixels.
+    command("import", "-window", hex(int(window)), str(path))
     with Image.open(path) as im:
-        return im.convert("RGB")
+        frame = im.convert("RGB")
+    if frame.size != (480, 320):
+        raise RuntimeError(
+            f"Unexpected mGBA viewport {frame.size}; expected 480x320. "
+            f"Inspect {path} before evaluating the textbox."
+        )
+    return frame
 
 
 def textbox_open(frame):
-    # Existing Emerald dialogue box border/white-paper landmarks.
-    if frame.size != (800, 600):
+    # Emerald's pale dialogue interior lies near the bottom of the
+    # 240x160 framebuffer. Coordinates here are in the 2x 480x320
+    # emulator window, independent of Xvfb window-manager placement.
+    if frame.size != (480, 320):
         return False
-    # A real Emerald message box has a large pale interior across the
-    # lower portion of the 800x600 Xvfb screenshot. The old probe required
-    # a bright green border pixel at (200,450), but that coordinate is
-    # inside the message panel on the default mGBA SDL viewport. As a
-    # result a perfectly valid dialogue could be reported as "closed".
-    # Sample the panel interior at several rows/columns instead of
-    # depending on a single theme-specific border colour.
-    sample_x = (180, 250, 320, 400, 500, 600)
-    sample_y = (399, 414, 429, 444)
+    sample_x = (60, 100, 160, 220, 280, 340, 420)
+    sample_y = (252, 270, 288, 304)
     pale_count = sum(
         min(frame.getpixel((x, y))) >= 220
         for y in sample_y for x in sample_x
@@ -90,13 +93,13 @@ def main():
     args.out.mkdir(parents=True, exist_ok=True)
     command("xdotool", "windowfocus", args.window)
     time.sleep(3)
-    initial = capture(args.out / "auto_gift_initial.png")
+    initial = capture(args.out / "auto_gift_initial.png", args.window)
     steps = []
     previous = initial
     closed = False
     for n in range(1, 13):
         press("x")
-        current = capture(args.out / f"auto_gift_after_a_{n:02d}.png")
+        current = capture(args.out / f"auto_gift_after_a_{n:02d}.png", args.window)
         steps.append({"press": n, "textbox_open": textbox_open(current),
                       "changed_pixels": delta(previous, current)})
         previous = current
@@ -104,7 +107,7 @@ def main():
             closed = True
             break
     press("Return")
-    menu = capture(args.out / "auto_gift_start_menu.png")
+    menu = capture(args.out / "auto_gift_start_menu.png", args.window)
     report = {
         "scope": "real mGBA, CI-only auto-trigger of original Factory gift core",
         "limitations": "Does NOT verify NPC A interaction, item ownership, or Bag WORLD MAP USE",
