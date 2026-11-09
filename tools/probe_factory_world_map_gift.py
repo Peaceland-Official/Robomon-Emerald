@@ -19,7 +19,7 @@ def run(*args):
     subprocess.run(args, check=True, stdout=subprocess.DEVNULL)
 
 
-def press(key, hold=0.18, settle=1.0):
+def press(key, hold=0.30, settle=1.0):
     run("xdotool", "keydown", key)
     time.sleep(hold)
     run("xdotool", "keyup", key)
@@ -85,8 +85,18 @@ def main():
     facing = capture(args.out / "factory_facing_mysterious_man.png", args.window)
     press("x", settle=1.8)
     greeting = capture(args.out / "factory_giver_greeting.png", args.window)
-    press("x", settle=1.8)
-    gift = capture(args.out / "factory_world_map_gift.png", args.window)
+    # Some SDL/XTest key events can land between emulator input polls.
+    # Retry only if the visible textbox has not changed, retaining every
+    # attempt as evidence. Do not treat a retry as proof of item receipt.
+    gift_attempts = []
+    for attempt in range(1, 4):
+        press("x", settle=1.8)
+        gift = capture(args.out / f"factory_world_map_gift_attempt_{attempt}.png", args.window)
+        difference = changed(greeting, gift)
+        gift_attempts.append({"attempt": attempt, "changed_from_greeting": difference})
+        if difference > 40:
+            break
+    gift.save(args.out / "factory_world_map_gift.png")
     # A changed textbox is NOT the same as a dismissed textbox: a page
     # transition can change thousands of pixels while dialogue stays open.
     # Compare each actual emulator frame with the unobstructed Factory
@@ -128,6 +138,7 @@ def main():
         "frames": {name: stats(frame) for name, frame in frames.items()},
         "greeting_changed": changed(facing, greeting),
         "gift_changed": changed(greeting, gift),
+        "gift_attempts": gift_attempts,
         "dismiss_changed": changed(gift, after),
         "dismiss_attempts": dismiss_attempts,
         "dismiss_reached_overworld": dismissed,
