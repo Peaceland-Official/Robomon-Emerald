@@ -174,3 +174,14 @@ collect = shop.split("static void BuyMenuCollectObjectEventData(void)\n{", 1)[1]
 assert "if (numObjects >= OBJECT_EVENTS_COUNT)" in collect
 assert collect.index("if (numObjects >= OBJECT_EVENTS_COUNT)") < collect.index("sShopData->viewportObjects[numObjects][OBJ_EVENT_ID] = objEventId;")
 print("PASS: RoboMart crowded-map viewport cannot overrun its object-event slots")
+
+# Leaving Buy must release both preview slots before freeing ShopData.
+# Releasing tile/palette tags while the sprite is still live can leave a
+# dangling graphics reference during the final rendered frame.
+free_menu = shop.split("static void BuyMenuFreeMemory(void)\n{", 1)[1].split("\n}", 1)[0]
+assert "BuyMenuRemoveItemIcon(ITEM_LIST_END, 0);" in free_menu
+assert "BuyMenuRemoveItemIcon(ITEM_LIST_END, 1);" in free_menu
+assert free_menu.index("BuyMenuRemoveItemIcon(ITEM_LIST_END, 1);") < free_menu.index("Free(sShopData);")
+remove_icon = shop.split("static void BuyMenuRemoveItemIcon(u16 item, u8 iconSlot)\n{", 1)[1].split("\n}", 1)[0]
+assert remove_icon.index("DestroySprite(&gSprites[*spriteIdPtr]);") < remove_icon.index("FreeSpriteTilesByTag(iconSlot + TAG_ITEM_ICON_BASE);")
+print("PASS: RoboMart Buy releases live icon sprites before tiles and frees previews on exit")
