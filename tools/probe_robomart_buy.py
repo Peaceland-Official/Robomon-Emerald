@@ -25,12 +25,23 @@ def press(key):
     command("xdotool", "keyup", key)
     time.sleep(2.0)
 
-def screenshot(path):
-    command("import", "-window", "root", str(path))
+def screenshot(path, window):
+    # Capture the actual mGBA SDL window, not a hard-coded rectangle in the
+    # 800x600 Xvfb desktop. SDL/window-manager placement is not guaranteed
+    # to be centered, and a misplaced crop can sample the item list instead
+    # of the Roboboard/Normal Oil sprite, causing a false icon failure.
+    # ImageMagick accepts the X11 window ID in hexadecimal form.
+    command("import", "-window", hex(int(window)), str(path))
     with Image.open(path) as im:
-        # The -2 SDL scale places the 480x320 GBA viewport centrally in
-        # the 800x600 Xvfb desktop; avoid sampling the black window borders.
-        return im.convert("RGB").crop((160, 140, 640, 460))
+        frame = im.convert("RGB")
+    # CI runs mgba -2: the 240x160 GBA framebuffer must be 480x320.
+    # Fail visibly instead of silently measuring the wrong pixels.
+    if frame.size != (480, 320):
+        raise RuntimeError(
+            f"Unexpected mGBA window size {frame.size}; expected 480x320. "
+            f"Inspect {path} before interpreting icon coordinates."
+        )
+    return frame
 
 def stats(frame):
     pixels = list(frame.getdata())
@@ -68,13 +79,13 @@ def main():
     args.out.mkdir(parents=True, exist_ok=True)
     command("xdotool", "windowfocus", args.window)
     time.sleep(3)
-    before = screenshot(args.out / "shop_before_buy.png")
+    before = screenshot(args.out / "shop_before_buy.png", args.window)
     # Default mGBA SDL mapping: X is the GBA A button.
     press("x")
     time.sleep(4)
-    buy = screenshot(args.out / "shop_buy_roboboard.png")
+    buy = screenshot(args.out / "shop_buy_roboboard.png", args.window)
     press("Down")
-    oil = screenshot(args.out / "shop_buy_normal_oil.png")
+    oil = screenshot(args.out / "shop_buy_normal_oil.png", args.window)
     # GBA item sprites are centered at (x2=20, y2=84) with a 32x32
     # footprint. The 2x mGBA viewport therefore places them within
     # x=8..72, y=136..200. Capture these actual emulator pixels so a
@@ -98,7 +109,7 @@ def main():
     left_difference_bbox = left_difference.getbbox()
     press("z")
     time.sleep(3)
-    after_b = screenshot(args.out / "shop_after_b.png")
+    after_b = screenshot(args.out / "shop_after_b.png", args.window)
     report = {
         "scope": "CI-only direct Etty RoboMart entry, real mGBA Buy and scroll",
         "before": stats(before), "buy_roboboard": stats(buy),
