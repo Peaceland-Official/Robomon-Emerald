@@ -132,3 +132,16 @@ assert "AddDecorationIconObject(item, 20, 88, 1," in shop_icons
 assert "gSprites[iconSpriteId].x2 = 20;" in bag_icons
 assert "gSprites[iconSpriteId].y2 = IsItemIcon32x32(itemId) ? 82 : 88;" in bag_icons
 print("PASS: Only 32x32 item icons are raised in Shop/Bag; vanilla icons and decorations stay centered")
+
+# Scrolling the Buy list must free the previous icon before allocating the
+# next 32x32 preview. Unlike vanilla 24x24 art, these sprites can exhaust
+# remaining OBJ tiles/palette slots if both icons are live simultaneously.
+# The Bag already performs its removal before addition; enforce parity.
+shop_scroll = shop_icons.split("static void BuyMenuPrintItemDescriptionAndShowItemIcon(s32 item, bool8 onInit, struct ListMenu *list)\\n{", 1)[1].split("static void BuyMenuPrintPriceInList", 1)[0]
+assert shop_scroll.index("BuyMenuRemoveItemIcon(item, sShopData->iconSlot ^ 1);") < shop_scroll.index("BuyMenuAddItemIcon(item, sShopData->iconSlot);"), (
+    "RoboMart must release previous icon tiles/palette before loading new icon")
+bag_scroll = (ROOT / "src/item_menu.c").read_text().split("RemoveBagItemIconSprite(gBagMenu->itemIconSlot ^ 1);", 1)[1]
+assert "AddBagItemIconSprite(" in bag_scroll[:350], (
+    "Bag item scroll must continue to remove previous preview before loading next")
+print("PASS: Shop and Bag free old icon resources before drawing the next preview")
+
