@@ -88,9 +88,9 @@ def main():
     oil = screenshot(args.out / "shop_buy_normal_oil.png", args.window)
     # GBA item sprites are centered at (x2=20, y2=82) with a 32x32
     # footprint. The 2x mGBA viewport therefore places them within
-    # x=8..72, y=132..196. Match the actual six-pixel upward adjustment
+    # x=8..72, y=128..192. Match the actual eight-pixel upward adjustment
     # used by the Bag and RoboMart, without counting changed list labels.
-    icon_bounds = (8, 132, 72, 196)
+    icon_bounds = (8, 128, 72, 192)
     roboboard_icon = buy.crop(icon_bounds)
     normal_oil_icon = oil.crop(icon_bounds)
     roboboard_icon.save(args.out / "shop_roboboard_icon_crop.png")

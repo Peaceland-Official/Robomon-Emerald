@@ -127,7 +127,7 @@ for gift_source in ("data/maps/RustboroCity_Flat2_2F/scripts.inc",
 print("PASS: No remaining vanilla NPC gift sources award Premier Balls")
 
 # Both shop and Bag previews remain at x=20. Only full-size 32x32
-# ROBOMON icons move six pixels up (y=82); original 24x24 icons and
+# ROBOMON icons move eight pixels up (y=80); original 24x24 icons and
 # decoration previews retain their standard y=88 position.
 shop_icons = (ROOT / "src/shop.c").read_text()
 bag_icons = (ROOT / "src/item_menu_icons.c").read_text()
@@ -137,7 +137,7 @@ assert "bool8 IsItemIcon32x32(u16 itemId);" in icon_header
 assert "bool8 IsItemIcon32x32(u16 itemId)" in icon_code
 assert "pic[0] == 0x10 && pic[1] == 0x00 && pic[2] == 0x02 && pic[3] == 0x00" in icon_code
 assert "gSprites[spriteId].x2 = 20;" in shop_icons
-assert "gSprites[spriteId].y2 = IsItemIcon32x32(item) ? 82 : 88;" in shop_icons
+assert "gSprites[spriteId].y2 = IsItemIcon32x32(item) ? 80 : 88;" in shop_icons
 # The Buy menu's BG0 has priority 0. ROBOMON's larger icons need the
 # same OAM priority to stay visible above opaque preview-frame tiles,
 # without changing the layering of vanilla 24x24 item artwork.
@@ -145,7 +145,7 @@ assert "if (IsItemIcon32x32(item))" in shop_icons and "gSprites[spriteId].oam.pr
     "RoboMart full-size icon previews must remain in front of BG0")
 assert "AddDecorationIconObject(item, 20, 88, 1," in shop_icons
 assert "gSprites[iconSpriteId].x2 = 20;" in bag_icons
-assert "gSprites[iconSpriteId].y2 = IsItemIcon32x32(itemId) ? 82 : 88;" in bag_icons
+assert "gSprites[iconSpriteId].y2 = IsItemIcon32x32(itemId) ? 80 : 88;" in bag_icons
 print("PASS: Only 32x32 item icons are raised in Shop/Bag; vanilla icons and decorations stay centered")
 
 # The Buy menu now owns a single deterministic preview slot. Remove

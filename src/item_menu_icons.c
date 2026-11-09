@@ -547,9 +547,9 @@ void AddBagItemIconSprite(u16 itemId, u8 id)
         {
             *spriteId = iconSpriteId;
             // Keep standard 24x24 icons at their normal center. Move only
-            // the full-size 32x32 ROBOMON icons up six pixels.
+            // the full-size 32x32 ROBOMON icons up eight pixels.
             gSprites[iconSpriteId].x2 = 20;
-            gSprites[iconSpriteId].y2 = IsItemIcon32x32(itemId) ? 82 : 88;
+            gSprites[iconSpriteId].y2 = IsItemIcon32x32(itemId) ? 80 : 88;
         }
     }
 }
