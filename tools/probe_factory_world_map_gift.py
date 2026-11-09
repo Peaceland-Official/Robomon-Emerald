@@ -26,10 +26,19 @@ def press(key, hold=0.18, settle=1.0):
     time.sleep(settle)
 
 
-def capture(path):
-    run("import", "-window", "root", str(path))
+def capture(path, window):
+    # Capture the actual 2x mGBA client viewport. A fixed crop of the
+    # 800x600 Xvfb root silently sampled the wrong area when SDL placed
+    # the emulator away from the desktop centre.
+    run("import", "-window", hex(int(window)), str(path))
     with Image.open(path) as img:
-        return img.convert("RGB").crop((160, 140, 640, 460))
+        frame = img.convert("RGB")
+    if frame.size != (480, 320):
+        raise RuntimeError(
+            f"Unexpected mGBA viewport {frame.size}; expected 480x320. "
+            f"Inspect {path} before interpreting Factory dialogue pixels."
+        )
+    return frame
 
 
 def stats(frame):
@@ -68,16 +77,16 @@ def main():
     run("xdotool", "windowfocus", args.window)
     time.sleep(3)
 
-    initial = capture(args.out / "factory_before_interaction.png")
+    initial = capture(args.out / "factory_before_interaction.png", args.window)
     # The CI-only new game starts directly south of the actual giver at
     # (4,4). An Up press faces him; the occupied tile prevents walking
     # through him. The NPC script itself is NOT modified for this probe.
     press("Up", hold=0.20)
-    facing = capture(args.out / "factory_facing_mysterious_man.png")
+    facing = capture(args.out / "factory_facing_mysterious_man.png", args.window)
     press("x", settle=1.8)
-    greeting = capture(args.out / "factory_giver_greeting.png")
+    greeting = capture(args.out / "factory_giver_greeting.png", args.window)
     press("x", settle=1.8)
-    gift = capture(args.out / "factory_world_map_gift.png")
+    gift = capture(args.out / "factory_world_map_gift.png", args.window)
     # A changed textbox is NOT the same as a dismissed textbox: a page
     # transition can change thousands of pixels while dialogue stays open.
     # Compare each actual emulator frame with the unobstructed Factory
@@ -89,7 +98,7 @@ def main():
     dismissed = False
     for attempt in range(1, 11):
         press("x", settle=1.8)
-        after = capture(args.out / f"factory_after_gift_attempt_{attempt}.png")
+        after = capture(args.out / f"factory_after_gift_attempt_{attempt}.png", args.window)
         from_gift = changed(gift, after)
         from_overworld = changed(facing, after)
         dismiss_attempts.append({
@@ -105,7 +114,7 @@ def main():
     # and report a real failure instead of advancing unpredictably.
     if dismissed:
         press("x", settle=1.8)
-        repeat = capture(args.out / "factory_giver_repeat.png")
+        repeat = capture(args.out / "factory_giver_repeat.png", args.window)
     else:
         repeat = after.copy()
         repeat.save(args.out / "factory_giver_repeat.png")
