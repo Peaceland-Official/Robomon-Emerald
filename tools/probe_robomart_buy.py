@@ -57,6 +57,16 @@ def main():
     buy = screenshot(args.out / "shop_buy_roboboard.png")
     press("Down")
     oil = screenshot(args.out / "shop_buy_normal_oil.png")
+    # GBA item sprites are centered at (x2=20, y2=84) with a 32x32
+    # footprint. The 2x mGBA viewport therefore places them within
+    # x=8..72, y=136..200. Capture these actual emulator pixels so a
+    # changed item-list label cannot masquerade as a correctly drawn icon.
+    icon_bounds = (8, 136, 72, 200)
+    roboboard_icon = buy.crop(icon_bounds)
+    normal_oil_icon = oil.crop(icon_bounds)
+    roboboard_icon.save(args.out / "shop_roboboard_icon_crop.png")
+    normal_oil_icon.save(args.out / "shop_normal_oil_icon_crop.png")
+    icon_changed_pixels = delta(roboboard_icon, normal_oil_icon)
     press("z")
     time.sleep(3)
     after_b = screenshot(args.out / "shop_after_b.png")
@@ -66,6 +76,8 @@ def main():
         "buy_normal_oil": stats(oil), "after_b": stats(after_b),
         "menu_to_buy_changed_pixels": delta(before, buy),
         "scroll_changed_pixels": delta(buy, oil),
+        "icon_preview_bounds_2x": icon_bounds,
+        "icon_preview_changed_pixels": icon_changed_pixels,
         "b_changed_pixels": delta(oil, after_b),
     }
     (args.out / "shop_probe.json").write_text(json.dumps(report, indent=2) + "\n")
@@ -83,9 +95,12 @@ def main():
         "Selecting Buy did not visibly open a different screen")
     assert report["scroll_changed_pixels"] > 40, (
         "Moving from Roboboard to Normal Oil did not visibly update Buy")
+    assert report["icon_preview_changed_pixels"] > 80, (
+        "Roboboard and Normal Oil did not visibly change the expected item-icon "
+        "panel; inspect shop_*_icon_crop.png before trusting item alignment")
     assert report["b_changed_pixels"] > 800, (
         "B did not visibly return from the Buy list")
-    print("PASS: RoboMart Buy opens, item list responds to Down, B exits in real mGBA")
+    print("PASS: RoboMart Buy opens, Roboboard/Normal Oil icon panel changes, B exits in real mGBA")
 
 if __name__ == "__main__":
     main()
