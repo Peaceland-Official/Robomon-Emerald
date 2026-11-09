@@ -145,3 +145,12 @@ assert "AddBagItemIconSprite(" in bag_scroll[:350], (
     "Bag item scroll must continue to remove previous preview before loading next")
 print("PASS: Shop and Bag free old icon resources before drawing the next preview")
 
+
+# The shop's 7x5 viewport can see more objects than the fixed
+# OBJECT_EVENTS_COUNT backing array. A crowded map must never overflow
+# viewportObjects before rendering the Buy menu.
+shop = (ROOT / "src/shop.c").read_text()
+collect = shop.split("static void BuyMenuCollectObjectEventData(void)\n{", 1)[1].split("static void BuyMenuDrawObjectEvents(void)", 1)[0]
+assert "if (numObjects >= OBJECT_EVENTS_COUNT)" in collect
+assert collect.index("if (numObjects >= OBJECT_EVENTS_COUNT)") < collect.index("sShopData->viewportObjects[numObjects][OBJ_EVENT_ID] = objEventId;")
+print("PASS: RoboMart crowded-map viewport cannot overrun its object-event slots")
