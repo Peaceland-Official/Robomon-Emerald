@@ -724,6 +724,12 @@ static void BuyMenuAddItemIcon(u16 item, u8 iconSlot)
             // ROBOMON icons need a six-pixel upward adjustment in this panel.
             gSprites[spriteId].x2 = 20;
             gSprites[spriteId].y2 = IsItemIcon32x32(item) ? 82 : 88;
+            // BG0 draws the Buy-menu frame at priority 0. The approved
+            // 32x32 ROBOMON artwork must sit above that frame rather than
+            // disappearing behind its opaque tiles when the cursor scrolls.
+            // Leave the original 24x24 icons at their vanilla OAM priority.
+            if (IsItemIcon32x32(item))
+                gSprites[spriteId].oam.priority = 0;
         }
     }
     else
