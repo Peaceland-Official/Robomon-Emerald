@@ -137,7 +137,7 @@ print("PASS: Only 32x32 item icons are raised in Shop/Bag; vanilla icons and dec
 # next 32x32 preview. Unlike vanilla 24x24 art, these sprites can exhaust
 # remaining OBJ tiles/palette slots if both icons are live simultaneously.
 # The Bag already performs its removal before addition; enforce parity.
-shop_scroll = shop_icons.split("static void BuyMenuPrintItemDescriptionAndShowItemIcon(s32 item, bool8 onInit, struct ListMenu *list)\\n{", 1)[1].split("static void BuyMenuPrintPriceInList", 1)[0]
+shop_scroll = shop_icons.split("static void BuyMenuPrintItemDescriptionAndShowItemIcon(s32 item, bool8 onInit, struct ListMenu *list)", 2)[2].split("static void BuyMenuPrintPriceInList", 1)[0]
 assert shop_scroll.index("BuyMenuRemoveItemIcon(item, sShopData->iconSlot ^ 1);") < shop_scroll.index("BuyMenuAddItemIcon(item, sShopData->iconSlot);"), (
     "RoboMart must release previous icon tiles/palette before loading new icon")
 bag_scroll = (ROOT / "src/item_menu.c").read_text().split("RemoveBagItemIconSprite(gBagMenu->itemIconSlot ^ 1);", 1)[1]
