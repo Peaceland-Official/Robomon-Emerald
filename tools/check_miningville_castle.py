@@ -128,8 +128,26 @@ castle_return = re.search(
     r"(?ms)^MiningVille_Castle_ExitToFactory::\s*\n(.*?)(?=^[A-Za-z_][A-Za-z_0-9]*::|\Z)",
     hall_scripts)
 assert castle_return is not None, "Castle return script missing"
+gate = castle_return.group(1)
+assert "lockall" in gate and "releaseall" in gate
+assert gate.index("goto_if_unset FLAG_MININGVILLE_ARRIVED_BY_BOAT") < (
+    gate.index("goto_if_set FLAG_MININGVILLE_PEOPLE_FREED")
+    < gate.index("msgbox MiningVille_Castle_RescueRequiredText, MSGBOX_DEFAULT"))
+assert "warp " not in gate, "Boat arrivals must not escape before freeing MiningVille"
+return_warp = re.search(
+    r"(?ms)^MiningVille_Castle_ExitToFactory_DoWarp::\s*\n(.*?)(?=^[A-Za-z_][A-Za-z_0-9]*::|\Z)",
+    hall_scripts)
+assert return_warp is not None, "Conditional castle return destination missing"
 assert re.search(r"(?m)^\s*warp MAP_ETTY_FACTORY, 7, 7\s*$",
-                 castle_return.group(1)), "Castle return must land at (7,7)"
+                 return_warp.group(1)), "Legacy preview return must land at (7,7)"
+flags = (ROOT / "include/constants/flags.h").read_text()
+assert "#define FLAG_MININGVILLE_ARRIVED_BY_BOAT      0x1DF" in flags
+assert "#define FLAG_MININGVILLE_PEOPLE_FREED         0x1E0" in flags
+# Only the future, approved dock/boat arrival may set the first flag, and
+# only a completed rescue may set the second. Neither is granted on castle entry.
+assert "setflag FLAG_MININGVILLE_ARRIVED_BY_BOAT" not in hall_scripts
+assert "setflag FLAG_MININGVILLE_PEOPLE_FREED" not in hall_scripts
+print("PASS: boat arrivals cannot leave MiningVille Castle before a real rescue; legacy preview exit remains available.")
 # Regression guard for the reported guest-room re-entry loop: after leaving
 # a guest room, the player must land south of the northern doorway trigger.
 # Continuing to hold Down must move away from the doorway, not re-enter it.
