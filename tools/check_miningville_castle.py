@@ -130,9 +130,9 @@ castle_return = re.search(
 assert castle_return is not None, "Castle return script missing"
 gate = castle_return.group(1)
 assert "lockall" in gate and "releaseall" in gate
-assert gate.index("goto_if_unset FLAG_MININGVILLE_ARRIVED_BY_BOAT") < (
-    gate.index("goto_if_set FLAG_MININGVILLE_PEOPLE_FREED")
-    < gate.index("msgbox MiningVille_Castle_RescueRequiredText, MSGBOX_DEFAULT"))
+assert (gate.index("goto_if_unset FLAG_MININGVILLE_ARRIVED_BY_BOAT")
+        < gate.index("goto_if_set FLAG_MININGVILLE_PEOPLE_FREED")
+        < gate.index("msgbox MiningVille_Castle_RescueRequiredText, MSGBOX_DEFAULT"))
 assert "warp " not in gate, "Boat arrivals must not escape before freeing MiningVille"
 return_warp = re.search(
     r"(?ms)^MiningVille_Castle_ExitToFactory_DoWarp::\s*\n(.*?)(?=^[A-Za-z_][A-Za-z_0-9]*::|\Z)",
