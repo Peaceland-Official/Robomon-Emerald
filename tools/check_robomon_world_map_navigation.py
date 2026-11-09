@@ -163,3 +163,21 @@ assert "case MAP_MINING_VILLE_CASTLE_HALL:" in src and "return NODE_MININGVILLE;
 assert "default:\n        return -1;" in src, "Unknown locations must not show a false Etty pin"
 assert 0x1F1 * 32 + 32 <= 0x4000, "Pin tile overflows BG1 character memory"
 print("PASS: persistent red current-location pin and Etty/MiningVille saved-map routing.")
+
+
+# The standard region-map renderer (used by Fly/Pokenav) also has a player
+# location icon. CreateSprite retains a pointer to SpriteTemplate: a stack
+# template becomes invalid once the constructor returns. Keep persistent
+# templates for BOTH cursor and player icon, and guard MAX_SPRITES before
+# indexing gSprites. This protects map navigation without changing artwork.
+legacy = (ROOT / "src/region_map.c").read_text()
+assert "static EWRAM_DATA struct SpriteTemplate sRegionMapCursorLiveTemplate;" in legacy
+assert "static EWRAM_DATA struct SpriteTemplate sRegionMapPlayerIconLiveTemplate;" in legacy
+assert "CreateSprite(&sRegionMapCursorLiveTemplate, 56, 72, 0)" in legacy
+assert "CreateSprite(&sRegionMapPlayerIconLiveTemplate, 0, 0, 1)" in legacy
+assert "CreateSprite(&template, 56, 72, 0)" not in legacy
+assert "CreateSprite(&template, 0, 0, 1)" not in legacy
+assert legacy.count("if (spriteId == MAX_SPRITES)") >= 2
+assert legacy.count("if (GetSpriteTileStartByTag(tileTag) == 0xFFFF)") >= 2
+assert legacy.count("if (IndexOfSpritePaletteTag(paletteTag) == 0xFF)") >= 2
+print("PASS: standard region-map cursor and location sprites retain live templates and handle allocation failures.")
