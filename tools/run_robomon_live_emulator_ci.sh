@@ -58,7 +58,7 @@ xvfb-run -a -s "-screen 0 800x600x24" bash -c '
   # milestones. This is diagnostic exploration only: do not claim
   # Etty navigation or Eree gameplay until frames are inspected.
   # The long new-game route can fail before the Factory/Bag assertions.
-  # Print the real probe's recorded stage and error into the CI console
+  # Print the real probe recorded stage and error into the CI console
   # while still failing the job; screenshots and JSON remain artifacts.
   if ! python3 tools/probe_robomon_new_game.py \
     --window "$window" \
