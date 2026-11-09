@@ -561,6 +561,14 @@ static void CB2_InitBuyMenu(void)
 
 static void BuyMenuFreeMemory(void)
 {
+    // Release the Buy preview's OBJ tiles and palette while its sprite IDs
+    // are still valid. Returning to the field should not leave the last
+    // ROBOMON icon's resources registered in the sprite allocator.
+    if (sShopData != NULL)
+    {
+        BuyMenuRemoveItemIcon(ITEM_LIST_END, 0);
+        BuyMenuRemoveItemIcon(ITEM_LIST_END, 1);
+    }
     Free(sShopData);
     Free(sListMenuItems);
     Free(sItemNames);
@@ -743,9 +751,11 @@ static void BuyMenuRemoveItemIcon(u16 item, u8 iconSlot)
     if (*spriteIdPtr == SPRITE_NONE)
         return;
 
+    // Destroy the sprite before releasing the graphics it still references.
+    // This ordering is also used by the region-map sprite cleanup path.
+    DestroySprite(&gSprites[*spriteIdPtr]);
     FreeSpriteTilesByTag(iconSlot + TAG_ITEM_ICON_BASE);
     FreeSpritePaletteByTag(iconSlot + TAG_ITEM_ICON_BASE);
-    DestroySprite(&gSprites[*spriteIdPtr]);
     *spriteIdPtr = SPRITE_NONE;
 }
 
