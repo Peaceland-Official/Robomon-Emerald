@@ -36,11 +36,20 @@ def textbox_open(frame):
     # Existing Emerald dialogue box border/white-paper landmarks.
     if frame.size != (800, 600):
         return False
-    whites = [frame.getpixel((x, 425)) for x in (180, 250, 400, 500, 600)]
-    white_count = sum(min(pixel) >= 235 for pixel in whites)
-    border = frame.getpixel((200, 450))
-    return (white_count >= 3 and border[0] < 40
-            and border[1] >= 220 and 90 <= border[2] <= 210)
+    # A real Emerald message box has a large pale interior across the
+    # lower portion of the 800x600 Xvfb screenshot. The old probe required
+    # a bright green border pixel at (200,450), but that coordinate is
+    # inside the message panel on the default mGBA SDL viewport. As a
+    # result a perfectly valid dialogue could be reported as "closed".
+    # Sample the panel interior at several rows/columns instead of
+    # depending on a single theme-specific border colour.
+    sample_x = (180, 250, 320, 400, 500, 600)
+    sample_y = (399, 414, 429, 444)
+    pale_count = sum(
+        min(frame.getpixel((x, y))) >= 220
+        for y in sample_y for x in sample_x
+    )
+    return pale_count >= 14
 
 
 def delta(a, b):
