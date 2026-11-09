@@ -619,18 +619,15 @@ static void BuyMenuPrintItemDescriptionAndShowItemIcon(s32 item, bool8 onInit, s
     if (onInit != TRUE)
         PlaySE(SE_SELECT);
 
-    // Release the previous preview before loading the next one. ROBOMON's
-    // full-size 32x32 icons use 0x200 bytes of OBJ tiles, and allocating the
-    // next sprite while the old one is still alive can exhaust OBJ VRAM or
-    // a palette slot. The Buy list then changes text but leaves its icon
-    // missing. Both slots are private to this menu; no other sprite is freed.
-    BuyMenuRemoveItemIcon(item, sShopData->iconSlot ^ 1);
-    if (item != LIST_CANCEL)
-        BuyMenuAddItemIcon(item, sShopData->iconSlot);
-    else
-        BuyMenuAddItemIcon(ITEM_LIST_END, sShopData->iconSlot);
-
-    sShopData->iconSlot ^= 1;
+    // Always replace the *one* active preview rather than alternating two
+    // OBJ tile/palette tags. ROBOMON's 32x32 icons use twice the tiles of
+    // the old 24x24 previews; keeping a second slot around risks a stale
+    // sprite or an allocation failure when scrolling between item types.
+    // Both slots belong exclusively to this Buy menu, so clear both before
+    // recreating the selected icon in slot zero. Bag icons are independent.
+    BuyMenuRemoveItemIcon(item, 0);
+    BuyMenuRemoveItemIcon(item, 1);
+    BuyMenuAddItemIcon(item == LIST_CANCEL ? ITEM_LIST_END : item, 0);
     if (item != LIST_CANCEL)
     {
         if (sMartInfo.martType == MART_TYPE_NORMAL)
