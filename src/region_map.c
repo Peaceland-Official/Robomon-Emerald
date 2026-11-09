@@ -67,6 +67,10 @@ struct MultiNameFlyDest
     u16 flag;
 };
 
+// CreateSprite keeps Sprite::template after the caller returns. The original
+// stack-local map templates become dangling pointers; keep live copies.
+static EWRAM_DATA struct SpriteTemplate sRegionMapCursorLiveTemplate;
+static EWRAM_DATA struct SpriteTemplate sRegionMapPlayerIconLiveTemplate;
 static EWRAM_DATA struct RegionMap *sRegionMap = NULL;
 
 static EWRAM_DATA struct {
@@ -1399,9 +1403,24 @@ void CreateRegionMapCursor(u16 tileTag, u16 paletteTag)
         sheet.size = sizeof(sRegionMap->cursorLargeImage);
         template.callback = SpriteCB_CursorMapZoomed;
     }
+    sRegionMap->cursorSprite = NULL;
     LoadSpriteSheet(&sheet);
+    if (GetSpriteTileStartByTag(tileTag) == 0xFFFF)
+        return;
     LoadSpritePalette(&palette);
-    spriteId = CreateSprite(&template, 56, 72, 0);
+    if (IndexOfSpritePaletteTag(paletteTag) == 0xFF)
+    {
+        FreeSpriteTilesByTag(tileTag);
+        return;
+    }
+    sRegionMapCursorLiveTemplate = template;
+    spriteId = CreateSprite(&sRegionMapCursorLiveTemplate, 56, 72, 0);
+    if (spriteId == MAX_SPRITES)
+    {
+        FreeSpriteTilesByTag(tileTag);
+        FreeSpritePaletteByTag(paletteTag);
+        return;
+    }
     if (spriteId != MAX_SPRITES)
     {
         sRegionMap->cursorSprite = &gSprites[spriteId];
@@ -1461,9 +1480,24 @@ void CreateRegionMapPlayerIcon(u16 tileTag, u16 paletteTag)
         sheet.data = sRegionMapPlayerIcon_MayGfx;
         palette.data = sRegionMapPlayerIcon_MayPal;
     }
+    sRegionMap->playerIconSprite = NULL;
     LoadSpriteSheet(&sheet);
+    if (GetSpriteTileStartByTag(tileTag) == 0xFFFF)
+        return;
     LoadSpritePalette(&palette);
-    spriteId = CreateSprite(&template, 0, 0, 1);
+    if (IndexOfSpritePaletteTag(paletteTag) == 0xFF)
+    {
+        FreeSpriteTilesByTag(tileTag);
+        return;
+    }
+    sRegionMapPlayerIconLiveTemplate = template;
+    spriteId = CreateSprite(&sRegionMapPlayerIconLiveTemplate, 0, 0, 1);
+    if (spriteId == MAX_SPRITES)
+    {
+        FreeSpriteTilesByTag(tileTag);
+        FreeSpritePaletteByTag(paletteTag);
+        return;
+    }
     sRegionMap->playerIconSprite = &gSprites[spriteId];
     if (!sRegionMap->zoomed)
     {
