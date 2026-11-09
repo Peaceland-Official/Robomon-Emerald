@@ -90,6 +90,7 @@ bool8 AllocItemIconTemporaryBuffers(void)
     if (gItemIcon4x4Buffer == NULL)
     {
         Free(gItemIconDecompressionBuffer);
+        gItemIconDecompressionBuffer = NULL;
         return FALSE;
     }
 
@@ -98,8 +99,12 @@ bool8 AllocItemIconTemporaryBuffers(void)
 
 void FreeItemIconTemporaryBuffers(void)
 {
+    // Both the Bag and RoboMart allocate these scratch buffers repeatedly.
+    // Never leave dangling EWRAM pointers after releasing a preview icon.
     Free(gItemIconDecompressionBuffer);
     Free(gItemIcon4x4Buffer);
+    gItemIconDecompressionBuffer = NULL;
+    gItemIcon4x4Buffer = NULL;
 }
 
 void CopyItemIconPicTo4x4Buffer(const void *src, void *dest)
