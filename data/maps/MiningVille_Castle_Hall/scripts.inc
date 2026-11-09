@@ -67,8 +67,8 @@ MiningVille_Castle_ExitToFactory_DoWarp::
     end
 
 MiningVille_Castle_RescueRequiredText:
-    .string "I can't leave MiningVille while\\n"
-    .string "its people are still trapped!$"
+    .string "I can't leave MiningVille!\n"
+    .string "Its people need my help!$"
 
 MiningVille_Castle_BasementLocked::
     msgbox MiningVille_Castle_BasementLockedText, MSGBOX_SIGN
