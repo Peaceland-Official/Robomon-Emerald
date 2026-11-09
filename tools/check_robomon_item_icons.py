@@ -63,6 +63,16 @@ assert "if (size == 0x200)" in decoder and (
 assert decoder.count("if (!CopyItemIconToSpriteBuffer(GetItemIconPicOrPalette(itemId, 0)))") == 2, (
     "Both ordinary and custom item icon sprites must use the safe decoder")
 print("PASS: RoboMart Buy and Bag decode both 24x24 and 32x32 item icons safely")
+# A failed second scratch allocation must clear the first freed pointer.
+# Ordinary completion must also clear both, so later Bag/RoboMart icons do
+# not inherit dangling heap addresses from an earlier preview.
+assert "Free(gItemIconDecompressionBuffer);\n        gItemIconDecompressionBuffer = NULL;\n        return FALSE;" in decoder
+free_scratch = decoder.split("void FreeItemIconTemporaryBuffers(void)\n{", 1)[1].split("\n}", 1)[0]
+assert "gItemIconDecompressionBuffer = NULL;" in free_scratch
+assert "gItemIcon4x4Buffer = NULL;" in free_scratch
+print("PASS: Bag/RoboMart scratch icon pointers are cleared after free")
+
+
 # CreateSprite stores the template pointer in Sprite::template; a temporary
 # heap template freed immediately (or a stack-local template) is unsafe when
 # the sprite is later destroyed. Both entry points must use a persistent pool.
