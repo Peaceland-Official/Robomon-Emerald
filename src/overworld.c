@@ -1543,6 +1543,11 @@ void CB2_NewGame(void)
     // Do not start Emerald's moving-truck camera and box animation.
     gFieldCallback = NULL;
     gFieldCallback2 = NULL;
+    // The map loader starts at state 0. A direct New Game transition can
+    // inherit a nonzero title/menu state and otherwise skip map setup or
+    // loop forever in LoadMapInStepsLocal (which has no default case).
+    // Reset only after NewGameInitData; never disturb a running field map.
+    gMain.state = 0;
     DoMapLoadLoop(&gMain.state);
     SetFieldVBlankCallback();
     SetMainCallback1(CB1_Overworld);
