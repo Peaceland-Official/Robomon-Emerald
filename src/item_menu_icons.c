@@ -561,9 +561,10 @@ void AddBagItemIconSprite(u16 itemId, u8 id)
 
 void RemoveBagItemIconSprite(u8 id)
 {
-// BUG: For one frame, the item you scroll to in the Bag menu
-// will have an incorrect palette and may be seen as a flicker.
-#ifdef BUGFIX
+    // Always apply the Bag palette-flicker fix, including builds without
+    // BUGFIX enabled. The previous icon may remain alive for one frame
+    // while the next item is selected; hide it before releasing resources.
+    // This matters for ROBOMON's distinct full-size oil/board palettes.
     u8 *spriteId = &gBagMenu->spriteIds[ITEMMENUSPRITE_ITEM];
 
     if (spriteId[id ^ 1] != SPRITE_NONE)
@@ -574,9 +575,6 @@ void RemoveBagItemIconSprite(u8 id)
         DestroySpriteAndFreeResources(&gSprites[spriteId[id]]);
         spriteId[id] = SPRITE_NONE;
     }
-#else
-    RemoveBagSprite(id + ITEMMENUSPRITE_ITEM);
-#endif
 }
 
 void CreateItemMenuSwapLine(void)
