@@ -900,6 +900,11 @@ static void BuyMenuCollectObjectEventData(void)
 
             if (objEventId != OBJECT_EVENTS_COUNT)
             {
+                // A 7x5 shop viewport can contain more than the engine's
+                // OBJECT_EVENTS_COUNT slots. Never write past this fixed
+                // array when a crowded ROBOMON town opens its Buy menu.
+                if (numObjects >= OBJECT_EVENTS_COUNT)
+                    return;
                 sShopData->viewportObjects[numObjects][OBJ_EVENT_ID] = objEventId;
                 sShopData->viewportObjects[numObjects][X_COORD] = x;
                 sShopData->viewportObjects[numObjects][Y_COORD] = y;
