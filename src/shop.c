@@ -1099,7 +1099,7 @@ static void Task_BuyHowManyDialogueInit(u8 taskId)
     BuyMenuPrintItemQuantityAndPrice(taskId);
     ScheduleBgCopyTilemapToVram(0);
 
-    maxQuantity = GetMoney(&gSaveBlock1Ptr->money) / sShopData->totalCost;
+    // Some event shops can offer a zero-cost item. Do not divide by zero\n    // when opening the quantity selector; free items still obey Bag limits.\n    if (sShopData->totalCost == 0)\n        maxQuantity = MAX_BAG_ITEM_CAPACITY;\n    else\n        maxQuantity = GetMoney(&gSaveBlock1Ptr->money) / sShopData->totalCost;
 
     if (maxQuantity > MAX_BAG_ITEM_CAPACITY)
         sShopData->maxQuantity = MAX_BAG_ITEM_CAPACITY;
