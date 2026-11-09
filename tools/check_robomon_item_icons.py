@@ -148,17 +148,22 @@ assert "gSprites[iconSpriteId].x2 = 20;" in bag_icons
 assert "gSprites[iconSpriteId].y2 = IsItemIcon32x32(itemId) ? 82 : 88;" in bag_icons
 print("PASS: Only 32x32 item icons are raised in Shop/Bag; vanilla icons and decorations stay centered")
 
-# Scrolling the Buy list must free the previous icon before allocating the
-# next 32x32 preview. Unlike vanilla 24x24 art, these sprites can exhaust
-# remaining OBJ tiles/palette slots if both icons are live simultaneously.
-# The Bag already performs its removal before addition; enforce parity.
+# The Buy menu now owns a single deterministic preview slot. Remove
+# both legacy slots before loading the new icon: a failed second-slot
+# allocation must not leave a stale Roboboard picture when selecting Oil.
+# Keep the Bag's existing independent alternating-slot implementation.
 shop_scroll = shop_icons.split("static void BuyMenuPrintItemDescriptionAndShowItemIcon(s32 item, bool8 onInit, struct ListMenu *list)", 2)[2].split("static void BuyMenuPrintPriceInList", 1)[0]
-assert shop_scroll.index("BuyMenuRemoveItemIcon(item, sShopData->iconSlot ^ 1);") < shop_scroll.index("BuyMenuAddItemIcon(item, sShopData->iconSlot);"), (
-    "RoboMart must release previous icon tiles/palette before loading new icon")
+remove0 = shop_scroll.index("BuyMenuRemoveItemIcon(item, 0);")
+remove1 = shop_scroll.index("BuyMenuRemoveItemIcon(item, 1);")
+add0 = shop_scroll.index("BuyMenuAddItemIcon(item == LIST_CANCEL ? ITEM_LIST_END : item, 0);")
+assert remove0 < remove1 < add0, (
+    "RoboMart must free both old previews before allocating its single active icon")
+assert "sShopData->iconSlot ^=" not in shop_scroll, (
+    "RoboMart should not alternate between stale OBJ tile/palette tags")
 bag_scroll = (ROOT / "src/item_menu.c").read_text().split("RemoveBagItemIconSprite(gBagMenu->itemIconSlot ^ 1);", 1)[1]
 assert "AddBagItemIconSprite(" in bag_scroll[:350], (
     "Bag item scroll must continue to remove previous preview before loading next")
-print("PASS: Shop and Bag free old icon resources before drawing the next preview")
+print("PASS: Shop deterministically refreshes its preview; Bag retains its original icon cycling")
 
 
 # The shop's 7x5 viewport can see more objects than the fixed
