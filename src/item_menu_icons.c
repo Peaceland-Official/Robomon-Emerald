@@ -550,6 +550,11 @@ void AddBagItemIconSprite(u16 itemId, u8 id)
             // the full-size 32x32 ROBOMON icons up eight pixels.
             gSprites[iconSpriteId].x2 = 20;
             gSprites[iconSpriteId].y2 = IsItemIcon32x32(itemId) ? 80 : 88;
+            // The Bag's BG1 has priority 0. Full-size ROBOMON previews
+            // must draw above its opaque frame, just as they do in Buy.
+            // Keep the original layering for standard 24x24 item icons.
+            if (IsItemIcon32x32(itemId))
+                gSprites[iconSpriteId].oam.priority = 0;
         }
     }
 }
