@@ -128,6 +128,11 @@ assert "bool8 IsItemIcon32x32(u16 itemId)" in icon_code
 assert "pic[0] == 0x10 && pic[1] == 0x00 && pic[2] == 0x02 && pic[3] == 0x00" in icon_code
 assert "gSprites[spriteId].x2 = 20;" in shop_icons
 assert "gSprites[spriteId].y2 = IsItemIcon32x32(item) ? 82 : 88;" in shop_icons
+# The Buy menu's BG0 has priority 0. ROBOMON's larger icons need the
+# same OAM priority to stay visible above opaque preview-frame tiles,
+# without changing the layering of vanilla 24x24 item artwork.
+assert "if (IsItemIcon32x32(item))\\n                gSprites[spriteId].oam.priority = 0;" .replace("\\\\n", "\\n") in shop_icons, (
+    "RoboMart full-size icon previews must remain in front of BG0")
 assert "AddDecorationIconObject(item, 20, 88, 1," in shop_icons
 assert "gSprites[iconSpriteId].x2 = 20;" in bag_icons
 assert "gSprites[iconSpriteId].y2 = IsItemIcon32x32(itemId) ? 82 : 88;" in bag_icons
