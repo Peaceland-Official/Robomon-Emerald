@@ -115,19 +115,21 @@ def main():
     (args.out / "shop_probe.json").write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps(report, indent=2), flush=True)
     # A black-screen softlock has almost no light pixels or colour variation.
-    # Require a visible, changed shop menu AND a visible, changed item list.
-    for name, frame in (("shop", before), ("Buy Roboboard", buy),
-                        ("Buy Normal Oil", oil)):
-        measured = stats(frame)
-        assert measured["bright_fraction"] > 0.03, (
-            f"{name}: black/dark frame; see screenshot {measured}")
-        assert measured["unique_colours"] > 12, (
-            f"{name}: blank/monochrome frame; see screenshot {measured}")
-    assert report["menu_to_buy_changed_pixels"] > 800, (
-        "Selecting Buy did not visibly open a different screen")
-    assert report["scroll_changed_pixels"] > 40, (
-        "Moving from Roboboard to Normal Oil did not visibly update Buy")
+    # Diagnose *every* failed stage, including an A/Down input failure. Earlier
+    # assertions used to escape before the icon screenshots were printed, so
+    # CI could not distinguish an unopened Buy menu from a misplaced sprite.
     try:
+        for name, frame in (("shop", before), ("Buy Roboboard", buy),
+                            ("Buy Normal Oil", oil)):
+            measured = stats(frame)
+            assert measured["bright_fraction"] > 0.03, (
+                f"{name}: black/dark frame; see screenshot {measured}")
+            assert measured["unique_colours"] > 12, (
+                f"{name}: blank/monochrome frame; see screenshot {measured}")
+        assert report["menu_to_buy_changed_pixels"] > 800, (
+            "Selecting Buy did not visibly open a different screen")
+        assert report["scroll_changed_pixels"] > 40, (
+            "Moving from Roboboard to Normal Oil did not visibly update Buy")
         assert report["icon_preview_changed_pixels"] > 80, (
             "Roboboard/Normal Oil icon footprint did not visibly change; "
             f"exact={icon_changed_pixels}, left={left_changed_pixels}, "
@@ -135,10 +137,14 @@ def main():
         assert report["b_changed_pixels"] > 800, (
             "B did not visibly return from the Buy list")
     except AssertionError as exc:
-        print(f"FAIL: RoboMart live mGBA icon probe: {exc}", flush=True)
+        print(f"FAIL: RoboMart live mGBA stage: {exc}", flush=True)
         emit_failure_icon_frames({
-            "roboboard": roboboard_icon,
-            "normal_oil": normal_oil_icon,
+            "before_buy_viewport": before,
+            "buy_roboboard_viewport": buy,
+            "buy_normal_oil_viewport": oil,
+            "after_b_viewport": after_b,
+            "roboboard_icon": roboboard_icon,
+            "normal_oil_icon": normal_oil_icon,
             "left_difference": left_difference,
         })
         raise
