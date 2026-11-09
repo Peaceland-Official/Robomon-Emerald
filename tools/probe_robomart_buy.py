@@ -4,10 +4,12 @@
 The ROM is an isolated CI-only direct-entry probe, not the playable game.
 Check that the actual Buy menu opens and responds to scrolling between
 Roboboard and Normal Oil, whose 32x32 icon data previously corrupted memory.
-This screen-change test does not independently prove icon pixels are correct.
+The icon-difference test does not by itself prove the artwork is fully aligned.
 Screenshots are preserved whether the assertions pass or fail.
 """
 import argparse
+import base64
+import io
 import json
 import subprocess
 import time
@@ -42,6 +44,22 @@ def delta(a, b):
     diff = ImageChops.difference(a, b)
     return sum(max(p) > 24 for p in diff.getdata())
 
+def emit_failure_icon_frames(frames):
+    """Print compact real-mGBA PNG previews if icon verification fails.
+
+    Full-size screenshots and the pixel-difference image remain in CI
+    artifacts; these encoded previews help diagnose blank or misplaced
+    sprites without treating a changed item label as icon evidence.
+    """
+    for name, frame in frames.items():
+        preview = frame.copy()
+        preview.thumbnail((160, 160), Image.Resampling.NEAREST)
+        buffer = io.BytesIO()
+        preview.save(buffer, format="PNG", optimize=True)
+        print("ROBOMON_ROBOMART_FAILURE_PNG:" + name + ":" +
+              base64.b64encode(buffer.getvalue()).decode("ascii"), flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--window", required=True)
@@ -67,6 +85,17 @@ def main():
     roboboard_icon.save(args.out / "shop_roboboard_icon_crop.png")
     normal_oil_icon.save(args.out / "shop_normal_oil_icon_crop.png")
     icon_changed_pixels = delta(roboboard_icon, normal_oil_icon)
+    # Inspect the larger left-side preview area as a diagnostic: if this
+    # changes but the exact sprite footprint does not, the icon may be
+    # displaced. A static background or NPC animation is not proof of an
+    # icon change, so only the exact footprint gates the test.
+    left_bounds = (0, 90, 120, 230)
+    left_before = buy.crop(left_bounds)
+    left_after = oil.crop(left_bounds)
+    left_difference = ImageChops.difference(left_before, left_after)
+    left_difference.save(args.out / "shop_left_preview_difference.png")
+    left_changed_pixels = delta(left_before, left_after)
+    left_difference_bbox = left_difference.getbbox()
     press("z")
     time.sleep(3)
     after_b = screenshot(args.out / "shop_after_b.png")
@@ -78,6 +107,9 @@ def main():
         "scroll_changed_pixels": delta(buy, oil),
         "icon_preview_bounds_2x": icon_bounds,
         "icon_preview_changed_pixels": icon_changed_pixels,
+        "left_preview_bounds_2x": left_bounds,
+        "left_preview_changed_pixels": left_changed_pixels,
+        "left_preview_difference_bbox": left_difference_bbox,
         "b_changed_pixels": delta(oil, after_b),
     }
     (args.out / "shop_probe.json").write_text(json.dumps(report, indent=2) + "\n")
@@ -95,11 +127,21 @@ def main():
         "Selecting Buy did not visibly open a different screen")
     assert report["scroll_changed_pixels"] > 40, (
         "Moving from Roboboard to Normal Oil did not visibly update Buy")
-    assert report["icon_preview_changed_pixels"] > 80, (
-        "Roboboard and Normal Oil did not visibly change the expected item-icon "
-        "panel; inspect shop_*_icon_crop.png before trusting item alignment")
-    assert report["b_changed_pixels"] > 800, (
-        "B did not visibly return from the Buy list")
+    try:
+        assert report["icon_preview_changed_pixels"] > 80, (
+            "Roboboard/Normal Oil icon footprint did not visibly change; "
+            f"exact={icon_changed_pixels}, left={left_changed_pixels}, "
+            f"left_bbox={left_difference_bbox}. Inspect icon crops and diff PNG.")
+        assert report["b_changed_pixels"] > 800, (
+            "B did not visibly return from the Buy list")
+    except AssertionError as exc:
+        print(f"FAIL: RoboMart live mGBA icon probe: {exc}", flush=True)
+        emit_failure_icon_frames({
+            "roboboard": roboboard_icon,
+            "normal_oil": normal_oil_icon,
+            "left_difference": left_difference,
+        })
+        raise
     print("PASS: RoboMart Buy opens, Roboboard/Normal Oil icon panel changes, B exits in real mGBA")
 
 if __name__ == "__main__":
