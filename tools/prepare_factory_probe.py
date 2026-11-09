@@ -65,7 +65,9 @@ Etty_Factory_ProbeOnFrame:
 
 Etty_Factory_ProbeGift::
 \tsetvar VAR_TEMP_1, 1
-\tlock
+\t@ CI map-script entry has no selected NPC: lockall only waits for the player.
+\t@ Ordinary NPC interactions still use the original lock/faceplayer path.
+\tlockall
 \tgoto Etty_Factory_ProbeGiftCore
 """
     factory.write_text(scripts)
