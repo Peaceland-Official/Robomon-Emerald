@@ -6,7 +6,10 @@
 #include "sprite.h"
 #include "constants/pokemon_icon.h"
 
-#define INVALID_ICON_SPECIES SPECIES_OLD_UNOWN_J // Oddly specific, used when an icon should be a ?. Any of the 'old unown' would work
+#define INVALID_ICON_SPECIES SPECIES_OLD_UNOWN_J
+// Only these three palettes have actual artwork data; entries 3..5 in the
+// legacy palette table are placeholders and must never consume OBJ slots.
+#define MON_ICON_VALID_PALETTES 3 // Oddly specific, used when an icon should be a ?. Any of the 'old unown' would work
 
 struct MonIconSpriteTemplate
 {
@@ -1141,7 +1144,7 @@ void FreeAndDestroyMonIconSprite(struct Sprite *sprite)
 void LoadMonIconPalettes(void)
 {
     u8 i;
-    for (i = 0; i < ARRAY_COUNT(gMonIconPaletteTable); i++)
+    for (i = 0; i < MON_ICON_VALID_PALETTES; i++)
         LoadSpritePalette(&gMonIconPaletteTable[i]);
 }
 
@@ -1166,7 +1169,7 @@ void LoadMonIconPalette(u16 species)
 void FreeMonIconPalettes(void)
 {
     u8 i;
-    for (i = 0; i < ARRAY_COUNT(gMonIconPaletteTable); i++)
+    for (i = 0; i < MON_ICON_VALID_PALETTES; i++)
         FreeSpritePaletteByTag(gMonIconPaletteTable[i].tag);
 }
 
@@ -1205,9 +1208,9 @@ const u8 *GetMonIconTiles(u16 species, bool32 handleDeoxys)
 void TryLoadAllMonIconPalettesAtOffset(u16 offset)
 {
     s32 i;
-    if (offset <= BG_PLTT_ID(16 - ARRAY_COUNT(gMonIconPaletteTable)))
+    if (offset <= BG_PLTT_ID(16 - MON_ICON_VALID_PALETTES))
     {
-        for (i = 0; i < (int)ARRAY_COUNT(gMonIconPaletteTable); i++)
+        for (i = 0; i < (int)MON_ICON_VALID_PALETTES; i++)
         {
             LoadPalette(gMonIconPaletteTable[i].data, offset, PLTT_SIZE_4BPP);
             offset += 16;
@@ -1292,7 +1295,7 @@ static u8 CreateMonIconSprite(struct MonIconSpriteTemplate *iconTemplate, s16 x,
     {
         u16 paletteIndex = iconTemplate->paletteTag - POKE_ICON_BASE_PAL_TAG;
         // Only indices 0..2 have valid icon palette data.
-        if (paletteIndex >= 3)
+        if (paletteIndex >= MON_ICON_VALID_PALETTES)
             return MAX_SPRITES;
         LoadSpritePalette(&gMonIconPaletteTable[paletteIndex]);
         if (IndexOfSpritePaletteTag(iconTemplate->paletteTag) == 0xFF)
