@@ -57,7 +57,20 @@ def check_icon_sprite_lifetime():
     # Missing palettes must never wrap 0xFF to slot 15 and recolour icons.
     assert "IndexOfSpritePaletteTag(iconTemplate->paletteTag) == 0xFF" in body
     assert "LoadSpritePalette(&gMonIconPaletteTable[paletteIndex]);" in body
-    assert "if (paletteIndex >= 3)" in body
+    assert "#define MON_ICON_VALID_PALETTES 3" in source
+    assert "if (paletteIndex >= MON_ICON_VALID_PALETTES)" in body
+    # The legacy palette table contains three placeholder entries (3..5).
+    # Loading those consumes OBJ palette slots and can corrupt icon colours.
+    # Every species must use only one of the three real palette assets.
+    assert "ARRAY_COUNT(gMonIconPaletteTable)" not in source
+    assert source.count("MON_ICON_VALID_PALETTES") >= 5
+    palette_index_table = source.split("const u8 gMonIconPaletteIndices[] =", 1)[1].split(
+        "const struct SpritePalette gMonIconPaletteTable", 1)[0]
+    import re
+    indices = [int(value) for value in re.findall(r"\\]\\s*=\\s*(\\d+)", palette_index_table)]
+    assert len(indices) >= 400 and set(indices) == {0, 1, 2}, (
+        "Species reference invalid or placeholder icon palettes", set(indices))
+    assert len(list((ROOT / "graphics/pokemon/icon_palettes").glob("icon_palette_*.pal"))) == 3
     assert body.index("LoadSpritePalette(&gMonIconPaletteTable[paletteIndex]);") < body.index("spriteId = CreateSprite(spriteTemplate")
     assert body.index("if (spriteId == MAX_SPRITES)") < body.index("gSprites[spriteId].animPaused")
     assert source.count(
