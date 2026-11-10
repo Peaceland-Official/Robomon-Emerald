@@ -156,7 +156,7 @@ print("PASS: WORLD MAP BG0/BG1 are not disabled after ShowBg.")
 # If the WORLD MAP cannot allocate its handler, keep the field's existing
 # VBlank callback alive. Disabling it before allocation can strand the player
 # on a black/unchanging field screen when opening the key-item map.
-init = src.split("void FieldInitRegionMap(MainCallback callback)\\n{", 1)[1].split("\\n}", 1)[0]
+init = src.split("void FieldInitRegionMap(MainCallback callback)\n{", 1)[1].split("\n}", 1)[0]
 assert init.index("sMapHandler = AllocZeroed(sizeof(*sMapHandler));") < init.index("SetVBlankCallback(NULL);"), (
     "WORLD MAP allocation failure must not disable the overworld VBlank")
 assert init.index("if (sMapHandler == NULL)") < init.index("SetVBlankCallback(NULL);")
