@@ -294,3 +294,31 @@ assert basement_block.index("MSGBOX_SIGN") < basement_block.index("closemessage"
 assert not any(command in basement_block for command in (
     "warp ", "trainerbattle ", "wildbattle ", "giveitem "))
 print("MiningVille Castle: seven reciprocal room routes, Prower approach and locked basement statically checked; mGBA still required.")
+
+# Jaden's approved post-rescue gift is 2 Normal Oil + 40 Roboboards.
+# The two independent flags prevent duplicating the first item when
+# the Bag is full for the second; no new character artwork is created.
+jaden_npcs = [npc for npc in hall["object_events"]
+              if npc["script"] == "MiningVille_Castle_Jaden"]
+assert len(jaden_npcs) == 1, "Jaden must have exactly one post-rescue NPC"
+jaden = jaden_npcs[0]
+assert (jaden["x"], jaden["y"]) == (31, 26) and open_tile(31, 26)
+assert jaden["flag"] == "FLAG_HIDE_MININGVILLE_JADEN"
+assert "goto_if_unset FLAG_MININGVILLE_PEOPLE_FREED, MiningVille_Castle_HideJaden" in hall_scripts
+assert "clearflag FLAG_HIDE_MININGVILLE_JADEN" in hall_scripts
+jaden_script = hall_scripts.split("MiningVille_Castle_Jaden::", 1)[1].split(
+    "MiningVille_Castle_JadenOffer:", 1)[0]
+assert "additem ITEM_POTION, 2" in jaden_script
+assert "additem ITEM_POKE_BALL, 40" in jaden_script
+assert jaden_script.index("setflag FLAG_MININGVILLE_JADEN_OIL_GIVEN") < jaden_script.index(
+    "additem ITEM_POKE_BALL, 40")
+assert jaden_script.index("goto_if_set FLAG_MININGVILLE_JADEN_OIL_GIVEN") < jaden_script.index(
+    "additem ITEM_POTION, 2")
+assert jaden_script.count("goto_if_eq VAR_RESULT, FALSE, MiningVille_Castle_JadenBagFull") == 2
+assert "setflag FLAG_MININGVILLE_JADEN_BOARDS_GIVEN" in jaden_script
+assert "setflag FLAG_MININGVILLE_PEOPLE_FREED" not in hall_scripts, (
+    "Jaden must not fake completion of the rescue")
+assert "#define FLAG_MININGVILLE_JADEN_OIL_GIVEN     0x1E1" in flags
+assert "#define FLAG_HIDE_MININGVILLE_JADEN          0x1E2" in flags
+assert "#define FLAG_MININGVILLE_JADEN_BOARDS_GIVEN  0x1E3" in flags
+print("PASS: Jaden is hidden until rescue and awards each supply only once, even with a full Bag.")
