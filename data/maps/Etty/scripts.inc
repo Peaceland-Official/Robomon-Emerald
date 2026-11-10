@@ -279,24 +279,32 @@ Etty_EreeLabDoor_BagFullText:
 	.string "Your BAG is full!\n"
 	.string "Make room for the NORMAL OIL.$"
 
-@ First stage of the approved dock journey: the real 55x5 road, water,
-@ existing boat sprite and repairman are present. Civilian species,
-@ eligible-PC selection and conditional MiningVille departure are not
-@ wired yet; do NOT pretend a party/box ROBOMON was selected or taken.
+@ The dock repairman and boat share the same interactive first step.
+@ There is no registered Civillian species yet, so the choice currently
+@ follows the genuine no-eligible-Civillian path; never fake a selection,
+@ remove a ROBOMON or warp to MiningVille before the PC/party selector exists.
 Etty_Dock_BoatRepairman::
     lock
     faceplayer
-    msgbox Etty_Dock_BoatRepairmanIntro, MSGBOX_DEFAULT
+    call Etty_Dock_OfferChoice
     release
     end
 
-@ The boat can be examined from the road's eastern shore; it shares the
-@ repairman's real opening dialogue but does not offer travel prematurely.
 Etty_Dock_Boat::
     lockall
-    msgbox Etty_Dock_BoatRepairmanIntro, MSGBOX_DEFAULT
+    call Etty_Dock_OfferChoice
     releaseall
     end
+
+Etty_Dock_OfferChoice:
+    msgbox Etty_Dock_BoatRepairmanIntro, MSGBOX_DEFAULT
+    multichoice 2, 6, MULTI_ETTY_DOCK_CHOOSE, FALSE
+    goto_if_eq VAR_RESULT, MULTI_B_PRESSED, Etty_Dock_OfferChoiceDone
+    msgbox Etty_Dock_NoCivillianText, MSGBOX_DEFAULT
+    msgbox Etty_Dock_NoSpareText, MSGBOX_DEFAULT
+
+Etty_Dock_OfferChoiceDone:
+    return
 
 Etty_Dock_BoatRepairmanIntro:
     .string "Man, this is extremely\n"
