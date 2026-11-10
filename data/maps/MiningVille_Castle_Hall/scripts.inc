@@ -87,15 +87,15 @@ MiningVille_Castle_JadenRepeat::
     end
 
 MiningVille_Castle_JadenOffer:
-    .string "Jaden: You saved the people!\\p"
+    .string "Jaden: You saved the people!\p"
     .string "I brought you some supplies.$"
 
 MiningVille_Castle_JadenGiftComplete:
-    .string "Jaden gave you 2 Normal Oil\\n"
+    .string "Jaden gave you 2 Normal Oil\n"
     .string "and 40 Roboboards!$"
 
 MiningVille_Castle_JadenBagFullText:
-    .string "Jaden: Make some room in your\\n"
+    .string "Jaden: Make some room in your\n"
     .string "Bag, then come back!$"
 
 MiningVille_Castle_JadenRepeatText:
