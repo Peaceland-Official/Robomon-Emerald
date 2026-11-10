@@ -153,6 +153,17 @@ assert src.index(reset) < src.index("ShowBg(0);") < src.index("ShowBg(1);"), (
     "WORLD MAP backgrounds must remain visible after initialization")
 print("PASS: WORLD MAP BG0/BG1 are not disabled after ShowBg.")
 
+# If the WORLD MAP cannot allocate its handler, keep the field's existing
+# VBlank callback alive. Disabling it before allocation can strand the player
+# on a black/unchanging field screen when opening the key-item map.
+init = src.split("void FieldInitRegionMap(MainCallback callback)\\n{", 1)[1].split("\\n}", 1)[0]
+assert init.index("sMapHandler = AllocZeroed(sizeof(*sMapHandler));") < init.index("SetVBlankCallback(NULL);"), (
+    "WORLD MAP allocation failure must not disable the overworld VBlank")
+assert init.index("if (sMapHandler == NULL)") < init.index("SetVBlankCallback(NULL);")
+print("PASS: failed WORLD MAP allocation preserves the overworld VBlank callback.")
+
+
+
 print("PASS: all ten map locations have directional, collision-free selector "
       "graph routes from every start; no trapped nodes, self-loops or wraps.")
 
