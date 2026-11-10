@@ -794,6 +794,26 @@ def main():
               "If only I had a Civillian" in dock_scripts and
               "Civillian ROBOMON lying" in dock_scripts,
               "Approved dock opening dialogue or Civillian spelling changed")
+        # The initial interactive choice must be reachable from both the
+        # repairman and boat. No fake selection or premature warp is allowed.
+        menu_constants = (ROOT / "include/constants/script_menu.h").read_text()
+        menu_lists = (ROOT / "src/data/script_menu.h").read_text()
+        check("#define MULTI_ETTY_DOCK_CHOOSE              114" in menu_constants and
+              "[MULTI_ETTY_DOCK_CHOOSE]" in menu_lists and
+              'sEttyDockChooseRobomon[] = _("Choose ROBOMON")' in menu_lists,
+              "Dock Choose ROBOMON menu not registered")
+        dock_choice = dock_scripts.split("Etty_Dock_OfferChoice:", 1)
+        check(len(dock_choice) == 2 and
+              "multichoice 2, 6, MULTI_ETTY_DOCK_CHOOSE, FALSE" in dock_scripts and
+              "call Etty_Dock_OfferChoice" in dock_scripts and
+              "msgbox Etty_Dock_NoCivillianText, MSGBOX_DEFAULT" in dock_scripts and
+              "msgbox Etty_Dock_NoSpareText, MSGBOX_DEFAULT" in dock_scripts and
+              "goto_if_eq VAR_RESULT, MULTI_B_PRESSED, Etty_Dock_OfferChoiceDone" in dock_scripts,
+              "Dock first-choice or no-Civillian branch not wired")
+        if len(dock_choice) == 2:
+            first_step = dock_choice[1].split("Etty_Dock_BoatRepairmanIntro:", 1)[0]
+            check("warp " not in first_step and "setflag FLAG_MININGVILLE_ARRIVED_BY_BOAT" not in first_step,
+                  "Dock must not travel without an actual Civillian selection")
 
     for message in warnings:
         print("WARNING:", message)
