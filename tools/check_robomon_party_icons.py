@@ -67,7 +67,7 @@ def check_icon_sprite_lifetime():
     palette_index_table = source.split("const u8 gMonIconPaletteIndices[] =", 1)[1].split(
         "const struct SpritePalette gMonIconPaletteTable", 1)[0]
     import re
-    indices = [int(value) for value in re.findall(r"\\]\\s*=\\s*(\\d+)", palette_index_table)]
+    indices = [int(value) for value in re.findall(r"\]\s*=\s*(\d+)", palette_index_table)]
     assert len(indices) >= 400 and set(indices) == {0, 1, 2}, (
         "Species reference invalid or placeholder icon palettes", set(indices))
     assert len(list((ROOT / "graphics/pokemon/icon_palettes").glob("icon_palette_*.pal"))) == 3
