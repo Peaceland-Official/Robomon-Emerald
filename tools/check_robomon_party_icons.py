@@ -79,8 +79,22 @@ def check_icon_sprite_lifetime():
     print("PASS: party/box icon templates remain live and sprite allocation failures are guarded")
 
 
+
+def check_sprite_sort_bounds():
+    # Sprite ordering runs every frame, including on party and Bag screens.
+    # The old code read sSpriteOrder[-1] whenever a sprite reached slot 0
+    # unless UBFIX was enabled; production builds must always be protected.
+    source = (ROOT / "src/sprite.c").read_text()
+    body = source.split("void SortSprites(void)\\n{", 1)[1].split("\\n}\\n", 1)[0]
+    assert "sSpriteOrder[j - 1]" in body
+    assert "j--;\\n            if (j == 0)\\n                break;" in body
+    assert "#ifdef UBFIX" not in body, "Sprite order bound guard must be unconditional"
+    print("PASS: sprite sorting cannot read before sSpriteOrder[0]")
+
+
 def main():
     check_icon_sprite_lifetime()
+    check_sprite_sort_bounds()
     parser = argparse.ArgumentParser()
     parser.add_argument("--rom", type=Path)
     args = parser.parse_args()
