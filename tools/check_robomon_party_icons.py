@@ -40,7 +40,29 @@ def all_offsets(haystack, needle):
         result.append(offset)
 
 
+def check_icon_sprite_lifetime():
+    # Source guard for a real party/box corruption bug: CreateSprite retains
+    # the template pointer and uses the image size when releasing OBJ tiles.
+    # A stack template or unchecked MAX_SPRITES can corrupt sprite memory.
+    source = (ROOT / "src/pokemon_icon.c").read_text()
+    body = source.split(
+        "static u8 CreateMonIconSprite(struct MonIconSpriteTemplate *iconTemplate, s16 x, s16 y, u8 subpriority)\n{",
+        1,
+    )[1].split("\n}", 1)[0]
+    assert "sMonIconLiveTemplates[MAX_SPRITES]" in source
+    assert "sMonIconLiveImages[MAX_SPRITES]" in source
+    assert "spriteTemplate = &sMonIconLiveTemplates[spriteId];" in body
+    assert "spriteTemplate->images = &sMonIconLiveImages[spriteId];" in body
+    assert "struct SpriteTemplate spriteTemplate =" not in body
+    assert body.index("if (spriteId == MAX_SPRITES)") < body.index("gSprites[spriteId].animPaused")
+    assert source.count(
+        "if (spriteId != MAX_SPRITES)\n        UpdateMonIconFrame(&gSprites[spriteId]);"
+    ) == 2
+    print("PASS: party/box icon templates remain live and sprite allocation failures are guarded")
+
+
 def main():
+    check_icon_sprite_lifetime()
     parser = argparse.ArgumentParser()
     parser.add_argument("--rom", type=Path)
     args = parser.parse_args()
