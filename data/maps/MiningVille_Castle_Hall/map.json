@@ -26,6 +26,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "MiningVille_Castle_Jaden",
       "flag": "FLAG_HIDE_MININGVILLE_JADEN"
+    },
+    {
+      "local_id": "LOCALID_MININGVILLE_BOAT_MAN",
+      "graphics_id": "OBJ_EVENT_GFX_SAILOR",
+      "x": 30,
+      "y": 26,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MiningVille_Castle_BoatManHero",
+      "flag": "FLAG_HIDE_MININGVILLE_BOAT_MAN"
     }
   ],
   "warp_events": [],

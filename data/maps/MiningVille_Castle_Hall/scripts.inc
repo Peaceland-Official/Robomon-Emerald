@@ -7,10 +7,21 @@ MiningVille_Castle_ResetTemp::
     @ Jaden must not appear before the people have genuinely been freed.
     goto_if_unset FLAG_MININGVILLE_PEOPLE_FREED, MiningVille_Castle_HideJaden
     clearflag FLAG_HIDE_MININGVILLE_JADEN
-    end
+    goto MiningVille_Castle_UpdateBoatMan
 
 MiningVille_Castle_HideJaden::
     setflag FLAG_HIDE_MININGVILLE_JADEN
+    goto MiningVille_Castle_UpdateBoatMan
+
+@ The boat repairman returns to congratulate the player only AFTER
+@ Jaden's approved encounter has finished. No premature rescue flag.
+MiningVille_Castle_UpdateBoatMan::
+    goto_if_unset FLAG_MININGVILLE_JADEN_BOARDS_GIVEN, MiningVille_Castle_HideBoatMan
+    clearflag FLAG_HIDE_MININGVILLE_BOAT_MAN
+    end
+
+MiningVille_Castle_HideBoatMan::
+    setflag FLAG_HIDE_MININGVILLE_BOAT_MAN
     end
 
 MiningVille_Castle_ToRoom1::
@@ -72,6 +83,9 @@ MiningVille_Castle_JadenGiveBoards::
     additem ITEM_POKE_BALL, 40
     goto_if_eq VAR_RESULT, FALSE, MiningVille_Castle_JadenBagFull
     setflag FLAG_MININGVILLE_JADEN_BOARDS_GIVEN
+    @ Reveal the returning boat man now, without forcing a map reload.
+    clearflag FLAG_HIDE_MININGVILLE_BOAT_MAN
+    addobject LOCALID_MININGVILLE_BOAT_MAN
     msgbox MiningVille_Castle_JadenGiftComplete, MSGBOX_DEFAULT
     release
     end
@@ -85,6 +99,16 @@ MiningVille_Castle_JadenRepeat::
     msgbox MiningVille_Castle_JadenRepeatText, MSGBOX_DEFAULT
     release
     end
+
+MiningVille_Castle_BoatManHero::
+    lock
+    faceplayer
+    msgbox MiningVille_Castle_BoatManHeroText, MSGBOX_DEFAULT
+    release
+    end
+
+MiningVille_Castle_BoatManHeroText:
+    .string "YOU'RE SUCH A HERO!$"
 
 MiningVille_Castle_JadenOffer:
     .string "Jaden: You saved the people!\p"

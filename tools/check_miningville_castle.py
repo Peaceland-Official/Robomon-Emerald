@@ -322,3 +322,22 @@ assert "#define FLAG_MININGVILLE_JADEN_OIL_GIVEN     0x1E1" in flags
 assert "#define FLAG_HIDE_MININGVILLE_JADEN          0x1E2" in flags
 assert "#define FLAG_MININGVILLE_JADEN_BOARDS_GIVEN  0x1E3" in flags
 print("PASS: Jaden is hidden until rescue and awards each supply only once, even with a full Bag.")
+
+# Boat repairman returns only after the approved Jaden encounter.
+# Reuse Emerald's existing sailor graphic; no new character artwork.
+boat_npcs = [npc for npc in hall["object_events"]
+             if npc["script"] == "MiningVille_Castle_BoatManHero"]
+assert len(boat_npcs) == 1
+boat = boat_npcs[0]
+assert (boat["x"], boat["y"]) == (30, 26) and open_tile(30, 26)
+assert boat["local_id"] == "LOCALID_MININGVILLE_BOAT_MAN"
+assert boat["graphics_id"] == "OBJ_EVENT_GFX_SAILOR"
+assert boat["flag"] == "FLAG_HIDE_MININGVILLE_BOAT_MAN"
+assert "#define FLAG_HIDE_MININGVILLE_BOAT_MAN        0x1DA" in flags
+assert "goto_if_unset FLAG_MININGVILLE_JADEN_BOARDS_GIVEN, MiningVille_Castle_HideBoatMan" in hall_scripts
+assert "setflag FLAG_HIDE_MININGVILLE_BOAT_MAN" in hall_scripts
+assert "clearflag FLAG_HIDE_MININGVILLE_BOAT_MAN" in jaden_script
+assert "addobject LOCALID_MININGVILLE_BOAT_MAN" in jaden_script
+assert '    .string "YOU\'RE SUCH A HERO!$"' in hall_scripts
+assert "setflag FLAG_MININGVILLE_PEOPLE_FREED" not in hall_scripts
+print("PASS: returning boat man appears after Jaden, says exact approved hero line; rescue not faked.")
