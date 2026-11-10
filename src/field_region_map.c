@@ -233,13 +233,16 @@ static void DrawCurrentLocationPin(void)
 
 void FieldInitRegionMap(MainCallback callback)
 {
-    SetVBlankCallback(NULL);
+    // Allocation can fail when the Bag is already using most of EWRAM.
+    // Do not disable the field's VBlank callback until we know the map
+    // can open: returning with VBlank disabled leaves the field unrendered.
     sMapHandler = AllocZeroed(sizeof(*sMapHandler));
     if (sMapHandler == NULL)
     {
         SetMainCallback2(callback);
         return;
     }
+    SetVBlankCallback(NULL);
     sMapHandler->callback = callback;
     sMapHandler->currentNode = GetCurrentWorldMapNode();
     sMapHandler->selected = sMapHandler->currentNode >= 0
