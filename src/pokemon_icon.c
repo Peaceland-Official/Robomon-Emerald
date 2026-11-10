@@ -21,6 +21,12 @@ struct MonIconSpriteTemplate
 static u8 CreateMonIconSprite(struct MonIconSpriteTemplate *, s16, s16, u8);
 static void FreeAndDestroyMonIconSprite_(struct Sprite *sprite);
 
+// CreateSprite retains Sprite::template and Sprite::images after returning.
+// Party/box icons used stack-local versions, which become dangling pointers.
+// One stable pair per sprite slot also avoids overwriting live icons.
+static EWRAM_DATA struct SpriteTemplate sMonIconLiveTemplates[MAX_SPRITES];
+static EWRAM_DATA struct SpriteFrameImage sMonIconLiveImages[MAX_SPRITES];
+
 const u8 *const gMonIconTable[] =
 {
     [SPECIES_NONE] = gMonIcon_Bulbasaur,
@@ -1028,6 +1034,7 @@ static const u16 sSpriteImageSizes[3][4] =
 u8 CreateMonIcon(u16 species, void (*callback)(struct Sprite *), s16 x, s16 y, u8 subpriority, u32 personality, bool32 handleDeoxys)
 {
     u8 spriteId;
+    u16 iconSpecies = species > NUM_SPECIES ? INVALID_ICON_SPECIES : species;
     struct MonIconSpriteTemplate iconTemplate =
     {
         .oam = &sMonIconOamData,
@@ -1035,15 +1042,13 @@ u8 CreateMonIcon(u16 species, void (*callback)(struct Sprite *), s16 x, s16 y, u
         .anims = sMonIconAnims,
         .affineAnims = sMonIconAffineAnims,
         .callback = callback,
-        .paletteTag = POKE_ICON_BASE_PAL_TAG + gMonIconPaletteIndices[species],
+        .paletteTag = POKE_ICON_BASE_PAL_TAG + gMonIconPaletteIndices[iconSpecies],
     };
-
-    if (species > NUM_SPECIES)
-        iconTemplate.paletteTag = POKE_ICON_BASE_PAL_TAG;
 
     spriteId = CreateMonIconSprite(&iconTemplate, x, y, subpriority);
 
-    UpdateMonIconFrame(&gSprites[spriteId]);
+    if (spriteId != MAX_SPRITES)
+        UpdateMonIconFrame(&gSprites[spriteId]);
 
     return spriteId;
 }
@@ -1051,6 +1056,7 @@ u8 CreateMonIcon(u16 species, void (*callback)(struct Sprite *), s16 x, s16 y, u
 u8 CreateMonIconNoPersonality(u16 species, void (*callback)(struct Sprite *), s16 x, s16 y, u8 subpriority, bool32 handleDeoxys)
 {
     u8 spriteId;
+    u16 iconSpecies = species > NUM_SPECIES ? INVALID_ICON_SPECIES : species;
     struct MonIconSpriteTemplate iconTemplate =
     {
         .oam = &sMonIconOamData,
@@ -1058,13 +1064,14 @@ u8 CreateMonIconNoPersonality(u16 species, void (*callback)(struct Sprite *), s1
         .anims = sMonIconAnims,
         .affineAnims = sMonIconAffineAnims,
         .callback = callback,
-        .paletteTag = POKE_ICON_BASE_PAL_TAG + gMonIconPaletteIndices[species],
+        .paletteTag = POKE_ICON_BASE_PAL_TAG + gMonIconPaletteIndices[iconSpecies],
     };
 
-    iconTemplate.image = GetMonIconTiles(species, handleDeoxys);
+    iconTemplate.image = GetMonIconTiles(iconSpecies, handleDeoxys);
     spriteId = CreateMonIconSprite(&iconTemplate, x, y, subpriority);
 
-    UpdateMonIconFrame(&gSprites[spriteId]);
+    if (spriteId != MAX_SPRITES)
+        UpdateMonIconFrame(&gSprites[spriteId]);
 
     return spriteId;
 }
@@ -1266,21 +1273,33 @@ u8 UpdateMonIconFrame(struct Sprite *sprite)
 static u8 CreateMonIconSprite(struct MonIconSpriteTemplate *iconTemplate, s16 x, s16 y, u8 subpriority)
 {
     u8 spriteId;
+    struct SpriteTemplate *spriteTemplate;
 
-    struct SpriteFrameImage image = { NULL, sSpriteImageSizes[iconTemplate->oam->shape][iconTemplate->oam->size] };
-
-    struct SpriteTemplate spriteTemplate =
+    // CreateSprite selects the first free slot; reserve its persistent
+    // template/image in that same slot before constructing the sprite.
+    for (spriteId = 0; spriteId < MAX_SPRITES; spriteId++)
     {
-        .tileTag = TAG_NONE,
-        .paletteTag = iconTemplate->paletteTag,
-        .oam = iconTemplate->oam,
-        .anims = iconTemplate->anims,
-        .images = &image,
-        .affineAnims = iconTemplate->affineAnims,
-        .callback = iconTemplate->callback,
-    };
+        if (!gSprites[spriteId].inUse)
+            break;
+    }
+    if (spriteId == MAX_SPRITES)
+        return MAX_SPRITES;
 
-    spriteId = CreateSprite(&spriteTemplate, x, y, subpriority);
+    sMonIconLiveImages[spriteId].data = NULL;
+    sMonIconLiveImages[spriteId].size = sSpriteImageSizes[iconTemplate->oam->shape][iconTemplate->oam->size];
+    spriteTemplate = &sMonIconLiveTemplates[spriteId];
+    spriteTemplate->tileTag = TAG_NONE;
+    spriteTemplate->paletteTag = iconTemplate->paletteTag;
+    spriteTemplate->oam = iconTemplate->oam;
+    spriteTemplate->anims = iconTemplate->anims;
+    spriteTemplate->images = &sMonIconLiveImages[spriteId];
+    spriteTemplate->affineAnims = iconTemplate->affineAnims;
+    spriteTemplate->callback = iconTemplate->callback;
+
+    spriteId = CreateSprite(spriteTemplate, x, y, subpriority);
+    if (spriteId == MAX_SPRITES)
+        return MAX_SPRITES;
+
     gSprites[spriteId].animPaused = TRUE;
     gSprites[spriteId].animBeginning = FALSE;
     gSprites[spriteId].images = (const struct SpriteFrameImage *)iconTemplate->image;
