@@ -184,7 +184,11 @@ def main():
             for e in objects:
                 x, y = e["x"], e["y"]
                 if inside(x, y):
-                    print(f"ETTY NPC {e['local_id']} ({x},{y}) "
+                    # Object local_id is optional in map.json (the map
+                    # generator assigns unnamed events automatically).
+                    # The dock's two unnamed objects must not crash CI.
+                    event_name = e.get("local_id", e.get("script", e.get("graphics_id", "unnamed")))
+                    print(f"ETTY NPC {event_name} ({x},{y}) "
                           f"tile={cells[y*w+x]:04x} blocked={blocked(x,y)}")
 
     # Require a separate, reachable sign for each real exterior. A label
@@ -769,8 +773,11 @@ def main():
         boats = [e for e in events if e.get("graphics_id") == "OBJ_EVENT_GFX_MR_BRINEYS_BOAT"]
         check(len(repairmen) == 1 and (repairmen[0]["x"], repairmen[0]["y"]) == (88, 21)
               if repairmen else False, "Dock repairman missing/misplaced")
-        check(len(boats) == 1 and (boats[0]["x"], boats[0]["y"]) == (92, 21)
-              if boats else False, "Dock boat missing/misplaced")
+        # The boat must be reachable by pressing A from the last road tile
+        # (89,21), rather than being stranded three tiles into the water.
+        check(len(boats) == 1 and (boats[0]["x"], boats[0]["y"]) == (90, 21)
+              and boats[0].get("script") == "Etty_Dock_Boat"
+              if boats else False, "Dock boat must be interactive from the road shore")
         dock_scripts = (MAPS / "Etty" / "scripts.inc").read_text()
         # GBA text uses one backslash for page/line control codes. Two
         # backslashes print the wrong control sequence or fail assembly.
@@ -781,7 +788,9 @@ def main():
               "Dock dialogue contains double-escaped GBA line/page breaks")
         check(chr(92) + "n" in dock_dialogue and chr(92) + "p" in dock_dialogue,
               "Dock dialogue missing actual GBA line/page breaks")
-        check("Etty_Dock_BoatRepairman::" in dock_scripts and
+        check("Etty_Dock_Boat::" in dock_scripts and
+              "msgbox Etty_Dock_BoatRepairmanIntro, MSGBOX_DEFAULT" in dock_scripts and
+              "Etty_Dock_BoatRepairman::" in dock_scripts and
               "If only I had a Civillian" in dock_scripts and
               "Civillian ROBOMON lying" in dock_scripts,
               "Approved dock opening dialogue or Civillian spelling changed")
