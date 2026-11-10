@@ -1285,6 +1285,20 @@ static u8 CreateMonIconSprite(struct MonIconSpriteTemplate *iconTemplate, s16 x,
     if (spriteId == MAX_SPRITES)
         return MAX_SPRITES;
 
+    // A missing icon palette would wrap 0xFF into OAM palette 15,
+    // displaying the wrong colours in party/box screens. Load only the
+    // existing approved palette, and fail safely if OBJ palettes are full.
+    if (IndexOfSpritePaletteTag(iconTemplate->paletteTag) == 0xFF)
+    {
+        u16 paletteIndex = iconTemplate->paletteTag - POKE_ICON_BASE_PAL_TAG;
+        // Only indices 0..2 have valid icon palette data.
+        if (paletteIndex >= 3)
+            return MAX_SPRITES;
+        LoadSpritePalette(&gMonIconPaletteTable[paletteIndex]);
+        if (IndexOfSpritePaletteTag(iconTemplate->paletteTag) == 0xFF)
+            return MAX_SPRITES;
+    }
+
     sMonIconLiveImages[spriteId].data = NULL;
     sMonIconLiveImages[spriteId].size = sSpriteImageSizes[iconTemplate->oam->shape][iconTemplate->oam->size];
     spriteTemplate = &sMonIconLiveTemplates[spriteId];

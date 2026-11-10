@@ -54,6 +54,11 @@ def check_icon_sprite_lifetime():
     assert "spriteTemplate = &sMonIconLiveTemplates[spriteId];" in body
     assert "spriteTemplate->images = &sMonIconLiveImages[spriteId];" in body
     assert "struct SpriteTemplate spriteTemplate =" not in body
+    # Missing palettes must never wrap 0xFF to slot 15 and recolour icons.
+    assert "IndexOfSpritePaletteTag(iconTemplate->paletteTag) == 0xFF" in body
+    assert "LoadSpritePalette(&gMonIconPaletteTable[paletteIndex]);" in body
+    assert "if (paletteIndex >= 3)" in body
+    assert body.index("LoadSpritePalette(&gMonIconPaletteTable[paletteIndex]);") < body.index("spriteId = CreateSprite(spriteTemplate")
     assert body.index("if (spriteId == MAX_SPRITES)") < body.index("gSprites[spriteId].animPaused")
     assert source.count(
         "if (spriteId != MAX_SPRITES)\n        UpdateMonIconFrame(&gSprites[spriteId]);"
