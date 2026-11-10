@@ -290,6 +290,14 @@ Etty_Dock_BoatRepairman::
     release
     end
 
+@ The boat can be examined from the road's eastern shore; it shares the
+@ repairman's real opening dialogue but does not offer travel prematurely.
+Etty_Dock_Boat::
+    lockall
+    msgbox Etty_Dock_BoatRepairmanIntro, MSGBOX_DEFAULT
+    releaseall
+    end
+
 Etty_Dock_BoatRepairmanIntro:
     .string "Man, this is extremely\n"
     .string "difficult!\p"
