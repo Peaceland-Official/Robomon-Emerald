@@ -776,6 +776,14 @@ static const struct MenuAction MultichoiceList_Exit[] =
     {gText_Exit},
 };
 
+// Dock's first interactive step. A real Civillian party/PC selector will
+// replace the unavailable-species response once approved species data exists.
+static const u8 sEttyDockChooseRobomon[] = _("Choose ROBOMON");
+static const struct MenuAction MultichoiceList_EttyDockChoose[] =
+{
+    {sEttyDockChooseRobomon},
+};
+
 struct MultichoiceListStruct
 {
     const struct MenuAction *list;
@@ -898,6 +906,7 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_SLATEPORT_TENT_RULES]       = MULTICHOICE(MultichoiceList_SlateportTentRules),
     [MULTI_FALLARBOR_TENT_RULES]       = MULTICHOICE(MultichoiceList_FallarborTentRules),
     [MULTI_TAG_MATCH_TYPE]             = MULTICHOICE(MultichoiceList_TagMatchType),
+    [MULTI_ETTY_DOCK_CHOOSE]            = MULTICHOICE(MultichoiceList_EttyDockChoose),
 };
 
 const u8 *const gStdStrings[] =
