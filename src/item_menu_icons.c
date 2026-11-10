@@ -549,7 +549,9 @@ void AddBagItemIconSprite(u16 itemId, u8 id)
             // Keep standard 24x24 icons at their normal center. Move only
             // the full-size 32x32 ROBOMON icons up eight pixels.
             gSprites[iconSpriteId].x2 = 20;
-            gSprites[iconSpriteId].y2 = IsItemIcon32x32(itemId) ? 80 : 88;
+            // Match the RoboMart's 2-pixel upward adjustment for the
+            // Roboboard and Normal Oil; leave all other item icons alone.
+            gSprites[iconSpriteId].y2 = (itemId == ITEM_POKE_BALL || itemId == ITEM_POTION) ? 78 : (IsItemIcon32x32(itemId) ? 80 : 88);
             // The Bag's BG1 has priority 0. Full-size ROBOMON previews
             // must draw above its opaque frame, just as they do in Buy.
             // Keep the original layering for standard 24x24 item icons.
