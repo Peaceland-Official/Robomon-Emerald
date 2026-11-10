@@ -772,6 +772,15 @@ def main():
         check(len(boats) == 1 and (boats[0]["x"], boats[0]["y"]) == (92, 21)
               if boats else False, "Dock boat missing/misplaced")
         dock_scripts = (MAPS / "Etty" / "scripts.inc").read_text()
+        # GBA text uses one backslash for page/line control codes. Two
+        # backslashes print the wrong control sequence or fail assembly.
+        dock_dialogue = dock_scripts.split("Etty_Dock_BoatRepairmanIntro:", 1)[1]
+        double_slash = chr(92) * 2
+        check(double_slash + "n" not in dock_dialogue and
+              double_slash + "p" not in dock_dialogue,
+              "Dock dialogue contains double-escaped GBA line/page breaks")
+        check(chr(92) + "n" in dock_dialogue and chr(92) + "p" in dock_dialogue,
+              "Dock dialogue missing actual GBA line/page breaks")
         check("Etty_Dock_BoatRepairman::" in dock_scripts and
               "If only I had a Civillian" in dock_scripts and
               "Civillian ROBOMON lying" in dock_scripts,
