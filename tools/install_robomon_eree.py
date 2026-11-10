@@ -110,7 +110,7 @@ for roof_row, source_y in enumerate((4, 5, 6)):
         assert (roof_tile & 0x3400) == (original & 0x3400), (
             source_x, source_y, dest_x, roof_row, roof_tile, original)
         town[(12 + roof_row) * 20 + dest_x] = roof_tile
-width, height = 36, 28
+width, height = 96, 28
 expanded = [0x3001] * (width * height)  # proven walkable town ground
 for y in range(20):
     for x in range(20):
@@ -153,6 +153,41 @@ for y in range(1, height):
     expanded[y * width + width - 1] = solid_grass  # Eastern boundary
 for x in range(width):
     expanded[(height - 1) * width + x] = solid_grass  # Southern boundary
+# Approved long, five-tile-wide ROAD east of Etty, leading to the dock.
+# All original Etty buildings, dialogue positions and landscaping stay in
+# their original coordinates. Reuse the original outdoor entrance paving;
+# no new tiles or character artwork are invented.
+road_paving = 0x3000 | (town[9 * 20 + 5] & 0x3ff)
+for y in range(19, 24):
+    for x in range(35, 90):
+        expanded[y * width + x] = road_paving
+
+# Reuse existing Petalburg pond-water metatiles (same primary/secondary
+# tilesets as Etty). Pick the most common water interior from Petalburg City
+# rather than inventing a tile number or drawing a new water texture.
+from collections import Counter
+general_attrs = (ROOT / "data/tilesets/primary/general/metatile_attributes.bin").read_bytes()
+petalburg_attrs = (ROOT / "data/tilesets/secondary/petalburg/metatile_attributes.bin").read_bytes()
+def outdoor_behavior(cell):
+    tile = cell & 0x3ff
+    attrs, index = (general_attrs, tile) if tile < 512 else (petalburg_attrs, tile - 512)
+    if 2 * index + 1 >= len(attrs):
+        return -1
+    return struct.unpack_from("<H", attrs, 2 * index)[0] & 0xff
+
+city = read_map(ROOT / "data/layouts/PetalburgCity/map.bin", 30, 30)
+pond = [tile for tile in city if outdoor_behavior(tile) in (16, 18, 21)]
+assert pond, "Petalburg has no reusable pond/deep/ocean water tile for the dock"
+water_tile = 0x3400 | (Counter(tile & 0x3ff for tile in pond).most_common(1)[0][0])
+for y in range(17, 26):
+    for x in range(90, 95):
+        expanded[y * width + x] = water_tile
+
+assert all(not expanded[y * width + x] & 0x400
+           for y in range(19, 24) for x in range(35, 90))
+assert expanded[21 * width + 92] & 0x400, "Boat must sit on water, not grass"
+# Keep the old 36x28 town intact except its former east boundary, now
+# opened to the new road; the existing Factory entrance stays at (32,21).
 # Ensure only the new, non-decorative margins were cleaned; the original
 # town's landscaping and every house/lab/facility footprint stay intact.
 write_map(ROOT / "data/layouts/Etty/map.bin", expanded)

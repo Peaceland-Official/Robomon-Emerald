@@ -745,6 +745,38 @@ def main():
                 check("releaseall" not in body.split(target, 1)[0],
                       f"{label}: releases controls before the entrance warp")
 
+    # Dock-road milestone: actual generated terrain and existing boat sprites,
+    # not a promise of completed Civillian selection or playable boat travel.
+    if "MAP_ETTY" in maps:
+        etty = maps["MAP_ETTY"][0]
+        layout = layouts["LAYOUT_ETTY"]
+        check((layout["width"], layout["height"]) == (96, 28),
+              "Etty long dock ROAD layout must be 96x28")
+        road_file = ROOT / layout["blockdata_filepath"]
+        if road_file.is_file() and road_file.stat().st_size == 96 * 28 * 2:
+            import struct
+            cells = struct.unpack("<" + "H" * (96 * 28), road_file.read_bytes())
+            check(all(not cells[y * 96 + x] & 0x400
+                      for y in range(19, 24) for x in range(35, 90)),
+                  "Dock ROAD must be 55 tiles long, five wide and walkable")
+            check(all(cells[y * 96 + x] & 0x400
+                      for y in range(17, 26) for x in range(90, 95)),
+                  "Boat must sit on collision-protected existing water tiles")
+            check(not cells[23 * 96 + 34] & 0x400,
+                  "Road approach behind Etty Factory must remain walkable")
+        events = etty["object_events"]
+        repairmen = [e for e in events if e.get("script") == "Etty_Dock_BoatRepairman"]
+        boats = [e for e in events if e.get("graphics_id") == "OBJ_EVENT_GFX_MR_BRINEYS_BOAT"]
+        check(len(repairmen) == 1 and (repairmen[0]["x"], repairmen[0]["y"]) == (88, 21)
+              if repairmen else False, "Dock repairman missing/misplaced")
+        check(len(boats) == 1 and (boats[0]["x"], boats[0]["y"]) == (92, 21)
+              if boats else False, "Dock boat missing/misplaced")
+        dock_scripts = (MAPS / "Etty" / "scripts.inc").read_text()
+        check("Etty_Dock_BoatRepairman::" in dock_scripts and
+              "If only I had a Civillian" in dock_scripts and
+              "Civillian ROBOMON lying" in dock_scripts,
+              "Approved dock opening dialogue or Civillian spelling changed")
+
     for message in warnings:
         print("WARNING:", message)
     for message in errors:

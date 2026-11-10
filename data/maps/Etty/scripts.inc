@@ -278,3 +278,46 @@ Etty_EreeGuard_BeforeStarter::
 Etty_EreeLabDoor_BagFullText:
 	.string "Your BAG is full!\n"
 	.string "Make room for the NORMAL OIL.$"
+
+@ First stage of the approved dock journey: the real 55x5 road, water,
+@ existing boat sprite and repairman are present. Civilian species,
+@ eligible-PC selection and conditional MiningVille departure are not
+@ wired yet; do NOT pretend a party/box ROBOMON was selected or taken.
+Etty_Dock_BoatRepairman::
+    lock
+    faceplayer
+    msgbox Etty_Dock_BoatRepairmanIntro, MSGBOX_DEFAULT
+    release
+    end
+
+Etty_Dock_BoatRepairmanIntro:
+    .string "Man, this is extremely\\n"
+    .string "difficult!\\p"
+    .string "If only I had a Civillian\\n"
+    .string "ROBOMON to help me repair\\p"
+    .string "this boat! Hey! You wouldn’t\\n"
+    .string "happen to have a spare\\p"
+    .string "Civillian ROBOMON lying\\n"
+    .string "around?!$"
+
+@ Approved future dialogue; do not show these until the real PC/party
+@ Civillian selector is implemented and checks actual species ownership.
+Etty_Dock_NoCivillianText:
+    .string "You don’t have a Civillian!$"
+
+Etty_Dock_NoSpareText:
+    .string "Don’t have any spare? No\\n"
+    .string "worries! I heard they spawn\\p"
+    .string "on every single road!$"
+
+Etty_Dock_RepairAcceptedText:
+    .string "What? You WILL help me?!\\p"
+    .string "Oh thank you! Thank you so\\n"
+    .string "much! Just for that, I’m\\p"
+    .string "gonna give you a ride!\\p"
+    .string "Where you off to?\\n"
+    .string "MiningVille?! Uhh, okay!\\p"
+    .string "Should we go now?$"
+
+Etty_Dock_ComeBackText:
+    .string "See you again soon!$"
