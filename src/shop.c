@@ -728,9 +728,12 @@ static void BuyMenuAddItemIcon(u16 item, u8 iconSlot)
             // Preserve vanilla 24x24 icon placement. Only full-size 32x32
             // ROBOMON icons need an eight-pixel upward adjustment in this panel.
             gSprites[spriteId].x2 = 20;
-            // Nudge only the two ROBOMON shop supplies a further 2 pixels up.
-            // Keep other 32x32 previews and vanilla 24x24 icons unchanged.
-            gSprites[spriteId].y2 = (item == ITEM_POKE_BALL || item == ITEM_POTION) ? 78 : (IsItemIcon32x32(item) ? 80 : 88);
+            // The 32x32 preview frame spans y=68..100. At y=78, Normal Oil's
+            // first opaque row was drawn at y=63 (five pixels above it).
+            // Center these two supplies at y=83: a one-pixel lift from
+            // the original y=84, with every opaque pixel inside the box.
+            // Preserve other 32x32 and vanilla 24x24 item positions.
+            gSprites[spriteId].y2 = (item == ITEM_POKE_BALL || item == ITEM_POTION) ? 83 : (IsItemIcon32x32(item) ? 80 : 88);
             // BG0 draws the Buy-menu frame at priority 0. The approved
             // 32x32 ROBOMON artwork must sit above that frame rather than
             // disappearing behind its opaque tiles when the cursor scrolls.

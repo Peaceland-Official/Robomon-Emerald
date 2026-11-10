@@ -126,10 +126,11 @@ for gift_source in ("data/maps/RustboroCity_Flat2_2F/scripts.inc",
     assert "ITEM_PREMIER_BALL" not in (ROOT / gift_source).read_text(), gift_source
 print("PASS: No remaining vanilla NPC gift sources award Premier Balls")
 
-# Both shop and Bag previews remain at x=20. The Roboboard and
-# Normal Oil move another two pixels upward (y=78), matching the Delta
-# feedback. Other full-size 32x32 icons stay at y=80; original 24x24
-# icons and decoration previews retain their standard y=88 position.
+# Both Shop and Bag previews remain at x=20. The 32x32 Shop frame
+# occupies x=4..36, y=68..100 (the reported 2x screenshot footprint is
+# x=8..72, y=136..200). y=78 cropped Normal Oil's opaque top pixels.
+# A one-pixel lift from original y=84 to y=83 keeps both approved
+# artworks entirely within the box; other item positions are unchanged.
 shop_icons = (ROOT / "src/shop.c").read_text()
 bag_icons = (ROOT / "src/item_menu_icons.c").read_text()
 icon_code = (ROOT / "src/item_icon.c").read_text()
@@ -138,7 +139,7 @@ assert "bool8 IsItemIcon32x32(u16 itemId);" in icon_header
 assert "bool8 IsItemIcon32x32(u16 itemId)" in icon_code
 assert "pic[0] == 0x10 && pic[1] == 0x00 && pic[2] == 0x02 && pic[3] == 0x00" in icon_code
 assert "gSprites[spriteId].x2 = 20;" in shop_icons
-assert "gSprites[spriteId].y2 = (item == ITEM_POKE_BALL || item == ITEM_POTION) ? 78 : (IsItemIcon32x32(item) ? 80 : 88);" in shop_icons
+assert "gSprites[spriteId].y2 = (item == ITEM_POKE_BALL || item == ITEM_POTION) ? 83 : (IsItemIcon32x32(item) ? 80 : 88);" in shop_icons
 # The Buy menu's BG0 has priority 0. ROBOMON's larger icons need the
 # same OAM priority to stay visible above opaque preview-frame tiles,
 # without changing the layering of vanilla 24x24 item artwork.
@@ -146,8 +147,24 @@ assert "if (IsItemIcon32x32(item))" in shop_icons and "gSprites[spriteId].oam.pr
     "RoboMart full-size icon previews must remain in front of BG0")
 assert "AddDecorationIconObject(item, 20, 88, 1," in shop_icons
 assert "gSprites[iconSpriteId].x2 = 20;" in bag_icons
-assert "gSprites[iconSpriteId].y2 = (itemId == ITEM_POKE_BALL || itemId == ITEM_POTION) ? 78 : (IsItemIcon32x32(itemId) ? 80 : 88);" in bag_icons
-print("PASS: Roboboard/Normal Oil at y=78 in Shop/Bag; other 32x32 at y=80, vanilla at y=88")
+assert "gSprites[iconSpriteId].y2 = (itemId == ITEM_POKE_BALL || itemId == ITEM_POTION) ? 83 : (IsItemIcon32x32(itemId) ? 80 : 88);" in bag_icons
+# Validate real opaque pixel bounds, not only hard-coded sprite centers.
+# A regression to y=78 must fail for Normal Oil (top opaque pixel y=63).
+preview_left, preview_top, preview_right, preview_bottom = 4, 68, 36, 100
+for name in ("roboboard", "normal_oil"):
+    with Image.open(ROOT / f"graphics/robomon/item_icons/{name}.png") as art:
+        assert art.mode == "P" and art.info.get("transparency") == 0
+        bounds = art.getbbox()
+        assert bounds is not None, f"Empty approved icon: {name}"
+        left, top, right, bottom = bounds
+        left += 20 - 16
+        right += 20 - 16
+        top += 83 - 16
+        bottom += 83 - 16
+        assert (preview_left <= left < right <= preview_right
+                and preview_top <= top < bottom <= preview_bottom), (
+            name, "opaque pixels outside 32x32 preview box", (left, top, right, bottom))
+print("PASS: Roboboard/Normal Oil opaque pixels fit Shop/Bag preview at y=83; other icons unchanged")
 
 # The Buy menu now owns a single deterministic preview slot. Remove
 # both legacy slots before loading the new icon: a failed second-slot
