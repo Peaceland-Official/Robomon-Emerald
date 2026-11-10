@@ -4,6 +4,13 @@ MiningVille_Castle_Hall_MapScripts::
 
 MiningVille_Castle_ResetTemp::
     setvar VAR_TEMP_0, 0
+    @ Jaden must not appear before the people have genuinely been freed.
+    goto_if_unset FLAG_MININGVILLE_PEOPLE_FREED, MiningVille_Castle_HideJaden
+    clearflag FLAG_HIDE_MININGVILLE_JADEN
+    end
+
+MiningVille_Castle_HideJaden::
+    setflag FLAG_HIDE_MININGVILLE_JADEN
     end
 
 MiningVille_Castle_ToRoom1::
@@ -47,6 +54,52 @@ MiningVille_Castle_ToCafeteria::
     warp MAP_MINING_VILLE_CASTLE_CAFETERIA, 5, 7
     waitstate
     end
+
+@ Jaden appears only after the rescue. The two parts of his approved
+@ gift are tracked independently so a full Bag cannot duplicate Normal Oil.
+@ Jaden remains present afterwards for the later approved Lee reveal.
+MiningVille_Castle_Jaden::
+    lock
+    faceplayer
+    goto_if_set FLAG_MININGVILLE_JADEN_BOARDS_GIVEN, MiningVille_Castle_JadenRepeat
+    msgbox MiningVille_Castle_JadenOffer, MSGBOX_DEFAULT
+    goto_if_set FLAG_MININGVILLE_JADEN_OIL_GIVEN, MiningVille_Castle_JadenGiveBoards
+    additem ITEM_POTION, 2
+    goto_if_eq VAR_RESULT, FALSE, MiningVille_Castle_JadenBagFull
+    setflag FLAG_MININGVILLE_JADEN_OIL_GIVEN
+
+MiningVille_Castle_JadenGiveBoards::
+    additem ITEM_POKE_BALL, 40
+    goto_if_eq VAR_RESULT, FALSE, MiningVille_Castle_JadenBagFull
+    setflag FLAG_MININGVILLE_JADEN_BOARDS_GIVEN
+    msgbox MiningVille_Castle_JadenGiftComplete, MSGBOX_DEFAULT
+    release
+    end
+
+MiningVille_Castle_JadenBagFull::
+    msgbox MiningVille_Castle_JadenBagFullText, MSGBOX_DEFAULT
+    release
+    end
+
+MiningVille_Castle_JadenRepeat::
+    msgbox MiningVille_Castle_JadenRepeatText, MSGBOX_DEFAULT
+    release
+    end
+
+MiningVille_Castle_JadenOffer:
+    .string "Jaden: You saved the people!\\p"
+    .string "I brought you some supplies.$"
+
+MiningVille_Castle_JadenGiftComplete:
+    .string "Jaden gave you 2 Normal Oil\\n"
+    .string "and 40 Roboboards!$"
+
+MiningVille_Castle_JadenBagFullText:
+    .string "Jaden: Make some room in your\\n"
+    .string "Bag, then come back!$"
+
+MiningVille_Castle_JadenRepeatText:
+    .string "Jaden: See you again soon!$"
 
 @ The old preview exit remains available for pre-boat/debug visits. Once the
 @ approved dock journey sets FLAG_MININGVILLE_ARRIVED_BY_BOAT, do not let
