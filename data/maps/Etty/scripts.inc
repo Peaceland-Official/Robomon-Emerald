@@ -316,8 +316,8 @@ Etty_Dock_BoatRepairmanIntro:
     .string "Civillian ROBOMON lying\n"
     .string "around?!$"
 
-@ Approved future dialogue; do not show these until the real PC/party
-@ Civillian selector is implemented and checks actual species ownership.
+@ No-eligible dialogue is active. The repair-accepted and travel lines below
+@ must stay hidden until a real party/PC Civillian selection is implemented.
 Etty_Dock_NoCivillianText:
     .string "You don’t have a Civillian!$"
 
