@@ -329,7 +329,35 @@ boat_npcs = [npc for npc in hall["object_events"]
              if npc["script"] == "MiningVille_Castle_BoatManHero"]
 assert len(boat_npcs) == 1
 boat = boat_npcs[0]
-assert (boat["x"], boat["y"]) == (30, 26) and open_tile(30, 26)
+assert (boat["x"], boat["y"]) == (29, 26) and open_tile(29, 26)
+# Jaden's gift reveals the boat man immediately with addobject. Previously he
+# spawned at (30,26), precisely where the player stands when talking to Jaden
+# from the left. That can place an NPC on top of the player mid-dialogue.
+# Every legal approach tile must remain empty when the gift completes.
+jaden_approaches = {
+    (jaden["x"] - 1, jaden["y"]),
+    (jaden["x"] + 1, jaden["y"]),
+    (jaden["x"], jaden["y"] - 1),
+    (jaden["x"], jaden["y"] + 1),
+}
+assert (boat["x"], boat["y"]) not in jaden_approaches, (
+    "Boat man spawns on player's possible Jaden-interaction tile")
+assert (boat["x"], boat["y"]) != (jaden["x"], jaden["y"])
+# With both NPCs present, the repairman must still be approachable from
+# the castle entry without crossing an occupied tile.
+occupied = {(boat["x"], boat["y"]), (jaden["x"], jaden["y"])}
+seen = {(32, 26)}
+pending = deque([(32, 26)])
+while pending:
+    x, y = pending.popleft()
+    for point in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+        if point not in seen and point not in occupied and open_tile(*point):
+            seen.add(point)
+            pending.append(point)
+assert any(point in seen for point in (
+    (boat["x"] + 1, boat["y"]), (boat["x"] - 1, boat["y"]),
+    (boat["x"], boat["y"] + 1), (boat["x"], boat["y"] - 1)
+)), "Returning boat man cannot be approached after Jaden's gift"
 assert boat["local_id"] == "LOCALID_MININGVILLE_BOAT_MAN"
 assert boat["graphics_id"] == "OBJ_EVENT_GFX_SAILOR"
 assert boat["flag"] == "FLAG_HIDE_MININGVILLE_BOAT_MAN"

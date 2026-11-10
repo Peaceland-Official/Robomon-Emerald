@@ -30,7 +30,7 @@
     {
       "local_id": "LOCALID_MININGVILLE_BOAT_MAN",
       "graphics_id": "OBJ_EVENT_GFX_SAILOR",
-      "x": 30,
+      "x": 29,
       "y": 26,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
