@@ -39,6 +39,8 @@ jobs:
           python3 -m venv /tmp/robomon-venv
           /tmp/robomon-venv/bin/python -m pip install 'Pillow>=10,<13'
           echo "/tmp/robomon-venv/bin" >> "$GITHUB_PATH"
+          echo "/usr/games" >> "$GITHUB_PATH"
+          export PATH="/tmp/robomon-venv/bin:/usr/games:$PATH"
           python3 tools/fix_mei_battle_back.py
           python3 tools/install_robomon_starter_fronts.py
           python3 tools/install_robomon_controller.py
