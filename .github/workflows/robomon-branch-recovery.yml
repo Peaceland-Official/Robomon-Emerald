@@ -1,0 +1,115 @@
+name: ROBOMON branch ROM recovery
+
+# The older build.yml is main-only and contains obsolete bedroom wall-map
+# assertions. Keep this branch-specific job independent of CircleCI so a
+# compile failure can be diagnosed and a playable ROM published separately.
+on:
+  push:
+    branches:
+      - fix/robomon-title-audio-wem-background
+    paths-ignore:
+      - '**/*.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: robomon-recovery-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out exact branch revision
+        uses: actions/checkout@v4
+
+      - name: Install compiler and emulator
+        run: |
+          sudo apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y \
+            build-essential gcc-arm-none-eabi binutils-arm-none-eabi \
+            libpng-dev zlib1g-dev mgba-sdl xvfb xauth imagemagick xdotool \
+            python3-venv
+
+      - name: Prepare Pillow and approved existing artwork
+        run: |
+          python3 -m venv /tmp/robomon-venv
+          /tmp/robomon-venv/bin/python -m pip install 'Pillow>=10,<13'
+          echo "/tmp/robomon-venv/bin" >> "$GITHUB_PATH"
+          python3 tools/fix_mei_battle_back.py
+          python3 tools/install_robomon_starter_fronts.py
+          python3 tools/install_robomon_controller.py
+          python3 tools/install_robomon_board.py
+          python3 tools/install_robomon_rivals.py
+          python3 tools/install_robomon_eree.py
+          python3 tools/install_robomon_wall_maps.py
+          python3 tools/remove_factory_wall_map.py
+
+      - name: Compile playable ROBOMON ROM
+        shell: bash
+        run: |
+          set -o pipefail
+          make -j2 modern 2>&1 | tee robomon-recovery-build.log
+          test -s pokeemerald_modern.gba
+
+      # Upload immediately after compilation: later probes must not hide a
+      # valid playable ROM, and no direct-entry probe may replace this file.
+      - name: Publish playable ROM for Delta
+        uses: actions/upload-artifact@v4
+        with:
+          name: ROBOMON-Delta-GBA
+          path: pokeemerald_modern.gba
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Run source and compiled-ROM regressions
+        shell: bash
+        run: |
+          set -o pipefail
+          {
+            python3 tools/check_robomon_item_icons.py
+            python3 tools/check_robomon_party_icons.py --rom pokeemerald_modern.gba
+            python3 tools/check_robomon_world_map_navigation.py
+            python3 tools/check_miningville_castle.py
+            python3 tools/check_etty_mom_kitchen.py
+            python3 tools/check_rom_item_icons.py pokeemerald_modern.gba
+          } 2>&1 | tee robomon-recovery-tests.log
+
+      - name: Real mGBA boot smoke test (not a gameplay claim)
+        shell: bash
+        run: |
+          mkdir -p recovery-emulator
+          xvfb-run -a -s "-screen 0 800x600x24" bash -c '
+            set -euo pipefail
+            SDL_VIDEODRIVER=x11 SDL_AUDIODRIVER=dummy mgba -2 pokeemerald_modern.gba \
+              > recovery-emulator/mgba.log 2>&1 &
+            emulator_pid=$!
+            trap "kill $emulator_pid 2>/dev/null || true" EXIT
+            sleep 15
+            kill -0 "$emulator_pid"
+            window=$(xdotool search --onlyvisible --name "mGBA" | head -n 1 || true)
+            test -n "$window"
+            import -window "$(printf "0x%x" "$window")" recovery-emulator/boot.png
+          '
+          python3 - <<'PY'
+          from PIL import Image
+          with Image.open("recovery-emulator/boot.png") as frame:
+              assert frame.size == (480, 320), frame.size
+              assert len(frame.convert("RGB").getcolors(480 * 320) or []) > 12, "Blank emulator boot frame"
+          print("PASS: mGBA process booted and rendered a nonblank GBA frame; no gameplay verified")
+          PY
+
+      - name: Preserve build, test and emulator evidence on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ROBOMON-Recovery-Diagnostics
+          path: |
+            robomon-recovery-build.log
+            robomon-recovery-tests.log
+            recovery-emulator/
+          if-no-files-found: warn
+          retention-days: 14
