@@ -760,7 +760,7 @@ def main():
                       for y in range(19, 24) for x in range(35, 90)),
                   "Dock ROAD must be 55 tiles long, five wide and walkable")
             check(all(cells[y * 96 + x] & 0x400
-                      for y in range(17, 26) for x in range(90, 95)),
+                      for y in range(17, 25) for x in range(90, 95)),
                   "Boat must sit on collision-protected existing water tiles")
             check(not cells[23 * 96 + 34] & 0x400,
                   "Road approach behind Etty Factory must remain walkable")

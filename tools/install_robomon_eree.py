@@ -179,7 +179,7 @@ city = read_map(ROOT / "data/layouts/PetalburgCity/map.bin", 30, 30)
 pond = [tile for tile in city if outdoor_behavior(tile) in (16, 18, 21)]
 assert pond, "Petalburg has no reusable pond/deep/ocean water tile for the dock"
 water_tile = 0x3400 | (Counter(tile & 0x3ff for tile in pond).most_common(1)[0][0])
-for y in range(17, 26):
+for y in range(17, 25):
     for x in range(90, 95):
         expanded[y * width + x] = water_tile
 
