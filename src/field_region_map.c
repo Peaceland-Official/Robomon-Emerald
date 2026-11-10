@@ -106,23 +106,26 @@ static const u8 sCursorPos[NODE_COUNT][2] = {
 };
 
 /*
- * Each direction follows one of the original drawn paths. Underworld
- * DOWN follows the lower U-shaped path to Corrupted Realm, whereas
- * RIGHT follows the curved path to Food Realm.
- * -1 means there is no connected node in that direction.
+ * D-pad selection follows only the approved connections in
+ * data/robomon_world_map.json, not nearby-looking locations.
+ * MiningVille -> SkyLands is NOT a direct connection: select Kritty first.
+ * This is a selector, not physical travel; reaching SkyLands in gameplay
+ * will require the approved technological aerial transport, never a road.
+ * Underworld DOWN follows the lower U-shaped path to Corrupted Realm.
+ * -1 means no approved connection in that direction.
  */
 static const s8 sNavigation[NODE_COUNT][4] = {
     /* up,                 down,                 left,               right */
     {-1,                    -1,                   -1,                 NODE_MININGVILLE}, // Etty
-    {-1,                    NODE_KRITTY,          NODE_ETTY,          NODE_SKYLANDS}, // Miningville
-    {-1,                    NODE_CHIBI_VERSE,     NODE_MININGVILLE,   NODE_INFERNAL_DESERT}, // Skylands
+    {-1,                    NODE_KRITTY,          NODE_ETTY,          -1}, // Miningville
+    {-1,                    NODE_CHIBI_VERSE,     NODE_KRITTY,        -1}, // Skylands
     { NODE_MININGVILLE,     -1,                   -1,                 NODE_SKYLANDS}, // Kritty
     {-1,                    NODE_UNDERWORLD,      -1,                 -1}, // Rusty Realm
-    {-1,                    NODE_UNDERWORLD,      NODE_UNDERWORLD,    NODE_CHIBI_VERSE}, // Food Realm
-    { NODE_SKYLANDS,       -1,                    NODE_FOOD_REALM,    NODE_INFERNAL_DESERT}, // Chibi Verse
-    { NODE_RUSTY_REALM,     NODE_CORRUPTED_REALM,-1,                 NODE_FOOD_REALM}, // Underworld
-    { NODE_SKYLANDS,       NODE_CORRUPTED_REALM,NODE_CHIBI_VERSE,   -1}, // Eternal Desert
-    { NODE_INFERNAL_DESERT,-1,                    NODE_UNDERWORLD,    -1}, // Corrupted Realm
+    {-1,                    -1,                   NODE_UNDERWORLD,    NODE_CHIBI_VERSE}, // Food Realm
+    { NODE_SKYLANDS,        -1,                   NODE_FOOD_REALM,    -1}, // Chibi Verse
+    { NODE_RUSTY_REALM,     NODE_CORRUPTED_REALM, -1,                NODE_FOOD_REALM}, // Underworld
+    {-1,                    NODE_CORRUPTED_REALM, -1,                 -1}, // Eternal Desert
+    { NODE_INFERNAL_DESERT, -1,                   NODE_UNDERWORLD,    -1}, // Corrupted Realm
 };
 
 static const struct BgTemplate sBgTemplates[] = {

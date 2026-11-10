@@ -53,8 +53,9 @@ for name, row in zip(names, nav_rows):
 required = {
     ("NODE_ETTY", "RIGHT"): "NODE_MININGVILLE",
     ("NODE_MININGVILLE", "LEFT"): "NODE_ETTY",
-    ("NODE_MININGVILLE", "RIGHT"): "NODE_SKYLANDS",
-    ("NODE_SKYLANDS", "LEFT"): "NODE_MININGVILLE",
+    ("NODE_MININGVILLE", "DOWN"): "NODE_KRITTY",
+    ("NODE_KRITTY", "RIGHT"): "NODE_SKYLANDS",
+    ("NODE_SKYLANDS", "LEFT"): "NODE_KRITTY",
     ("NODE_MININGVILLE", "DOWN"): "NODE_KRITTY",
     ("NODE_KRITTY", "UP"): "NODE_MININGVILLE",
     ("NODE_SKYLANDS", "DOWN"): "NODE_CHIBI_VERSE",
@@ -63,8 +64,7 @@ required = {
     ("NODE_UNDERWORLD", "UP"): "NODE_RUSTY_REALM",
     ("NODE_FOOD_REALM", "RIGHT"): "NODE_CHIBI_VERSE",
     ("NODE_CHIBI_VERSE", "LEFT"): "NODE_FOOD_REALM",
-    ("NODE_CHIBI_VERSE", "RIGHT"): "NODE_INFERNAL_DESERT",
-    ("NODE_INFERNAL_DESERT", "LEFT"): "NODE_CHIBI_VERSE",
+
     ("NODE_INFERNAL_DESERT", "DOWN"): "NODE_CORRUPTED_REALM",
     ("NODE_CORRUPTED_REALM", "UP"): "NODE_INFERNAL_DESERT",
     ("NODE_CORRUPTED_REALM", "LEFT"): "NODE_UNDERWORLD",
@@ -78,14 +78,14 @@ for (origin, direction), target in required.items():
 # Teleportation is a separate All-Forces progression mechanic.
 expected_neighbors = {
     "NODE_ETTY":              (None, None, None, "NODE_MININGVILLE"),
-    "NODE_MININGVILLE":       (None, "NODE_KRITTY", "NODE_ETTY", "NODE_SKYLANDS"),
-    "NODE_SKYLANDS":          (None, "NODE_CHIBI_VERSE", "NODE_MININGVILLE", "NODE_INFERNAL_DESERT"),
+    "NODE_MININGVILLE":       (None, "NODE_KRITTY", "NODE_ETTY", None),
+    "NODE_SKYLANDS":          (None, "NODE_CHIBI_VERSE", "NODE_KRITTY", None),
     "NODE_KRITTY":            ("NODE_MININGVILLE", None, None, "NODE_SKYLANDS"),
     "NODE_RUSTY_REALM":       (None, "NODE_UNDERWORLD", None, None),
-    "NODE_FOOD_REALM":        (None, "NODE_UNDERWORLD", "NODE_UNDERWORLD", "NODE_CHIBI_VERSE"),
-    "NODE_CHIBI_VERSE":       ("NODE_SKYLANDS", None, "NODE_FOOD_REALM", "NODE_INFERNAL_DESERT"),
+    "NODE_FOOD_REALM":        (None, None, "NODE_UNDERWORLD", "NODE_CHIBI_VERSE"),
+    "NODE_CHIBI_VERSE":       ("NODE_SKYLANDS", None, "NODE_FOOD_REALM", None),
     "NODE_UNDERWORLD":        ("NODE_RUSTY_REALM", "NODE_CORRUPTED_REALM", None, "NODE_FOOD_REALM"),
-    "NODE_INFERNAL_DESERT":   ("NODE_SKYLANDS", "NODE_CORRUPTED_REALM", "NODE_CHIBI_VERSE", None),
+    "NODE_INFERNAL_DESERT":   (None, "NODE_CORRUPTED_REALM", None, None),
     "NODE_CORRUPTED_REALM":   ("NODE_INFERNAL_DESERT", None, "NODE_UNDERWORLD", None),
 }
 assert set(expected_neighbors) == set(names)
@@ -94,8 +94,22 @@ for origin, neighbors in expected_neighbors.items():
         f"Unexpected or blocked WORLD MAP direction at {origin}: "
         f"{nav[origin]} != {neighbors}")
 assert sum(target is not None for neighbors in expected_neighbors.values()
-           for target in neighbors) == 24
+           for target in neighbors) == 18
 print("PASS: all 40 WORLD MAP direction slots match the approved adjacency table.")
+
+# The artwork manifest is the source of truth for D-pad adjacency.
+# In particular, do not invent a MiningVille -> SkyLands ground road.
+manifest_ids = {node["id"]: node for node in nodes}
+enum_to_id = {name: name.removeprefix("NODE_").lower() for name in names}
+enum_to_id["NODE_INFERNAL_DESERT"] = "eternal_desert"
+assert set(enum_to_id.values()) == set(manifest_ids)
+for origin, options in nav.items():
+    actual = {enum_to_id[target] for target in options.values() if target is not None}
+    expected = set(manifest_ids[enum_to_id[origin]]["connections"])
+    assert actual == expected, (origin, actual, expected)
+assert nav["NODE_MININGVILLE"]["RIGHT"] is None, (
+    "MiningVille cannot connect directly to SkyLands; aerial travel must be separate")
+print("PASS: compiled selector follows all ten user-approved manifest connections.")
 
 # Cursor directions should agree with the actual approved artwork geometry.
 # The approved Underworld->Corrupted Realm route follows a lower U-shaped
