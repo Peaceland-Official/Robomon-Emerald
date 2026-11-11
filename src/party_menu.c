@@ -3027,17 +3027,20 @@ static void SwitchPartyMon(void)
 {
     struct PartyMenuBox *menuBoxes[2];
     struct Pokemon *mon1, *mon2;
-    struct Pokemon *monBuffer;
+    struct Pokemon monBuffer;
 
     menuBoxes[0] = &sPartyMenuBoxes[gPartyMenu.slotId];
     menuBoxes[1] = &sPartyMenuBoxes[gPartyMenu.slotId2];
     mon1 = &gPlayerParty[gPartyMenu.slotId];
     mon2 = &gPlayerParty[gPartyMenu.slotId2];
-    monBuffer = Alloc(sizeof(struct Pokemon));
-    *monBuffer = *mon1;
+    // A party swap must work even if EWRAM allocation fails. The previous
+    // heap temporary was dereferenced without checking Alloc's result,
+    // potentially crashing or corrupting a ROBOMON during a simple swap.
+    // Keep the temporary on the stack; the party entries are still exchanged
+    // exactly once and the existing icon/box swap logic remains unchanged.
+    monBuffer = *mon1;
     *mon1 = *mon2;
-    *mon2 = *monBuffer;
-    Free(monBuffer);
+    *mon2 = monBuffer;
     SwitchMenuBoxSprites(&menuBoxes[0]->pokeballSpriteId, &menuBoxes[1]->pokeballSpriteId);
     SwitchMenuBoxSprites(&menuBoxes[0]->itemSpriteId, &menuBoxes[1]->itemSpriteId);
     SwitchMenuBoxSprites(&menuBoxes[0]->monSpriteId, &menuBoxes[1]->monSpriteId);
