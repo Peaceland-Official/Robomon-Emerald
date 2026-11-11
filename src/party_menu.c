@@ -2906,10 +2906,16 @@ static void MoveAndBufferPartySlot(const void *rectSrc, s16 x, s16 y, s16 width,
 
 static void MovePartyMenuBoxSprites(struct PartyMenuBox *menuBox, s16 offset)
 {
-    gSprites[menuBox->pokeballSpriteId].x2 += offset * 8;
-    gSprites[menuBox->itemSpriteId].x2 += offset * 8;
-    gSprites[menuBox->monSpriteId].x2 += offset * 8;
-    gSprites[menuBox->statusSpriteId].x2 += offset * 8;
+    // A missing sprite (or exhausted OBJ slots) must not be indexed while
+    // sliding party boxes. Empty slots intentionally use SPRITE_NONE.
+    if (menuBox->pokeballSpriteId < MAX_SPRITES)
+        gSprites[menuBox->pokeballSpriteId].x2 += offset * 8;
+    if (menuBox->itemSpriteId < MAX_SPRITES)
+        gSprites[menuBox->itemSpriteId].x2 += offset * 8;
+    if (menuBox->monSpriteId < MAX_SPRITES)
+        gSprites[menuBox->monSpriteId].x2 += offset * 8;
+    if (menuBox->statusSpriteId < MAX_SPRITES)
+        gSprites[menuBox->statusSpriteId].x2 += offset * 8;
 }
 
 static void SlidePartyMenuBoxSpritesOneStep(u8 taskId)
@@ -3944,12 +3950,15 @@ static void CreatePartyMonIconSpriteParameterized(u16 species, u32 pid, struct P
     if (species != SPECIES_NONE)
     {
         menuBox->monSpriteId = CreateMonIcon(species, SpriteCB_MonIcon, menuBox->spriteCoords[0], menuBox->spriteCoords[1], 4, pid, handleDeoxys);
-        gSprites[menuBox->monSpriteId].oam.priority = priority;
+        if (menuBox->monSpriteId < MAX_SPRITES)
+            gSprites[menuBox->monSpriteId].oam.priority = priority;
     }
 }
 
 static void UpdateHPBar(u8 spriteId, u16 hp, u16 maxhp)
 {
+    if (spriteId >= MAX_SPRITES)
+        return;
     switch (GetHPBarLevel(hp, maxhp))
     {
     case HP_BAR_FULL:
@@ -3977,6 +3986,8 @@ static void UpdatePartyMonHPBar(u8 spriteId, struct Pokemon *mon)
 
 static void AnimateSelectedPartyIcon(u8 spriteId, u8 animNum)
 {
+    if (spriteId >= MAX_SPRITES)
+        return;
     gSprites[spriteId].data[0] = 0;
     if (animNum == 0)
     {
@@ -4032,8 +4043,11 @@ static void CreatePartyMonHeldItemSpriteParameterized(u16 species, u16 item, str
     if (species != SPECIES_NONE)
     {
         menuBox->itemSpriteId = CreateSprite(&sSpriteTemplate_HeldItem, menuBox->spriteCoords[2], menuBox->spriteCoords[3], 0);
-        gSprites[menuBox->itemSpriteId].oam.priority = 0;
-        ShowOrHideHeldItemSprite(item, menuBox);
+        if (menuBox->itemSpriteId < MAX_SPRITES)
+        {
+            gSprites[menuBox->itemSpriteId].oam.priority = 0;
+            ShowOrHideHeldItemSprite(item, menuBox);
+        }
     }
 }
 
@@ -4044,6 +4058,8 @@ static void UpdatePartyMonHeldItemSprite(struct Pokemon *mon, struct PartyMenuBo
 
 static void ShowOrHideHeldItemSprite(u16 item, struct PartyMenuBox *menuBox)
 {
+    if (menuBox->itemSpriteId >= MAX_SPRITES)
+        return;
     if (item == ITEM_NONE)
     {
         gSprites[menuBox->itemSpriteId].invisible = TRUE;
@@ -4130,7 +4146,8 @@ static void CreatePartyMonPokeballSpriteParameterized(u16 species, struct PartyM
     if (species != SPECIES_NONE)
     {
         menuBox->pokeballSpriteId = CreateSprite(&sSpriteTemplate_MenuPokeball, menuBox->spriteCoords[6], menuBox->spriteCoords[7], 8);
-        gSprites[menuBox->pokeballSpriteId].oam.priority = 0;
+        if (menuBox->pokeballSpriteId < MAX_SPRITES)
+            gSprites[menuBox->pokeballSpriteId].oam.priority = 0;
     }
 }
 
@@ -4151,6 +4168,8 @@ static u8 CreateSmallPokeballButtonSprite(u8 x, u8 y)
 
 static void PartyMenuStartSpriteAnim(u8 spriteId, u8 animNum)
 {
+    if (spriteId >= MAX_SPRITES)
+        return;
     StartSpriteAnim(&gSprites[spriteId], animNum);
 }
 
@@ -4196,7 +4215,8 @@ static void CreatePartyMonStatusSpriteParameterized(u16 species, u8 status, stru
     {
         menuBox->statusSpriteId = CreateSprite(&sSpriteTemplate_StatusIcons, menuBox->spriteCoords[4], menuBox->spriteCoords[5], 0);
         UpdatePartyMonAilmentGfx(status, menuBox);
-        gSprites[menuBox->statusSpriteId].oam.priority = 0;
+        if (menuBox->statusSpriteId < MAX_SPRITES)
+            gSprites[menuBox->statusSpriteId].oam.priority = 0;
     }
 }
 
@@ -4207,6 +4227,8 @@ static void SetPartyMonAilmentGfx(struct Pokemon *mon, struct PartyMenuBox *menu
 
 static void UpdatePartyMonAilmentGfx(u8 status, struct PartyMenuBox *menuBox)
 {
+    if (menuBox->statusSpriteId >= MAX_SPRITES)
+        return;
     switch (status)
     {
     case AILMENT_NONE:
