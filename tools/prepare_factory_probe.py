@@ -77,8 +77,8 @@ if args.auto:
     gift_start = scripts.index("Etty_Factory_ProbeGiftCore::")
     gift_end = scripts.index("@ Bookshelves in the Factory", gift_start)
     gift_body = scripts[gift_start:gift_end]
-    assert gift_body.count("\\trelease\\n") == 3, "Unexpected Factory gift exit structure"
-    gift_body = gift_body.replace("\\trelease\\n", "\\treleaseall\\n")
+    assert gift_body.count("\trelease\n") == 3, "Unexpected Factory gift exit structure"
+    gift_body = gift_body.replace("\trelease\n", "\treleaseall\n")
     scripts = scripts[:gift_start] + gift_body + scripts[gift_end:]
     scripts += """
 @ CI-ONLY: no change to the published Factory map or player-facing script.
