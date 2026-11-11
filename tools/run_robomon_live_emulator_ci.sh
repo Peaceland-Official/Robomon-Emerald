@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Reuse the same real mGBA wall-map and Factory Bag interaction probe
+# Run the real mGBA wall-map and Factory Bag interaction probe
 # that previously passed on GitHub Actions. This must not be replaced
 # with an isolated title-screen renderer test.
 set -euo pipefail
@@ -7,8 +7,11 @@ ROM=$(find . -maxdepth 1 -name '*.gba' -print -quit)
 test -n "$ROM"
 mkdir -p emulator-diagnostics
 cp etty-lab-route.json emulator-diagnostics/etty-lab-route.json
+# A quoted heredoc keeps the emulator window variable inside the same
+# bash process. It prevents outer-shell expansion under set -u and keeps
+# Xvfb session cleanup/exit codes intact.
 export ROM
-xvfb-run -a -s "-screen 0 800x600x24" bash -c '
+xvfb-run -a -s "-screen 0 800x600x24" bash -s <<'MGBA_SESSION'
   set -euo pipefail
   SDL_VIDEODRIVER=x11 SDL_AUDIODRIVER=dummy mgba -2 "$ROM" > emulator-diagnostics/mgba.log 2>&1 &
   emulator_pid=$!
@@ -75,7 +78,7 @@ xvfb-run -a -s "-screen 0 800x600x24" bash -c '
     fi
     exit 1
   fi
-'
+MGBA_SESSION
 # The hanging bedroom wall map was intentionally removed. Verify that
 # source-level requirement and that the post-whiteout mGBA screenshot really
 # identified Mom downstairs; the Factory Bag USE test below remains mandatory.
