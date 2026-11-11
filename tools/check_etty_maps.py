@@ -763,6 +763,12 @@ def main():
             check(all(not cells[y * 96 + x] & 0x400
                       for y in range(19, 24) for x in range(35, 90)),
                   "Dock ROAD must be 55 tiles long, five wide and walkable")
+            # This must be a visibly paved road, not an invisible collision
+            # corridor through the same grass metatile used outside it.
+            # 0x131 is the existing Petalburg path metatile; no new art.
+            check(all((cells[y * 96 + x] & 0x3FF) == 0x131
+                      for y in range(19, 24) for x in range(35, 90)),
+                  "Dock ROAD must use the existing paved path tiles")
             check(all(cells[y * 96 + x] & 0x400
                       for y in range(17, 25) for x in range(90, 95)),
                   "Boat must sit on collision-protected existing water tiles")
