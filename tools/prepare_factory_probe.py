@@ -68,6 +68,18 @@ if args.auto:
         "Etty_Factory_ProbeGiftCore::\n",
         1,
     )
+    # The auto-trigger enters with lockall (no selected NPC), whereas the
+    # ordinary giver enters with lock and exits with release. In this
+    # disposable probe ONLY, every exit from the original gift flow must
+    # match lockall with releaseall. Otherwise the script may finish but
+    # leave player controls locked, falsely failing the Start-menu check.
+    # Keep all gift/item/flag/dialogue commands exactly as in the game.
+    gift_start = scripts.index("Etty_Factory_ProbeGiftCore::")
+    gift_end = scripts.index("@ Bookshelves in the Factory", gift_start)
+    gift_body = scripts[gift_start:gift_end]
+    assert gift_body.count("\\trelease\\n") == 3, "Unexpected Factory gift exit structure"
+    gift_body = gift_body.replace("\\trelease\\n", "\\treleaseall\\n")
+    scripts = scripts[:gift_start] + gift_body + scripts[gift_end:]
     scripts += """
 @ CI-ONLY: no change to the published Factory map or player-facing script.
 Etty_Factory_ProbeOnFrame:
