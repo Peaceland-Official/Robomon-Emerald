@@ -438,6 +438,13 @@ void AddBagVisualSprite(u8 bagPocketId)
 {
     u8 *spriteId = &gBagMenu->spriteIds[ITEMMENUSPRITE_BAG];
     *spriteId = CreateSprite(&sBagSpriteTemplate, 68, 66, 0);
+    // Custom ROBOMON sprites can exhaust the 64 OBJ slots. Do not let
+    // a failed Bag visual index gSprites[MAX_SPRITES] during initialization.
+    if (*spriteId == MAX_SPRITES)
+    {
+        *spriteId = SPRITE_NONE;
+        return;
+    }
     SetBagVisualPocketId(bagPocketId, FALSE);
 }
 
@@ -445,7 +452,10 @@ void AddBagVisualSprite(u8 bagPocketId)
 
 void SetBagVisualPocketId(u8 bagPocketId, bool8 isSwitchingPockets)
 {
-    struct Sprite *sprite = &gSprites[gBagMenu->spriteIds[ITEMMENUSPRITE_BAG]];
+    struct Sprite *sprite;
+    if (gBagMenu->spriteIds[ITEMMENUSPRITE_BAG] >= MAX_SPRITES)
+        return;
+    sprite = &gSprites[gBagMenu->spriteIds[ITEMMENUSPRITE_BAG]];
     if (isSwitchingPockets)
     {
         sprite->y2 = -5;
@@ -476,7 +486,10 @@ static void SpriteCB_BagVisualSwitchingPockets(struct Sprite *sprite)
 
 void ShakeBagSprite(void)
 {
-    struct Sprite *sprite = &gSprites[gBagMenu->spriteIds[ITEMMENUSPRITE_BAG]];
+    struct Sprite *sprite;
+    if (gBagMenu->spriteIds[ITEMMENUSPRITE_BAG] >= MAX_SPRITES)
+        return;
+    sprite = &gSprites[gBagMenu->spriteIds[ITEMMENUSPRITE_BAG]];
     if (sprite->affineAnimEnded)
     {
         StartSpriteAffineAnim(sprite, ANIM_BAG_SHAKE);
@@ -500,6 +513,15 @@ void AddSwitchPocketRotatingBallSprite(s16 rotationDirection)
     LoadSpriteSheet(&sRotatingBallTable);
     LoadSpritePalette(&sRotatingBallPaletteTable);
     *spriteId = CreateSprite(&sRotatingBallSpriteTemplate, 16, 16, 0);
+    if (*spriteId == MAX_SPRITES)
+    {
+        // A failed pocket-switch animation must not corrupt the Bag's
+        // sprite table or leave its unused tile/palette allocation behind.
+        *spriteId = SPRITE_NONE;
+        FreeSpriteTilesByTag(TAG_ROTATING_BALL_GFX);
+        FreeSpritePaletteByTag(TAG_ROTATING_BALL_GFX);
+        return;
+    }
     gSprites[*spriteId].data[0] = rotationDirection;
 }
 
