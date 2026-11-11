@@ -3005,6 +3005,10 @@ static void SwitchMenuBoxSprites(u8 *spriteIdPtr1, u8 *spriteIdPtr2)
 
     *spriteIdPtr1 = *spriteIdPtr2;
     *spriteIdPtr2 = spriteIdBuffer;
+    // A missing party icon uses SPRITE_NONE (or MAX_SPRITES after
+    // allocation failure). Swap the IDs, but never index a missing sprite.
+    if (*spriteIdPtr1 >= MAX_SPRITES || *spriteIdPtr2 >= MAX_SPRITES)
+        return;
     xBuffer1 = gSprites[*spriteIdPtr1].x;
     yBuffer1 = gSprites[*spriteIdPtr1].y;
     xBuffer2 = gSprites[*spriteIdPtr1].x2;
@@ -4108,8 +4112,15 @@ void DrawHeldItemIconsForTrade(u8 *partyCounts, u8 *partySpriteIds, u8 whichPart
 
 static void CreateHeldItemSpriteForTrade(u8 spriteId, bool8 isMail)
 {
-    u8 subpriority = gSprites[spriteId].subpriority;
-    u8 newSpriteId = CreateSprite(&sSpriteTemplate_HeldItem, 250, 170, subpriority - 1);
+    u8 subpriority;
+    u8 newSpriteId;
+
+    if (spriteId >= MAX_SPRITES)
+        return;
+    subpriority = gSprites[spriteId].subpriority;
+    newSpriteId = CreateSprite(&sSpriteTemplate_HeldItem, 250, 170, subpriority - 1);
+    if (newSpriteId >= MAX_SPRITES)
+        return;
 
     gSprites[newSpriteId].x2 = 4;
     gSprites[newSpriteId].y2 = 10;
@@ -4123,6 +4134,11 @@ static void SpriteCB_HeldItem(struct Sprite *sprite)
 {
     u8 otherSpriteId = sprite->data[7];
 
+    if (otherSpriteId >= MAX_SPRITES || !gSprites[otherSpriteId].inUse)
+    {
+        sprite->invisible = TRUE;
+        return;
+    }
     if (gSprites[otherSpriteId].invisible)
     {
         sprite->invisible = TRUE;
@@ -4156,6 +4172,8 @@ static u8 CreatePokeballButtonSprite(u8 x, u8 y)
 {
     u8 spriteId = CreateSprite(&sSpriteTemplate_MenuPokeball, x, y, 8);
 
+    if (spriteId >= MAX_SPRITES)
+        return spriteId;
     gSprites[spriteId].oam.priority = 2;
     return spriteId;
 }
@@ -6192,7 +6210,7 @@ static void Task_WaitAfterMultiPartnerPartySlideIn(u8 taskId)
 
 static void MoveMultiPartyMenuBoxSprite(u8 spriteId, s16 x)
 {
-    if (x >= 0)
+    if (x >= 0 && spriteId < MAX_SPRITES)
         gSprites[spriteId].x2 = x;
 }
 
