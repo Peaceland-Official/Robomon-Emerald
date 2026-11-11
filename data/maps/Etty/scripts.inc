@@ -299,11 +299,14 @@ Etty_Dock_Boat::
 Etty_Dock_OfferChoice:
     msgbox Etty_Dock_BoatRepairmanIntro, MSGBOX_DEFAULT
     multichoice 2, 6, MULTI_ETTY_DOCK_CHOOSE, FALSE
-    goto_if_eq VAR_RESULT, MULTI_B_PRESSED, Etty_Dock_OfferChoiceDone
+    goto_if_eq VAR_RESULT, MULTI_B_PRESSED, Etty_Dock_OfferChoiceLater
+    goto_if_eq VAR_RESULT, 1, Etty_Dock_OfferChoiceLater
     msgbox Etty_Dock_NoCivillianText, MSGBOX_DEFAULT
     msgbox Etty_Dock_NoSpareText, MSGBOX_DEFAULT
+    return
 
-Etty_Dock_OfferChoiceDone:
+Etty_Dock_OfferChoiceLater:
+    msgbox Etty_Dock_ComeBackText, MSGBOX_DEFAULT
     return
 
 Etty_Dock_BoatRepairmanIntro:
