@@ -4248,7 +4248,8 @@ static void SetPartyMonAilmentGfx(struct Pokemon *mon, struct PartyMenuBox *menu
 
 static void UpdatePartyMonAilmentGfx(u8 status, struct PartyMenuBox *menuBox)
 {
-    if (menuBox->statusSpriteId >= MAX_SPRITES)
+    if (menuBox->statusSpriteId >= MAX_SPRITES
+     || !gSprites[menuBox->statusSpriteId].inUse)
         return;
     switch (status)
     {
@@ -4261,6 +4262,17 @@ static void UpdatePartyMonAilmentGfx(u8 status, struct PartyMenuBox *menuBox)
         gSprites[menuBox->statusSpriteId].invisible = FALSE;
         break;
     }
+}
+
+// Status icon creation may fail when all OBJ sprite slots are occupied.
+// Treat a missing icon as hidden so healing/level-up text still refreshes.
+static bool8 IsPartyMonStatusIconHidden(const struct PartyMenuBox *menuBox)
+{
+    u8 spriteId = menuBox->statusSpriteId;
+
+    return spriteId >= MAX_SPRITES
+        || !gSprites[spriteId].inUse
+        || gSprites[spriteId].invisible;
 }
 
 static void LoadPartyMenuAilmentGfx(void)
@@ -4481,7 +4493,7 @@ void ItemUseCB_Medicine(u8 taskId, TaskFunc task)
             PlaySE(SE_GLASS_FLUTE);
         }
         SetPartyMonAilmentGfx(mon, &sPartyMenuBoxes[gPartyMenu.slotId]);
-        if (gSprites[sPartyMenuBoxes[gPartyMenu.slotId].statusSpriteId].invisible)
+        if (IsPartyMonStatusIconHidden(&sPartyMenuBoxes[gPartyMenu.slotId]))
             DisplayPartyPokemonLevelCheck(mon, &sPartyMenuBoxes[gPartyMenu.slotId], 1);
         if (canHeal == TRUE)
         {
@@ -5039,7 +5051,7 @@ void ItemUseCB_RareCandy(u8 taskId, TaskFunc task)
 static void UpdateMonDisplayInfoAfterRareCandy(u8 slot, struct Pokemon *mon)
 {
     SetPartyMonAilmentGfx(mon, &sPartyMenuBoxes[slot]);
-    if (gSprites[sPartyMenuBoxes[slot].statusSpriteId].invisible)
+    if (IsPartyMonStatusIconHidden(&sPartyMenuBoxes[slot]))
         DisplayPartyPokemonLevelCheck(mon, &sPartyMenuBoxes[slot], 1);
     DisplayPartyPokemonHPCheck(mon, &sPartyMenuBoxes[slot], 1);
     DisplayPartyPokemonMaxHPCheck(mon, &sPartyMenuBoxes[slot], 1);
@@ -5217,7 +5229,7 @@ static void UseSacredAsh(u8 taskId)
 
     PlaySE(SE_USE_ITEM);
     SetPartyMonAilmentGfx(mon, &sPartyMenuBoxes[gPartyMenu.slotId]);
-    if (gSprites[sPartyMenuBoxes[gPartyMenu.slotId].statusSpriteId].invisible)
+    if (IsPartyMonStatusIconHidden(&sPartyMenuBoxes[gPartyMenu.slotId]))
         DisplayPartyPokemonLevelCheck(mon, &sPartyMenuBoxes[gPartyMenu.slotId], 1);
     AnimatePartySlot(sPartyMenuInternal->tLastSlotUsed, 0);
     AnimatePartySlot(gPartyMenu.slotId, 1);
