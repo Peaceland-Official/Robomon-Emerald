@@ -46,6 +46,17 @@ source = source.replace(needle, (
     "MAP_NUM(MAP_ETTY_FACTORY), WARP_ID_NONE, 4, 5);"
 ), 1)
 newgame.write_text(source)
+if not args.auto:
+    # CI-ONLY: the giver stands north of the direct-entry spawn (4,5).
+    # A normal New Game resets facing to SOUTH. Facing NORTH at map load
+    # removes the timing-sensitive Up input as a prerequisite for the
+    # real NPC gift test; the playable game is never patched.
+    overworld = Path("src/overworld.c")
+    facing = overworld.read_text()
+    south = "sInitialPlayerAvatarState.direction = DIR_SOUTH;"
+    assert facing.count(south) == 1
+    facing = facing.replace(south, "sInitialPlayerAvatarState.direction = DIR_NORTH;", 1)
+    overworld.write_text(facing)
 if args.auto:
     # Disposable CI checkout only. A second probe invokes the SAME real
     # WORLD MAP gift body without requiring an A-button NPC collision.
@@ -55,6 +66,14 @@ if args.auto:
     scripts = factory.read_text()
     transition = "\tmap_script MAP_SCRIPT_ON_TRANSITION, Etty_Factory_OnTransition\n"
     assert scripts.count(transition) == 1
+    # The auto-gift frame table is gated by VAR_TEMP_1 == 0. Make its
+    # initial state explicit instead of inheriting whatever a direct-entry
+    # new game / map transition left in the temporary script variable.
+    on_transition = "Etty_Factory_OnTransition:\n"
+    assert scripts.count(on_transition) == 1
+    scripts = scripts.replace(
+        on_transition, on_transition + "\tsetvar VAR_TEMP_1, 0\n", 1
+    )
     scripts = scripts.replace(
         transition,
         transition + "\tmap_script MAP_SCRIPT_ON_FRAME_TABLE, Etty_Factory_ProbeOnFrame\n",
