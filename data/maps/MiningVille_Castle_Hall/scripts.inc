@@ -108,7 +108,7 @@ MiningVille_Castle_BoatManHero::
     end
 
 MiningVille_Castle_BoatManHeroText:
-    .string "YOU'RE SUCH A HERO!$"
+    .string "YOU’RE SUCH A HERO!$"
 
 MiningVille_Castle_JadenOffer:
     .string "Jaden: You saved the people!\p"
