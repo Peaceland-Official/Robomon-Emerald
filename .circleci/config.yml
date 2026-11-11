@@ -337,22 +337,16 @@ workflows:
               only:
                 - fix/robomon-title-audio-wem-background
       - verify-factory:
-          requires:
-            - build-robomon
           filters:
             branches:
               only:
                 - fix/robomon-title-audio-wem-background
       - verify-factory-script:
-          requires:
-            - build-robomon
           filters:
             branches:
               only:
                 - fix/robomon-title-audio-wem-background
       - verify-robomart:
-          requires:
-            - build-robomon
           filters:
             branches:
               only:
