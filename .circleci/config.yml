@@ -57,6 +57,11 @@ jobs:
           command: |
             set -o pipefail
             make -j2 modern 2>&1 | tee robomon-circleci-build.log
+      # Upload compilation diagnostics even if make exits nonzero.
+      # CircleCI artifact steps still execute after an earlier failed run step.
+      - store_artifacts:
+          path: robomon-circleci-build.log
+          destination: diagnostics/build-log.txt
       - run:
           name: Verify ROM sprite payloads
           command: |
