@@ -63,6 +63,14 @@ jobs:
             python3 tools/check_rom_sprite_payloads.py pokeemerald_modern.gba --strict
             python3 tools/check_rom_item_icons.py pokeemerald_modern.gba
             python3 tools/check_robomon_party_icons.py --rom pokeemerald_modern.gba
+      # Publish the verified playable ROM BEFORE the disposable world-map probe.
+      # A failure in that separate probe must not hide a successfully compiled game.
+      - store_artifacts:
+          path: pokeemerald_modern.gba
+          destination: Robomon-GBA/pokeemerald_modern.gba
+      - store_artifacts:
+          path: robomon-circleci-build.log
+          destination: build-log.txt
       # Build a separate, temporary direct-entry WORLD MAP probe ROM.
       # Restore the normal playable ROM before publishing any artifacts.
       - run:
@@ -87,12 +95,6 @@ jobs:
             - pokeemerald_modern.gba
             - etty-lab-route.json
             - world-map-probe/world-map-probe.gba
-      - store_artifacts:
-          path: pokeemerald_modern.gba
-          destination: Robomon-GBA/pokeemerald_modern.gba
-      - store_artifacts:
-          path: robomon-circleci-build.log
-          destination: build-log.txt
 
   verify-live-gameplay:
     docker:
