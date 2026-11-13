@@ -730,11 +730,11 @@ static void BuyMenuAddItemIcon(u16 item, u8 iconSlot)
             gSprites[spriteId].x2 = 20;
             // The 32x32 preview frame spans y=68..100. At y=78, Normal Oil's
             // first opaque row was drawn at y=63 (five pixels above it).
-            // Give these two supplies a further one-pixel upward nudge to
-            // y=82 (two pixels above the original y=84). Verify the final
+            // Keep both approved supplies at y=83 (one pixel above the original
+            // y=84), matching the Bag placement and pixel-bounds regression. Verify the final
             // opaque bounds in mGBA before claiming the preview is fixed.
             // Preserve other 32x32 and vanilla 24x24 item positions.
-            gSprites[spriteId].y2 = (item == ITEM_POKE_BALL || item == ITEM_POTION) ? 81 : (IsItemIcon32x32(item) ? 80 : 88);
+            gSprites[spriteId].y2 = (item == ITEM_POKE_BALL || item == ITEM_POTION) ? 83 : (IsItemIcon32x32(item) ? 80 : 88);
             // BG0 draws the Buy-menu frame at priority 0. The approved
             // 32x32 ROBOMON artwork must sit above that frame rather than
             // disappearing behind its opaque tiles when the cursor scrolls.
