@@ -35,5 +35,14 @@
       "script": "MiningVille_Castle_CafeteriaExit"
     }
   ],
-  "bg_events": []
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 10,
+      "y": 3,
+      "elevation": 3,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "MiningVille_Castle_SecretNote"
+    }
+  ]
 }
