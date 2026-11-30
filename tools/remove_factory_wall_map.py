@@ -112,3 +112,17 @@ remove_hanging_panels(
 remove_hanging_panels(
     ROOT / "data/layouts/Etty_PlayerHouse_2F/map.bin",
     ROOT / "data/layouts/Etty_PlayerHouse_2F/map.bin", 9, 8)
+
+# Restore the approved paved dock in every build pipeline, not only one workflow.
+import json
+etty_layout = next(x for x in json.loads((ROOT / "data/layouts/layouts.json").read_text())["layouts"] if x["id"] == "LAYOUT_ETTY")
+assert (etty_layout["width"], etty_layout["height"]) == (96, 28)
+etty_path = ROOT / etty_layout["blockdata_filepath"]
+etty_cells = list(struct.unpack("<2688H", etty_path.read_bytes()))
+for y in range(19, 24):
+    for x in range(35, 90):
+        i = y * 96 + x
+        assert not etty_cells[i] & 0x400, (x, y)
+        etty_cells[i] = (etty_cells[i] & 0xFC00) | 0x131
+etty_path.write_bytes(struct.pack("<2688H", *etty_cells))
+print("PASS: paved Etty dock road restored")
