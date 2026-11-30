@@ -186,6 +186,9 @@ for y in range(17, 25):
 assert all(not expanded[y * width + x] & 0x400
            for y in range(19, 24) for x in range(35, 90))
 assert expanded[21 * width + 92] & 0x400, "Boat must sit on water, not grass"
+# Keep the boat sprite footprint clear of the player; interact from west.
+for yy in (20, 21):
+    expanded[yy * width + 89] |= 0x400
 # Keep the old 36x28 town intact except its former east boundary, now
 # opened to the new road; the existing Factory entrance stays at (32,21).
 # Ensure only the new, non-decorative margins were cleaned; the original
