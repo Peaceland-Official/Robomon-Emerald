@@ -814,7 +814,9 @@ def main():
               "call Etty_Dock_OfferChoice" in dock_scripts and
               "msgbox Etty_Dock_NoCivillianText, MSGBOX_DEFAULT" in dock_scripts and
               "msgbox Etty_Dock_NoSpareText, MSGBOX_DEFAULT" in dock_scripts and
-              "goto_if_eq VAR_RESULT, MULTI_B_PRESSED, Etty_Dock_OfferChoiceDone" in dock_scripts,
+              "goto_if_eq VAR_RESULT, MULTI_B_PRESSED, Etty_Dock_OfferChoiceLater" in dock_scripts and
+              "goto_if_eq VAR_RESULT, 1, Etty_Dock_OfferChoiceLater" in dock_scripts and
+              "Etty_Dock_OfferChoiceLater:\n    msgbox Etty_Dock_ComeBackText, MSGBOX_DEFAULT\n    return" in dock_scripts,
               "Dock first-choice or no-Civillian branch not wired")
         if len(dock_choice) == 2:
             first_step = dock_choice[1].split("Etty_Dock_BoatRepairmanIntro:", 1)[0]
