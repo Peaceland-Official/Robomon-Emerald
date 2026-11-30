@@ -366,6 +366,6 @@ assert "goto_if_unset FLAG_MININGVILLE_JADEN_BOARDS_GIVEN, MiningVille_Castle_Hi
 assert "setflag FLAG_HIDE_MININGVILLE_BOAT_MAN" in hall_scripts
 assert "clearflag FLAG_HIDE_MININGVILLE_BOAT_MAN" in jaden_script
 assert "addobject LOCALID_MININGVILLE_BOAT_MAN" in jaden_script
-assert '    .string "YOU\'RE SUCH A HERO!$"' in hall_scripts
+assert '    .string "YOU’RE SUCH A HERO!$"' in hall_scripts
 assert "setflag FLAG_MININGVILLE_PEOPLE_FREED" not in hall_scripts
 print("PASS: returning boat man appears after Jaden, says exact approved hero line; rescue not faked.")
