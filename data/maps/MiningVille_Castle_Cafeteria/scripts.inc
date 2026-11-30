@@ -7,3 +7,13 @@ MiningVille_Castle_CafeteriaExit::
     warp MAP_MINING_VILLE_CASTLE_HALL, 32, 14
     waitstate
     end
+
+MiningVille_Castle_SecretNote::
+    msgbox MiningVille_Castle_SecretNoteText, MSGBOX_SIGN
+    end
+
+MiningVille_Castle_SecretNoteText:
+    .string "A note has been left here.\p"
+    .string "The miners are trapped beneath\n"
+    .string "the castle. Find the hidden\n"
+    .string "stairs. Please help us!$"
