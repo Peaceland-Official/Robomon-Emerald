@@ -225,6 +225,7 @@ Etty_EreeLabDoor::
 	goto_if_eq VAR_RESULT, FALSE, Etty_EreeLabDoor_BagFull
 	setflag FLAG_ETTY_EREE_GUARD_OIL_GIVEN
 	playse SE_SUCCESS
+	msgbox Etty_EreeGuardObtainedOilText, MSGBOX_DEFAULT
 
 Etty_EreeLabDoor_Enter::
 	@ Do not release controls before entering the lab.
@@ -257,6 +258,7 @@ Etty_EreeGuard::
 	goto_if_eq VAR_RESULT, FALSE, Etty_EreeGuard_BagFull
 	setflag FLAG_ETTY_EREE_GUARD_OIL_GIVEN
 	playse SE_SUCCESS
+	msgbox Etty_EreeGuardObtainedOilText, MSGBOX_DEFAULT
 	release
 	end
 
@@ -340,3 +342,6 @@ Etty_Dock_RepairAcceptedText:
 
 Etty_Dock_ComeBackText:
     .string "See you again soon!$"
+
+Etty_EreeGuardObtainedOilText:
+    .string "Obtained the NORMAL OIL!$"
