@@ -113,6 +113,18 @@ remove_hanging_panels(
     ROOT / "data/layouts/Etty_PlayerHouse_2F/map.bin",
     ROOT / "data/layouts/Etty_PlayerHouse_2F/map.bin", 9, 8)
 
+# Restore the complete original upstairs picture and its lower wall row.
+# Copy only the picture column from the stock upstairs room, not furniture.
+upstairs = ROOT / "data/layouts/Etty_PlayerHouse_2F/map.bin"
+stock = ROOT / "data/layouts/LittlerootTown_BrendansHouse_2F/map.bin"
+original = struct.unpack("<72H", stock.read_bytes())
+room = list(struct.unpack("<72H", upstairs.read_bytes()))
+for y in (0, 1):
+    i = y * 9 + 2
+    room[i] = (room[i] & 0xFC00) | (original[i] & 0x3FF)
+upstairs.write_bytes(struct.pack("<72H", *room))
+print("Restored original upstairs picture column")
+
 # Restore the approved paved dock in every build pipeline, not only one workflow.
 import json
 etty_layout = next(x for x in json.loads((ROOT / "data/layouts/layouts.json").read_text())["layouts"] if x["id"] == "LAYOUT_ETTY")
