@@ -28,21 +28,6 @@ jobs:
           python3 tools/install_robomon_eree.py
           python3 tools/install_robomon_wall_maps.py
           python3 tools/remove_factory_wall_map.py
-      - name: Restore paved Etty dock road
-        run: |
-          python3 - <<'PY'
-          import json, struct
-          from pathlib import Path
-          layout = next(x for x in json.loads(Path("data/layouts/layouts.json").read_text())["layouts"] if x["id"] == "LAYOUT_ETTY")
-          assert (layout["width"], layout["height"]) == (96, 28)
-          path = Path(layout["blockdata_filepath"])
-          cells = list(struct.unpack("<2688H", path.read_bytes()))
-          for y in range(19, 24):
-              for x in range(35, 90):
-                  i = y * 96 + x
-                  cells[i] = (cells[i] & ~0x3ff) | 0x131
-          path.write_bytes(struct.pack("<2688H", *cells))
-          PY
       - name: Static regression checks
         run: |
           set -o pipefail
