@@ -119,9 +119,19 @@ upstairs = ROOT / "data/layouts/Etty_PlayerHouse_2F/map.bin"
 stock = ROOT / "data/layouts/LittlerootTown_BrendansHouse_2F/map.bin"
 original = struct.unpack("<72H", stock.read_bytes())
 room = list(struct.unpack("<72H", upstairs.read_bytes()))
+# Keep the original picture artwork, but give its map-interaction tile
+# a normal decorative wall behavior. The portable map is unaffected.
+house_attrs_path = ROOT / "data/tilesets/secondary/brendans_mays_house/metatile_attributes.bin"
+house_attrs = bytearray(house_attrs_path.read_bytes())
 for y in (0, 1):
     i = y * 9 + 2
-    room[i] = (room[i] & 0xFC00) | (original[i] & 0x3FF)
+    tile = original[i] & 0x3FF
+    if tile >= 512:
+        offset = (tile - 512) * 2
+        if house_attrs[offset] == 0x85:
+            house_attrs[offset] = 0
+    room[i] = (room[i] & 0xFC00) | tile
+house_attrs_path.write_bytes(house_attrs)
 upstairs.write_bytes(struct.pack("<72H", *room))
 print("Restored original upstairs picture column")
 
