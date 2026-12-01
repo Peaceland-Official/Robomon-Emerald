@@ -261,6 +261,8 @@
 // ROBOMON #96: The Controller. Its battle slot is distinct from Watcheree.
 #define SPECIES_THE_CONTROLLER SPECIES_OLD_UNOWN_C
 #define SPECIES_OLD_UNOWN_D 254
+// ROBOMON #038: Civillian, reserved internal species slot.
+#define SPECIES_CIVILLIAN SPECIES_OLD_UNOWN_D
 #define SPECIES_OLD_UNOWN_E 255
 #define SPECIES_OLD_UNOWN_F 256
 #define SPECIES_OLD_UNOWN_G 257
