@@ -2868,11 +2868,17 @@ extern const u32 gMonPalette_WatchEree[];
 extern const u32 gMonShinyPalette_WatchEree[];
 extern const u8 gMonIcon_WatchEree[];
 extern const u32 gMonFrontPic_TheController[];
+extern const u32 gMonFrontPic_Civillian[];
 extern const u32 gMonStillFrontPic_TheController[];
+extern const u32 gMonStillFrontPic_Civillian[];
 extern const u32 gMonBackPic_TheController[];
+extern const u32 gMonBackPic_Civillian[];
 extern const u32 gMonPalette_TheController[];
+extern const u32 gMonPalette_Civillian[];
 extern const u32 gMonShinyPalette_TheController[];
+extern const u32 gMonShinyPalette_Civillian[];
 extern const u8 gMonIcon_TheController[];
+extern const u8 gMonIcon_Civillian[];
 
 extern const u32 gMonFrontPic_DoubleQuestionMark[];
 extern const u32 gMonBackPic_DoubleQuestionMark[];
