@@ -124,5 +124,12 @@ for y in range(19, 24):
         i = y * 96 + x
         assert bool(etty_cells[i] & 0x400) == ((x, y) == (89, 20)), (x, y)
         etty_cells[i] = (etty_cells[i] & 0xFC00) | 0x131
+# Continue the existing navigable-looking sea to the eastern map edge.
+# Reuse the existing offshore water column, including its collision bits.
+# Do not modify the boat, its approach, or the northern town.
+for y in range(17, 25):
+    water = etty_cells[y * 96 + 94]
+    assert water & 0x400, ("Expected blocked offshore water", y)
+    etty_cells[y * 96 + 95] = water
 etty_path.write_bytes(struct.pack("<2688H", *etty_cells))
 print("PASS: paved Etty dock road restored")
