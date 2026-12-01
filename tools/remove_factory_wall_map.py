@@ -138,6 +138,10 @@ for y in range(17, 25):
 # Preserve solid trees, buildings, water and every movement/elevation bit.
 # Use the same road metatile as the dock for consistent paving.
 for i, cell in enumerate(etty_cells):
+    y, x = divmod(i, 96)
+    # Preserve the Delta-approved dock paving during tree cleanup.
+    if 19 <= y < 24 and 35 <= x < 90:
+        continue
     if not (cell & 0x400) and (cell & 0x3FF) in (0x1CE, 0x1CF, 0x00E, 0x131, 0x1C6, 0x1C7, 0x025):
         etty_cells[i] = (cell & 0xFC00) | 0x001
 etty_path.write_bytes(struct.pack("<2688H", *etty_cells))
