@@ -26,6 +26,8 @@
 #include "constants/event_object_movement.h"
 #include "constants/field_effects.h"
 #include "constants/items.h"
+#include "constants/layouts.h"
+#include "pokemon.h"
 #include "constants/moves.h"
 #include "constants/songs.h"
 #include "constants/trainer_types.h"
@@ -685,6 +687,12 @@ static u8 CheckForPlayerAvatarStaticCollision(u8 direction)
 u8 CheckForObjectEventCollision(struct ObjectEvent *objectEvent, s16 x, s16 y, u8 direction, u8 metatileBehavior)
 {
     u8 collision = GetCollisionAtCoords(objectEvent, x, y, direction);
+    if (objectEvent == &gObjectEvents[gPlayerAvatar.objectEventId]
+     && gMapHeader.mapLayoutId == LAYOUT_ETTY
+     && gPlayerPartyCount == 0
+     && x >= 35 + 7 && x < 90 + 7 && y >= 19 + 7 && y < 24 + 7
+     && MapGridGetMetatileIdAt(x, y) == MapGridGetMetatileIdAt(35 + 7, 19 + 7))
+        return COLLISION_IMPASSABLE;
     if (collision == COLLISION_ELEVATION_MISMATCH && CanStopSurfing(x, y, direction))
         return COLLISION_STOP_SURFING;
 
@@ -708,6 +716,12 @@ u8 CheckForObjectEventCollision(struct ObjectEvent *objectEvent, s16 x, s16 y, u
 static u8 CheckForObjectEventStaticCollision(struct ObjectEvent *objectEvent, s16 x, s16 y, u8 direction, u8 metatileBehavior)
 {
     u8 collision = GetCollisionAtCoords(objectEvent, x, y, direction);
+    if (objectEvent == &gObjectEvents[gPlayerAvatar.objectEventId]
+     && gMapHeader.mapLayoutId == LAYOUT_ETTY
+     && gPlayerPartyCount == 0
+     && x >= 35 + 7 && x < 90 + 7 && y >= 19 + 7 && y < 24 + 7
+     && MapGridGetMetatileIdAt(x, y) == MapGridGetMetatileIdAt(35 + 7, 19 + 7))
+        return COLLISION_IMPASSABLE;
 
     if (collision == COLLISION_NONE)
     {
