@@ -357,27 +357,23 @@ bedroom = json.loads(source("data/maps/Etty_PlayerHouse_2F/map.json"))
 require(not any(e.get("script") == "EventScript_RegionMap"
                 for e in bedroom["bg_events"]),
         "Removed bedroom wall-map interaction must not return")
-# The map's background interaction is NOT its visible wall tile. Check the
-# committed 9x8 private layout byte-for-byte against the original shared
-# room: exactly the MB_REGION_MAP tile at (2,1) is replaced with the
-# existing wall tile at (1,1). The framed picture and every other tile
-# must remain unchanged. This check also catches an invalid-length map.bin.
+# Preserve the original framed picture and all furniture. The picture is
+# decorative: its former region-map behavior is disabled in the tileset.
 shared_room = (ROOT / "data/layouts/LittlerootTown_BrendansHouse_2F/map.bin").read_bytes()
 private_room = (ROOT / "data/layouts/Etty_PlayerHouse_2F/map.bin").read_bytes()
 require(bedroom["layout"] == "LAYOUT_ETTY_PLAYER_HOUSE_2F",
         "Etty upstairs must use its own private layout")
 require(len(shared_room) == len(private_room) == 9 * 8 * 2,
         "Etty upstairs map.bin must contain exactly 9x8 two-byte metatiles")
-expected_room = bytearray(shared_room)
-map_offset = (1 * 9 + 2) * 2
-wall_offset = (1 * 9 + 1) * 2
-require(int.from_bytes(shared_room[map_offset:map_offset + 2], "little") == 0x0655,
-        "Original upstairs hanging-map metatile moved; review artwork before editing")
-require(int.from_bytes(shared_room[wall_offset:wall_offset + 2], "little") == 0x065B,
-        "Original upstairs replacement wall metatile moved; review before editing")
-expected_room[map_offset:map_offset + 2] = shared_room[wall_offset:wall_offset + 2]
-require(private_room == bytes(expected_room),
-        "Etty upstairs visual wall map must be removed without changing framed picture or furniture")
+require(private_room == shared_room,
+        "Etty upstairs must preserve the original picture and furniture")
+attrs = (ROOT / "data/tilesets/secondary/brendans_mays_house/metatile_attributes.bin").read_bytes()
+for y in (0, 1):
+    offset = (y * 9 + 2) * 2
+    tile = int.from_bytes(private_room[offset:offset+2], "little") & 0x3FF
+    if tile >= 512:
+        require(attrs[(tile - 512) * 2] != 0x85,
+                "Upstairs framed picture must not open the region map")
 # The Rouse upstairs previously reused the unedited Littleroot layout and
 # therefore still displayed the unwanted original hanging wall map.
 layouts = json.loads(source("data/layouts/layouts.json"))
@@ -386,7 +382,7 @@ rouse_upstairs = next(x for x in layouts["layouts"]
 require(rouse_upstairs["blockdata_filepath"] ==
         "data/layouts/Etty_PlayerHouse_2F/map.bin",
         "Rouse upstairs must use the wall-map-free layout")
-print("PASS: Etty upstairs wall-map metatile removed; other 71 metatiles preserved")
+print("PASS: Etty upstairs original artwork preserved; map interaction disabled")
 world_map = source("src/field_region_map.c")
 # The cactus location is named Eternal Desert on the approved portable map.
 # Keep the original internal node ID so navigation and cursor positions stay intact.
