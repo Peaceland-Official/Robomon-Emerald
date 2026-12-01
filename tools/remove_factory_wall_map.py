@@ -119,11 +119,14 @@ etty_layout = next(x for x in json.loads((ROOT / "data/layouts/layouts.json").re
 assert (etty_layout["width"], etty_layout["height"]) == (96, 28)
 etty_path = ROOT / etty_layout["blockdata_filepath"]
 etty_cells = list(struct.unpack("<2688H", etty_path.read_bytes()))
+source_town = struct.unpack("<400H", (ROOT / "data/layouts/LittlerootTown/map.bin").read_bytes())
+road_tile = source_town[9 * 20 + 5] & 0x3FF
+assert road_tile not in (0x001, 0x131), ("Expected original entrance paving", road_tile)
 for y in range(19, 24):
     for x in range(35, 90):
         i = y * 96 + x
         assert bool(etty_cells[i] & 0x400) == ((x, y) == (89, 20)), (x, y)
-        etty_cells[i] = (etty_cells[i] & 0xFC00) | 0x131
+        etty_cells[i] = (etty_cells[i] & 0xFC00) | road_tile
 # Continue the existing navigable-looking sea to the eastern map edge.
 # Reuse the existing offshore water column, including its collision bits.
 # Do not modify the boat, its approach, or the northern town.
@@ -135,7 +138,7 @@ for y in range(17, 25):
 # Preserve solid trees, buildings, water and every movement/elevation bit.
 # Use the same road metatile as the dock for consistent paving.
 for i, cell in enumerate(etty_cells):
-    if not (cell & 0x400) and (cell & 0x3FF) in (0x1CE, 0x1CF, 0x00E):
-        etty_cells[i] = (cell & 0xFC00) | 0x131
+    if not (cell & 0x400) and (cell & 0x3FF) in (0x1CE, 0x1CF, 0x00E, 0x131):
+        etty_cells[i] = (cell & 0xFC00) | 0x001
 etty_path.write_bytes(struct.pack("<2688H", *etty_cells))
 print("PASS: paved Etty dock road restored")
