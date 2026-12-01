@@ -563,10 +563,11 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
         s16 x, y;
         u8 level;
         PlayerGetDestCoords(&x, &y);
-        // 0x23A is the approved paved path metatile used by the map installer.
-        if (MapGridGetMetatileIdAt(x, y) != 0x23A)
+        // Compare against the actual paved dock tile in the loaded map.
+        // Map grid coordinates include the seven-tile border.
+        if (MapGridGetMetatileIdAt(x, y) != MapGridGetMetatileIdAt(35 + 7, 19 + 7))
             return FALSE;
-        if (Random() % 100 >= 5)
+        if (Random() % 100 >= 12)
             return FALSE;
         level = 3 + Random() % 3;
         if (!IsWildLevelAllowedByRepel(level))
