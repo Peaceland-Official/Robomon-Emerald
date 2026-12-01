@@ -131,5 +131,11 @@ for y in range(17, 25):
     water = etty_cells[y * 96 + 94]
     assert water & 0x400, ("Expected blocked offshore water", y)
     etty_cells[y * 96 + 95] = water
+# Remove stray walkable tree-edge graphics from the town's paths.
+# Preserve solid trees, buildings, water and every movement/elevation bit.
+# Use the same road metatile as the dock for consistent paving.
+for i, cell in enumerate(etty_cells):
+    if not (cell & 0x400) and (cell & 0x3FF) in (0x1CE, 0x1CF, 0x00E):
+        etty_cells[i] = (cell & 0xFC00) | 0x131
 etty_path.write_bytes(struct.pack("<2688H", *etty_cells))
 print("PASS: paved Etty dock road restored")
