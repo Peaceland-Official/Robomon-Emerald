@@ -122,7 +122,7 @@ etty_cells = list(struct.unpack("<2688H", etty_path.read_bytes()))
 for y in range(19, 24):
     for x in range(35, 90):
         i = y * 96 + x
-        assert not etty_cells[i] & 0x400, (x, y)
+        assert bool(etty_cells[i] & 0x400) == ((x, y) == (89, 20)), (x, y)
         etty_cells[i] = (etty_cells[i] & 0xFC00) | 0x131
 etty_path.write_bytes(struct.pack("<2688H", *etty_cells))
 print("PASS: paved Etty dock road restored")

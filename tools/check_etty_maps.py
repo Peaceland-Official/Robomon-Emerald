@@ -760,9 +760,11 @@ def main():
         if road_file.is_file() and road_file.stat().st_size == 96 * 28 * 2:
             import struct
             cells = struct.unpack("<" + "H" * (96 * 28), road_file.read_bytes())
-            check(all(not cells[y * 96 + x] & 0x400
+            check(all(bool(cells[y * 96 + x] & 0x400) == ((x, y) == (89, 20))
                       for y in range(19, 24) for x in range(35, 90)),
-                  "Dock ROAD must be 55 tiles long, five wide and walkable")
+                  "Dock ROAD must be walkable except the upper boat overhang (89,20)")
+            check(not cells[21 * 96 + 89] & 0x400 and not cells[22 * 96 + 89] & 0x400,
+                  "Boat interaction tile and southern approach must remain walkable")
             # This must be a visibly paved road, not an invisible collision
             # corridor through the same grass metatile used outside it.
             # 0x131 is the existing Petalburg path metatile; no new art.
