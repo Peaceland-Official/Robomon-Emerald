@@ -159,7 +159,11 @@ def install(tileset: Path, approved: Image.Image):
                 tile_y = (local // tiles_per_row) * 8
                 piece = indexed.crop(((cell % 2) * 8, (cell // 2) * 8,
                                       (cell % 2 + 1) * 8, (cell // 2 + 1) * 8))
-                atlas.paste(piece, (tile_x, tile_y))
+                # Copy palette indices directly; Pillow paste between P images can
+                # remap indices through their different palettes.
+                for py in range(8):
+                    for px in range(8):
+                        atlas.putpixel((tile_x + px, tile_y + py), piece.getpixel((px, py)))
             processed += 1
     atlas.save(tiles_path)
     metatiles_path.write_bytes(struct.pack("<" + "H" * len(words), *words))
