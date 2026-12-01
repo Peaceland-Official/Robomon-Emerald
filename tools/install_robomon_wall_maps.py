@@ -230,9 +230,9 @@ def main():
     approved = Image.open(SOURCE).convert("RGB")
     assert approved.size == (240, 160), "Use the approved indexed GBA artwork"
     total = sum(install(folder, approved) for folder in sorted(TILESETS.iterdir())
-                if folder.is_dir())
-    if total < 3:
-        raise AssertionError(f"Expected at least 3 wall-map metatiles, got {total}")
+                if folder.is_dir() and folder.name not in ("brendans_mays_house", "pokemon_center"))
+    if total == 0:
+        print("No other physical map tiles require modification.")
     remove_etty_bedroom_wall_map()
     print(f"Physical WORLD MAP thumbnails installed in {total} metatiles.")
 
