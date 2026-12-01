@@ -767,8 +767,11 @@ def main():
                   "Boat interaction tile and southern approach must remain walkable")
             # This must be a visibly paved road, not an invisible collision
             # corridor through the same grass metatile used outside it.
-            # 0x131 is the existing Petalburg path metatile; no new art.
-            check(all((cells[y * 96 + x] & 0x3FF) == 0x131
+            # Use original entrance paving, not the rejected gym sign tile.
+            original_town = struct.unpack("<400H", (ROOT / "data/layouts/LittlerootTown/map.bin").read_bytes())
+            road_tile = original_town[9 * 20 + 5] & 0x3FF
+            check(road_tile not in (0x001, 0x131), "Road reference must not be grass or gym signage")
+            check(all((cells[y * 96 + x] & 0x3FF) == road_tile
                       for y in range(19, 24) for x in range(35, 90)),
                   "Dock ROAD must use the existing paved path tiles")
             check(all(cells[y * 96 + x] & 0x400
