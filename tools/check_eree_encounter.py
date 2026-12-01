@@ -139,18 +139,12 @@ for side_x in (5, 7):
         require(not (lab_tiles[y*13+side_x] & 0x400),
                 f"Eree flee animation blocked at {side_x},{y}")
 
-# Eree must face a real instrument-covered 4x2 lab workbench, not the
-# yellow cabinet that formerly occupied (6,4). Compare against the
-# original lab's complete equipment-table top and supporting lower row.
-for y in range(2):
-    for x in range(4):
-        require(lab_tiles[(3+y)*13 + 5+x] == (wem_tiles[(1+y)*13 + 6+x] | 0x400),
-                f"Eree experiment workbench tile {5+x},{3+y} is incomplete")
-require(lab_tiles[4*13+9] == 0x3202,
-        "Old yellow storage cabinet still obstructs Eree's experiment table")
-for x in range(5, 9):
-    require(lab_tiles[4*13+x] & 0x400,
-            f"Eree workbench lower edge {x},4 must be solid furniture")
+# Delta-tested layout retains the original complete laboratory furniture.
+# Only the workbench interaction cell receives an additional collision bit.
+for i, original in enumerate(wem_tiles):
+    expected = original | 0x400 if i == 4 * 13 + 6 else original
+    require(lab_tiles[i] == expected,
+            f"Eree approved laboratory tile {i % 13},{i // 13} changed")
 require(not (lab_tiles[5*13+6] & 0x400),
         "Eree cannot stand immediately south of the experiment table")
 heals = json.loads(read("src/data/heal_locations.json"))["heal_locations"]
