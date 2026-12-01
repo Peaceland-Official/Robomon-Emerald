@@ -1763,6 +1763,7 @@ const u8 gMonIcon_WatchEree[] = INCGFX_U8("graphics/pokemon/watcheree/icon.png",
 
 // Approved THE CONTROLLER (#96), installed by tools/install_robomon_controller.py.
 const u32 gMonStillFrontPic_TheController[] = INCGFX_U32("graphics/pokemon/the_controller/front.png", ".4bpp.lz");
+const u32 gMonFrontPic_Civillian[] = INCGFX_U32("graphics/pokemon/civillian/anim_front.png", ".4bpp.lz");
 const u32 gMonStillFrontPic_Civillian[] = INCGFX_U32("graphics/pokemon/civillian/front.png", ".4bpp.lz");
 const u32 gMonPalette_TheController[] = INCGFX_U32("graphics/pokemon/the_controller/normal.pal", ".gbapal.lz");
 const u32 gMonPalette_Civillian[] = INCGFX_U32("graphics/pokemon/civillian/normal.pal", ".gbapal.lz");
