@@ -78,3 +78,31 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# Civillian: indexed reductions of the supplied front and rear drawings.
+def install_civillian():
+    dest = ROOT / "graphics/pokemon/civillian"
+    dest.mkdir(parents=True, exist_ok=True)
+    normal = [(0,0,0),(0,0,0),(200,255,24),(43,50,18)] + [(0,0,0)]*12
+    shiny = [(0,0,0),(0,0,0),(235,0,0),(12,174,220)] + [(0,0,0)]*12
+    encoded = [
+        "eJztleEOgyAMhGX3/u88tYAtmqV3mMwl6x814bteodRl+cdDo8RQOUrC1gF4nQJJ/gKtkROY5QcBcLwzYE8nR/L2MsujyP4P8it8U8HxSvPwnwI/iAn+WX6ZbODVgE8JsENgv77yAAjjAxbE7DEBZwTdDKVhNgJPCQz+kRxfB74TaALbPKQmMF57WldAsnsa7/1v1lfFvIEVLG7/60d+C4ttVshPnEFbGhqIb8CRR7KCuvLEE/ktVbwAZPlj/UzUVDLfZW7iidaNApg0MMs/ZQN/lL/tAPjx33nm13XBU7++a564+mceT+ElhcALAqX02an1kJ+kAu8msVSA5e02JL5ugEBPHJwT+LzgDaQUB6E=",
+        "eJztldsOxCAIRLX8/z+vNwi07obBbmKT8twzTBXGlN7atLKtKAdJ9O+I6LgUkY+foKN8Blb57wKuM3z5v/GeAXo8nxYHuBjQLcvWgSHQ1jccACY+qBeQPV1AGSExA2l0G4aHBE7+qV4eIDAIYoGah1AC09Haqh9wTg/z2n+1XhT9BnLLasWzpJtvn5r+wB1wLzNAfgMyrGfeKcALcOaBBZjwCfj90Sq6QNwqzIvMTTwwulaAFg2s8rsc4EP52y4Aj3/hkadrwkNP35wHVv/K0y58SMHwAYGcJTtjM6STNMBLEvc3OMDz6xk+Pz6AAL1wcUrg9wcfySAHqA=="
+    ]
+    frames = []
+    for name, payload in zip(("front","back"), encoded):
+        im = sprite(payload)
+        im.putpalette([v for rgb in normal for v in rgb]+[0]*720)
+        im.save(dest/(name+".png"), transparency=0)
+        frames.append(im)
+    anim = Image.new("P",(64,128))
+    anim.putpalette(frames[0].getpalette())
+    anim.paste(frames[0],(0,0))
+    anim.paste(frames[0],(0,64))
+    anim.save(dest/"anim_front.png", transparency=0)
+    for name, colors in (("normal",normal),("shiny",shiny)):
+        (dest/(name+".pal")).write_text("JASC-PAL\n0100\n16\n"+"".join("%d %d %d\n"%c for c in colors))
+    icon_from_front(frames[0]).save(dest/"icon.png", transparency=0)
+
+if __name__ == "__main__":
+    install_civillian()
