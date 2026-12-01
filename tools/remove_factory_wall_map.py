@@ -147,3 +147,17 @@ for i, cell in enumerate(etty_cells):
 assert not any((c & 0x3FF) == 0x01B and not (c & 0x400) for i, c in enumerate(etty_cells) if not (19 <= i // 96 < 24 and 35 <= i % 96 < 90)), "Stray tree fragment remains"
 etty_path.write_bytes(struct.pack("<2688H", *etty_cells))
 print("PASS: paved Etty dock road restored")
+
+# The remaining fringe is embedded in the lower half of the centre tree-base
+# metatile, not a separate walkable map cell. Keep its upper half intact.
+general_metatiles = ROOT / "data/tilesets/primary/general/metatiles.bin"
+graphics = bytearray(general_metatiles.read_bytes())
+base_offset = 0x021 * 16
+grass_offset = 0x001 * 16
+# Copy only the lower two quadrants on both layers.
+for quadrant in (2, 3, 6, 7):
+    dst = base_offset + quadrant * 2
+    src = grass_offset + quadrant * 2
+    graphics[dst:dst+2] = graphics[src:src+2]
+general_metatiles.write_bytes(graphics)
+print("PASS: centre tree-base lower fringe replaced with grass")
