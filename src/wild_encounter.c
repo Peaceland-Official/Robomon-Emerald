@@ -565,7 +565,9 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
         PlayerGetDestCoords(&x, &y);
         // Compare against the actual paved dock tile in the loaded map.
         // Map grid coordinates include the seven-tile border.
-        if (MapGridGetMetatileIdAt(x, y) != MapGridGetMetatileIdAt(35 + 7, 19 + 7))
+        if (x < 35 + 7 || x >= 90 + 7 || y < 19 + 7 || y >= 24 + 7
+         || MapGridGetMetatileIdAt(x, y) != MapGridGetMetatileIdAt(35 + 7, 19 + 7)
+         || gPlayerPartyCount == 0)
             return FALSE;
         if (Random() % 100 >= 12)
             return FALSE;
