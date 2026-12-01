@@ -7624,7 +7624,29 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .noFlip = FALSE,
     },
 
-    [SPECIES_OLD_UNOWN_D] = OLD_UNOWN_SPECIES_INFO,
+    [SPECIES_CIVILLIAN] =
+    {
+        .baseHP = 45,
+        .baseAttack = 45,
+        .baseDefense = 40,
+        .baseSpeed = 45,
+        .baseSpAttack = 30,
+        .baseSpDefense = 35,
+        .types = { TYPE_NORMAL, TYPE_NORMAL },
+        .catchRate = 255,
+        .expYield = 45,
+        .evYield_HP = 1,
+        .itemCommon = ITEM_NONE,
+        .itemRare = ITEM_NONE,
+        .genderRatio = MON_GENDERLESS,
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = { EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED },
+        .abilities = { ABILITY_NONE, ABILITY_NONE },
+        .bodyColor = BODY_COLOR_GREEN,
+        .noFlip = FALSE,
+    },
 
     [SPECIES_OLD_UNOWN_E] = OLD_UNOWN_SPECIES_INFO,
 
