@@ -396,10 +396,16 @@ require('static const u8 sNameInfernalDesert[] = _("ETERNAL DESERT");' in world_
         "Portable WORLD MAP must display ETERNAL DESERT at the cactus node")
 # Nov 7: top-row map travel must work directly from MiningVille to Skylands.
 # The Eternal Desert must also have intuitive neighbouring selector routes.
-require("NODE_ETTY,          NODE_SKYLANDS}, // Miningville" in world_map and
-        "NODE_MININGVILLE,   NODE_INFERNAL_DESERT}, // Skylands" in world_map and
-        "NODE_CORRUPTED_REALM,NODE_CHIBI_VERSE,   -1}, // Eternal Desert" in world_map,
-        "WORLD MAP navigation lost MiningVille/Skylands or Eternal Desert routes")
+# Check approved directional routes, not obsolete direct ground links.
+import re
+navigation = world_map.split("static const s8 sNavigation[NODE_COUNT][4] = {", 1)[1].split("};", 1)[0]
+rows = {label.strip(): tuple(value.strip() for value in row.split(","))
+        for row, label in re.findall(r"\{([^}]+)\},?\s*//([^\n]+)", navigation)}
+require(rows.get("Miningville") == ("-1", "NODE_KRITTY", "NODE_ETTY", "-1") and
+        rows.get("Kritty") == ("NODE_MININGVILLE", "-1", "-1", "NODE_SKYLANDS") and
+        rows.get("Skylands") == ("-1", "NODE_CHIBI_VERSE", "NODE_KRITTY", "-1") and
+        rows.get("Eternal Desert") == ("-1", "NODE_CORRUPTED_REALM", "-1", "-1"),
+        "WORLD MAP navigation lost approved MiningVille/Kritty/Skylands or Eternal Desert routes")
 bag_use = source("src/item_use.c")
 require("void FieldInitRegionMap(MainCallback callback)" in world_map and
         "FieldInitRegionMap(CB2_ReturnToBagMenuPocket)" in bag_use,
