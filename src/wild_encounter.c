@@ -557,6 +557,25 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
     if (sWildEncountersDisabled == TRUE)
         return FALSE;
 
+    // Etty's paved paths host Civillian, without enabling grass encounters.
+    if (gMapHeader.mapLayoutId == LAYOUT_ETTY)
+    {
+        s16 x, y;
+        u8 level;
+        PlayerGetDestCoords(&x, &y);
+        // 0x23A is the approved paved path metatile used by the map installer.
+        if (MapGridGetMetatileIdAt(x, y) != 0x23A)
+            return FALSE;
+        if (Random() % 100 >= 5)
+            return FALSE;
+        level = 3 + Random() % 3;
+        if (!IsWildLevelAllowedByRepel(level))
+            return FALSE;
+        CreateWildMon(SPECIES_CIVILLIAN, level);
+        BattleSetup_StartWildBattle();
+        return TRUE;
+    }
+
     headerId = GetCurrentMapWildMonHeaderId();
     if (headerId == HEADER_NONE)
     {
