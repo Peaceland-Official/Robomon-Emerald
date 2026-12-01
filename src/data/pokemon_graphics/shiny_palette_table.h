@@ -254,7 +254,7 @@ const struct CompressedSpritePalette gMonShinyPaletteTable[] =
     SPECIES_SHINY_PAL(CELEBI, gMonShinyPalette_Celebi),
     SPECIES_SHINY_PAL(OLD_UNOWN_B, gMonShinyPalette_WatchEree),
     SPECIES_SHINY_PAL(OLD_UNOWN_C, gMonShinyPalette_TheController),
-    SPECIES_SHINY_PAL(OLD_UNOWN_D, gMonShinyPalette_DoubleQuestionMark),
+    SPECIES_SHINY_PAL(OLD_UNOWN_D, gMonShinyPalette_Civillian),
     SPECIES_SHINY_PAL(OLD_UNOWN_E, gMonShinyPalette_DoubleQuestionMark),
     SPECIES_SHINY_PAL(OLD_UNOWN_F, gMonShinyPalette_DoubleQuestionMark),
     SPECIES_SHINY_PAL(OLD_UNOWN_G, gMonShinyPalette_DoubleQuestionMark),
