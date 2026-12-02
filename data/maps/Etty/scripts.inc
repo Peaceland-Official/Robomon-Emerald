@@ -328,6 +328,13 @@ Etty_Dock_FoundPartyCivillian:
     goto_if_ge VAR_0x8004, 6, Etty_Dock_OfferChoiceLater
     specialvar VAR_RESULT, ScriptGetPartyMonSpecies
     goto_if_ne VAR_RESULT, SPECIES_CIVILLIAN, Etty_Dock_WrongSpecies
+    specialvar VAR_RESULT, EttySelectedCivillianIsShiny
+    goto_if_eq VAR_RESULT, FALSE, Etty_Dock_ConfirmHandover
+    msgbox Etty_Dock_ShinyWarningText, MSGBOX_DEFAULT
+    multichoice 2, 6, MULTI_ETTY_SHINY_CONFIRM, FALSE
+    goto_if_ne VAR_RESULT, 0, Etty_Dock_OfferChoiceLater
+
+Etty_Dock_ConfirmHandover:
     specialvar VAR_RESULT, EttyGiveSpareCivillian
     goto_if_eq VAR_RESULT, FALSE, Etty_Dock_OnlyOneMon
     setflag FLAG_ETTY_BOAT_REPAIRED
@@ -345,6 +352,12 @@ Etty_Dock_Travel:
     warp MAP_MINING_VILLE_CASTLE_HALL, 32, 26
     waitstate
     return
+
+Etty_Dock_ShinyWarningText:
+    .string "Wha- Hey! Y-you caught this?!\p"
+    .string "I can’t take a shiny Civillian!\p"
+    .string "Are you sure you want to give\n"
+    .string "this to me?$"
 
 Etty_Dock_TravelText:
     .string "Ready to go to MiningVille?$"
