@@ -14,6 +14,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 SPRITES = {
+    "Baby Billy": "aron",
     "Baby Bob": "zigzagoon",
     "Sapling": "treecko",
     "The Controller": "the_controller",
@@ -175,7 +176,7 @@ def main():
     # Each entry is an 8-byte CompressedSpriteSheet / CompressedSpritePalette.
     # The three species are deliberately far apart in the species enum, so
     # checking a shared table base catches wrong slots and stale placeholders.
-    species_ids = {"Baby Bob": 288, "Sapling": 277, "The Controller": 253}
+    species_ids = {"Baby Billy": 382, "Baby Bob": 288, "Sapling": 277, "The Controller": 253}
     table_pointer_offsets = {}
     for label, payload in expected.items():
         found = decoded.get(payload)
@@ -250,6 +251,14 @@ def main():
                 raise AssertionError(f"{label}: ROM payload differs from approved art")
             return actual
 
+        # Billy's rear head must retain blue pixels in the compiled palette.
+        billy_palette = struct.unpack("<16H", read_verified_rom_payload("Baby Billy normal palette"))
+        billy_back = unpack_gba_4bpp(read_verified_rom_payload("Baby Billy back"))
+        blue_pixels = sum(1 for index in billy_back if index and
+                          ((billy_palette[index] >> 10) & 31) > (billy_palette[index] & 31) + 3)
+        if blue_pixels == 0:
+            raise AssertionError("Baby Billy ROM back has lost all blue pixels")
+        print(f"PASS Baby Billy compiled rear: {blue_pixels} blue pixels; correct species table")
         for name in ("Baby Bob", "Sapling"):
             palette = read_verified_rom_payload(f"{name} normal palette")
             for view in ("front", "back"):
