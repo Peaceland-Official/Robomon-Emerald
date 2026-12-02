@@ -802,9 +802,9 @@ def main():
         check("Etty_Dock_Boat::" in dock_scripts and
               "msgbox Etty_Dock_BoatRepairmanIntro, MSGBOX_DEFAULT" in dock_scripts and
               "Etty_Dock_BoatRepairman::" in dock_scripts and
-              "If only I had a Civillian" in dock_scripts and
-              "Civillian ROBOMON lying" in dock_scripts,
-              "Approved dock opening dialogue or Civillian spelling changed")
+              "If only I had a Civilian" in dock_scripts and
+              "Civilian ROBOMON lying" in dock_scripts,
+              "Approved dock opening dialogue or Civilian spelling changed")
         # The initial interactive choice must be reachable from both the
         # repairman and boat. No fake selection or premature warp is allowed.
         menu_constants = (ROOT / "include/constants/script_menu.h").read_text()
