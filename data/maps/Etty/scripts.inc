@@ -348,10 +348,20 @@ Etty_Dock_TravelOffer:
     return
 
 Etty_Dock_Travel:
+    closemessage
+    applymovement 4, Etty_Dock_BoatDepart
+    waitmovement 4
     setflag FLAG_MININGVILLE_ARRIVED_BY_BOAT
     warp MAP_MINING_VILLE_CASTLE_HALL, 32, 26
     waitstate
     return
+
+Etty_Dock_BoatDepart:
+    walk_slow_right
+    walk_slow_right
+    walk_right
+    walk_right
+    step_end
 
 Etty_Dock_ShinyWarningText:
     .string "Wha- Hey! Y-you caught this?!\p"
