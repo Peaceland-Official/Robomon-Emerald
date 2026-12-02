@@ -282,8 +282,8 @@ Etty_EreeLabDoor_BagFullText:
 	.string "Make room for the NORMAL OIL.$"
 
 @ The dock repairman and boat share the same interactive first step.
-@ There is no registered Civillian species yet, so the choice currently
-@ follows the genuine no-eligible-Civillian path; never fake a selection,
+@ Civillian is registered, but the selector is not implemented yet.
+@ Until selection is implemented, never fake a selection,
 @ remove a ROBOMON or warp to MiningVille before the PC/party selector exists.
 Etty_Dock_BoatRepairman::
     lock
@@ -329,7 +329,7 @@ Etty_Dock_NoCivillianText:
 Etty_Dock_NoSpareText:
     .string "Don’t have any spare? No\n"
     .string "worries! I heard they spawn\p"
-    .string "on every single road!$"
+    .string "on the paths near the dock!$"
 
 Etty_Dock_RepairAcceptedText:
     .string "What? You WILL help me?!\p"
