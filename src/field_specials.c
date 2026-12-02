@@ -54,6 +54,7 @@
 #include "constants/field_effects.h"
 #include "constants/field_specials.h"
 #include "constants/items.h"
+#include "constants/species.h"
 #include "constants/heal_locations.h"
 #include "constants/map_types.h"
 #include "constants/mystery_gift.h"
@@ -1539,6 +1540,26 @@ u8 GetLeadMonIndex(void)
             return i;
     }
     return 0;
+}
+
+u16 EttyGiveSpareCivillian(void)
+{
+    u8 i = gSpecialVar_0x8004;
+    u8 count = CalculatePlayerPartyCount();
+    u8 j;
+    bool8 usable = FALSE;
+    if (count <= 1 || i >= count || GetMonData(&gPlayerParty[i], MON_DATA_SPECIES_OR_EGG) != SPECIES_CIVILLIAN)
+        return FALSE;
+    for (j = 0; j < count; j++)
+        if (j != i && !GetMonData(&gPlayerParty[j], MON_DATA_IS_EGG) && GetMonData(&gPlayerParty[j], MON_DATA_HP))
+            usable = TRUE;
+    if (!usable)
+        return FALSE;
+    for (j = i; j + 1 < count; j++)
+        gPlayerParty[j] = gPlayerParty[j + 1];
+    ZeroMonData(&gPlayerParty[count - 1]);
+    CalculatePlayerPartyCount();
+    return TRUE;
 }
 
 u16 ScriptGetPartyMonSpecies(void)
