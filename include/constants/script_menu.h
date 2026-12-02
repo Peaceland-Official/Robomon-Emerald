@@ -124,6 +124,8 @@
 #define MULTI_TAG_MATCH_TYPE               113
 #define MULTI_ETTY_DOCK_CHOOSE              114 // Initial dock repairman choice; no false Civillian selection
 
+#define MULTI_ETTY_SHINY_CONFIRM           115
+
 // Lilycove SS Tidal Multichoice Selections
 #define SSTIDAL_SELECTION_SLATEPORT        0
 #define SSTIDAL_SELECTION_BATTLE_FRONTIER  1
