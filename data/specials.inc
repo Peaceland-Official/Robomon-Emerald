@@ -542,3 +542,4 @@ gSpecials::
 	def_special TrySetBattleTowerLinkType
 
 	def_special EttyGiveSpareCivillian
+	def_special EttySelectedCivillianIsShiny
