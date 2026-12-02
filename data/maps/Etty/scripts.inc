@@ -299,6 +299,7 @@ Etty_Dock_Boat::
     end
 
 Etty_Dock_OfferChoice:
+    goto_if_set FLAG_ETTY_BOAT_REPAIRED, Etty_Dock_TravelOffer
     msgbox Etty_Dock_BoatRepairmanIntro, MSGBOX_DEFAULT
     multichoice 2, 6, MULTI_ETTY_DOCK_CHOOSE, FALSE
     goto_if_eq VAR_RESULT, MULTI_B_PRESSED, Etty_Dock_OfferChoiceLater
@@ -327,8 +328,26 @@ Etty_Dock_FoundPartyCivillian:
     goto_if_ge VAR_0x8004, 6, Etty_Dock_OfferChoiceLater
     specialvar VAR_RESULT, ScriptGetPartyMonSpecies
     goto_if_ne VAR_RESULT, SPECIES_CIVILLIAN, Etty_Dock_WrongSpecies
-    msgbox Etty_Dock_FoundPartyCivillianText, MSGBOX_DEFAULT
+    specialvar VAR_RESULT, EttyGiveSpareCivillian
+    goto_if_eq VAR_RESULT, FALSE, Etty_Dock_OnlyOneMon
+    setflag FLAG_ETTY_BOAT_REPAIRED
+    msgbox Etty_Dock_RepairAcceptedText, MSGBOX_YESNO
+    goto_if_eq VAR_RESULT, YES, Etty_Dock_Travel
     return
+
+Etty_Dock_TravelOffer:
+    msgbox Etty_Dock_TravelText, MSGBOX_YESNO
+    goto_if_eq VAR_RESULT, YES, Etty_Dock_Travel
+    return
+
+Etty_Dock_Travel:
+    setflag FLAG_MININGVILLE_ARRIVED_BY_BOAT
+    warp MAP_MINING_VILLE_CASTLE_HALL, 32, 26
+    waitstate
+    return
+
+Etty_Dock_TravelText:
+    .string "Ready to go to MiningVille?$"
 
 Etty_Dock_OnlyOneMon:
     msgbox Etty_Dock_OnlyOneMonText, MSGBOX_DEFAULT
