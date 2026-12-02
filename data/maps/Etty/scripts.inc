@@ -303,9 +303,28 @@ Etty_Dock_OfferChoice:
     multichoice 2, 6, MULTI_ETTY_DOCK_CHOOSE, FALSE
     goto_if_eq VAR_RESULT, MULTI_B_PRESSED, Etty_Dock_OfferChoiceLater
     goto_if_eq VAR_RESULT, 1, Etty_Dock_OfferChoiceLater
+    getpartysize
+    copyvar VAR_0x8005, VAR_RESULT
+    setvar VAR_0x8004, 0
+Etty_Dock_CheckParty:
+    goto_if_ge VAR_0x8004, VAR_0x8005, Etty_Dock_NoEligibleParty
+    specialvar VAR_RESULT, ScriptGetPartyMonSpecies
+    goto_if_eq VAR_RESULT, SPECIES_CIVILLIAN, Etty_Dock_FoundPartyCivillian
+    addvar VAR_0x8004, 1
+    goto Etty_Dock_CheckParty
+
+Etty_Dock_NoEligibleParty:
     msgbox Etty_Dock_NoCivillianText, MSGBOX_DEFAULT
     msgbox Etty_Dock_NoSpareText, MSGBOX_DEFAULT
     return
+
+Etty_Dock_FoundPartyCivillian:
+    msgbox Etty_Dock_FoundPartyCivillianText, MSGBOX_DEFAULT
+    return
+
+Etty_Dock_FoundPartyCivillianText:
+    .string "You have a Civillian!\\p"
+    .string "Keep it safe for now.$"
 
 Etty_Dock_OfferChoiceLater:
     msgbox Etty_Dock_ComeBackText, MSGBOX_DEFAULT
