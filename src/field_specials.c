@@ -1542,6 +1542,14 @@ u8 GetLeadMonIndex(void)
     return 0;
 }
 
+u16 EttySelectedCivillianIsShiny(void)
+{
+    u16 i = gSpecialVar_0x8004;
+    return i < CalculatePlayerPartyCount()
+        && GetMonData(&gPlayerParty[i], MON_DATA_SPECIES_OR_EGG) == SPECIES_CIVILLIAN
+        && IsMonShiny(&gPlayerParty[i]);
+}
+
 u16 EttyGiveSpareCivillian(void)
 {
     u8 i = gSpecialVar_0x8004;
