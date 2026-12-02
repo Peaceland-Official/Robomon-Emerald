@@ -319,11 +319,36 @@ Etty_Dock_NoEligibleParty:
     return
 
 Etty_Dock_FoundPartyCivillian:
+    getpartysize
+    goto_if_le VAR_RESULT, 1, Etty_Dock_OnlyOneMon
+    msgbox Etty_Dock_SelectCivillianText, MSGBOX_DEFAULT
+    special ChoosePartyMon
+    waitstate
+    goto_if_ge VAR_0x8004, 6, Etty_Dock_OfferChoiceLater
+    specialvar VAR_RESULT, ScriptGetPartyMonSpecies
+    goto_if_ne VAR_RESULT, SPECIES_CIVILLIAN, Etty_Dock_WrongSpecies
     msgbox Etty_Dock_FoundPartyCivillianText, MSGBOX_DEFAULT
     return
 
+Etty_Dock_OnlyOneMon:
+    msgbox Etty_Dock_OnlyOneMonText, MSGBOX_DEFAULT
+    return
+
+Etty_Dock_WrongSpecies:
+    msgbox Etty_Dock_WrongSpeciesText, MSGBOX_DEFAULT
+    return
+
+Etty_Dock_SelectCivillianText:
+    .string "Choose a spare Civillian.$"
+
+Etty_Dock_OnlyOneMonText:
+    .string "Keep your only ROBOMON!$"
+
+Etty_Dock_WrongSpeciesText:
+    .string "I need a Civillian ROBOMON!$"
+
 Etty_Dock_FoundPartyCivillianText:
-    .string "You have a Civillian!\\p"
+    .string "You have a Civillian!\p"
     .string "Keep it safe for now.$"
 
 Etty_Dock_OfferChoiceLater:
