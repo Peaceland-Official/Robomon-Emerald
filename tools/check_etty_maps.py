@@ -825,8 +825,23 @@ def main():
               "Dock first-choice or no-Civillian branch not wired")
         if len(dock_choice) == 2:
             first_step = dock_choice[1].split("Etty_Dock_BoatRepairmanIntro:", 1)[0]
-            check("warp " not in first_step and "setflag FLAG_MININGVILLE_ARRIVED_BY_BOAT" not in first_step,
-                  "Dock must not travel without an actual Civillian selection")
+            handover = first_step.split("Etty_Dock_ConfirmHandover:", 1)[1].split("Etty_Dock_TravelOffer:", 1)[0]
+            travel = first_step.split("Etty_Dock_Travel:", 1)[1].split("Etty_Dock_BoatDepart:", 1)[0]
+            check("special ChoosePartyMon" in first_step
+                  and "goto_if_ne VAR_RESULT, SPECIES_CIVILLIAN, Etty_Dock_WrongSpecies" in first_step
+                  and "goto_if_set FLAG_ETTY_BOAT_REPAIRED, Etty_Dock_TravelOffer" in first_step
+                  and "specialvar VAR_RESULT, EttyGiveSpareCivillian" in handover
+                  and "goto_if_eq VAR_RESULT, FALSE, Etty_Dock_OnlyOneMon" in handover
+                  and handover.index("EttyGiveSpareCivillian") < handover.index("setflag FLAG_ETTY_BOAT_REPAIRED")
+                  and "setflag FLAG_MININGVILLE_ARRIVED_BY_BOAT" in travel
+                  and "warp MAP_MINING_VILLE_CASTLE_HALL" in travel
+                  and first_step.count("warp ") == 1,
+                  "Dock travel must follow successful Civillian handover or saved repair")
+            check("specialvar VAR_RESULT, EttySelectedCivillianIsShiny" in first_step
+                  and "goto_if_ne VAR_RESULT, 0, Etty_Dock_OfferChoiceLater" in first_step
+                  and "applymovement 4, Etty_Dock_BoatDepart" in travel
+                  and "waitmovement 4" in travel,
+                  "Dock shiny cancellation and boat departure must remain wired")
 
     for message in warnings:
         print("WARNING:", message)
