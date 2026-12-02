@@ -126,5 +126,26 @@ def main():
     ), "Sprite silhouette changed"
     print("Mei battle back: 4 frames reindexed; approved pink palette; silhouette unchanged")
 
+def fix_riku():
+    path = ROOT / "graphics/trainers/back_pics/brendan.png"
+    sprite = Image.open(path)
+    assert sprite.mode == "P" and sprite.size == (64, 256)
+    colors = [tuple(map(int, line.split())) for line in
+              (ROOT / "graphics/trainers/palettes/brendan.pal").read_text().splitlines()[3:19]]
+    assert len(colors) == 16
+    palette = sprite.getpalette()
+    source = [tuple(palette[i*3:i*3+3]) for i in range(16)]
+    # Match the runtime palette, preserving transparency and original poses.
+    remap = [0] + [min(range(1,16), key=lambda j:
+        sum((a-b)**2 for a,b in zip(rgb,colors[j]))) for rgb in source[1:]]
+    pixels = list(sprite.getdata())
+    assert max(pixels) < 16
+    sprite.putdata([remap[i] for i in pixels])
+    sprite.putpalette([v for rgb in colors for v in rgb] + [0]*720)
+    sprite.save(path, transparency=0, bits=4)
+    assert sum(i != 0 for i in Image.open(path).getdata()) == sum(i != 0 for i in pixels)
+    print("Riku battle back: reindexed all four frames to runtime palette")
+
 if __name__ == "__main__":
     main()
+    fix_riku()
