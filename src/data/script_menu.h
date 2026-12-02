@@ -786,6 +786,14 @@ static const struct MenuAction MultichoiceList_EttyDockChoose[] =
     {sEttyDockComeBackLater},
 };
 
+static const u8 sEttyShinyYes[] = _("Yes!");
+static const u8 sEttyShinyNo[] = _("Wait, no.");
+static const struct MenuAction MultichoiceList_EttyShinyConfirm[] =
+{
+    {sEttyShinyYes},
+    {sEttyShinyNo},
+};
+
 struct MultichoiceListStruct
 {
     const struct MenuAction *list;
@@ -909,6 +917,7 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_FALLARBOR_TENT_RULES]       = MULTICHOICE(MultichoiceList_FallarborTentRules),
     [MULTI_TAG_MATCH_TYPE]             = MULTICHOICE(MultichoiceList_TagMatchType),
     [MULTI_ETTY_DOCK_CHOOSE]            = MULTICHOICE(MultichoiceList_EttyDockChoose),
+    [MULTI_ETTY_SHINY_CONFIRM]          = MULTICHOICE(MultichoiceList_EttyShinyConfirm),
 };
 
 const u8 *const gStdStrings[] =
