@@ -83,8 +83,8 @@ if __name__ == "__main__":
 def install_civillian():
     dest = ROOT / "graphics/pokemon/civillian"
     dest.mkdir(parents=True, exist_ok=True)
-    normal = [(255,0,255),(0,0,0),(200,255,24),(43,50,18)] + [(i*8,i*8,i*8) for i in range(4,16)]
-    shiny = [(255,0,255),(0,0,0),(235,0,0),(12,174,220)] + [(i*8,i*8,i*8) for i in range(4,16)]
+    normal = [(255,0,255),(0,0,0),(235,0,0),(12,174,220)] + [(i*8,i*8,i*8) for i in range(4,16)]
+    shiny = [(255,0,255),(0,0,0),(200,255,24),(43,50,18)] + [(i*8,i*8,i*8) for i in range(4,16)]
     encoded = [
         "eJztleEOgyAMhGX3/u88tYAtmqV3mMwl6x814bteodRl+cdDo8RQOUrC1gF4nQJJ/gKtkROY5QcBcLwzYE8nR/L2MsujyP4P8it8U8HxSvPwnwI/iAn+WX6ZbODVgE8JsENgv77yAAjjAxbE7DEBZwTdDKVhNgJPCQz+kRxfB74TaALbPKQmMF57WldAsnsa7/1v1lfFvIEVLG7/60d+C4ttVshPnEFbGhqIb8CRR7KCuvLEE/ktVbwAZPlj/UzUVDLfZW7iidaNApg0MMs/ZQN/lL/tAPjx33nm13XBU7++a564+mceT+ElhcALAqX02an1kJ+kAu8msVSA5e02JL5ugEBPHJwT+LzgDaQUB6E=",
         "eJztldsOxCAIRLX8/z+vNwi07obBbmKT8twzTBXGlN7atLKtKAdJ9O+I6LgUkY+foKN8Blb57wKuM3z5v/GeAXo8nxYHuBjQLcvWgSHQ1jccACY+qBeQPV1AGSExA2l0G4aHBE7+qV4eIDAIYoGah1AC09Haqh9wTg/z2n+1XhT9BnLLasWzpJtvn5r+wB1wLzNAfgMyrGfeKcALcOaBBZjwCfj90Sq6QNwqzIvMTTwwulaAFg2s8rsc4EP52y4Aj3/hkadrwkNP35wHVv/K0y58SMHwAYGcJTtjM6STNMBLEvc3OMDz6xk+Pz6AAL1wcUrg9wcfySAHqA=="
@@ -106,7 +106,7 @@ def install_civillian():
     assert (dest/"normal.pal").read_bytes() != (dest/"shiny.pal").read_bytes()
     for name in ("front", "back", "anim_front"):
         with Image.open(dest/(name+".png")) as check:
-            assert check.getpalette()[6:12] == [200,255,24,43,50,18]
+            assert check.getpalette()[6:12] == [235,0,0,12,174,220]
     icon_from_front(frames[0]).save(dest/"icon.png", transparency=0)
 
 if __name__ == "__main__":
