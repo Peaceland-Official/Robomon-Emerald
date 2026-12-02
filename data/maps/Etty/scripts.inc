@@ -282,7 +282,7 @@ Etty_EreeLabDoor_BagFullText:
 	.string "Make room for the NORMAL OIL.$"
 
 @ The dock repairman and boat share the same interactive first step.
-@ Civillian is registered, but the selector is not implemented yet.
+@ Civilian is registered, but the selector is not implemented yet.
 @ Until selection is implemented, never fake a selection,
 @ remove a ROBOMON or warp to MiningVille before the PC/party selector exists.
 Etty_Dock_BoatRepairman::
@@ -349,8 +349,14 @@ Etty_Dock_TravelOffer:
 
 Etty_Dock_Travel:
     closemessage
+    fadescreen FADE_TO_BLACK
+    hideobjectat OBJ_EVENT_ID_PLAYER, MAP_ETTY
+    hideobjectat 3, MAP_ETTY
+    fadescreen FADE_FROM_BLACK
     applymovement 4, Etty_Dock_BoatDepart
     waitmovement 4
+    fadescreen FADE_TO_BLACK
+    showobjectat OBJ_EVENT_ID_PLAYER, MAP_ETTY
     setflag FLAG_MININGVILLE_ARRIVED_BY_BOAT
     warp MAP_MINING_VILLE_CASTLE_HALL, 32, 26
     waitstate
@@ -365,7 +371,7 @@ Etty_Dock_BoatDepart:
 
 Etty_Dock_ShinyWarningText:
     .string "Wha- Hey! Y-you caught this?!\p"
-    .string "I can’t take a shiny Civillian!\p"
+    .string "I can’t take a shiny Civilian!\p"
     .string "Are you sure you want to give\n"
     .string "this to me?$"
 
@@ -381,16 +387,16 @@ Etty_Dock_WrongSpecies:
     return
 
 Etty_Dock_SelectCivillianText:
-    .string "Choose a spare Civillian.$"
+    .string "Choose a spare Civilian.$"
 
 Etty_Dock_OnlyOneMonText:
     .string "Keep your only ROBOMON!$"
 
 Etty_Dock_WrongSpeciesText:
-    .string "I need a Civillian ROBOMON!$"
+    .string "I need a Civilian ROBOMON!$"
 
 Etty_Dock_FoundPartyCivillianText:
-    .string "You have a Civillian!\p"
+    .string "You have a Civilian!\p"
     .string "Keep it safe for now.$"
 
 Etty_Dock_OfferChoiceLater:
@@ -400,17 +406,17 @@ Etty_Dock_OfferChoiceLater:
 Etty_Dock_BoatRepairmanIntro:
     .string "Man, this is extremely\n"
     .string "difficult!\p"
-    .string "If only I had a Civillian\n"
+    .string "If only I had a Civilian\n"
     .string "ROBOMON to help me repair\p"
     .string "this boat! Hey! You wouldn’t\n"
     .string "happen to have a spare\p"
-    .string "Civillian ROBOMON lying\n"
+    .string "Civilian ROBOMON lying\n"
     .string "around?!$"
 
 @ No-eligible dialogue is active. The repair-accepted and travel lines below
-@ must stay hidden until a real party/PC Civillian selection is implemented.
+@ must stay hidden until a real party/PC Civilian selection is implemented.
 Etty_Dock_NoCivillianText:
-    .string "You don’t have a Civillian!$"
+    .string "You don’t have a Civilian!$"
 
 Etty_Dock_NoSpareText:
     .string "Don’t have any spare? No\n"
