@@ -263,20 +263,27 @@ def install(name, species, icon_palette_index):
             elif name in ("Baby_Bob", "Sapling") and max(red, green, blue) <= 65:
                 restored.append(valid_black)
             else:
-                restored.append(valid_black if i >= 15 else i + 1)
+                if name == "Baby_Billy":
+                    # Match opaque source RGB directly to valid shared slots.
+                    # Never let padded black entries swallow blue head pixels.
+                    restored.append(min(range(1, 16), key=lambda j:
+                        sum((a-b)**2 for a,b in zip((red,green,blue),
+                            output_palette[3*j:3*j+3]))))
+                else:
+                    restored.append(valid_black if i >= 15 else i + 1)
         image.putdata(restored)
         assert max(image.getdata()) < 16, "GBA 4bpp palette index overflow"
         repair_white_outline(image, aggressive=name in ("Baby_Bob", "Sapling"))
         if name in ("Baby_Bob", "Sapling"):
             remove_detached_artifacts(image)
             enforce_black_silhouette(image)
-        image.save(outdir / filename, transparency=0, optimize=True)
+        image.save(outdir / filename, transparency=0, bits=4)
         indexed.append(image)
     animated = Image.new("P", (64, 128), 0)
     animated.putpalette(output_palette)
     animated.paste(indexed[0], (0, 0))
     animated.paste(indexed[0], (0, 64))
-    animated.save(outdir / "anim_front.png", transparency=0, optimize=True)
+    animated.save(outdir / "anim_front.png", transparency=0, bits=4)
     paltext = "JASC-PAL\n0100\n16\n" + "".join(
         f"{output_palette[3*i]} {output_palette[3*i+1]} {output_palette[3*i+2]}\n"
         for i in range(16)
