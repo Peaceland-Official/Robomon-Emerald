@@ -352,10 +352,14 @@ Etty_Dock_Travel:
     fadescreen FADE_TO_BLACK
     hideobjectat OBJ_EVENT_ID_PLAYER, MAP_ETTY
     hideobjectat 3, MAP_ETTY
+    special SpawnCameraObject
     fadescreen FADE_FROM_BLACK
     applymovement 4, Etty_Dock_BoatDepart
+    applymovement LOCALID_CAMERA, Etty_Dock_BoatDepart
     waitmovement 4
+    waitmovement LOCALID_CAMERA
     fadescreen FADE_TO_BLACK
+    special RemoveCameraObject
     showobjectat OBJ_EVENT_ID_PLAYER, MAP_ETTY
     setflag FLAG_MININGVILLE_ARRIVED_BY_BOAT
     warp MAP_MINING_VILLE_CASTLE_HALL, 32, 26
