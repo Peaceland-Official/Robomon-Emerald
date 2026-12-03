@@ -840,7 +840,12 @@ def main():
             check("specialvar VAR_RESULT, EttySelectedCivillianIsShiny" in first_step
                   and "goto_if_ne VAR_RESULT, 0, Etty_Dock_OfferChoiceLater" in first_step
                   and "applymovement 4, Etty_Dock_BoatDepart" in travel
-                  and "waitmovement 4" in travel,
+                  and "waitmovement 4" in travel
+                  and "special SpawnCameraObject" in travel
+                  and "applymovement LOCALID_CAMERA, Etty_Dock_BoatDepart" in travel
+                  and "waitmovement LOCALID_CAMERA" in travel
+                  and "special RemoveCameraObject" in travel
+                  and travel.index("special RemoveCameraObject") < travel.index("warp MAP_MINING_VILLE_CASTLE_HALL"),
                   "Dock shiny cancellation and boat departure must remain wired")
 
     for message in warnings:
