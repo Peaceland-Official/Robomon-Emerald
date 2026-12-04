@@ -140,6 +140,42 @@ def assert_rom_black_outline(name, rom_tiles, rom_palette):
     print(f"PASS {name}: ROM tile-decode yields {visible} opaque pixels "
           f"and {boundary} truly black silhouette-edge pixels")
 
+def check_capture_roboboard(rom):
+    board = ROOT / "graphics/intro_roboboard.png"
+    tiles = gba_tiles(board)
+    with Image.open(board) as image:
+        colors = image.getpalette()[:48]
+    palette = struct.pack("<16H", *(
+        (r >> 3) | ((g >> 3) << 5) | ((b >> 3) << 10)
+        for r, g, b in zip(colors[0::3], colors[1::3], colors[2::3])
+    ))
+
+    # The capture sheet's size and graphics tag identify the BALL_POKE
+    # entry independently of Wem's separate intro sprite tag.
+    sheet_fields = struct.pack("<HH", len(tiles), 55000)
+    cursor = rom.find(sheet_fields, 4)
+    while cursor != -1:
+        address = struct.unpack_from("<I", rom, cursor - 4)[0]
+        offset = address - 0x08000000
+        header = struct.pack("<I", len(tiles) << 8 | 0x10)
+        if 0 <= offset < len(rom) and rom[offset:offset + 4] == header:
+            if decompress_lz10(rom, offset, len(tiles)) == tiles:
+                break
+        cursor = rom.find(sheet_fields, cursor + 1)
+    else:
+        return False
+
+    header = struct.pack("<I", len(palette) << 8 | 0x10)
+    offset = rom.find(header)
+    while offset != -1:
+        entry = struct.pack("<IH", 0x08000000 + offset, 55000)
+        if entry in rom and decompress_lz10(rom, offset, len(palette)) == palette:
+            print("PASS capture Roboboard: all three frames and palette linked to the battle sprite tag")
+            return True
+        offset = rom.find(header, offset + 1)
+    return False
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("rom", type=Path)
@@ -287,6 +323,8 @@ def main():
         print("PASS The Controller: compiled ROM front has face/buttons; "
               "back is plain blue and distinct from front")
         print("NOTE: decoded ROM graphics checks are not emulator battle screenshots.")
+    if not check_capture_roboboard(rom):
+        missing.append("battle capture Roboboard tiles or palette")
     if missing:
         print("WARNING: missing exact compiled assets or mappings: " + ", ".join(missing))
         print("Check graphics conversion, linker references, and alternate tile ordering.")

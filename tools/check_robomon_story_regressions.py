@@ -300,8 +300,8 @@ require(set(factory_npcs) == {"Etty_Factory_Scientist",
         "Factory must contain only the healer and WORLD MAP giver")
 require((factory_npcs["Etty_Factory_Scientist"]["x"],
          factory_npcs["Etty_Factory_Scientist"]["y"]) == (7, 2) and
-        factory_npcs["Etty_Factory_Scientist"]["graphics_id"] == "OBJ_EVENT_GFX_NURSE",
-        "Factory nurse must remain behind the healing desk")
+        factory_npcs["Etty_Factory_Scientist"]["graphics_id"] == "OBJ_EVENT_GFX_FACTORY_LADY",
+        "Factory lady must use her dedicated artwork behind the healing desk")
 require((factory_npcs["Etty_Factory_MysteriousMan"]["x"],
          factory_npcs["Etty_Factory_MysteriousMan"]["y"]) == (4, 4),
         "Mysterious Man must remain accessible inside Factory")

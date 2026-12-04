@@ -31,11 +31,11 @@ def sprite(encoded):
     im.putdata(raw)
     return im
 
-def icon_from_front(front):
-    """Remap front art into an existing engine icon palette (slot 0)."""
-    original = Image.open(ROOT / "graphics/pokemon/zigzagoon/icon.png")
-    assert original.mode == "P" and original.size == (32, 64)
-    palette = original.getpalette()
+def icon_from_front(front, palette_index):
+    """Remap front art into the engine palette assigned to the species."""
+    path = ROOT / f"graphics/pokemon/icon_palettes/icon_palette_{palette_index}.pal"
+    palette = [int(channel) for line in path.read_text().splitlines()[3:]
+               for channel in line.split()]
     colors = [tuple(palette[3*i:3*i+3]) for i in range(16)]
     rgba = front.convert("RGBA")
     rgba.putalpha(Image.frombytes("L", (64, 64),
@@ -70,7 +70,7 @@ def main():
     palette = "JASC-PAL\n0100\n16\n" + "".join("%d %d %d\n" % c for c in COLORS)
     for name in ("normal", "shiny"):
         (DEST / (name + ".pal")).write_text(palette)
-    icon_from_front(front).save(DEST / "icon.png", transparency=0, optimize=True)
+    icon_from_front(front, 2).save(DEST / "icon.png", transparency=0, optimize=True)
     assert all(i in set(range(16)) for i in front.getdata())
     assert {6, 7, 8, 9, 11}.issubset(set(front.getdata()))
     assert set(back.getdata()).issubset({0, 1, 2, 5, 14})
@@ -120,7 +120,7 @@ def install_civillian():
     for name in ("front", "back", "anim_front"):
         with Image.open(dest/(name+".png")) as check:
             assert check.getpalette()[6:12] == [235,0,0,12,174,220]
-    icon_from_front(frames[0]).save(dest/"icon.png", transparency=0)
+    icon_from_front(frames[0], 3).save(dest/"icon.png", transparency=0)
 
 if __name__ == "__main__":
     install_civillian()
@@ -128,11 +128,9 @@ if __name__ == "__main__":
 
 def install_factory_lady():
     """Hand-pixelled pink hijab and full-length abaya, using NPC_1 palette."""
-    path = ROOT / "graphics/object_events/pics/people/nurse.png"
-    original = Image.open(path)
-    assert original.width % 16 == 0 and original.height % 32 == 0
+    path = ROOT / "graphics/object_events/pics/people/factory_lady.png"
     palette = [int(v) for v in (ROOT / "graphics/object_events/palettes/npc_1.pal").read_text().splitlines()[3:] for v in v.split()]
-    sheet = Image.new("P", original.size, 0)
+    sheet = Image.new("P", (64, 32), 0)
     sheet.putpalette(palette + [0] * (768-len(palette)))
     from PIL import ImageDraw
     for index in range((sheet.width//16)*(sheet.height//32)):

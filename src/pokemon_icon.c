@@ -7,9 +7,7 @@
 #include "constants/pokemon_icon.h"
 
 #define INVALID_ICON_SPECIES SPECIES_OLD_UNOWN_J
-// Only these three palettes have actual artwork data; entries 3..5 in the
-// legacy palette table are placeholders and must never consume OBJ slots.
-#define MON_ICON_VALID_PALETTES 3 // Oddly specific, used when an icon should be a ?. Any of the 'old unown' would work
+#define MON_ICON_VALID_PALETTES 4
 
 struct MonIconSpriteTemplate
 {
@@ -730,7 +728,7 @@ const u8 gMonIconPaletteIndices[] =
     [SPECIES_CELEBI] = 1,
     [SPECIES_OLD_UNOWN_B] = 1,
     [SPECIES_OLD_UNOWN_C] = 2, // Match Zigzagoon's fixed icon palette used by THE CONTROLLER icon
-    [SPECIES_OLD_UNOWN_D] = 0,
+    [SPECIES_CIVILLIAN] = 3,
     [SPECIES_OLD_UNOWN_E] = 0,
     [SPECIES_OLD_UNOWN_F] = 0,
     [SPECIES_OLD_UNOWN_G] = 0,
@@ -923,12 +921,7 @@ const struct SpritePalette gMonIconPaletteTable[] =
     { gMonIconPalettes[0], POKE_ICON_BASE_PAL_TAG + 0 },
     { gMonIconPalettes[1], POKE_ICON_BASE_PAL_TAG + 1 },
     { gMonIconPalettes[2], POKE_ICON_BASE_PAL_TAG + 2 },
-
-// There are only 3 actual palettes. The following are unused
-// and don't point to valid data.
     { gMonIconPalettes[3], POKE_ICON_BASE_PAL_TAG + 3 },
-    { gMonIconPalettes[4], POKE_ICON_BASE_PAL_TAG + 4 },
-    { gMonIconPalettes[5], POKE_ICON_BASE_PAL_TAG + 5 },
 };
 
 static const struct OamData sMonIconOamData =
@@ -1294,7 +1287,6 @@ static u8 CreateMonIconSprite(struct MonIconSpriteTemplate *iconTemplate, s16 x,
     if (IndexOfSpritePaletteTag(iconTemplate->paletteTag) == 0xFF)
     {
         u16 paletteIndex = iconTemplate->paletteTag - POKE_ICON_BASE_PAL_TAG;
-        // Only indices 0..2 have valid icon palette data.
         if (paletteIndex >= MON_ICON_VALID_PALETTES)
             return MAX_SPRITES;
         LoadSpritePalette(&gMonIconPaletteTable[paletteIndex]);

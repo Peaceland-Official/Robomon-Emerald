@@ -1,5 +1,5 @@
-const u32 gBallGfx_Poke[] = INCGFX_U32("graphics/balls/poke.png", ".4bpp.lz");
-const u32 gBallPal_Poke[] = INCGFX_U32("graphics/balls/poke.png", ".gbapal.lz");
+const u32 gBallGfx_Poke[] = INCGFX_U32("graphics/intro_roboboard.png", ".4bpp.lz");
+const u32 gBallPal_Poke[] = INCGFX_U32("graphics/intro_roboboard.png", ".gbapal.lz");
 
 const u32 gBallGfx_Great[] = INCGFX_U32("graphics/balls/great.png", ".4bpp.lz");
 const u32 gBallPal_Great[] = INCGFX_U32("graphics/balls/great.png", ".gbapal.lz");

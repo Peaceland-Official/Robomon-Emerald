@@ -150,6 +150,13 @@ with Image.open(ROOT / "graphics/intro_roboboard.png") as board:
         assert visible >= 5, f"Intro Roboboard frame {frame} is blank"
 print("PASS: intro Roboboard has three visible indexed frames")
 
+ball_graphics = (ROOT / "src/data/graphics/pokeballs.h").read_text()
+assert 'gBallGfx_Poke[] = INCGFX_U32("graphics/intro_roboboard.png", ".4bpp.lz")' in ball_graphics
+assert 'gBallPal_Poke[] = INCGFX_U32("graphics/intro_roboboard.png", ".gbapal.lz")' in ball_graphics
+ball_loader = intro.split("void LoadBallGfx(u8 ballId)", 1)[1].split("void FreeBallGfx", 1)[0]
+assert "case BALL_POKE:" in ball_loader.split("default:", 1)[0]
+print("PASS: battle capture loads the Roboboard and retains its open frame")
+
 
 # The approved Bob/Sapling drawings occupy a full 64x64 battle canvas.
 # Their original Pokemon species used smaller coordinate boxes; retaining

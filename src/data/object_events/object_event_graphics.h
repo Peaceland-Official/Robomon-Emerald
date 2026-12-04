@@ -130,6 +130,7 @@ const u32 gObjectEventPic_CyclingTriathleteF[] = INCGFX_U32("graphics/object_eve
 const u32 gObjectEventPic_Man4[] = INCGFX_U32("graphics/object_events/pics/people/man_4.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_Man5[] = INCGFX_U32("graphics/object_events/pics/people/man_5.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_Nurse[] = INCGFX_U32("graphics/object_events/pics/people/nurse.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_FactoryLady[] = INCGFX_U32("graphics/object_events/pics/people/factory_lady.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_ItemBall[] = INCGFX_U32("graphics/object_events/pics/misc/item_ball.png", ".4bpp");
 const u32 gObjectEventPic_ProfBirch[] = INCGFX_U32("graphics/object_events/pics/people/prof_birch.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_ReporterM[] = INCGFX_U32("graphics/object_events/pics/people/reporter_m.png", ".4bpp", "-mwidth 2 -mheight 4");

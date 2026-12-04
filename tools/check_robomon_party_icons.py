@@ -15,6 +15,7 @@ ICONS = (
     ("Baby Billy", "aron", 382, 2),
     ("Baby Bob", "zigzagoon", 288, 2),
     ("Sapling", "treecko", 277, 1),
+    ("Civilian", "civillian", 254, 3),
 )
 
 
@@ -57,20 +58,18 @@ def check_icon_sprite_lifetime():
     # Missing palettes must never wrap 0xFF to slot 15 and recolour icons.
     assert "IndexOfSpritePaletteTag(iconTemplate->paletteTag) == 0xFF" in body
     assert "LoadSpritePalette(&gMonIconPaletteTable[paletteIndex]);" in body
-    assert "#define MON_ICON_VALID_PALETTES 3" in source
+    assert "#define MON_ICON_VALID_PALETTES 4" in source
     assert "if (paletteIndex >= MON_ICON_VALID_PALETTES)" in body
-    # The legacy palette table contains three placeholder entries (3..5).
-    # Loading those consumes OBJ palette slots and can corrupt icon colours.
-    # Every species must use only one of the three real palette assets.
+    # Species must use actual palette assets to avoid corrupting OBJ palettes.
     assert "ARRAY_COUNT(gMonIconPaletteTable)" not in source
     assert source.count("MON_ICON_VALID_PALETTES") >= 5
     palette_index_table = source.split("const u8 gMonIconPaletteIndices[] =", 1)[1].split(
         "const struct SpritePalette gMonIconPaletteTable", 1)[0]
     import re
     indices = [int(value) for value in re.findall(r"\]\s*=\s*(\d+)", palette_index_table)]
-    assert len(indices) >= 400 and set(indices) == {0, 1, 2}, (
+    assert len(indices) >= 400 and set(indices) == {0, 1, 2, 3}, (
         "Species reference invalid or placeholder icon palettes", set(indices))
-    assert len(list((ROOT / "graphics/pokemon/icon_palettes").glob("icon_palette_*.pal"))) == 3
+    assert len(list((ROOT / "graphics/pokemon/icon_palettes").glob("icon_palette_*.pal"))) == 4
     assert body.index("LoadSpritePalette(&gMonIconPaletteTable[paletteIndex]);") < body.index("spriteId = CreateSprite(spriteTemplate")
     assert body.index("if (spriteId == MAX_SPRITES)") < body.index("gSprites[spriteId].animPaused")
     assert source.count(
@@ -119,6 +118,8 @@ def main():
             assert palette[:48] == expected_rgb, (
                 f"{name}: icon palette does not match engine's palette "
                 f"{palette_index}; this causes incorrect colours")
+            if name == "Civilian":
+                assert {0, 1, 2, 3} == set(pixels), "Civilian requires transparent, black, red and cyan pixels"
             payload = gba_tiles(im)
         assert len(payload) == 1024, f"{name}: expected 1024-byte 4bpp icon"
         print(f"PASS {name}: two 32x32 icon frames, runtime palette "
@@ -138,7 +139,7 @@ def main():
         assert common, (
             "Starter icons not referenced by the same species-indexed "
             "gMonIconTable (4-byte pointer stride)")
-        print("PASS: compiled ROM references all three icons in the correct "
+        print("PASS: compiled ROM references all checked icons in the correct "
               f"species table at {[hex(x) for x in sorted(common)]}")
     print("NOTE: icon payload checks do not prove the party menu was opened "
           "in real mGBA.")

@@ -219,7 +219,7 @@ enum {
     PALTAG_MON_ICON_0 = POKE_ICON_BASE_PAL_TAG,
     PALTAG_MON_ICON_1, // Used implicitly in CreateMonIconSprite
     PALTAG_MON_ICON_2, // Used implicitly in CreateMonIconSprite
-    PALTAG_3, // Unused
+    PALTAG_MON_ICON_3, // Used implicitly for Civilian
     PALTAG_4, // Unused
     PALTAG_5, // Unused
     PALTAG_DISPLAY_MON,

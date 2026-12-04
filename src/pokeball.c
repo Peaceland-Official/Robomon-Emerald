@@ -58,8 +58,7 @@ static u16 GetBattlerPokeballItemId(u8 battler);
 #define GFX_TAG_PREMIER_BALL 55011
 #define GFX_TAG_INTRO_ROBOBOARD 55012
 
-// Only Professor Wem\'s opening release uses this artwork.
-static const u32 sIntroRoboboardGfx[] = INCGFX_U32("graphics/intro_roboboard.png", ".4bpp.lz");
+// Professor Wem’s opening release uses an uncompressed palette.
 static const u16 sIntroRoboboardPal[] = INCGFX_U16("graphics/intro_roboboard.png", ".gbapal");
 
 const struct CompressedSpriteSheet gBallSpriteSheets[POKEBALL_COUNT] =
@@ -1039,7 +1038,7 @@ static void CreateIntroReleaseSprite(u8 monSpriteId, u8 monPalNum, u8 x, u8 y, u
 
     if (useRoboboard)
     {
-        const struct CompressedSpriteSheet sheet = {sIntroRoboboardGfx, 384, GFX_TAG_INTRO_ROBOBOARD};
+        const struct CompressedSpriteSheet sheet = {gBallGfx_Poke, 384, GFX_TAG_INTRO_ROBOBOARD};
         // The PNG .gbapal is RAW 16-colour data, not LZ-compressed.
         // Decompressing it corrupted Wem's intro Roboboard colours.
         const struct SpritePalette palette = {sIntroRoboboardPal, GFX_TAG_INTRO_ROBOBOARD};
@@ -1349,6 +1348,7 @@ void LoadBallGfx(u8 ballId)
 
     switch (ballId)
     {
+    case BALL_POKE: // Roboboard has its own open frame.
     case BALL_DIVE:
 // BUGFIX: The thrown Timer Ball has a unique fully open sprite that is never used, as it was never included in this case
 #ifdef BUGFIX
