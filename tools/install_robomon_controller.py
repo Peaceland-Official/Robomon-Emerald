@@ -99,6 +99,12 @@ def install_civillian():
             for x in range(64):
                 if im.getpixel((x,y)) == 3:
                     im.putpixel((x,y), 2)
+        # Arms are cyan, not red. Remove red flecks below the head
+        # without changing the black outline or transparent background.
+        for y in range(min(top+19,64),64):
+            for x in range(64):
+                if im.getpixel((x,y)) == 2:
+                    im.putpixel((x,y), 3)
         im.putpalette([v for rgb in normal for v in rgb]+[0]*720)
         im.save(dest/(name+".png"), transparency=0, bits=4)
         frames.append(im)
