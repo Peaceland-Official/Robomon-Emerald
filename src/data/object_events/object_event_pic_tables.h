@@ -2243,3 +2243,23 @@ static const struct SpriteFrameImage sPicTable_YunaNormal[] = {
     overworld_frame(gObjectEventPic_YunaNormal, 2, 4, 7),
     overworld_frame(gObjectEventPic_YunaNormal, 2, 4, 8),
 };
+
+static const struct SpriteFrameImage sPicTable_ProwerWalking[] = {
+    overworld_frame(gObjectEventPic_ProwerWalking, 2, 4, 0),
+    overworld_frame(gObjectEventPic_ProwerWalking, 2, 4, 1),
+    overworld_frame(gObjectEventPic_ProwerWalking, 2, 4, 2),
+    overworld_frame(gObjectEventPic_ProwerWalking, 2, 4, 3),
+    overworld_frame(gObjectEventPic_ProwerWalking, 2, 4, 4),
+    overworld_frame(gObjectEventPic_ProwerWalking, 2, 4, 5),
+    overworld_frame(gObjectEventPic_ProwerWalking, 2, 4, 6),
+    overworld_frame(gObjectEventPic_ProwerWalking, 2, 4, 7),
+    overworld_frame(gObjectEventPic_ProwerWalking, 2, 4, 8),
+};
+
+static const struct SpriteFrameImage sPicTable_ProwerSeated[] = {
+    overworld_frame(gObjectEventPic_ProwerSeated, 4, 4, 0),
+};
+
+static const struct SpriteFrameImage sPicTable_ProwerAngry[] = {
+    overworld_frame(gObjectEventPic_ProwerAngry, 4, 4, 0),
+};

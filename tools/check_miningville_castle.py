@@ -299,12 +299,16 @@ for name, (entry, exit_tile, hall_landing) in castle_routes.items():
     assert open_tile(*hall_landing), (
         name, "return lands on blocked hall tile", hall_landing)
 
-# The stand-in King Prower must be interactable from a floor tile; do not
-# confuse the existence of his NPC object with an accessible throne.
+# King Prower must be reachable from the carpet in front of the throne.
 throne = load("MiningVille_Castle_ThroneRoom")
 assert len(throne["object_events"]) == 1
 prower = throne["object_events"][0]
 assert prower["script"] == "MiningVille_Castle_Prower"
+assert prower["graphics_id"] == "OBJ_EVENT_GFX_PROWER_SEATED"
+assert throne["layout"] == "LAYOUT_MININGVILLE_CASTLE_THRONE_ROOM"
+assert layouts[throne["layout"]]["secondary_tileset"] == "gTileset_MiningVilleThrone"
+for y in range(5, 12):
+    assert [tile_at(throne, x, y) for x in range(5, 8)] == [0x3205, 0x3204, 0x3206]
 prower_tile = (prower["x"], prower["y"])
 # Recompute from the throne entrance while treating Prower as an obstacle.
 width, height, cells = layout_tiles(throne)

@@ -83,9 +83,9 @@
 #define OBJ_EVENT_GFX_UNUSED_NATU_DOLL            76
 #define OBJ_EVENT_GFX_EREE OBJ_EVENT_GFX_UNUSED_NATU_DOLL // Reuse unused doll slot
 #define OBJ_EVENT_GFX_FACTORY_LADY               77 // Formerly an unused doll slot
-#define OBJ_EVENT_GFX_UNUSED_SQUIRTLE_DOLL        78
-#define OBJ_EVENT_GFX_UNUSED_WOOPER_DOLL          79
-#define OBJ_EVENT_GFX_UNUSED_PIKACHU_DOLL         80
+#define OBJ_EVENT_GFX_PROWER_WALKING             78
+#define OBJ_EVENT_GFX_PROWER_SEATED              79
+#define OBJ_EVENT_GFX_PROWER_ANGRY               80
 #define OBJ_EVENT_GFX_UNUSED_PORYGON2_DOLL        81
 #define OBJ_EVENT_GFX_CUTTABLE_TREE               82
 #define OBJ_EVENT_GFX_MART_EMPLOYEE               83

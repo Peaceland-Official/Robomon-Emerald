@@ -1636,3 +1636,10 @@ const u16 gTilesetPalettes_UnionRoom[][16] =
 };
 
 const u32 gTilesetTiles_UnionRoom[] = INCGFX_U32("data/tilesets/secondary/union_room/tiles.png", ".4bpp.lz");
+
+const u32 gTilesetTiles_MiningVilleThrone[] = INCGFX_U32("data/tilesets/secondary/miningville_throne/tiles.png", ".4bpp.lz");
+
+const u16 gTilesetPalettes_MiningVilleThrone[16][16] =
+{
+    [6] = INCGFX_U16("data/tilesets/secondary/miningville_throne/gold.pal", ".gbapal"),
+};

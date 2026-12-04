@@ -4490,6 +4490,16 @@
       "secondary_tileset": "gTileset_MiningVilleCastle",
       "border_filepath": "data/layouts/LittlerootTown_BrendansHouse_1F/border.bin",
       "blockdata_filepath": "data/layouts/MiningVille_Castle_Hall/map.bin"
+    },
+    {
+      "id": "LAYOUT_MININGVILLE_CASTLE_THRONE_ROOM",
+      "name": "MiningVille_Castle_ThroneRoom_Layout",
+      "width": 13,
+      "height": 13,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_MiningVilleThrone",
+      "border_filepath": "data/layouts/MiningVille_Castle_ThroneRoom/border.bin",
+      "blockdata_filepath": "data/layouts/MiningVille_Castle_ThroneRoom/map.bin"
     }
   ]
 }

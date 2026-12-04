@@ -1,7 +1,7 @@
 {
   "id": "MAP_MINING_VILLE_CASTLE_THRONE_ROOM",
   "name": "MiningVille_Castle_ThroneRoom",
-  "layout": "LAYOUT_EVER_GRANDE_CITY_CHAMPIONS_ROOM",
+  "layout": "LAYOUT_MININGVILLE_CASTLE_THRONE_ROOM",
   "music": "MUS_DUMMY",
   "region_map_section": "MAPSEC_LITTLEROOT_TOWN",
   "requires_flash": false,
@@ -15,9 +15,9 @@
   "connections": null,
   "object_events": [
     {
-      "graphics_id": "OBJ_EVENT_GFX_GENTLEMAN",
+      "graphics_id": "OBJ_EVENT_GFX_PROWER_SEATED",
       "x": 6,
-      "y": 5,
+      "y": 4,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
