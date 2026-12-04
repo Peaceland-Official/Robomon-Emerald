@@ -92,6 +92,13 @@ def install_civillian():
     frames = []
     for name, payload in zip(("front","back"), encoded):
         im = sprite(payload)
+        # Clean stray cyan pixels inside the red head, preserving black facial features.
+        occupied = [(x,y) for y in range(64) for x in range(64) if im.getpixel((x,y))]
+        top = min(y for x,y in occupied)
+        for y in range(top, min(top+19,64)):
+            for x in range(64):
+                if im.getpixel((x,y)) == 3:
+                    im.putpixel((x,y), 2)
         im.putpalette([v for rgb in normal for v in rgb]+[0]*720)
         im.save(dest/(name+".png"), transparency=0, bits=4)
         frames.append(im)
@@ -142,6 +149,15 @@ def install_factory_lady():
                 d.point((x+4,9), fill=15)
             d.line((x+2,11,x+3,11), fill=3)
         d.line([(4,14),(8,16),(11,14)], fill=6)
+        # Shorter, wider silhouette with a friendly expression.
+        if index != 1:
+            d.point((x+1,10), fill=2)
+            d.point((x+4,10), fill=2)
+            d.line([(x+1,11),(x+2,12),(x+3,12),(x+4,11)], fill=4)
+        cropped = frame.crop((0,3,16,31)).resize((16,24), Image.Resampling.NEAREST)
+        frame = Image.new("P", (16,32), 0)
+        frame.putpalette(sheet.getpalette())
+        frame.paste(cropped,(0,7))
         sheet.paste(frame, ((index%(sheet.width//16))*16,(index//(sheet.width//16))*32))
     sheet.save(path, bits=4, transparency=0)
     print("Installed pink hijab and abaya Factory lady sprite")
