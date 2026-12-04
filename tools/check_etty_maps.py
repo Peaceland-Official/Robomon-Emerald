@@ -151,20 +151,22 @@ def main():
                 print(f"ETTY y={y:02d}: " + "".join(
                     overlay.get((x, y), "X" if blocked(x, y) else ".")
                     for x in range(w)))
-            # The expanded exterior uses the existing plain-grass tile,
-            # not copied fragments of Littleroot's canopy. Preserve all
-            # genuine original-town trees, bushes, flowers and buildings.
-            # Run this against the generated binary after the Etty installer.
+            # The original 96-column layout ends at a blocked grass edge.
+            # The eastern extension is open sea with collision for the player.
+            land_width = 96
             check(all(cells[y * w + x] == 0x3001
-                      for y in range(1, 4) for x in range(20, w - 1)),
+                      for y in range(1, 4) for x in range(20, land_width - 1)),
                   "Etty: floating forest fragments in northeast expansion")
             check(all(cells[y * w + x] == 0x3001
-                      for y in range(h - 3, h - 1) for x in range(w - 1)),
+                      for y in range(h - 3, h - 1) for x in range(land_width - 1)),
                   "Etty: floating forest fragments in southern expansion")
-            check(all(cells[x] == 0x3401 for x in range(20, w)),
-                  "Etty: expanded northern boundary must be solid grass")
-            check(all(cells[(h - 1) * w + x] == 0x3401 for x in range(w)),
-                  "Etty: expanded southern boundary must be solid grass")
+            check(all(cells[x] == 0x3401 for x in range(20, land_width)),
+                  "Etty: expanded northern land boundary must be solid grass")
+            check(all(cells[(h - 1) * w + x] == 0x3401 for x in range(land_width)),
+                  "Etty: expanded southern land boundary must be solid grass")
+            check(all(cells[y * w + x] == 0x34A1
+                      for y in range(h) for x in range(land_width, w)),
+                  "Etty: eastern sea extension must be unobstructed, collision-protected water")
             print("ETTY TILE IDS (hex, collision bit included):")
             for y in range(h):
                 print(f"ETTY tiles y={y:02d}: " + " ".join(
