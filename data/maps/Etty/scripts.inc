@@ -350,6 +350,10 @@ Etty_Dock_TravelOffer:
 Etty_Dock_Travel:
     closemessage
     fadescreen FADE_TO_BLACK
+    applymovement LOCALID_PLAYER, Etty_Dock_HidePassenger
+    applymovement 3, Etty_Dock_HidePassenger
+    waitmovement LOCALID_PLAYER
+    waitmovement 3
     hideobjectat OBJ_EVENT_ID_PLAYER, MAP_ETTY
     hideobjectat 3, MAP_ETTY
     special SpawnCameraObject
@@ -360,15 +364,35 @@ Etty_Dock_Travel:
     waitmovement LOCALID_CAMERA
     fadescreen FADE_TO_BLACK
     special RemoveCameraObject
+    applymovement LOCALID_PLAYER, Etty_Dock_ShowPassenger
+    waitmovement LOCALID_PLAYER
     showobjectat OBJ_EVENT_ID_PLAYER, MAP_ETTY
     setflag FLAG_MININGVILLE_ARRIVED_BY_BOAT
     warp MAP_MINING_VILLE_CASTLE_HALL, 32, 26
     waitstate
     return
 
+Etty_Dock_HidePassenger:
+    set_invisible
+    step_end
+
+Etty_Dock_ShowPassenger:
+    set_visible
+    step_end
+
 Etty_Dock_BoatDepart:
     walk_slow_right
     walk_slow_right
+    walk_right
+    walk_right
+    walk_right
+    walk_right
+    walk_right
+    walk_right
+    walk_right
+    walk_right
+    walk_right
+    walk_right
     walk_right
     walk_right
     step_end
