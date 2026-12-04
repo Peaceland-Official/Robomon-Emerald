@@ -754,16 +754,16 @@ def main():
     if "MAP_ETTY" in maps:
         etty = maps["MAP_ETTY"][0]
         layout = layouts["LAYOUT_ETTY"]
-        check((layout["width"], layout["height"]) == (96, 28),
-              "Etty long dock ROAD layout must be 96x28")
+        check((layout["width"], layout["height"]) == (120, 28),
+              "Etty long dock ROAD layout must be 120x28")
         road_file = ROOT / layout["blockdata_filepath"]
-        if road_file.is_file() and road_file.stat().st_size == 96 * 28 * 2:
+        if road_file.is_file() and road_file.stat().st_size == 120 * 28 * 2:
             import struct
-            cells = struct.unpack("<" + "H" * (96 * 28), road_file.read_bytes())
-            check(all(bool(cells[y * 96 + x] & 0x400) == ((x, y) == (89, 20))
+            cells = struct.unpack("<" + "H" * (120 * 28), road_file.read_bytes())
+            check(all(bool(cells[y * 120 + x] & 0x400) == ((x, y) == (89, 20))
                       for y in range(19, 24) for x in range(35, 90)),
                   "Dock ROAD must be walkable except the upper boat overhang (89,20)")
-            check(not cells[21 * 96 + 89] & 0x400 and not cells[22 * 96 + 89] & 0x400,
+            check(not cells[21 * 120 + 89] & 0x400 and not cells[22 * 120 + 89] & 0x400,
                   "Boat interaction tile and southern approach must remain walkable")
             # This must be a visibly paved road, not an invisible collision
             # corridor through the same grass metatile used outside it.
@@ -771,13 +771,13 @@ def main():
             original_town = struct.unpack("<400H", (ROOT / "data/layouts/LittlerootTown/map.bin").read_bytes())
             road_tile = original_town[9 * 20 + 5] & 0x3FF
             check(road_tile not in (0x001, 0x131), "Road reference must not be grass or gym signage")
-            check(all((cells[y * 96 + x] & 0x3FF) == road_tile
+            check(all((cells[y * 120 + x] & 0x3FF) == road_tile
                       for y in range(19, 24) for x in range(35, 90)),
                   "Dock ROAD must use the existing paved path tiles")
-            check(all(cells[y * 96 + x] & 0x400
+            check(all(cells[y * 120 + x] & 0x400
                       for y in range(17, 25) for x in range(90, 95)),
                   "Boat must sit on collision-protected existing water tiles")
-            check(not cells[23 * 96 + 34] & 0x400,
+            check(not cells[23 * 120 + 34] & 0x400,
                   "Road approach behind Etty Factory must remain walkable")
         events = etty["object_events"]
         repairmen = [e for e in events if e.get("script") == "Etty_Dock_BoatRepairman"]
