@@ -13,7 +13,8 @@ MiningVille_Castle_Prower::
     end
 
 MiningVille_Castle_ProwerText:
-    .string "Hello, esteemed guest! You may\n"
+    .string "King Prower IV: Hello, esteemed\n"
+    .string "guest! You may\p"
     .string "travel and document anywhere\n"
     .string "in the castle!\p"
     .string "Just.. not the basement :)$"
