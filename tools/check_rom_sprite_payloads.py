@@ -287,14 +287,18 @@ def main():
                 raise AssertionError(f"{label}: ROM payload differs from approved art")
             return actual
 
-        # Billy's rear head must retain blue pixels in the compiled palette.
+        # Billy’s original rear head is gray, above his blue body.
         billy_palette = struct.unpack("<16H", read_verified_rom_payload("Baby Billy normal palette"))
         billy_back = unpack_gba_4bpp(read_verified_rom_payload("Baby Billy back"))
         blue_pixels = sum(1 for index in billy_back if index and
                           ((billy_palette[index] >> 10) & 31) > (billy_palette[index] & 31) + 3)
         if blue_pixels == 0:
             raise AssertionError("Baby Billy ROM back has lost all blue pixels")
-        print(f"PASS Baby Billy compiled rear: {blue_pixels} blue pixels; correct species table")
+        head_colors = (billy_palette[index] for index in billy_back[25 * 64:41 * 64] if index)
+        gray_pixels = sum(1 for color in head_colors if color == (18 | 18 << 5 | 18 << 10))
+        if gray_pixels < 200:
+            raise AssertionError("Baby Billy ROM back has lost the gray head from the original artwork")
+        print(f"PASS Baby Billy compiled rear: {gray_pixels} gray head pixels and {blue_pixels} blue body pixels")
         for name in ("Baby Bob", "Sapling"):
             palette = read_verified_rom_payload(f"{name} normal palette")
             for view in ("front", "back"):

@@ -106,7 +106,7 @@ def install_icon(front, outdir, palette_index):
     assert max(output.getdata()) <= 15
     output.save(path, transparency=0, optimize=True)
 
-def repair_white_outline(sprite, aggressive=False):
+def repair_white_outline(sprite, aggressive=False, light_threshold=110):
     """Repair connected pale/grey outline fragments without touching enclosed eyes.
 
     Pale grey and white pixels from the recovered artwork survive quantisation two or
@@ -125,7 +125,7 @@ def repair_white_outline(sprite, aggressive=False):
         r, g, b = palette[3*slot:3*slot+3]
         if ((aggressive and min(r, g, b) >= 115 and
              max(r, g, b) - min(r, g, b) <= 95) or
-            (not aggressive and min(r, g, b) >= 110 and
+            (not aggressive and min(r, g, b) >= light_threshold and
              max(r, g, b) - min(r, g, b) <= 28)):
             white.add(i)
     # Seed only visible white pixels on the external silhouette. Flood
@@ -274,7 +274,11 @@ def install(name, species, icon_palette_index):
                     restored.append(valid_black if i >= 15 else i + 1)
         image.putdata(restored)
         assert max(image.getdata()) < 16, "GBA 4bpp palette index overflow"
-        repair_white_outline(image, aggressive=name in ("Baby_Bob", "Sapling"))
+        # Billy’s rear head is intentionally gray up to the silhouette.
+        # Flood-filling its edge as a light fringe turns the whole head black.
+        light_threshold = 235 if name == "Baby_Billy" and filename == "back.png" else 110
+        repair_white_outline(image, aggressive=name in ("Baby_Bob", "Sapling"),
+                             light_threshold=light_threshold)
         if name in ("Baby_Bob", "Sapling"):
             remove_detached_artifacts(image)
             enforce_black_silhouette(image)
