@@ -4,7 +4,7 @@ MiningVille_Castle_ThroneRoom_MapScripts::
 
 MiningVille_Castle_ThroneExit::
     lockall
-    warp MAP_MINING_VILLE_CASTLE_HALL, 8, 14
+    warp MAP_MINING_VILLE_CASTLE_HALL, 9, 13
     waitstate
     end
 

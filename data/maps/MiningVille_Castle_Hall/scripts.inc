@@ -1,6 +1,17 @@
 MiningVille_Castle_Hall_MapScripts::
-    map_script MAP_SCRIPT_ON_TRANSITION, MiningVille_Castle_ResetTemp
+    map_script MAP_SCRIPT_ON_TRANSITION, MiningVille_Castle_Hall_OnTransition
+    map_script MAP_SCRIPT_ON_FRAME_TABLE, MiningVille_Castle_Hall_OnFrame
     .byte 0
+
+MiningVille_Castle_Hall_OnFrame:
+    map_script_2 VAR_TEMP_1, 1, MiningVille_Castle_GuardEscort
+    .2byte 0
+
+MiningVille_Castle_Hall_OnTransition:
+    setvar VAR_TEMP_1, 0
+    goto_if_unset FLAG_MININGVILLE_ARRIVED_BY_BOAT, MiningVille_Castle_ResetTemp
+    goto_if_set FLAG_MININGVILLE_GUARD_ESCORTED, MiningVille_Castle_ResetTemp
+    setvar VAR_TEMP_1, 1
 
 MiningVille_Castle_ResetTemp::
     setvar VAR_TEMP_0, 0
@@ -24,47 +35,111 @@ MiningVille_Castle_HideBoatMan::
     setflag FLAG_HIDE_MININGVILLE_BOAT_MAN
     end
 
-MiningVille_Castle_ToRoom1::
+MiningVille_Castle_GuardEscort:
+    setvar VAR_TEMP_1, 0
+    getplayerxy VAR_0x8004, VAR_0x8005
+    goto_if_ne VAR_0x8004, 32, MiningVille_Castle_GuardEscortEnd
+    goto_if_ne VAR_0x8005, 26, MiningVille_Castle_GuardEscortEnd
     lockall
-    warp MAP_MINING_VILLE_CASTLE_GUEST_ROOM1, 8, 7
-    waitstate
-    end
-
-MiningVille_Castle_ToRoom2::
-    lockall
+    applymovement LOCALID_PLAYER, MiningVille_Castle_FaceGuard
+    waitmovement LOCALID_PLAYER
+    delay 30
+    applymovement LOCALID_MININGVILLE_GUARD, MiningVille_Castle_GuardLead
+    applymovement LOCALID_PLAYER, MiningVille_Castle_FollowGuard
+    waitmovement LOCALID_MININGVILLE_GUARD
+    waitmovement LOCALID_PLAYER
+    setflag FLAG_MININGVILLE_GUARD_ESCORTED
+    removeobject LOCALID_MININGVILLE_GUARD
+    applymovement LOCALID_PLAYER, MiningVille_Castle_EnterGuestRoom
+    waitmovement LOCALID_PLAYER
     warp MAP_MINING_VILLE_CASTLE_GUEST_ROOM2, 8, 7
     waitstate
+MiningVille_Castle_GuardEscortEnd:
     end
 
-MiningVille_Castle_ToRoom3::
-    lockall
-    warp MAP_MINING_VILLE_CASTLE_GUEST_ROOM3, 8, 7
-    waitstate
-    end
+MiningVille_Castle_EnterGuestRoom:
+    walk_up
+    step_end
 
-MiningVille_Castle_ToRoom4::
-    lockall
-    warp MAP_MINING_VILLE_CASTLE_GUEST_ROOM4, 8, 7
-    waitstate
-    end
+MiningVille_Castle_FaceGuard:
+    face_up
+    step_end
 
-MiningVille_Castle_ToThrone::
-    lockall
-    warp MAP_MINING_VILLE_CASTLE_THRONE_ROOM, 6, 11
-    waitstate
-    end
+MiningVille_Castle_GuardLead:
+    walk_up
+    walk_up
+    walk_up
+    walk_up
+    walk_up
+    walk_up
+    walk_up
+    walk_up
+    walk_left
+    walk_left
+    walk_left
+    walk_left
+    walk_left
+    walk_left
+    walk_left
+    walk_left
+    walk_left
+    walk_left
+    walk_left
+    walk_up
+    walk_up
+    walk_up
+    walk_up
+    walk_up
+    walk_up
+    walk_up
+    walk_up
+    walk_left
+    walk_left
+    walk_left
+    walk_left
+    walk_left
+    walk_up
+    walk_up
+    walk_up
+    step_end
 
-MiningVille_Castle_ToKingsBedroom::
-    lockall
-    warp MAP_MINING_VILLE_CASTLE_KINGS_BEDROOM, 3, 6
-    waitstate
-    end
-
-MiningVille_Castle_ToCafeteria::
-    lockall
-    warp MAP_MINING_VILLE_CASTLE_CAFETERIA, 5, 7
-    waitstate
-    end
+MiningVille_Castle_FollowGuard:
+    walk_up
+    walk_up
+    walk_up
+    walk_up
+    walk_up
+    walk_up
+    walk_up
+    walk_up
+    walk_up
+    walk_left
+    walk_left
+    walk_left
+    walk_left
+    walk_left
+    walk_left
+    walk_left
+    walk_left
+    walk_left
+    walk_left
+    walk_left
+    walk_up
+    walk_up
+    walk_up
+    walk_up
+    walk_up
+    walk_up
+    walk_up
+    walk_up
+    walk_left
+    walk_left
+    walk_left
+    walk_left
+    walk_left
+    walk_up
+    walk_up
+    step_end
 
 @ Jaden appears only after the rescue. The two parts of his approved
 @ gift are tracked independently so a full Bag cannot duplicate Normal Oil.

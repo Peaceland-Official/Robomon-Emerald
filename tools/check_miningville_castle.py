@@ -32,13 +32,14 @@ for fragment in ["I feel like something is up", "Something about King Prower",
     assert fragment in guest_scripts, fragment
 
 hall = load("MiningVille_Castle_Hall")
-assert len(hall["coord_events"]) == 9
+assert len(hall["warp_events"]) == 7
+assert [event["script"] for event in hall["coord_events"]] == ["MiningVille_Castle_ExitToFactory"]
 hall_width, hall_height = 40, 30
 raw = (ROOT / "data/layouts/MiningVille_Castle_Hall/map.bin").read_bytes()
 assert len(raw) == hall_width * hall_height * 2
 tiles = struct.unpack("<" + "H" * (hall_width * hall_height), raw)
 def open_tile(x, y):
-    return 0 <= x < hall_width and 0 <= y < hall_height and tiles[y * hall_width + x] == 0x3201
+    return 0 <= x < hall_width and 0 <= y < hall_height and not tiles[y * hall_width + x] & 0x400
 start = (32, 26)
 assert open_tile(*start)
 reachable = {start}
@@ -49,9 +50,14 @@ while queue:
         if point not in reachable and open_tile(*point):
             reachable.add(point)
             queue.append(point)
-for event in hall["coord_events"]:
+for event in hall["warp_events"]:
     p = (event["x"], event["y"])
     assert p in reachable, f"Hallway door unreachable: {p}"
+    assert tiles[p[1] * hall_width + p[0]] == 0x3214, (p, "missing door threshold")
+    assert tiles[(p[1] - 1) * hall_width + p[0]] == 0x0617, (p, "missing door surround")
+assert tiles[23 * hall_width + 8] == 0x3614
+assert any(event["script"] == "MiningVille_Castle_BasementLocked"
+           and (event["x"], event["y"]) == (8, 23) for event in hall["bg_events"])
 
 factory = load("Etty_Factory")
 # The temporary preview guide has been removed from the Factory by request.
@@ -95,7 +101,8 @@ for name in names:
         assert not tile_at(map_data, event["x"], event["y"]) & 0x400, (
             name, "collision-blocked trigger", event["x"], event["y"])
     for npc in map_data["object_events"]:
-        assert f'{npc["script"]}::' in scripts or f'{npc["script"]}::' in guest_scripts
+        assert (npc["script"] == "0x0" or f'{npc["script"]}::' in scripts
+                or f'{npc["script"]}::' in guest_scripts)
         assert not tile_at(map_data, npc["x"], npc["y"]) & 0x400, (
             name, "collision-blocked NPC", npc["x"], npc["y"])
 
@@ -155,13 +162,39 @@ for room_number in range(1, 5):
     exit_script = (MAPS / f"MiningVille_Castle_GuestRoom{room_number}" /
                    "scripts.inc").read_text()
     door_x = room_number * 8
-    door_events = [event for event in hall["coord_events"]
+    door_events = [event for event in hall["warp_events"]
                    if event["x"] == door_x and event["y"] == 6]
     assert len(door_events) == 1, ("missing hall guest door", room_number)
     assert (f"warp MAP_MINING_VILLE_CASTLE_HALL, {door_x}, 8"
             in exit_script), ("unsafe guest-room exit landing", room_number)
     assert open_tile(door_x, 8), ("blocked guest-room exit landing", room_number)
-assert "warp MAP_MINING_VILLE_CASTLE_KINGS_BEDROOM, 3, 6" in hall_scripts
+assert "warp MAP_MINING_VILLE_CASTLE_GUEST_ROOM2, 8, 7" in hall_scripts
+guard = next(npc for npc in hall["object_events"] if npc.get("local_id") == "LOCALID_MININGVILLE_GUARD")
+assert (guard["x"], guard["y"]) == (32, 25)
+assert guard["flag"] == "FLAG_MININGVILLE_GUARD_ESCORTED"
+for label, origin, destination in (
+    ("GuardLead", (guard["x"], guard["y"]), (16, 6)),
+    ("FollowGuard", (32, 26), (16, 7)),
+):
+    movement = hall_scripts.split(f"MiningVille_Castle_{label}:\n", 1)[1].split("    step_end", 1)[0]
+    assert movement.strip()
+    x, y = origin
+    for command in movement.split():
+        dx, dy = {"walk_up": (0, -1), "walk_left": (-1, 0)}[command]
+        x, y = x + dx, y + dy
+        assert open_tile(x, y), (label, "escort crosses a blocked tile", x, y)
+    assert (x, y) == destination
+assert "goto_if_set FLAG_MININGVILLE_GUARD_ESCORTED" in hall_scripts
+escort = hall_scripts.split("MiningVille_Castle_GuardEscort:", 1)[1].split(
+    "MiningVille_Castle_GuardEscortEnd:", 1)[0]
+assert escort.index("MiningVille_Castle_FollowGuard") < escort.index(
+    "waitmovement LOCALID_PLAYER", escort.index("MiningVille_Castle_FollowGuard")) < escort.index(
+    "setflag FLAG_MININGVILLE_GUARD_ESCORTED")
+assert "applymovement LOCALID_PLAYER, MiningVille_Castle_EnterGuestRoom" in escort
+assert "MiningVille_Castle_EnterGuestRoom:\n    walk_up\n    step_end" in hall_scripts
+assert hall_scripts.index("setflag FLAG_MININGVILLE_GUARD_ESCORTED") < hall_scripts.index(
+    "warp MAP_MINING_VILLE_CASTLE_GUEST_ROOM2, 8, 7")
+
 
 # Check guest accessibility from the actual entry tile while treating
 # guests as obstacles. The collision-bit walkability model is a static
@@ -217,13 +250,18 @@ castle_routes = {
     "MiningVille_Castle_GuestRoom2": ((8, 7), (8, 8), (16, 8)),
     "MiningVille_Castle_GuestRoom3": ((8, 7), (8, 8), (24, 8)),
     "MiningVille_Castle_GuestRoom4": ((8, 7), (8, 8), (32, 8)),
-    "MiningVille_Castle_ThroneRoom": ((6, 11), (6, 12), (8, 14)),
-    "MiningVille_Castle_KingsBedroom": ((3, 6), (3, 7), (21, 14)),
-    "MiningVille_Castle_Cafeteria": ((5, 7), (5, 8), (32, 14)),
+    "MiningVille_Castle_ThroneRoom": ((6, 11), (6, 12), (9, 13)),
+    "MiningVille_Castle_KingsBedroom": ((3, 6), (3, 7), (20, 13)),
+    "MiningVille_Castle_Cafeteria": ((5, 7), (5, 8), (31, 13)),
 }
-hall_triggers = {(e["x"], e["y"]) for e in hall["coord_events"]}
+hall_triggers = {(e["x"], e["y"]) for e in hall["coord_events"] + hall["warp_events"]}
 for name, (entry, exit_tile, hall_landing) in castle_routes.items():
     room = load(name)
+    hall_index, door = next((i, door) for i, door in enumerate(hall["warp_events"])
+                            if door["dest_map"] == room["id"])
+    arrival = room["warp_events"][int(door["dest_warp_id"])]
+    assert (arrival["x"], arrival["y"]) == entry, (name, "wrong arrival tile")
+    assert arrival["dest_map"] == hall["id"] and int(arrival["dest_warp_id"]) == hall_index
     width, height, cells = layout_tiles(room)
     occupied = {(npc["x"], npc["y"]) for npc in room["object_events"]}
 
