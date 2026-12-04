@@ -110,6 +110,9 @@ def main():
             assert first == second, f"{name}: invalid second animation frame"
             assert sum(x != 0 for x in first) > 40, (
                 f"{name}: missing/blank icon silhouette")
+            left, top, right, bottom = im.crop((0, 0, 32, 32)).getbbox()
+            assert 12 <= left < right <= 28 and 9 <= top < bottom <= 25, (
+                f"{name}: icon spills outside the party slot during the bounce")
             palette = im.getpalette()
             lines = (ROOT / "graphics/pokemon/icon_palettes" /
                      f"icon_palette_{palette_index}.pal").read_text().splitlines()

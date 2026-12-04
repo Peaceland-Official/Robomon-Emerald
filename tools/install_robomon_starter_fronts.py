@@ -65,7 +65,7 @@ def remove_edge_background(source):
 def install_icon(front, outdir, palette_index):
     """Build a true two-frame 32x64 party icon from approved ROBOMON art.
 
-    Party icons use three *global* palettes selected by species, not the
+    Party icons use runtime palettes selected by species, not the
     palette embedded in the source PNG. Mapping against the latter can
     display a distorted/miscoloured Sapling even when its pixels are valid.
     Never paste a 64x64 battle front into the 32x32 icon frame.
@@ -84,10 +84,11 @@ def install_icon(front, outdir, palette_index):
         raise ValueError(f"{pal_path}: expected exactly 16 RGB colours")
     palette = [channel for rgb in colors for channel in rgb] + [0] * (768 - 48)
     subject = front.crop(front.getbbox())
-    subject.thumbnail((28, 28), Image.Resampling.NEAREST)
+    subject.thumbnail((16, 16), Image.Resampling.NEAREST)
     output = Image.new("P", (32, 64), 0)
     output.putpalette(palette)
-    x0, y0 = (32 - subject.width) // 2, 30 - subject.height
+    # Fit the narrow area left of the name, including the idle offset and bounce.
+    x0, y0 = (32 - subject.width) // 2 + 4, (32 - subject.height) // 2 + 1
     for y in range(subject.height):
         for x in range(subject.width):
             r, g, b, a = subject.getpixel((x, y))

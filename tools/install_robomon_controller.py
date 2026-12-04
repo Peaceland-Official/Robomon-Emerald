@@ -41,10 +41,11 @@ def icon_from_front(front, palette_index):
     rgba.putalpha(Image.frombytes("L", (64, 64),
                   bytes(255 if p else 0 for p in front.getdata())))
     cropped = rgba.crop(rgba.getbbox())
-    cropped.thumbnail((30, 29), Image.Resampling.NEAREST)
+    cropped.thumbnail((16, 16), Image.Resampling.NEAREST)
     result = Image.new("P", (32, 64), 0)
     result.putpalette(palette)
-    x0, y0 = (32-cropped.width)//2, 30-cropped.height
+    # Fit the narrow area left of the name, including the idle offset and bounce.
+    x0, y0 = (32 - cropped.width) // 2 + 4, (32 - cropped.height) // 2 + 1
     for y in range(cropped.height):
         for x in range(cropped.width):
             r, g, b, a = cropped.getpixel((x, y))
