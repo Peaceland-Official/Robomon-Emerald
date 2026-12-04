@@ -53,9 +53,16 @@ while queue:
 for event in hall["warp_events"]:
     p = (event["x"], event["y"])
     assert p in reachable, f"Hallway door unreachable: {p}"
-    assert tiles[p[1] * hall_width + p[0]] == 0x3214, (p, "missing door threshold")
-    assert tiles[(p[1] - 1) * hall_width + p[0]] == 0x0617, (p, "missing door surround")
-assert tiles[23 * hall_width + 8] == 0x3614
+    assert tiles[p[1] * hall_width + p[0]] == 0x32C7, (p, "missing door threshold")
+    assert tiles[(p[1] - 1) * hall_width + p[0]] == 0x06C6, (p, "missing door surround")
+door_tiles = {(door["x"], door["y"]) for door in hall["warp_events"]}
+for y, columns in ((6, range(40)), (15, (*range(10, 20), *range(23, 31)))):
+    for x in columns:
+        if (x, y) not in door_tiles:
+            assert tiles[y * hall_width + x] == 0x06C5, (x, y, "gap in wall face")
+        else:
+            assert open_tile(x, y + 1), (x, y, "blocked approach in front of door")
+assert tiles[23 * hall_width + 8] == 0x36C7
 assert any(event["script"] == "MiningVille_Castle_BasementLocked"
            and (event["x"], event["y"]) == (8, 23) for event in hall["bg_events"])
 
@@ -250,9 +257,9 @@ castle_routes = {
     "MiningVille_Castle_GuestRoom2": ((8, 7), (8, 8), (16, 8)),
     "MiningVille_Castle_GuestRoom3": ((8, 7), (8, 8), (24, 8)),
     "MiningVille_Castle_GuestRoom4": ((8, 7), (8, 8), (32, 8)),
-    "MiningVille_Castle_ThroneRoom": ((6, 11), (6, 12), (9, 13)),
-    "MiningVille_Castle_KingsBedroom": ((3, 6), (3, 7), (20, 13)),
-    "MiningVille_Castle_Cafeteria": ((5, 7), (5, 8), (31, 13)),
+    "MiningVille_Castle_ThroneRoom": ((6, 11), (6, 12), (12, 16)),
+    "MiningVille_Castle_KingsBedroom": ((3, 6), (3, 7), (17, 16)),
+    "MiningVille_Castle_Cafeteria": ((5, 7), (5, 8), (26, 16)),
 }
 hall_triggers = {(e["x"], e["y"]) for e in hall["coord_events"] + hall["warp_events"]}
 for name, (entry, exit_tile, hall_landing) in castle_routes.items():

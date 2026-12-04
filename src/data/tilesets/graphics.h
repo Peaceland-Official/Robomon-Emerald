@@ -888,6 +888,8 @@ const u16 gTilesetPalettes_LilycoveMuseum[][16] =
 
 const u32 gTilesetTiles_BrendansMaysHouse[] = INCGFX_U32("data/tilesets/secondary/brendans_mays_house/tiles.png", ".4bpp.lz");
 
+const u32 gTilesetTiles_MiningVilleCastle[] = INCGFX_U32("data/tilesets/secondary/miningville_castle/tiles.png", ".4bpp.lz");
+
 const u16 gTilesetPalettes_BrendansMaysHouse[][16] =
 {
 	INCGFX_U16("data/tilesets/secondary/brendans_mays_house/palettes/00.pal", ".gbapal"),

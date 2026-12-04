@@ -4,7 +4,7 @@ MiningVille_Castle_Cafeteria_MapScripts::
 
 MiningVille_Castle_CafeteriaExit::
     lockall
-    warp MAP_MINING_VILLE_CASTLE_HALL, 31, 13
+    warp MAP_MINING_VILLE_CASTLE_HALL, 26, 16
     waitstate
     end
 

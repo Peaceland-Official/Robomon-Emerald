@@ -471,6 +471,17 @@ const struct Tileset gTileset_BrendansMaysHouse =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_MiningVilleCastle =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_MiningVilleCastle,
+    .palettes = gTilesetPalettes_BrendansMaysHouse,
+    .metatiles = gMetatiles_MiningVilleCastle,
+    .metatileAttributes = gMetatileAttributes_MiningVilleCastle,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_Lab =
 {
     .isCompressed = TRUE,
