@@ -183,3 +183,19 @@ for quadrant in (2, 3, 6, 7):
     graphics[dst:dst+2] = graphics[src:src+2]
 general_metatiles.write_bytes(graphics)
 print("PASS: centre tree-base lower fringe replaced with grass")
+
+# Extend the eastern sea for the departure camera. Preserve all original
+# town coordinates and use existing offshore water rather than forest border.
+extended_width = 120
+water = etty_cells[21 * 96 + 94]
+assert water & 0x400
+extended = []
+for y in range(28):
+    row = etty_cells[y*96:(y+1)*96]
+    extended.extend(row + [water]*(extended_width-96))
+etty_path.write_bytes(struct.pack("<%dH" % len(extended), *extended))
+layout_file = ROOT / "data/layouts/layouts.json"
+layout_data = json.loads(layout_file.read_text())
+next(x for x in layout_data["layouts"] if x["id"] == "LAYOUT_ETTY")["width"] = extended_width
+layout_file.write_text(json.dumps(layout_data, indent=2)+"\n")
+print("Extended Etty eastern sea to 120 tiles")
