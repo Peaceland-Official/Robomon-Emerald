@@ -111,3 +111,40 @@ def install_civillian():
 
 if __name__ == "__main__":
     install_civillian()
+
+
+def install_factory_lady():
+    """Hand-pixelled pink hijab and full-length abaya, using NPC_1 palette."""
+    path = ROOT / "graphics/object_events/pics/people/nurse.png"
+    original = Image.open(path)
+    assert original.width % 16 == 0 and original.height % 32 == 0
+    palette = [int(v) for v in (ROOT / "graphics/object_events/palettes/npc_1.pal").read_text().splitlines()[3:] for v in v.split()]
+    sheet = Image.new("P", original.size, 0)
+    sheet.putpalette(palette + [0] * (768-len(palette)))
+    from PIL import ImageDraw
+    for index in range((sheet.width//16)*(sheet.height//32)):
+        frame = Image.new("P", (16,32), 0)
+        d = ImageDraw.Draw(frame)
+        # Full-length garment, with covered shoulders and arms.
+        d.polygon([(5,12),(10,12),(13,17),(14,29),(12,30),(3,30),(1,29),(2,17)], fill=6, outline=7)
+        d.polygon([(5,15),(10,15),(11,28),(4,28)], fill=5)
+        d.line([(3,18),(3,26)], fill=7)
+        d.line([(12,18),(12,26)], fill=7)
+        d.rectangle((4,30,6,30), fill=15)
+        d.rectangle((9,30,11,30), fill=15)
+        # Scarf encloses the entire head, neck and upper chest.
+        d.polygon([(5,3),(10,3),(12,5),(13,11),(12,15),(8,18),(3,15),(2,11),(3,5)], fill=5, outline=7)
+        if index != 1:
+            x = 4 if index == 2 else 5
+            d.rounded_rectangle((x,6,x+5,12), radius=2, fill=1)
+            d.point((x+1,9), fill=15)
+            if index != 2:
+                d.point((x+4,9), fill=15)
+            d.line((x+2,11,x+3,11), fill=3)
+        d.line([(4,14),(8,16),(11,14)], fill=6)
+        sheet.paste(frame, ((index%(sheet.width//16))*16,(index//(sheet.width//16))*32))
+    sheet.save(path, bits=4, transparency=0)
+    print("Installed pink hijab and abaya Factory lady sprite")
+
+if __name__ == "__main__":
+    install_factory_lady()
