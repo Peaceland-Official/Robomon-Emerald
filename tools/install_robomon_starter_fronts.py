@@ -295,7 +295,9 @@ def install(name, species, icon_palette_index):
     )
     (outdir / "normal.pal").write_text(paltext)
     (outdir / "shiny.pal").write_text(paltext)
-    install_icon(front, outdir, icon_palette_index)
+    # Sapling has a hand-pixelled icon sized for the native party slots.
+    if species != "treecko":
+        install_icon(front, outdir, icon_palette_index)
     print(f"{name}: installed original front/back art for {species}, 64x64, shared 16-colour palette")
 
 if __name__ == "__main__":

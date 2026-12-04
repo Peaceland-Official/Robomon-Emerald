@@ -121,7 +121,7 @@ def install_civillian():
     for name in ("front", "back", "anim_front"):
         with Image.open(dest/(name+".png")) as check:
             assert check.getpalette()[6:12] == [235,0,0,12,174,220]
-    icon_from_front(frames[0], 3).save(dest/"icon.png", transparency=0)
+    # Civilian’s native-size party icon is checked in alongside these assets.
 
 if __name__ == "__main__":
     install_civillian()
