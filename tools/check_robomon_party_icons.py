@@ -16,6 +16,7 @@ ICONS = (
     ("Baby Bob", "zigzagoon", 288, 2),
     ("Sapling", "treecko", 277, 1),
     ("Civilian", "civillian", 254, 3),
+    ("Prower", "prower", 255, 2),
 )
 
 
