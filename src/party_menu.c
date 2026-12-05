@@ -44,7 +44,6 @@
 #include "party_menu.h"
 #include "player_pc.h"
 #include "pokemon.h"
-#include "pokemon_icon.h"
 #include "pokemon_jump.h"
 #include "pokemon_storage_system.h"
 #include "pokemon_summary_screen.h"
@@ -70,6 +69,7 @@
 #include "constants/items.h"
 #include "constants/moves.h"
 #include "constants/party_menu.h"
+#include "constants/region_map_sections.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
 
@@ -140,9 +140,7 @@ enum {
 };
 
 enum {
-    TAG_POKEBALL = 1200,
-    TAG_POKEBALL_SMALL,
-    TAG_STATUS_ICONS,
+    TAG_STATUS_ICONS = 1202,
 };
 
 #define TAG_HELD_ITEM 55120
@@ -189,8 +187,6 @@ struct PartyMenuInternal
     MainCallback exitCallback;
     u32 chooseHalf:1;
     u32 lastSelectedSlot:3;  // Used to return to same slot when going left/right bewtween columns
-    u32 spriteIdConfirmPokeball:7;
-    u32 spriteIdCancelPokeball:7;
     u32 messageId:14;
     u8 windowId[3];
     u8 actions[8];
@@ -208,7 +204,6 @@ struct PartyMenuBox
     const struct PartyMenuBoxInfoRects *infoRects;
     const u8 *spriteCoords;
     u8 windowId;
-    u8 monSpriteId;
     u8 itemSpriteId;
     u8 statusSpriteId;
 };
@@ -241,11 +236,9 @@ static bool8 AllocPartyMenuBg(void);
 static bool8 AllocPartyMenuBgGfx(void);
 static void InitPartyMenuWindows(u8);
 static void InitPartyMenuBoxes(u8);
-static void LoadPartyMenuPokeballGfx(void);
 static void LoadPartyMenuAilmentGfx(void);
 static bool8 CreatePartyMonSpritesLoop(void);
 static bool8 RenderPartyMenuBoxes(void);
-static void CreateCancelConfirmPokeballSprites(void);
 static void CreateCancelConfirmWindows(u8);
 static void Task_ExitPartyMenu(u8);
 static void FreePartyPointers(void);
@@ -276,19 +269,13 @@ static void DisplayPartyPokemonGender(u8, u16, u8 *, struct PartyMenuBox *);
 static void DisplayPartyPokemonHP(u16, struct PartyMenuBox *);
 static void DisplayPartyPokemonMaxHP(u16, struct PartyMenuBox *);
 static void DisplayPartyPokemonHPBar(u16, u16, struct PartyMenuBox *);
-static void CreatePartyMonIconSpriteParameterized(u16, u32, struct PartyMenuBox *, u8, u32);
 static void CreatePartyMonHeldItemSpriteParameterized(u16, u16, struct PartyMenuBox *);
 static void CreatePartyMonStatusSpriteParameterized(u16, u8, struct PartyMenuBox *);
 // These next 3 functions are essentially redundant with the above 3
 // The only difference is that rather than receive the data directly they retrieve it from the mon struct
 static void CreatePartyMonHeldItemSprite(struct Pokemon *, struct PartyMenuBox *);
-static void CreatePartyMonIconSprite(struct Pokemon *, struct PartyMenuBox *, u32);
 static void CreatePartyMonStatusSprite(struct Pokemon *, struct PartyMenuBox *);
-static u8 CreateSmallPokeballButtonSprite(u8, u8);
 static void DrawCancelConfirmButtons(void);
-static u8 CreatePokeballButtonSprite(u8, u8);
-static void AnimateSelectedPartyIcon(u8, u8);
-static void PartyMenuStartSpriteAnim(u8, u8);
 static u8 GetPartyBoxPaletteFlags(u8, u8);
 static bool8 PartyBoxPal_ParnterOrDisqualifiedInArena(u8);
 static u8 GetPartyIdFromBattleSlot(u8);
@@ -373,9 +360,6 @@ static void Task_FieldMoveExitAreaYesNo(u8);
 static void Task_HandleFieldMoveExitAreaYesNoInput(u8);
 static void Task_FieldMoveWaitForFade(u8);
 static u16 GetFieldMoveMonSpecies(void);
-static void UpdatePartyMonHPBar(u8, struct Pokemon *);
-static void SpriteCB_UpdatePartyMonIcon(struct Sprite *);
-static void SpriteCB_BouncePartyMonIcon(struct Sprite *);
 static void ShowOrHideHeldItemSprite(u16, struct PartyMenuBox *);
 static void CreateHeldItemSpriteForTrade(u8, bool8);
 static void SpriteCB_HeldItem(struct Sprite *);
@@ -502,8 +486,6 @@ static void InitPartyMenu(u8 menuType, u8 layout, u8 partyAction, bool8 keepCurs
         sPartyMenuInternal->task = task;
         sPartyMenuInternal->exitCallback = NULL;
         sPartyMenuInternal->lastSelectedSlot = 0;
-        sPartyMenuInternal->spriteIdConfirmPokeball = 0x7F;
-        sPartyMenuInternal->spriteIdCancelPokeball = 0x7F;
 
         if (menuType == PARTY_MENU_TYPE_CHOOSE_HALF)
             sPartyMenuInternal->chooseHalf = TRUE;
@@ -620,7 +602,6 @@ static bool8 ShowPartyMenu(void)
         gMain.state++;
         break;
     case 12:
-        LoadPartyMenuPokeballGfx();
         gMain.state++;
         break;
     case 13:
@@ -628,7 +609,6 @@ static bool8 ShowPartyMenu(void)
         gMain.state++;
         break;
     case 14:
-        LoadMonIconPalettes();
         gMain.state++;
         break;
     case 15:
@@ -646,7 +626,10 @@ static bool8 ShowPartyMenu(void)
         }
         break;
     case 17:
-        CreateCancelConfirmPokeballSprites();
+        if (gPartyMenu.menuType == PARTY_MENU_TYPE_MULTI_SHOWCASE)
+            FillBgTilemapBufferRect(1, 14, 23, 17, 7, 2, 1);
+        else if (sPartyMenuInternal->chooseHalf)
+            DrawCancelConfirmButtons();
         gMain.state++;
         break;
     case 18:
@@ -804,7 +787,6 @@ static void InitPartyMenuBoxes(u8 layout)
         sPartyMenuBoxes[i].infoRects = &sPartyBoxInfoRects[PARTY_BOX_RIGHT_COLUMN];
         sPartyMenuBoxes[i].spriteCoords = sPartyMenuSpriteCoords[layout][i];
         sPartyMenuBoxes[i].windowId = i;
-        sPartyMenuBoxes[i].monSpriteId = SPRITE_NONE;
         sPartyMenuBoxes[i].itemSpriteId = SPRITE_NONE;
         sPartyMenuBoxes[i].statusSpriteId = SPRITE_NONE;
     }
@@ -1062,7 +1044,6 @@ static void CreatePartyMonSprites(u8 slot)
 
         if (gMultiPartnerParty[actualSlot].species != SPECIES_NONE)
         {
-            CreatePartyMonIconSpriteParameterized(gMultiPartnerParty[actualSlot].species, gMultiPartnerParty[actualSlot].personality, &sPartyMenuBoxes[slot], 0, FALSE);
             CreatePartyMonHeldItemSpriteParameterized(gMultiPartnerParty[actualSlot].species, gMultiPartnerParty[actualSlot].heldItem, &sPartyMenuBoxes[slot]);
             if (gMultiPartnerParty[actualSlot].hp == 0)
                 status = AILMENT_FNT;
@@ -1073,7 +1054,6 @@ static void CreatePartyMonSprites(u8 slot)
     }
     else if (GetMonData(&gPlayerParty[slot], MON_DATA_SPECIES) != SPECIES_NONE)
     {
-        CreatePartyMonIconSprite(&gPlayerParty[slot], &sPartyMenuBoxes[slot], slot);
         CreatePartyMonHeldItemSprite(&gPlayerParty[slot], &sPartyMenuBoxes[slot]);
         CreatePartyMonStatusSprite(&gPlayerParty[slot], &sPartyMenuBoxes[slot]);
     }
@@ -1088,48 +1068,19 @@ static bool8 CreatePartyMonSpritesLoop(void)
         return FALSE;
 }
 
-static void CreateCancelConfirmPokeballSprites(void)
-{
-    if (gPartyMenu.menuType == PARTY_MENU_TYPE_MULTI_SHOWCASE)
-    {
-        // The showcase has no Cancel/Confirm buttons
-        FillBgTilemapBufferRect(1, 14, 23, 17, 7, 2, 1);
-    }
-    else
-    {
-        if (sPartyMenuInternal->chooseHalf)
-        {
-            sPartyMenuInternal->spriteIdConfirmPokeball = CreateSmallPokeballButtonSprite(0xBF, 0x88);
-            DrawCancelConfirmButtons();
-            sPartyMenuInternal->spriteIdCancelPokeball = CreateSmallPokeballButtonSprite(0xBF, 0x98);
-        }
-        else
-        {
-            sPartyMenuInternal->spriteIdCancelPokeball = CreatePokeballButtonSprite(198, 148);
-        }
-        AnimatePartySlot(gPartyMenu.slotId, 1);
-    }
-}
-
 void AnimatePartySlot(u8 slot, u8 animNum)
 {
-    u8 spriteId;
-
     switch (slot)
     {
     default:
         if (GetMonData(&gPlayerParty[slot], MON_DATA_SPECIES) != SPECIES_NONE)
-        {
             LoadPartyBoxPalette(&sPartyMenuBoxes[slot], GetPartyBoxPaletteFlags(slot, animNum));
-            AnimateSelectedPartyIcon(sPartyMenuBoxes[slot].monSpriteId, animNum);
-        }
         return;
     case PARTY_SIZE: // Confirm
         if (animNum == 0)
             SetBgTilemapPalette(1, 23, 16, 7, 2, 1);
         else
             SetBgTilemapPalette(1, 23, 16, 7, 2, 2);
-        spriteId = sPartyMenuInternal->spriteIdConfirmPokeball;
         break;
     case PARTY_SIZE + 1: // Cancel
         // The position of the Cancel button changes if Confirm is present
@@ -1148,10 +1099,8 @@ void AnimatePartySlot(u8 slot, u8 animNum)
         {
             SetBgTilemapPalette(1, 23, 18, 7, 2, 2);
         }
-        spriteId = sPartyMenuInternal->spriteIdCancelPokeball;
         break;
     }
-    PartyMenuStartSpriteAnim(spriteId, animNum);
     ScheduleBgCopyTilemapToVram(1);
 }
 
@@ -2188,6 +2137,69 @@ static void DrawEmptySlot(u8 windowId)
     BlitBitmapToPartyWindow(windowId, sSlotTilemap_WideEmpty, 18, 0, 0, 18, 3);
 }
 
+// These three entries colour the panel and its divider. Keep the text, HP,
+// status and cursor palette entries under the standard party-menu logic.
+static const u16 *GetRobomonPartyBoxColors(struct Pokemon *mon)
+{
+    static const u16 sBilly[] = {RGB(7, 9, 12), RGB(9, 13, 19), RGB(16, 20, 25)};
+    static const u16 sBob[] = {RGB(16, 6, 2), RGB(22, 9, 2), RGB(31, 24, 8)};
+    static const u16 sSapling[] = {RGB(4, 12, 4), RGB(6, 16, 5), RGB(16, 25, 8)};
+    static const u16 sCivilian[] = {RGB(4, 11, 14), RGB(5, 15, 19), RGB(24, 5, 6)};
+    static const u16 sPrower[] = {RGB(4, 3, 4), RGB(17, 3, 4), RGB(29, 22, 5)};
+    static const u16 sController[] = {RGB(4, 6, 10), RGB(6, 11, 18), RGB(10, 22, 25)};
+    const u16 *colors;
+    u8 oldMetLevel;
+    u8 origin = GetMonData(mon, MON_DATA_UNUSED_RIBBONS);
+
+    if (GetMonData(mon, MON_DATA_IS_EGG) || (origin & ROBOMON_ORIGIN_WILD))
+        return NULL;
+
+    switch (GetMonData(mon, MON_DATA_SPECIES))
+    {
+    case SPECIES_ARON:
+    case SPECIES_LAIRON:
+    case SPECIES_AGGRON:
+        colors = sBilly;
+        oldMetLevel = 5;
+        break;
+    case SPECIES_ZIGZAGOON:
+    case SPECIES_LINOONE:
+        colors = sBob;
+        oldMetLevel = 5;
+        break;
+    case SPECIES_TREECKO:
+    case SPECIES_GROVYLE:
+    case SPECIES_SCEPTILE:
+        colors = sSapling;
+        oldMetLevel = 5;
+        break;
+    case SPECIES_CIVILLIAN:
+        return (origin & ROBOMON_ORIGIN_SCRIPTED) ? sCivilian : NULL;
+    case SPECIES_PROWER:
+    case SPECIES_BEAST_PROWER:
+        colors = sPrower;
+        oldMetLevel = 30;
+        break;
+    case SPECIES_THE_CONTROLLER:
+        colors = sController;
+        oldMetLevel = 30;
+        break;
+    default:
+        return NULL;
+    }
+
+    if (origin & ROBOMON_ORIGIN_SCRIPTED)
+        return colors;
+
+    // Older saves use the same original region ID for the lab, Rouse and
+    // MiningVille. Match the legacy recruitment level within each family.
+    if (GetMonData(mon, MON_DATA_MET_LOCATION) == MAPSEC_LITTLEROOT_TOWN
+     && GetMonData(mon, MON_DATA_MET_LEVEL) == oldMetLevel)
+        return colors;
+
+    return NULL;
+}
+
 #define LOAD_PARTY_BOX_PAL(paletteIds, paletteOffsets)                                                    \
 {                                                                                                         \
     LoadPalette(GetPartyMenuPalBufferPtr(paletteIds[0]), paletteOffsets[0] + palOffset, PLTT_SIZEOF(1));  \
@@ -2269,6 +2281,15 @@ static void LoadPartyBoxPalette(struct PartyMenuBox *menuBox, u8 palFlags)
     {
         LOAD_PARTY_BOX_PAL(sPartyBoxEmptySlotPalIds1, sPartyBoxPalOffsets1);
         LOAD_PARTY_BOX_PAL(sPartyBoxEmptySlotPalIds2, sPartyBoxPalOffsets2);
+    }
+
+    if (!(palFlags & PARTY_PAL_NO_MON)
+     && (gPartyMenu.menuType != PARTY_MENU_TYPE_MULTI_SHOWCASE || menuBox - sPartyMenuBoxes < MULTI_PARTY_SIZE))
+    {
+        const u16 *colors = GetRobomonPartyBoxColors(&gPlayerParty[menuBox - sPartyMenuBoxes]);
+
+        if (colors != NULL)
+            LoadPalette(colors, palOffset + sPartyBoxPalOffsets1[0], 3 * PLTT_SIZEOF(1));
     }
 }
 
@@ -2904,8 +2925,6 @@ static void MovePartyMenuBoxSprites(struct PartyMenuBox *menuBox, s16 offset)
     // sliding party boxes. Empty slots intentionally use SPRITE_NONE.
     if (menuBox->itemSpriteId < MAX_SPRITES)
         gSprites[menuBox->itemSpriteId].x2 += offset * 8;
-    if (menuBox->monSpriteId < MAX_SPRITES)
-        gSprites[menuBox->monSpriteId].x2 += offset * 8;
     if (menuBox->statusSpriteId < MAX_SPRITES)
         gSprites[menuBox->statusSpriteId].x2 += offset * 8;
 }
@@ -3029,12 +3048,11 @@ static void SwitchPartyMon(void)
     // heap temporary was dereferenced without checking Alloc's result,
     // potentially crashing or corrupting a ROBOMON during a simple swap.
     // Keep the temporary on the stack; the party entries are still exchanged
-    // exactly once and the existing icon/box swap logic remains unchanged.
+    // exactly once before the boxes are redrawn.
     monBuffer = *mon1;
     *mon1 = *mon2;
     *mon2 = monBuffer;
     SwitchMenuBoxSprites(&menuBoxes[0]->itemSpriteId, &menuBoxes[1]->itemSpriteId);
-    SwitchMenuBoxSprites(&menuBoxes[0]->monSpriteId, &menuBoxes[1]->monSpriteId);
     SwitchMenuBoxSprites(&menuBoxes[0]->statusSpriteId, &menuBoxes[1]->statusSpriteId);
 }
 
@@ -3929,104 +3947,6 @@ static bool8 SetUpFieldMove_Dive(void)
     return FALSE;
 }
 
-static void CreatePartyMonIconSprite(struct Pokemon *mon, struct PartyMenuBox *menuBox, u32 slot)
-{
-    bool32 handleDeoxys = TRUE;
-    u16 species2;
-
-    // If in a multi battle, show partners Deoxys icon as Normal forme
-    if (IsMultiBattle() == TRUE && gMain.inBattle)
-        handleDeoxys = (sMultiBattlePartnersPartyMask[slot] ^ handleDeoxys) ? TRUE : FALSE;
-
-    species2 = GetMonData(mon, MON_DATA_SPECIES_OR_EGG);
-    CreatePartyMonIconSpriteParameterized(species2, GetMonData(mon, MON_DATA_PERSONALITY), menuBox, 1, handleDeoxys);
-    UpdatePartyMonHPBar(menuBox->monSpriteId, mon);
-}
-
-static void CreatePartyMonIconSpriteParameterized(u16 species, u32 pid, struct PartyMenuBox *menuBox, u8 priority, bool32 handleDeoxys)
-{
-    if (species != SPECIES_NONE)
-    {
-        menuBox->monSpriteId = CreateMonIcon(species, SpriteCB_MonIcon, menuBox->spriteCoords[0], menuBox->spriteCoords[1], 4, pid, handleDeoxys);
-        if (menuBox->monSpriteId < MAX_SPRITES)
-            gSprites[menuBox->monSpriteId].oam.priority = priority;
-    }
-}
-
-static void UpdateHPBar(u8 spriteId, u16 hp, u16 maxhp)
-{
-    if (spriteId >= MAX_SPRITES)
-        return;
-    switch (GetHPBarLevel(hp, maxhp))
-    {
-    case HP_BAR_FULL:
-        SetPartyHPBarSprite(&gSprites[spriteId], 0);
-        break;
-    case HP_BAR_GREEN:
-        SetPartyHPBarSprite(&gSprites[spriteId], 1);
-        break;
-    case HP_BAR_YELLOW:
-        SetPartyHPBarSprite(&gSprites[spriteId], 2);
-        break;
-    case HP_BAR_RED:
-        SetPartyHPBarSprite(&gSprites[spriteId], 3);
-        break;
-    default:
-        SetPartyHPBarSprite(&gSprites[spriteId], 4);
-        break;
-    }
-}
-
-static void UpdatePartyMonHPBar(u8 spriteId, struct Pokemon *mon)
-{
-    UpdateHPBar(spriteId, GetMonData(mon, MON_DATA_HP), GetMonData(mon, MON_DATA_MAX_HP));
-}
-
-static void AnimateSelectedPartyIcon(u8 spriteId, u8 animNum)
-{
-    if (spriteId >= MAX_SPRITES)
-        return;
-    gSprites[spriteId].data[0] = 0;
-    if (animNum == 0)
-    {
-        if (gSprites[spriteId].x == 16)
-        {
-            gSprites[spriteId].x2 = 0;
-            gSprites[spriteId].y2 = -4;
-        }
-        else
-        {
-            gSprites[spriteId].x2 = -4;
-            gSprites[spriteId].y2 = 0;
-        }
-        gSprites[spriteId].callback = SpriteCB_UpdatePartyMonIcon;
-    }
-    else
-    {
-        gSprites[spriteId].x2 = 0;
-        gSprites[spriteId].y2 = 0;
-        gSprites[spriteId].callback = SpriteCB_BouncePartyMonIcon;
-    }
-}
-
-static void SpriteCB_BouncePartyMonIcon(struct Sprite *sprite)
-{
-    u8 animCmd = UpdateMonIconFrame(sprite);
-
-    if (animCmd != 0)
-    {
-        if (animCmd & 1) // % 2 also matches
-            sprite->y2 = -3;
-        else
-            sprite->y2 = 1;
-    }
-}
-
-static void SpriteCB_UpdatePartyMonIcon(struct Sprite *sprite)
-{
-    UpdateMonIconFrame(sprite);
-}
-
 static void CreatePartyMonHeldItemSprite(struct Pokemon *mon, struct PartyMenuBox *menuBox)
 {
     if (GetMonData(mon, MON_DATA_SPECIES) != SPECIES_NONE)
@@ -4143,57 +4063,6 @@ static void SpriteCB_HeldItem(struct Sprite *sprite)
         sprite->x = gSprites[otherSpriteId].x + gSprites[otherSpriteId].x2;
         sprite->y = gSprites[otherSpriteId].y + gSprites[otherSpriteId].y2;
     }
-}
-
-// For Cancel when Confirm isnt present
-static u8 CreatePokeballButtonSprite(u8 x, u8 y)
-{
-    u8 spriteId = CreateSprite(&sSpriteTemplate_MenuPokeball, x, y, 8);
-
-    if (spriteId >= MAX_SPRITES)
-        return spriteId;
-    gSprites[spriteId].oam.priority = 2;
-    return spriteId;
-}
-
-// For Confirm and Cancel when both are present
-static u8 CreateSmallPokeballButtonSprite(u8 x, u8 y)
-{
-    return CreateSprite(&sSpriteTemplate_MenuPokeballSmall, x, y, 8);
-}
-
-static void PartyMenuStartSpriteAnim(u8 spriteId, u8 animNum)
-{
-    if (spriteId >= MAX_SPRITES)
-        return;
-    StartSpriteAnim(&gSprites[spriteId], animNum);
-}
-
-// Might explain the large blank section in gPartyMenuPokeballSmall_Gfx
-// At the very least this is how the unused anim cmds for sSpriteAnimTable_MenuPokeballSmall were meant to be accessed
-static void UNUSED SpriteCB_BounceConfirmCancelButton(u8 spriteId, u8 spriteId2, u8 animNum)
-{
-    if (animNum == 0)
-    {
-        StartSpriteAnim(&gSprites[spriteId], 2);
-        StartSpriteAnim(&gSprites[spriteId2], 4);
-        gSprites[spriteId].y2 = 0;
-        gSprites[spriteId2].y2 = 0;
-    }
-    else
-    {
-        StartSpriteAnim(&gSprites[spriteId], 3);
-        StartSpriteAnim(&gSprites[spriteId2], 5);
-        gSprites[spriteId].y2 = -4;
-        gSprites[spriteId2].y2 = 4;
-    }
-}
-
-static void LoadPartyMenuPokeballGfx(void)
-{
-    LoadCompressedSpriteSheet(&sSpriteSheet_MenuPokeball);
-    LoadCompressedSpriteSheet(&sSpriteSheet_MenuPokeballSmall);
-    LoadCompressedSpritePalette(&sSpritePalette_MenuPokeball);
 }
 
 static void CreatePartyMonStatusSprite(struct Pokemon *mon, struct PartyMenuBox *menuBox)
@@ -5031,7 +4900,6 @@ static void UpdateMonDisplayInfoAfterRareCandy(u8 slot, struct Pokemon *mon)
     DisplayPartyPokemonHPCheck(mon, &sPartyMenuBoxes[slot], 1);
     DisplayPartyPokemonMaxHPCheck(mon, &sPartyMenuBoxes[slot], 1);
     DisplayPartyPokemonHPBarCheck(mon, &sPartyMenuBoxes[slot]);
-    UpdatePartyMonHPBar(sPartyMenuBoxes[slot].monSpriteId, mon);
     AnimatePartySlot(slot, 1);
     ScheduleBgCopyTilemapToVram(0);
 }
@@ -6170,7 +6038,6 @@ static void Task_InitMultiPartnerPartySlideIn(u8 taskId)
 static void Task_MultiPartnerPartySlideIn(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
-    u8 i;
 
     if (!gPaletteFade.active)
     {
@@ -6178,11 +6045,6 @@ static void Task_MultiPartnerPartySlideIn(u8 taskId)
         SlideMultiPartyMenuBoxSpritesOneStep(taskId);
         if (tXPos == 0)
         {
-            for (i = MULTI_PARTY_SIZE; i < PARTY_SIZE; i++)
-            {
-                if (gMultiPartnerParty[i - MULTI_PARTY_SIZE].species != SPECIES_NONE)
-                    AnimateSelectedPartyIcon(sPartyMenuBoxes[i].monSpriteId, 0);
-            }
             PlaySE(SE_M_HARDEN); // The Harden SE plays once the partners party mons have slid on screen
             gTasks[taskId].func = Task_WaitAfterMultiPartnerPartySlideIn;
         }
@@ -6213,7 +6075,6 @@ static void SlideMultiPartyMenuBoxSpritesOneStep(u8 taskId)
     {
         if (gMultiPartnerParty[i - MULTI_PARTY_SIZE].species != SPECIES_NONE)
         {
-            MoveMultiPartyMenuBoxSprite(sPartyMenuBoxes[i].monSpriteId, tXPos - 8);
             MoveMultiPartyMenuBoxSprite(sPartyMenuBoxes[i].itemSpriteId, tXPos - 8);
             MoveMultiPartyMenuBoxSprite(sPartyMenuBoxes[i].statusSpriteId, tXPos - 8);
         }

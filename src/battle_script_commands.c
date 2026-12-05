@@ -10054,7 +10054,15 @@ static void Cmd_handleballthrow(void)
 
 static void Cmd_givecaughtmon(void)
 {
-    if (GiveMonToPlayer(&gEnemyParty[gBattlerPartyIndexes[BATTLE_OPPOSITE(gBattlerAttacker)]]) != MON_GIVEN_TO_PARTY)
+    struct Pokemon *caught = &gEnemyParty[gBattlerPartyIndexes[BATTLE_OPPOSITE(gBattlerAttacker)]];
+    u8 origin = GetMonData(caught, MON_DATA_UNUSED_RIBBONS);
+
+    if (!(origin & ROBOMON_ORIGIN_SCRIPTED))
+    {
+        origin |= ROBOMON_ORIGIN_WILD;
+        SetMonData(caught, MON_DATA_UNUSED_RIBBONS, &origin);
+    }
+    if (GiveMonToPlayer(caught) != MON_GIVEN_TO_PARTY)
     {
         if (!ShouldShowBoxWasFullMessage())
         {

@@ -4,6 +4,10 @@
 #include "sprite.h"
 
 // Property labels for Get(Box)MonData / Set(Box)MonData
+// Stored in the unused ribbon bits so the origin follows the ROBOMON in saves and trades.
+#define ROBOMON_ORIGIN_SCRIPTED (1 << 3)
+#define ROBOMON_ORIGIN_WILD (1 << 2)
+
 enum {
     MON_DATA_PERSONALITY,
     MON_DATA_OT_ID,
