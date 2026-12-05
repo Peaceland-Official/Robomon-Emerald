@@ -381,6 +381,16 @@ static void CreateWildMon(u16 species, u8 level)
     bool32 checkCuteCharm;
 
     ZeroEnemyPartyMons();
+    if (FlagGet(FLAG_ROBOMON_CHEAT_SHINY))
+    {
+        u32 otId = GetPlayerIDAsU32();
+        u16 low = Random();
+        u16 high = low ^ (u16)otId ^ (otId >> 16);
+        CreateMon(&gEnemyParty[0], species, level, USE_RANDOM_IVS, TRUE,
+                  ((u32)high << 16) | low, OT_ID_PLAYER_ID, 0);
+        return;
+    }
+
     checkCuteCharm = TRUE;
 
     switch (gSpeciesInfo[species].genderRatio)
@@ -554,7 +564,7 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
     u16 headerId;
     struct Roamer *roamer;
 
-    if (sWildEncountersDisabled == TRUE)
+    if (sWildEncountersDisabled || FlagGet(FLAG_ROBOMON_CHEAT_NO_WILD))
         return FALSE;
 
     // Etty's paved paths host Civillian, without enabling grass encounters.
@@ -691,6 +701,12 @@ void RockSmashWildEncounter(void)
 {
     u16 headerId = GetCurrentMapWildMonHeaderId();
 
+    if (FlagGet(FLAG_ROBOMON_CHEAT_NO_WILD))
+    {
+        gSpecialVar_Result = FALSE;
+        return;
+    }
+
     if (headerId != HEADER_NONE)
     {
         const struct WildPokemonInfo *wildPokemonInfo = gWildMonHeaders[headerId].rockSmashMonsInfo;
@@ -720,6 +736,9 @@ bool8 SweetScentWildEncounter(void)
 {
     s16 x, y;
     u16 headerId;
+
+    if (FlagGet(FLAG_ROBOMON_CHEAT_NO_WILD))
+        return FALSE;
 
     PlayerGetDestCoords(&x, &y);
     headerId = GetCurrentMapWildMonHeaderId();
@@ -793,7 +812,7 @@ bool8 DoesCurrentMapHaveFishingMons(void)
 {
     u16 headerId = GetCurrentMapWildMonHeaderId();
 
-    if (headerId != HEADER_NONE && gWildMonHeaders[headerId].fishingMonsInfo != NULL)
+    if (!FlagGet(FLAG_ROBOMON_CHEAT_NO_WILD) && headerId != HEADER_NONE && gWildMonHeaders[headerId].fishingMonsInfo != NULL)
         return TRUE;
     else
         return FALSE;

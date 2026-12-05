@@ -90,4 +90,7 @@ void BufferMoveDeleterNicknameAndMove(void);
 void GetNumMovesSelectedMonHas(void);
 void MoveDeleterChooseMoveToForget(void);
 
+// Process normal level-up moves and evolution up to the supplied party levels.
+void StartRobomonLevelBatch(const u8 *levels, MainCallback callback);
+void SelectRobomonForLevelBatch(MainCallback callback);
 #endif // GUARD_PARTY_MENU_H

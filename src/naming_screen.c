@@ -1726,6 +1726,7 @@ static void (*const sDrawTextEntryBoxFuncs[])(void) =
     [NAMING_SCREEN_CAUGHT_MON] = DrawMonTextEntryBox,
     [NAMING_SCREEN_NICKNAME]   = DrawMonTextEntryBox,
     [NAMING_SCREEN_WALDA]      = DrawNormalTextEntryBox,
+    [NAMING_SCREEN_CHEAT_CODE] = DrawNormalTextEntryBox,
 };
 
 static void DrawTextEntryBox(void)
@@ -2128,6 +2129,14 @@ static const struct NamingScreenTemplate sWaldaWordsScreenTemplate =
     .title = gText_TellHimTheWords,
 };
 
+static const u8 sText_CheatCode[] = _("Cheat code?");
+static const struct NamingScreenTemplate sCheatCodeTemplate =
+{
+    .maxChars = 11,
+    .initialPage = KBPAGE_LETTERS_UPPER,
+    .title = sText_CheatCode,
+};
+
 static const struct NamingScreenTemplate *const sNamingScreenTemplates[] =
 {
     [NAMING_SCREEN_PLAYER]     = &sPlayerNamingScreenTemplate,
@@ -2135,6 +2144,7 @@ static const struct NamingScreenTemplate *const sNamingScreenTemplates[] =
     [NAMING_SCREEN_CAUGHT_MON] = &sMonNamingScreenTemplate,
     [NAMING_SCREEN_NICKNAME]   = &sMonNamingScreenTemplate,
     [NAMING_SCREEN_WALDA]      = &sWaldaWordsScreenTemplate,
+    [NAMING_SCREEN_CHEAT_CODE] = &sCheatCodeTemplate,
 };
 
 static const struct OamData sOam_8x8 =

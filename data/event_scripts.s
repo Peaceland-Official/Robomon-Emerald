@@ -1087,3 +1087,28 @@ Common_EventScript_LegendaryFlewAway::
 	.include "data/text/frontier_brain.inc"
 	.include "data/text/save.inc"
 	.include "data/text/birch_speech.inc"
+
+EventScript_RobomonCheatResult::
+    msgbox EventScript_RobomonCheatResultText, MSGBOX_DEFAULT
+    releaseall
+    end
+
+EventScript_RobomonMaxGearConfirm::
+    msgbox EventScript_RobomonMaxGearQuestion, MSGBOX_YESNO
+    goto_if_ne VAR_RESULT, YES, EventScript_RobomonMaxGearDone
+    fadescreen FADE_TO_BLACK
+    special ApplyRobomonMaxGear
+    waitstate
+    msgbox EventScript_RobomonMaxGearDoneText, MSGBOX_DEFAULT
+EventScript_RobomonMaxGearDone:
+    releaseall
+    end
+
+EventScript_RobomonCheatResultText:
+    .string "{STR_VAR_1}$"
+
+EventScript_RobomonMaxGearQuestion:
+    .string "Raise {STR_VAR_1} to Lv100?$"
+
+EventScript_RobomonMaxGearDoneText:
+    .string "Level boost complete!$"

@@ -543,3 +543,9 @@ gSpecials::
 
 	def_special EttyGiveSpareCivillian
 	def_special EttySelectedCivillianIsShiny
+
+	def_special CanRobomonTrain
+	def_special CanAffordRobomonTraining
+	def_special DepositRobomonForTraining
+	def_special CollectRobomonFromTraining, waitstate=1
+	def_special ApplyRobomonMaxGear, waitstate=1

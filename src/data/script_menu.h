@@ -794,6 +794,18 @@ static const struct MenuAction MultichoiceList_EttyShinyConfirm[] =
     {sEttyShinyNo},
 };
 
+static const u8 sKrittyTrainingBasic[] = _("Basic +3     45,000");
+static const u8 sKrittyTrainingAdvanced[] = _("Advanced +7     95,000");
+static const u8 sKrittyTrainingExpert[] = _("Expert +12     150,000");
+static const u8 sKrittyTrainingUltimate[] = _("Ultimate +25     300,000");
+static const struct MenuAction MultichoiceList_KrittyTraining[] =
+{
+    {sKrittyTrainingBasic},
+    {sKrittyTrainingAdvanced},
+    {sKrittyTrainingExpert},
+    {sKrittyTrainingUltimate},
+};
+
 static const u8 sKrittyProwerOne[] = _("He imprisoned his residents!");
 static const u8 sKrittyProwerTwo[] = _("He enslaved his own people!");
 static const u8 sKrittyProwerThree[] = _("He deserved to be rusted!");
@@ -937,6 +949,7 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_FALLARBOR_TENT_RULES]       = MULTICHOICE(MultichoiceList_FallarborTentRules),
     [MULTI_TAG_MATCH_TYPE]             = MULTICHOICE(MultichoiceList_TagMatchType),
     [MULTI_ETTY_DOCK_CHOOSE]            = MULTICHOICE(MultichoiceList_EttyDockChoose),
+    [MULTI_KRITTY_TRAINING] = MULTICHOICE(MultichoiceList_KrittyTraining),
     [MULTI_KRITTY_PROWER] = MULTICHOICE(MultichoiceList_KrittyPrower),
     [MULTI_ETTY_GEAR_QUIZ]               = MULTICHOICE(MultichoiceList_EttyGearQuiz),
     [MULTI_ETTY_SHINY_CONFIRM]          = MULTICHOICE(MultichoiceList_EttyShinyConfirm),

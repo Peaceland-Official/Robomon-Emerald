@@ -392,6 +392,13 @@ static void Task_HandleStopLearningMoveYesNoInput(u8);
 static void Task_TryLearningNextMoveAfterText(u8);
 static void BufferMonStatsToTaskData(struct Pokemon *, s16 *);
 static void UpdateMonDisplayInfoAfterRareCandy(u8, struct Pokemon *);
+static void Task_ProcessRobomonLevels(u8 taskId);
+static void CB2_ResumeRobomonLevels(void);
+
+static EWRAM_DATA u8 sRobomonLevelTargets[PARTY_SIZE] = {0};
+static EWRAM_DATA u8 sRobomonLevelSlot = 0;
+static EWRAM_DATA MainCallback sRobomonLevelCallback = NULL;
+
 static void Task_DisplayLevelUpStatsPg1(u8);
 static void DisplayLevelUpStatsPg1(u8);
 static void Task_DisplayLevelUpStatsPg2(u8);
@@ -4851,6 +4858,77 @@ static void Task_TryLearningNextMoveAfterText(u8 taskId)
         Task_TryLearningNextMove(taskId);
 }
 
+void SelectRobomonForLevelBatch(MainCallback callback)
+{
+    InitPartyMenu(PARTY_MENU_TYPE_CHOOSE_MON, PARTY_LAYOUT_SINGLE,
+                  PARTY_ACTION_CHOOSE_AND_CLOSE, FALSE, PARTY_MSG_CHOOSE_MON,
+                  Task_HandleChooseMonInput, callback);
+}
+
+void StartRobomonLevelBatch(const u8 *levels, MainCallback callback)
+{
+    memcpy(sRobomonLevelTargets, levels, sizeof(sRobomonLevelTargets));
+    sRobomonLevelSlot = 0;
+    sRobomonLevelCallback = callback;
+    CB2_ResumeRobomonLevels();
+}
+
+static void CB2_ResumeRobomonLevels(void)
+{
+    gPartyMenu.slotId = sRobomonLevelSlot;
+    InitPartyMenu(PARTY_MENU_TYPE_FIELD, PARTY_LAYOUT_SINGLE,
+                  PARTY_ACTION_CHOOSE_MON, TRUE, PARTY_MSG_NONE,
+                  Task_ProcessRobomonLevels, CB2_ResumeRobomonLevels);
+}
+
+static void Task_ProcessRobomonLevels(u8 taskId)
+{
+    struct Pokemon *mon;
+    u16 move;
+
+    if (gPaletteFade.active || IsPartyMenuTextPrinterActive())
+        return;
+
+    while (sRobomonLevelSlot < PARTY_SIZE)
+    {
+        mon = &gPlayerParty[sRobomonLevelSlot];
+        if (GetMonData(mon, MON_DATA_SPECIES) != SPECIES_NONE
+         && !GetMonData(mon, MON_DATA_SANITY_IS_EGG)
+         && GetMonData(mon, MON_DATA_LEVEL) < sRobomonLevelTargets[sRobomonLevelSlot])
+            break;
+        sRobomonLevelSlot++;
+    }
+
+    if (sRobomonLevelSlot >= PARTY_SIZE)
+    {
+        gPartyMenu.exitCallback = sRobomonLevelCallback;
+        sRobomonLevelCallback = NULL;
+        Task_ClosePartyMenu(taskId);
+        return;
+    }
+
+    gPartyMenu.slotId = sRobomonLevelSlot;
+    ExecuteTableBasedItemEffect_(sRobomonLevelSlot, ITEM_RARE_CANDY, 0);
+    UpdateMonDisplayInfoAfterRareCandy(sRobomonLevelSlot, mon);
+    move = MonTryLearningNewMove(mon, TRUE);
+    gPartyMenu.data[1] = 1;
+    switch (move)
+    {
+    case 0:
+        PartyMenuTryEvolution(taskId);
+        break;
+    case MON_HAS_MAX_MOVES:
+        DisplayMonNeedsToReplaceMove(taskId);
+        break;
+    case MON_ALREADY_KNOWS_MOVE:
+        gTasks[taskId].func = Task_TryLearningNextMove;
+        break;
+    default:
+        DisplayMonLearnedMove(taskId, move);
+        break;
+    }
+}
+
 void ItemUseCB_RareCandy(u8 taskId, TaskFunc task)
 {
     struct Pokemon *mon = &gPlayerParty[gPartyMenu.slotId];
@@ -5004,7 +5082,8 @@ static void PartyMenuTryEvolution(u8 taskId)
     }
     else
     {
-        gTasks[taskId].func = Task_ClosePartyMenuAfterText;
+        gTasks[taskId].func = (sRobomonLevelCallback == NULL)
+            ? Task_ClosePartyMenuAfterText : Task_ProcessRobomonLevels;
     }
 }
 

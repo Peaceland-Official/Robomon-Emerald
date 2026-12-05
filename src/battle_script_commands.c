@@ -1822,9 +1822,14 @@ static void Cmd_healthbarupdate(void)
         {
             s16 healthValue;
 
-            s32 currDmg = gBattleMoveDamage;
+            s32 currDmg;
             s32 maxPossibleDmgValue = 10000; // not present in R/S, ensures that huge damage values don't change sign
 
+            if (gBattleMoveDamage > 0 && GetBattlerSide(gActiveBattler) == B_SIDE_PLAYER
+             && !(gBattleTypeFlags & BATTLE_TYPE_LINK) && FlagGet(FLAG_ROBOMON_CHEAT_HP))
+                gBattleMoveDamage = 0;
+
+            currDmg = gBattleMoveDamage;
             if (currDmg <= maxPossibleDmgValue)
                 healthValue = currDmg;
             else
@@ -1893,6 +1898,10 @@ static void Cmd_datahpupdate(void)
         }
         else
         {
+            if (gBattleMoveDamage > 0 && GetBattlerSide(gActiveBattler) == B_SIDE_PLAYER
+             && !(gBattleTypeFlags & BATTLE_TYPE_LINK) && FlagGet(FLAG_ROBOMON_CHEAT_HP))
+                gBattleMoveDamage = 0;
+
             gHitMarker &= ~HITMARKER_IGNORE_SUBSTITUTE;
             if (gBattleMoveDamage < 0)
             {
