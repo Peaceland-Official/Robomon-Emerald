@@ -33,7 +33,9 @@ Kritty_Hall_JulietResult::
     specialvar VAR_RESULT, GetBattleOutcome
     goto_if_eq VAR_RESULT, B_OUTCOME_WON, Kritty_Hall_CompleteJuliet
     special HealPlayerParty
-    goto Kritty_Hall_JulietApproaches
+    msgbox Kritty_Hall_Retry, MSGBOX_YESNO
+    goto_if_eq VAR_RESULT, YES, Kritty_Hall_JulietApproaches
+    goto Kritty_Release
 Kritty_Hall_CompleteJuliet:
     setflag FLAG_KRITTY_JULIET_BEATEN
 Kritty_Hall_ShadowWhining:
@@ -48,7 +50,9 @@ Kritty_Hall_ShadowResult::
     specialvar VAR_RESULT, GetBattleOutcome
     goto_if_eq VAR_RESULT, B_OUTCOME_WON, Kritty_Hall_Liberate
     special HealPlayerParty
-    goto Kritty_Hall_ShadowWhining
+    msgbox Kritty_Hall_Retry, MSGBOX_YESNO
+    goto_if_eq VAR_RESULT, YES, Kritty_Hall_ShadowWhining
+    goto Kritty_Release
 Kritty_Hall_Liberate:
     msgbox Kritty_Hall_ShadowRusted, MSGBOX_DEFAULT
     closemessage
@@ -113,3 +117,6 @@ Kritty_Hall_ShadowRusted:
 
 Kritty_Hall_GotMaid:
     .string "Princess Juliet is now the\nmaid for Kritty!$"
+
+Kritty_Hall_Retry:
+    .string "Try the battle again?$"
