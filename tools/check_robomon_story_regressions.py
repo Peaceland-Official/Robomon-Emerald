@@ -6,6 +6,7 @@ have been played through in Delta or mGBA.
 """
 import json
 import re
+import struct
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -281,19 +282,27 @@ require(any(e.get("script") == "Etty_Factory_Scientist"
         any(e.get("script") == "Etty_Factory_MysteriousMan"
             for e in factory["object_events"]),
         "Factory healer or Mysterious Man NPC is missing")
-# The Factory uses a private *blockdata* copy of the approved healing
-# centre, so its physical wall map can be removed without changing shared
-# Pokemon Center artwork or the portable WORLD MAP. Tilesets and dimensions
-# must remain identical to the original healing-centre layout.
+# The private Factory tileset replaces the floor emblem while retaining the
+# healing centre's geometry and tile behaviors.
 layouts = {entry["id"]: entry for entry in
            json.loads(source("data/layouts/layouts.json"))["layouts"]}
 require(factory["layout"] == "LAYOUT_ETTY_FACTORY",
         "Factory must use the approved map-free healing-centre interior")
-for field in ("width", "height", "primary_tileset", "secondary_tileset",
-              "border_filepath"):
+for field in ("width", "height", "primary_tileset", "border_filepath"):
     require(layouts["LAYOUT_ETTY_FACTORY"][field] ==
             layouts["LAYOUT_POKEMON_CENTER_1F"][field],
             f"Factory healing-centre geometry/tileset changed: {field}")
+require(layouts["LAYOUT_ETTY_FACTORY"]["secondary_tileset"] == "gTileset_EttyFactory",
+        "Factory must use the private Roboboard floor tileset")
+secondary = ROOT / "data/tilesets/secondary"
+stock_tiles = list(struct.iter_unpack("<8H", (secondary / "pokemon_center/metatiles.bin").read_bytes()))
+factory_tiles = list(struct.iter_unpack("<8H", (secondary / "etty_factory/metatiles.bin").read_bytes()))
+emblem_tiles = {row + column for row in (0x30, 0x38, 0x40) for column in range(4)}
+require(len(stock_tiles) == len(factory_tiles) and
+        {i for i, (stock, custom) in enumerate(zip(stock_tiles, factory_tiles)) if stock != custom} == emblem_tiles,
+        "Factory tileset must replace exactly the twelve floor-emblem metatiles")
+require(all(word >> 12 == 10 for i in emblem_tiles for word in factory_tiles[i][:4]),
+        "Factory floor emblem uses the wrong palette")
 factory_npcs = {e["script"]: e for e in factory["object_events"]}
 require(set(factory_npcs) == {"Etty_Factory_Scientist",
                               "Etty_Factory_MysteriousMan"},
@@ -394,6 +403,7 @@ require('static const u8 sNameInfernalDesert[] = _("ETERNAL DESERT");' in world_
 # The Eternal Desert must also have intuitive neighbouring selector routes.
 # Check approved directional routes, not obsolete direct ground links.
 import re
+import struct
 navigation = world_map.split("static const s8 sNavigation[NODE_COUNT][4] = {", 1)[1].split("};", 1)[0]
 rows = {label.strip(): tuple(value.strip() for value in row.split(","))
         for row, label in re.findall(r"\{([^}]+)\},?\s*//([^\n]+)", navigation)}
