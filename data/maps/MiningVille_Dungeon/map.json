@@ -24,7 +24,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "0x0",
+      "script": "MiningVille_Dungeon_PrisonerWest",
       "flag": "FLAG_MININGVILLE_PEOPLE_FREED",
       "local_id": "LOCALID_DUNGEON_SERVANT_WEST"
     },
@@ -38,7 +38,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "0x0",
+      "script": "MiningVille_Dungeon_PrisonerEast",
       "flag": "FLAG_MININGVILLE_PEOPLE_FREED",
       "local_id": "LOCALID_DUNGEON_SERVANT_EAST"
     },
@@ -52,7 +52,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "0x0",
+      "script": "MiningVille_Dungeon_PrisonerLowerWest",
       "flag": "FLAG_MININGVILLE_PEOPLE_FREED",
       "local_id": "LOCALID_DUNGEON_SERVANT_LOWER_WEST"
     },
@@ -66,7 +66,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "0x0",
+      "script": "MiningVille_Dungeon_PrisonerLowerEast",
       "flag": "FLAG_MININGVILLE_PEOPLE_FREED",
       "local_id": "LOCALID_DUNGEON_SERVANT_LOWER_EAST"
     },
@@ -81,7 +81,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "0x0",
-      "flag": "FLAG_MININGVILLE_GUARDS_HANDLED",
+      "flag": "FLAG_HIDE_MININGVILLE_DUNGEON_GUARDS",
       "local_id": "LOCALID_DUNGEON_GUARD_WEST"
     },
     {
@@ -95,7 +95,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "0x0",
-      "flag": "FLAG_MININGVILLE_GUARDS_HANDLED",
+      "flag": "FLAG_HIDE_MININGVILLE_DUNGEON_GUARDS",
       "local_id": "LOCALID_DUNGEON_GUARD_EAST"
     },
     {
@@ -109,7 +109,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "MiningVille_Dungeon_Prower",
-      "flag": "FLAG_MININGVILLE_PROWER_CAUGHT",
+      "flag": "FLAG_HIDE_MININGVILLE_DUNGEON_PROWER",
       "local_id": "LOCALID_DUNGEON_PROWER"
     }
   ],
@@ -129,16 +129,6 @@
       "dest_warp_id": "1"
     }
   ],
-  "coord_events": [
-    {
-      "type": "trigger",
-      "x": 7,
-      "y": 5,
-      "elevation": 0,
-      "var": "VAR_TEMP_0",
-      "var_value": "0",
-      "script": "MiningVille_Dungeon_Discovered"
-    }
-  ],
+  "coord_events": [],
   "bg_events": []
 }

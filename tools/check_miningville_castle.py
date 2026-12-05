@@ -503,6 +503,40 @@ assert "setflag FLAG_MININGVILLE_PEOPLE_FREED" not in hall_scripts
 print("PASS: returning boat man appears after liberation, says exact approved hero line; rescue not faked.")
 
 dungeon_scripts = (MAPS / "MiningVille_Dungeon/scripts.inc").read_text()
+assert not dungeon["coord_events"], "The old walk-on confrontation must be gone"
+trigger = dungeon_scripts.split("MiningVille_Dungeon_CheckPrisoners:", 1)[1].split(
+    "MiningVille_Dungeon_ReleasePrisoner:", 1)[0]
+for prisoner, suffix in zip(("West", "East", "LowerWest", "LowerEast"),
+                            ("WEST", "EAST", "LOWER_WEST", "LOWER_EAST")):
+    label = f"MiningVille_Dungeon_Prisoner{prisoner}"
+    flag = f"FLAG_MININGVILLE_PRISONER_{suffix}_SPOKEN"
+    assert any(obj["script"] == label for obj in dungeon["object_events"])
+    body = dungeon_scripts.split(label + "::", 1)[1].split("\n\n", 1)[0]
+    assert body.index(f"msgbox {label}Text") < body.index(f"setflag {flag}")
+    assert "goto MiningVille_Dungeon_CheckPrisoners" in body
+    assert trigger.index(f"goto_if_unset {flag}") < trigger.index("goto MiningVille_Dungeon_ProwerArrival")
+
+assert all(obj["flag"] == "FLAG_HIDE_MININGVILLE_DUNGEON_GUARDS"
+           for obj in dungeon["object_events"] if "GUARD_" in obj["local_id"])
+assert next(obj["flag"] for obj in dungeon["object_events"]
+            if obj["local_id"] == "LOCALID_DUNGEON_PROWER") == "FLAG_HIDE_MININGVILLE_DUNGEON_PROWER"
+for suffix, movement in (("PROWER", "ProwerRuns"), ("GUARD_WEST", "GuardWestRuns"),
+                         ("GUARD_EAST", "GuardEastRuns")):
+    local_id = f"LOCALID_DUNGEON_{suffix}"
+    obj = next(obj for obj in dungeon["object_events"] if obj["local_id"] == local_id)
+    start = re.search(rf"setobjectxy {local_id}, (\d+), (\d+)", dungeon_scripts)
+    assert start
+    x, y = map(int, start.groups())
+    route = dungeon_scripts.split(f"MiningVille_Dungeon_{movement}:", 1)[1].split("step_end", 1)[0]
+    for action in route.split():
+        if action == "walk_faster_up":
+            y -= 1
+        elif action == "walk_faster_left":
+            x -= 1
+        elif action == "walk_faster_right":
+            x += 1
+        assert not tile_at(dungeon, x, y) & 0x400
+    assert (x, y) == (obj["x"], obj["y"]), "Running entrance must end at the saved rematch positions"
 assert "OBJ_EVENT_GFX_PROWER_ANGRY" in dungeon_scripts
 assert r'    .string "{PLAYER}! We’ll handle the guards!\n"' in dungeon_scripts
 assert dungeon_scripts.index("setflag FLAG_MININGVILLE_GUARDS_HANDLED") < dungeon_scripts.index(
