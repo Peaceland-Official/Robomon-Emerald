@@ -24,10 +24,9 @@ MiningVille_Castle_HideJaden::
     setflag FLAG_HIDE_MININGVILLE_JADEN
     goto MiningVille_Castle_UpdateBoatMan
 
-@ The boat repairman returns to congratulate the player only AFTER
-@ Jaden's approved encounter has finished. No premature rescue flag.
+@ The repairman returns once MiningVille is liberated.
 MiningVille_Castle_UpdateBoatMan::
-    goto_if_unset FLAG_MININGVILLE_JADEN_BOARDS_GIVEN, MiningVille_Castle_HideBoatMan
+    goto_if_unset FLAG_MININGVILLE_PEOPLE_FREED, MiningVille_Castle_HideBoatMan
     clearflag FLAG_HIDE_MININGVILLE_BOAT_MAN
     end
 
@@ -158,9 +157,6 @@ MiningVille_Castle_JadenGiveBoards::
     additem ITEM_POKE_BALL, 40
     goto_if_eq VAR_RESULT, FALSE, MiningVille_Castle_JadenBagFull
     setflag FLAG_MININGVILLE_JADEN_BOARDS_GIVEN
-    @ Reveal the returning boat man now, without forcing a map reload.
-    clearflag FLAG_HIDE_MININGVILLE_BOAT_MAN
-    addobject LOCALID_MININGVILLE_BOAT_MAN
     msgbox MiningVille_Castle_JadenGiftComplete, MSGBOX_DEFAULT
     release
     end
@@ -208,13 +204,18 @@ MiningVille_Castle_JadenRepeatText:
 MiningVille_Castle_ExitToFactory::
     lockall
     goto_if_unset FLAG_MININGVILLE_ARRIVED_BY_BOAT, MiningVille_Castle_ExitToFactory_DoWarp
-    goto_if_set FLAG_MININGVILLE_PEOPLE_FREED, MiningVille_Castle_ExitToFactory_DoWarp
+    goto_if_set FLAG_MININGVILLE_PEOPLE_FREED, MiningVille_Castle_ReturnToEttyDock
     msgbox MiningVille_Castle_RescueRequiredText, MSGBOX_DEFAULT
     releaseall
     end
 
 MiningVille_Castle_ExitToFactory_DoWarp::
     warp MAP_ETTY_FACTORY, 7, 7
+    waitstate
+    end
+
+MiningVille_Castle_ReturnToEttyDock::
+    warp MAP_ETTY, 89, 21
     waitstate
     end
 

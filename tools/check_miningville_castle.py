@@ -154,6 +154,9 @@ return_warp = re.search(
 assert return_warp is not None, "Conditional castle return destination missing"
 assert re.search(r"(?m)^\s*warp MAP_ETTY_FACTORY, 7, 7\s*$",
                  return_warp.group(1)), "Legacy preview return must land at (7,7)"
+assert "goto_if_set FLAG_MININGVILLE_PEOPLE_FREED, MiningVille_Castle_ReturnToEttyDock" in gate
+assert "MiningVille_Castle_ReturnToEttyDock::\n    warp MAP_ETTY, 89, 21" in hall_scripts
+assert not tile_at(load("Etty"), 89, 21) & 0x400, "Etty dock return landing is blocked"
 flags = (ROOT / "include/constants/flags.h").read_text()
 assert "#define FLAG_MININGVILLE_ARRIVED_BY_BOAT      0x1DF" in flags
 assert "#define FLAG_MININGVILLE_PEOPLE_FREED         0x1E0" in flags
@@ -396,17 +399,14 @@ assert "#define FLAG_HIDE_MININGVILLE_JADEN          0x1E2" in flags
 assert "#define FLAG_MININGVILLE_JADEN_BOARDS_GIVEN  0x1E3" in flags
 print("PASS: Jaden is hidden until rescue and awards each supply only once, even with a full Bag.")
 
-# Boat repairman returns only after the approved Jaden encounter.
+# Boat repairman returns after liberation, independent of Jaden’s gift.
 # Reuse Emerald's existing sailor graphic; no new character artwork.
 boat_npcs = [npc for npc in hall["object_events"]
              if npc["script"] == "MiningVille_Castle_BoatManHero"]
 assert len(boat_npcs) == 1
 boat = boat_npcs[0]
 assert (boat["x"], boat["y"]) == (29, 26) and open_tile(29, 26)
-# Jaden's gift reveals the boat man immediately with addobject. Previously he
-# spawned at (30,26), precisely where the player stands when talking to Jaden
-# from the left. That can place an NPC on top of the player mid-dialogue.
-# Every legal approach tile must remain empty when the gift completes.
+# Keep both NPCs at distinct, independently approachable positions.
 jaden_approaches = {
     (jaden["x"] - 1, jaden["y"]),
     (jaden["x"] + 1, jaden["y"]),
@@ -430,15 +430,15 @@ while pending:
 assert any(point in seen for point in (
     (boat["x"] + 1, boat["y"]), (boat["x"] - 1, boat["y"]),
     (boat["x"], boat["y"] + 1), (boat["x"], boat["y"] - 1)
-)), "Returning boat man cannot be approached after Jaden's gift"
+)), "Returning boat man cannot be approached after liberation"
 assert boat["local_id"] == "LOCALID_MININGVILLE_BOAT_MAN"
 assert boat["graphics_id"] == "OBJ_EVENT_GFX_SAILOR"
 assert boat["flag"] == "FLAG_HIDE_MININGVILLE_BOAT_MAN"
 assert "#define FLAG_HIDE_MININGVILLE_BOAT_MAN        0x1DA" in flags
-assert "goto_if_unset FLAG_MININGVILLE_JADEN_BOARDS_GIVEN, MiningVille_Castle_HideBoatMan" in hall_scripts
+assert "goto_if_unset FLAG_MININGVILLE_PEOPLE_FREED, MiningVille_Castle_HideBoatMan" in hall_scripts
 assert "setflag FLAG_HIDE_MININGVILLE_BOAT_MAN" in hall_scripts
-assert "clearflag FLAG_HIDE_MININGVILLE_BOAT_MAN" in jaden_script
-assert "addobject LOCALID_MININGVILLE_BOAT_MAN" in jaden_script
+assert "clearflag FLAG_HIDE_MININGVILLE_BOAT_MAN" in hall_scripts
+assert "FLAG_HIDE_MININGVILLE_BOAT_MAN" not in jaden_script
 assert '    .string "YOU’RE SUCH A HERO!$"' in hall_scripts
 assert "setflag FLAG_MININGVILLE_PEOPLE_FREED" not in hall_scripts
-print("PASS: returning boat man appears after Jaden, says exact approved hero line; rescue not faked.")
+print("PASS: returning boat man appears after liberation, says exact approved hero line; rescue not faked.")

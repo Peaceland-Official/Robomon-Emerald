@@ -510,7 +510,7 @@
 #define FLAG_ENABLE_TATE_AND_LIZA_MATCH_CALL 0x1D8
 #define FLAG_ENABLE_JUAN_MATCH_CALL          0x1D9
 
-#define FLAG_HIDE_MININGVILLE_BOAT_MAN        0x1DA // Boat repairman returns only after Jaden's post-rescue gift
+#define FLAG_HIDE_MININGVILLE_BOAT_MAN        0x1DA // Boat repairman returns after liberation
 
 #define FLAG_SHOWN_MYSTIC_TICKET             0x1DB
 #define FLAG_DEFEATED_HO_OH                  0x1DC
