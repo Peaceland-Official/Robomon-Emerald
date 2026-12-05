@@ -3495,23 +3495,53 @@ static const u16 sBeastProwerLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
-static const u16 sSpecies257LevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+static const u16 sJulietLevelUpLearnset[] = {
+    LEVEL_UP_MOVE( 1, MOVE_WRAP),
+    LEVEL_UP_MOVE( 1, MOVE_LEER),
+    LEVEL_UP_MOVE( 8, MOVE_TWISTER),
+    LEVEL_UP_MOVE(14, MOVE_BITE),
+    LEVEL_UP_MOVE(20, MOVE_DRAGON_BREATH),
+    LEVEL_UP_MOVE(26, MOVE_WATER_PULSE),
+    LEVEL_UP_MOVE(34, MOVE_DRAGON_CLAW),
+    LEVEL_UP_MOVE(42, MOVE_SAFEGUARD),
     LEVEL_UP_END
 };
 
-static const u16 sSpecies258LevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+static const u16 sJulithraLevelUpLearnset[] = {
+    LEVEL_UP_MOVE( 1, MOVE_WRAP),
+    LEVEL_UP_MOVE( 1, MOVE_LEER),
+    LEVEL_UP_MOVE( 8, MOVE_TWISTER),
+    LEVEL_UP_MOVE(14, MOVE_BITE),
+    LEVEL_UP_MOVE(20, MOVE_DRAGON_BREATH),
+    LEVEL_UP_MOVE(26, MOVE_BRICK_BREAK),
+    LEVEL_UP_MOVE(34, MOVE_DRAGON_CLAW),
+    LEVEL_UP_MOVE(42, MOVE_SAFEGUARD),
+    LEVEL_UP_MOVE(50, MOVE_FOCUS_PUNCH),
     LEVEL_UP_END
 };
 
-static const u16 sSpecies259LevelUpLearnset[] = {
+static const u16 sChancellorLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_LEER),
+    LEVEL_UP_MOVE( 8, MOVE_CONFUSION),
+    LEVEL_UP_MOVE(14, MOVE_BITE),
+    LEVEL_UP_MOVE(20, MOVE_HEADBUTT),
+    LEVEL_UP_MOVE(26, MOVE_BRICK_BREAK),
+    LEVEL_UP_MOVE(34, MOVE_CRUNCH),
+    LEVEL_UP_MOVE(42, MOVE_PSYCHIC),
     LEVEL_UP_END
 };
 
-static const u16 sSpecies260LevelUpLearnset[] = {
+static const u16 sShadowLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_LEER),
+    LEVEL_UP_MOVE( 8, MOVE_TWISTER),
+    LEVEL_UP_MOVE(14, MOVE_BITE),
+    LEVEL_UP_MOVE(20, MOVE_HEADBUTT),
+    LEVEL_UP_MOVE(26, MOVE_BRICK_BREAK),
+    LEVEL_UP_MOVE(34, MOVE_CRUNCH),
+    LEVEL_UP_MOVE(42, MOVE_DRAGON_CLAW),
+    LEVEL_UP_MOVE(50, MOVE_DOUBLE_EDGE),
     LEVEL_UP_END
 };
 

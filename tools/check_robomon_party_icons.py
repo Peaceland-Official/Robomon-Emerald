@@ -17,6 +17,10 @@ ICONS = (
     ("Sapling", "treecko", 277, 1),
     ("Civilian", "civillian", 254, 3),
     ("Prower", "prower", 255, 2),
+    ("Juliet", "juliet", 257, 1),
+    ("Julithra", "julithra", 258, 2),
+    ("Chancellor", "chancellor", 259, 0),
+    ("Shadow", "shadow", 260, 2),
 )
 
 

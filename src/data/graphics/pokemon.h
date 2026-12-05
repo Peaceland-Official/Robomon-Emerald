@@ -2866,3 +2866,51 @@ const u32 gMonPalette_BeastPrower[] = INCGFX_U32("graphics/pokemon/beast_prower/
 const u32 gMonShinyPalette_BeastPrower[] = INCGFX_U32("graphics/pokemon/beast_prower/shiny.pal", ".gbapal.lz");
 
 const u8 gMonIcon_BeastPrower[] = INCGFX_U8("graphics/pokemon/beast_prower/icon.png", ".4bpp");
+
+const u32 gMonFrontPic_Juliet[] = INCGFX_U32("graphics/pokemon/juliet/anim_front.png", ".4bpp.lz");
+
+const u32 gMonStillFrontPic_Juliet[] = INCGFX_U32("graphics/pokemon/juliet/front.png", ".4bpp.lz");
+
+const u32 gMonBackPic_Juliet[] = INCGFX_U32("graphics/pokemon/juliet/back.png", ".4bpp.lz");
+
+const u32 gMonPalette_Juliet[] = INCGFX_U32("graphics/pokemon/juliet/normal.pal", ".gbapal.lz");
+
+const u32 gMonShinyPalette_Juliet[] = INCGFX_U32("graphics/pokemon/juliet/shiny.pal", ".gbapal.lz");
+
+const u8 gMonIcon_Juliet[] = INCGFX_U8("graphics/pokemon/juliet/icon.png", ".4bpp");
+
+const u32 gMonFrontPic_Julithra[] = INCGFX_U32("graphics/pokemon/julithra/anim_front.png", ".4bpp.lz");
+
+const u32 gMonStillFrontPic_Julithra[] = INCGFX_U32("graphics/pokemon/julithra/front.png", ".4bpp.lz");
+
+const u32 gMonBackPic_Julithra[] = INCGFX_U32("graphics/pokemon/julithra/back.png", ".4bpp.lz");
+
+const u32 gMonPalette_Julithra[] = INCGFX_U32("graphics/pokemon/julithra/normal.pal", ".gbapal.lz");
+
+const u32 gMonShinyPalette_Julithra[] = INCGFX_U32("graphics/pokemon/julithra/shiny.pal", ".gbapal.lz");
+
+const u8 gMonIcon_Julithra[] = INCGFX_U8("graphics/pokemon/julithra/icon.png", ".4bpp");
+
+const u32 gMonFrontPic_Chancellor[] = INCGFX_U32("graphics/pokemon/chancellor/anim_front.png", ".4bpp.lz");
+
+const u32 gMonStillFrontPic_Chancellor[] = INCGFX_U32("graphics/pokemon/chancellor/front.png", ".4bpp.lz");
+
+const u32 gMonBackPic_Chancellor[] = INCGFX_U32("graphics/pokemon/chancellor/back.png", ".4bpp.lz");
+
+const u32 gMonPalette_Chancellor[] = INCGFX_U32("graphics/pokemon/chancellor/normal.pal", ".gbapal.lz");
+
+const u32 gMonShinyPalette_Chancellor[] = INCGFX_U32("graphics/pokemon/chancellor/shiny.pal", ".gbapal.lz");
+
+const u8 gMonIcon_Chancellor[] = INCGFX_U8("graphics/pokemon/chancellor/icon.png", ".4bpp");
+
+const u32 gMonFrontPic_Shadow[] = INCGFX_U32("graphics/pokemon/shadow/anim_front.png", ".4bpp.lz");
+
+const u32 gMonStillFrontPic_Shadow[] = INCGFX_U32("graphics/pokemon/shadow/front.png", ".4bpp.lz");
+
+const u32 gMonBackPic_Shadow[] = INCGFX_U32("graphics/pokemon/shadow/back.png", ".4bpp.lz");
+
+const u32 gMonPalette_Shadow[] = INCGFX_U32("graphics/pokemon/shadow/normal.pal", ".gbapal.lz");
+
+const u32 gMonShinyPalette_Shadow[] = INCGFX_U32("graphics/pokemon/shadow/shiny.pal", ".gbapal.lz");
+
+const u8 gMonIcon_Shadow[] = INCGFX_U8("graphics/pokemon/shadow/icon.png", ".4bpp");

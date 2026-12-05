@@ -18,6 +18,10 @@ SPRITES = {
     "Baby Bob": "zigzagoon",
     "Sapling": "treecko",
     "The Controller": "the_controller",
+    "Juliet": "juliet",
+    "Julithra": "julithra",
+    "Chancellor": "chancellor",
+    "Shadow": "shadow",
 }
 
 def gba_tiles(path):
@@ -210,9 +214,11 @@ def main():
     # A compressed payload appearing somewhere in the ROM is not enough:
     # it must be referenced from the correct species graphics/palette table.
     # Each entry is an 8-byte CompressedSpriteSheet / CompressedSpritePalette.
-    # The three species are deliberately far apart in the species enum, so
-    # checking a shared table base catches wrong slots and stale placeholders.
-    species_ids = {"Baby Billy": 382, "Baby Bob": 288, "Sapling": 277, "The Controller": 253}
+    # A shared table base catches wrong slots and stale placeholders.
+    species_ids = {
+        "Baby Billy": 382, "Baby Bob": 288, "Sapling": 277, "The Controller": 253,
+        "Juliet": 257, "Julithra": 258, "Chancellor": 259, "Shadow": 260,
+    }
     table_pointer_offsets = {}
     for label, payload in expected.items():
         found = decoded.get(payload)
@@ -335,7 +341,7 @@ def main():
         if args.strict:
             raise SystemExit(1)
     else:
-        print("PASS: all approved starter and Controller graphics AND colour palettes present in built ROM")
+        print("PASS: all checked battle graphics and colour palettes present in built ROM")
     print("NOTE: ROM graphics/palette verification is not an in-battle emulator test.")
 
 if __name__ == "__main__":

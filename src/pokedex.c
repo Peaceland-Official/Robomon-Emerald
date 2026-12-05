@@ -4267,6 +4267,9 @@ s8 GetSetPokedexFlag(u16 nationalDexNo, u8 caseID)
     u8 mask;
     s8 retVal;
 
+    if (nationalDexNo == 0 || nationalDexNo > NATIONAL_DEX_COUNT)
+        return 0;
+
     nationalDexNo--;
     index = nationalDexNo / 8;
     bit = nationalDexNo % 8;

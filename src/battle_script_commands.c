@@ -10103,9 +10103,9 @@ static void Cmd_trysetcaughtmondexflags(void)
     u16 species = GetMonData(&gEnemyParty[0], MON_DATA_SPECIES, NULL);
     u32 personality = GetMonData(&gEnemyParty[0], MON_DATA_PERSONALITY, NULL);
 
-    // Civillian occupies a legacy Unown slot outside the stock dex pages.
-    // Skip the unsupported dex screen, but continue normal capture/naming.
-    if (species == SPECIES_CIVILLIAN || species == SPECIES_PROWER || species == SPECIES_BEAST_PROWER)
+    // Custom ROBOMON in legacy Unown slots do not have stock dex pages.
+    // Continue to normal capture and naming for those species.
+    if (SpeciesToNationalPokedexNum(species) > NATIONAL_DEX_COUNT)
     {
         gBattlescriptCurrInstr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
         return;
