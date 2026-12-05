@@ -297,7 +297,7 @@ EWRAM_DATA static struct TransitionData *sTransitionData = NULL;
 
 static const u32 sBigPokeball_Tileset[] = INCGFX_U32("graphics/battle_transitions/big_pokeball.png", ".4bpp");
 static const u32 sPokeballTrail_Tileset[] = INCGFX_U32("graphics/battle_transitions/pokeball_trail.png", ".4bpp");
-static const u8 sPokeball_Gfx[] = INCGFX_U8("graphics/battle_transitions/pokeball.png", ".4bpp");
+static const u8 sPokeball_Gfx[] = INCGFX_U8("graphics/robomon/item_icons/roboboard.png", ".4bpp");
 static const u32 sEliteFour_Tileset[] = INCGFX_U32("graphics/battle_transitions/elite_four_bg.png", ".4bpp");
 static const u8 sUnusedBrendan_Gfx[] = INCGFX_U8("graphics/battle_transitions/unused_brendan.png", ".4bpp");
 static const u8 sUnusedLass_Gfx[] = INCGFX_U8("graphics/battle_transitions/unused_lass.png", ".4bpp");
@@ -884,7 +884,9 @@ static const struct SpriteTemplate sSpriteTemplate_UnusedLass =
 
 static const u16 sFieldEffectPal_Pokeball[] = INCGFX_U16("graphics/field_effects/palettes/pokeball.pal", ".gbapal");
 
-const struct SpritePalette gSpritePalette_Pokeball = {sFieldEffectPal_Pokeball, FLDEFF_PAL_TAG_POKEBALL_TRAIL};
+static const u16 sRoboboardTrailPalette[] = INCGFX_U16("graphics/robomon/item_icons/roboboard.pal", ".gbapal");
+
+const struct SpritePalette gSpritePalette_Pokeball = {sRoboboardTrailPalette, FLDEFF_PAL_TAG_POKEBALL_TRAIL};
 
 static const u16 sMugshotPal_Sidney[] = INCGFX_U16("graphics/battle_transitions/sidney_bg.pal", ".gbapal");
 static const u16 sMugshotPal_Phoebe[] = INCGFX_U16("graphics/battle_transitions/phoebe_bg.pal", ".gbapal");

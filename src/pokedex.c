@@ -2174,6 +2174,71 @@ static void FreeWindowAndBgBuffers(void)
         Free(tilemapBuffer);
 }
 
+static const u8 sText_KrittyJULIET[] = _("JULIET");
+static const u8 sText_KrittyJULITHRA[] = _("JULITHRA");
+static const u8 sText_KrittyCHANCELLOR[] = _("CHANCELLOR");
+static const u8 sText_KrittyKINGSHADOWVI[] = _("KING SHADOW VI");
+static const u8 sText_KrittyHP[] = _("HP ");
+static const u8 sText_KrittyAttack[] = _("Attack ");
+static const u8 sText_KrittyDefense[] = _("Defense ");
+static const u8 sText_KrittySpeed[] = _("Speed ");
+static const u8 sText_KrittySpAtk[] = _("Sp. Atk ");
+static const u8 sText_KrittySpDef[] = _("Sp. Def ");
+static const u8 sText_KrittyEvolvesinto[] = _("Evolves into ");
+static const u8 sText_KrittyatLv[] = _(" at Lv. ");
+static const u8 sText_KrittyFighting[] = _("FIGHTING");
+static const u8 sText_KrittyFinalform[] = _("Final form");
+static const u8 sText_KrittyBBack[] = _("B: Back");
+static const u8 sText_KrittyPrincess[] = _("Princess of Kritty.");
+static const u8 sText_KrittyMaid[] = _("Kritty’s maid.");
+static const u8 sText_KrittyJulithraForm[] = _("Juliet’s evolved form.");
+static const u8 sText_KrittyBattlePartner[] = _("Shadow’s battle partner.");
+static const u8 sText_KrittyKing[] = _("Kritty’s king.");
+static const u8 sText_KrittyFormerKing[] = _("Once ruled Kritty.");
+
+// These species keep their existing internal IDs and save data. The Kritty
+// archive assigns story numbers without remapping the original dex records.
+static const struct
+{
+    u16 dexId;
+    const u8 *name;
+} sKrittyRecords[] =
+{
+    {NATIONAL_DEX_OLD_UNOWN_G, sText_KrittyJULIET},
+    {NATIONAL_DEX_OLD_UNOWN_H, sText_KrittyJULITHRA},
+    {NATIONAL_DEX_OLD_UNOWN_I, sText_KrittyCHANCELLOR},
+    {NATIONAL_DEX_OLD_UNOWN_J, sText_KrittyKINGSHADOWVI},
+};
+
+static s8 GetKrittyRecordIndex(u16 dexId)
+{
+    u8 i;
+    for (i = 0; i < ARRAY_COUNT(sKrittyRecords); i++)
+        if (sKrittyRecords[i].dexId == dexId)
+            return i;
+    return -1;
+}
+
+static void AddKrittyRecords(void)
+{
+    u8 i;
+    u16 oldCount;
+    struct PokedexListItem *list = sPokedexView->pokedexList;
+
+    if (!FlagGet(FLAG_KRITTY_ARRIVED))
+        return;
+
+    oldCount = min(sPokedexView->pokemonListCount, NATIONAL_DEX_COUNT - ARRAY_COUNT(sKrittyRecords));
+    memmove(list + ARRAY_COUNT(sKrittyRecords), list, oldCount * sizeof(*list));
+    for (i = 0; i < ARRAY_COUNT(sKrittyRecords); i++)
+    {
+        list[i].dexNum = sKrittyRecords[i].dexId;
+        list[i].seen = TRUE;
+        list[i].owned = FALSE;
+    }
+    sPokedexView->pokemonListCount = oldCount + ARRAY_COUNT(sKrittyRecords);
+}
+
 static void CreatePokedexList(u8 dexMode, u8 order)
 {
     u16 vars[3]; //I have no idea why three regular variables are stored in an array, but whatever.
@@ -2312,6 +2377,8 @@ static void CreatePokedexList(u8 dexMode, u8 order)
         break;
     }
 
+    AddKrittyRecords();
+
     for (i = sPokedexView->pokemonListCount; i < NATIONAL_DEX_COUNT; i++)
     {
         sPokedexView->pokedexList[i].dexNum = 0xFFFF;
@@ -2427,7 +2494,9 @@ static void CreateMonDexNum(u16 entryNum, u8 left, u8 top, u16 unused)
 
     memcpy(text, sText_No000, ARRAY_COUNT(text));
     dexNum = sPokedexView->pokedexList[entryNum].dexNum;
-    if (sPokedexView->dexMode == DEX_MODE_HOENN)
+    if (GetKrittyRecordIndex(dexNum) >= 0)
+        dexNum = 54 + GetKrittyRecordIndex(dexNum);
+    else if (sPokedexView->dexMode == DEX_MODE_HOENN)
         dexNum = NationalToHoennOrder(dexNum);
     text[2] = CHAR_0 + dexNum / 100;
     text[3] = CHAR_0 + (dexNum % 100) / 10;
@@ -2445,14 +2514,16 @@ static void CreateCaughtBall(bool16 owned, u8 x, u8 y, u16 unused)
 
 static u8 CreateMonName(u16 num, u8 left, u8 top)
 {
+    s8 record = GetKrittyRecordIndex(num);
     const u8 *str;
-
-    num = NationalPokedexNumToSpecies(num);
-    if (num)
-        str = gSpeciesNames[num];
+    if (record >= 0)
+        str = sKrittyRecords[record].name;
     else
-        str = sText_TenDashes;
-    PrintMonDexNumAndName(0, FONT_NARROW, str, left, top);
+    {
+        num = NationalPokedexNumToSpecies(num);
+        str = num ? gSpeciesNames[num] : sText_TenDashes;
+    }
+    PrintMonDexNumAndName(0, record >= 0 ? FONT_SMALL_NARROW : FONT_NARROW, str, left, top);
     return StringLength(str);
 }
 
@@ -3256,13 +3327,20 @@ static void Task_LoadInfoScreen(u8 taskId)
         FillWindowPixelBuffer(WIN_INFO, PIXEL_FILL(0));
         PutWindowTilemap(WIN_INFO);
         PutWindowTilemap(WIN_FOOTPRINT);
-        DrawFootprint(WIN_FOOTPRINT, sPokedexListItem->dexNum);
+        FillWindowPixelBuffer(WIN_FOOTPRINT, PIXEL_FILL(0));
+        if (GetKrittyRecordIndex(sPokedexListItem->dexNum) < 0)
+            DrawFootprint(WIN_FOOTPRINT, sPokedexListItem->dexNum);
         CopyWindowToVram(WIN_FOOTPRINT, COPYWIN_GFX);
         gMain.state++;
         break;
     case 2:
-        LoadScreenSelectBarMain(0xD);
-        HighlightScreenSelectBarItem(sPokedexView->selectedScreen, 0xD);
+        if (GetKrittyRecordIndex(sPokedexListItem->dexNum) < 0)
+        {
+            LoadScreenSelectBarMain(0xD);
+            HighlightScreenSelectBarItem(sPokedexView->selectedScreen, 0xD);
+        }
+        else
+            FillBgTilemapBufferRect(1, 0, 0, 18, 32, 2, 0);
         LoadPokedexBgPalette(sPokedexView->isSearchResults);
         gMain.state++;
         break;
@@ -3377,6 +3455,9 @@ static void Task_HandleInfoScreenInput(u8 taskId)
         PlaySE(SE_PC_OFF);
         return;
     }
+    if (GetKrittyRecordIndex(sPokedexListItem->dexNum) >= 0)
+        return;
+
     if (JOY_NEW(A_BUTTON))
     {
         switch (sPokedexView->selectedScreen)
@@ -4098,6 +4179,69 @@ static void SpriteCB_SlideCaughtMonToCenter(struct Sprite *sprite)
 #undef tPersonalityLo
 #undef tPersonalityHi
 
+extern const struct Evolution gEvolutionTable[NUM_SPECIES][EVOS_PER_MON];
+
+static void PrintKrittyStat(const u8 *label, u8 value, u8 x, u8 y)
+{
+    u8 text[24];
+    ConvertIntToDecimalStringN(StringCopy(text, label), value, STR_CONV_MODE_LEFT_ALIGN, 3);
+    PrintInfoScreenText(text, x, y);
+}
+
+static void PrintKrittyRecord(u16 dexId, u8 record)
+{
+    u16 species = NationalPokedexNumToSpecies(dexId);
+    const struct SpeciesInfo *info = &gSpeciesInfo[species];
+    const struct Evolution *evolution = &gEvolutionTable[species][0];
+    u8 text[44];
+    u8 *end;
+
+    ConvertIntToDecimalStringN(StringCopy(text, gText_NumberClear01), 54 + record, STR_CONV_MODE_LEADING_ZEROS, 3);
+    PrintInfoScreenText(text, 96, 25);
+    PrintInfoScreenText(sKrittyRecords[record].name, 128, 25);
+
+    end = StringCopy(text, gTypeNames[info->types[0]]);
+    if (info->types[0] != info->types[1])
+    {
+        *end++ = CHAR_SLASH;
+        StringCopy(end, info->types[1] == TYPE_FIGHTING ? sText_KrittyFighting : gTypeNames[info->types[1]]);
+    }
+    PrintInfoScreenText(text, 96, 43);
+    switch (species)
+    {
+    case SPECIES_JULIET:
+        PrintInfoScreenText(FlagGet(FLAG_KRITTY_LIBERATED) ? sText_KrittyMaid : sText_KrittyPrincess, 96, 60);
+        break;
+    case SPECIES_JULITHRA:
+        PrintInfoScreenText(sText_KrittyJulithraForm, 96, 60);
+        break;
+    case SPECIES_CHANCELLOR:
+        PrintInfoScreenText(sText_KrittyBattlePartner, 96, 60);
+        break;
+    case SPECIES_SHADOW:
+        PrintInfoScreenText(FlagGet(FLAG_KRITTY_LIBERATED) ? sText_KrittyFormerKing : sText_KrittyKing, 96, 60);
+        break;
+    }
+    PrintKrittyStat(sText_KrittyHP, info->baseHP, 24, 92);
+    PrintKrittyStat(sText_KrittyAttack, info->baseAttack, 128, 92);
+    PrintKrittyStat(sText_KrittyDefense, info->baseDefense, 24, 105);
+    PrintKrittyStat(sText_KrittySpeed, info->baseSpeed, 128, 105);
+    PrintKrittyStat(sText_KrittySpAtk, info->baseSpAttack, 24, 118);
+    PrintKrittyStat(sText_KrittySpDef, info->baseSpDefense, 128, 118);
+    if (evolution->method == EVO_LEVEL)
+    {
+        s8 target = GetKrittyRecordIndex(SpeciesToNationalPokedexNum(evolution->targetSpecies));
+        end = StringCopy(text, sText_KrittyEvolvesinto);
+        end = StringCopy(end, target >= 0 ? sKrittyRecords[target].name : gSpeciesNames[evolution->targetSpecies]);
+        end = StringCopy(end, sText_KrittyatLv);
+        ConvertIntToDecimalStringN(end, evolution->param, STR_CONV_MODE_LEFT_ALIGN, 3);
+        PrintInfoScreenText(text, 15, 135);
+    }
+    else
+        PrintInfoScreenText(sText_KrittyFinalform, 15, 135);
+    PrintInfoScreenText(sText_KrittyBBack, 16, 1);
+}
+
 // u32 value is re-used, but passed as a bool that's TRUE if national dex is enabled
 static void PrintMonInfo(u32 num, u32 value, u32 owned, u32 newEntry)
 {
@@ -4107,6 +4251,13 @@ static void PrintMonInfo(u32 num, u32 value, u32 owned, u32 newEntry)
     const u8 *name;
     const u8 *category;
     const u8 *description;
+
+    s8 record = GetKrittyRecordIndex(num);
+    if (record >= 0)
+    {
+        PrintKrittyRecord(num, record);
+        return;
+    }
 
     if (newEntry)
         PrintInfoScreenText(gText_PokedexRegistration, GetStringCenterAlignXOffset(FONT_NORMAL, gText_PokedexRegistration, DISPLAY_WIDTH), 0);

@@ -321,7 +321,7 @@ static void AddStartMenuAction(u8 action)
 
 static void BuildNormalStartMenu(void)
 {
-    if (FlagGet(FLAG_SYS_POKEDEX_GET) == TRUE)
+    if (FlagGet(FLAG_SYS_POKEDEX_GET) || FlagGet(FLAG_KRITTY_ARRIVED))
     {
         AddStartMenuAction(MENU_ACTION_POKEDEX);
     }
@@ -623,7 +623,7 @@ static bool8 HandleStartMenuInput(void)
         PlaySE(SE_SELECT);
         if (sStartMenuItems[sCurrentStartMenuActions[sStartMenuCursorPos]].func.u8_void == StartMenuPokedexCallback)
         {
-            if (GetNationalPokedexCount(FLAG_GET_SEEN) == 0)
+            if (GetNationalPokedexCount(FLAG_GET_SEEN) == 0 && !FlagGet(FLAG_KRITTY_ARRIVED))
                 return FALSE;
         }
 
