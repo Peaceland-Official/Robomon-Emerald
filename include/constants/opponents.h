@@ -863,7 +863,10 @@
 
 #define TRAINER_EREE                         855
 #define TRAINER_MININGVILLE_PROWER          856
-#define TRAINERS_COUNT                      857
+#define TRAINER_ETTY_PRACTICE_BEGINNER       857
+#define TRAINER_ETTY_PRACTICE_REGULAR        858
+#define TRAINER_ETTY_PRACTICE_VETERAN        859
+#define TRAINERS_COUNT                      860
 #define MAX_TRAINERS_COUNT                  864
 
 #endif  // GUARD_CONSTANTS_OPPONENTS_H

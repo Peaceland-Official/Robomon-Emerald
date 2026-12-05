@@ -278,8 +278,8 @@ static const u8 sCalciumDesc[] = _(
 
 static const u8 sRareCandyDesc[] = _(
     "Raises the level\n"
-    "of a POKéMON by\n"
-    "one.");
+    "of one ROBOMON\n"
+    "by one.");
 
 static const u8 sPPUpDesc[] = _(
     "Raises the maximum\n"

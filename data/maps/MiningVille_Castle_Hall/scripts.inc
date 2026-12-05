@@ -42,7 +42,8 @@ MiningVille_Castle_GuardEscort:
     lockall
     applymovement LOCALID_PLAYER, MiningVille_Castle_FaceGuard
     waitmovement LOCALID_PLAYER
-    delay 30
+    msgbox MiningVille_Castle_GuardWelcome, MSGBOX_DEFAULT
+    closemessage
     applymovement LOCALID_MININGVILLE_GUARD, MiningVille_Castle_GuardLead
     applymovement LOCALID_PLAYER, MiningVille_Castle_FollowGuard
     waitmovement LOCALID_MININGVILLE_GUARD
@@ -55,6 +56,11 @@ MiningVille_Castle_GuardEscort:
     waitstate
 MiningVille_Castle_GuardEscortEnd:
     end
+
+MiningVille_Castle_GuardWelcome:
+    .string "Hello! Welcome to MiningVille Castle.\p"
+    .string "We have a guest room ready for you.\n"
+    .string "Please follow me.$"
 
 MiningVille_Castle_EnterGuestRoom:
     walk_up

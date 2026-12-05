@@ -125,6 +125,7 @@
 #define MULTI_ETTY_DOCK_CHOOSE              114 // Initial dock repairman choice; no false Civillian selection
 
 #define MULTI_ETTY_SHINY_CONFIRM           115
+#define MULTI_ETTY_GEAR_QUIZ               116
 
 // Lilycove SS Tidal Multichoice Selections
 #define SSTIDAL_SELECTION_SLATEPORT        0

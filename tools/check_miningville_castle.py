@@ -367,7 +367,24 @@ assert all(event["dest_warp_id"] == "1" for event in dungeon["warp_events"])
 assert tile_at(dungeon, 7, 11) == 0x323F
 arrival_scripts = (MAPS / "MiningVille_Arrival/scripts.inc").read_text()
 assert arrival["object_events"][0]["graphics_id"] == "OBJ_EVENT_GFX_MAN_4"
-assert '    .string "King Prower is forcing us to\\n"\n    .string "mine in these dungeons!$"' in arrival_scripts
+assert "Oh hey! A guest!" in arrival_scripts
+assert "(Whispers) We need your help!" in arrival_scripts
+assert "Come inside! Enjoy your stay!" in arrival_scripts
+movement = arrival_scripts.split("MiningVille_Arrival_JuswerRuns:", 1)[1].split("step_end", 1)[0]
+x, y = arrival["object_events"][0]["x"], arrival["object_events"][0]["y"]
+for action in movement.split():
+    if action == "walk_faster_up":
+        y -= 1
+    elif action == "walk_faster_right":
+        x += 1
+    else:
+        continue
+    assert not tile_at(arrival, x, y) & 0x400, (x, y, "Juswer's run crosses a wall")
+entrance = arrival["coord_events"][0]
+assert (x, y) == (entrance["x"], entrance["y"])
+assert tile_at(arrival, x, y) == 0x32C7
+escort = (MAPS / "MiningVille_Castle_Hall/scripts.inc").read_text().split("MiningVille_Castle_GuardEscort:", 1)[1]
+assert escort.index("msgbox MiningVille_Castle_GuardWelcome") < escort.index("applymovement LOCALID_MININGVILLE_GUARD")
 assert "warp MAP_MINING_VILLE_CASTLE_HALL, 32, 26" in arrival_scripts
 print("PASS: Juswer's arrival route, anonymous note, and single basement door into the dungeon.")
 

@@ -10282,4 +10282,28 @@ const struct Trainer gTrainers[] = {
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
         .party = NO_ITEM_CUSTOM_MOVES(sParty_MiningVillePrower),
     },
+    [TRAINER_ETTY_PRACTICE_BEGINNER] =
+    {
+        .trainerClass = TRAINER_CLASS_YOUNGSTER,
+        .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_MALE,
+        .trainerPic = TRAINER_PIC_YOUNGSTER,
+        .trainerName = _("BEGINNER"),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_EttyPracticeBeginner),
+    },
+    [TRAINER_ETTY_PRACTICE_REGULAR] =
+    {
+        .trainerClass = TRAINER_CLASS_LASS,
+        .encounterMusic_gender = F_TRAINER_FEMALE | TRAINER_ENCOUNTER_MUSIC_FEMALE,
+        .trainerPic = TRAINER_PIC_LASS,
+        .trainerName = _("REGULAR"),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_EttyPracticeRegular),
+    },
+    [TRAINER_ETTY_PRACTICE_VETERAN] =
+    {
+        .trainerClass = TRAINER_CLASS_CAMPER,
+        .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_MALE,
+        .trainerPic = TRAINER_PIC_CAMPER,
+        .trainerName = _("VETERAN"),
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_EttyPracticeVeteran),
+    },
 };

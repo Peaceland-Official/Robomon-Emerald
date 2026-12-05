@@ -368,7 +368,7 @@ Etty_Dock_Travel:
     waitmovement LOCALID_PLAYER
     showobjectat OBJ_EVENT_ID_PLAYER, MAP_ETTY
     setflag FLAG_MININGVILLE_ARRIVED_BY_BOAT
-    warp MAP_MINING_VILLE_ARRIVAL, 10, 11
+    warp MAP_MINING_VILLE_ARRIVAL, 16, 14
     waitstate
     return
 
@@ -465,3 +465,70 @@ Etty_Dock_ComeBackText:
 
 Etty_EreeGuardObtainedOilText:
     .string "Obtained the NORMAL OIL!$"
+
+Etty_PracticeBeginner::
+    lock
+    faceplayer
+    getpartysize
+    goto_if_eq VAR_RESULT, 0, Etty_PracticeNeedsStarter
+    msgbox Etty_PracticeBeginnerOffer, MSGBOX_YESNO
+    goto_if_eq VAR_RESULT, NO, Etty_PracticeFinished
+    cleartrainerflag TRAINER_ETTY_PRACTICE_BEGINNER
+    trainerbattle_single TRAINER_ETTY_PRACTICE_BEGINNER, Etty_PracticeReady, Etty_PracticeDefeated, Etty_PracticeFinished, FALSE
+    release
+    end
+
+Etty_PracticeBeginnerOffer:
+    .string "Want to practise against my\n"
+    .string "level 4 Civilian?$"
+
+Etty_PracticeRegular::
+    lock
+    faceplayer
+    getpartysize
+    goto_if_eq VAR_RESULT, 0, Etty_PracticeNeedsStarter
+    msgbox Etty_PracticeRegularOffer, MSGBOX_YESNO
+    goto_if_eq VAR_RESULT, NO, Etty_PracticeFinished
+    cleartrainerflag TRAINER_ETTY_PRACTICE_REGULAR
+    trainerbattle_single TRAINER_ETTY_PRACTICE_REGULAR, Etty_PracticeReady, Etty_PracticeDefeated, Etty_PracticeFinished, FALSE
+    release
+    end
+
+Etty_PracticeRegularOffer:
+    .string "Want to practise against my\n"
+    .string "level 8 Civilian?$"
+
+Etty_PracticeVeteran::
+    lock
+    faceplayer
+    getpartysize
+    goto_if_eq VAR_RESULT, 0, Etty_PracticeNeedsStarter
+    msgbox Etty_PracticeVeteranOffer, MSGBOX_YESNO
+    goto_if_eq VAR_RESULT, NO, Etty_PracticeFinished
+    cleartrainerflag TRAINER_ETTY_PRACTICE_VETERAN
+    trainerbattle_single TRAINER_ETTY_PRACTICE_VETERAN, Etty_PracticeReady, Etty_PracticeDefeated, Etty_PracticeFinished, FALSE
+    release
+    end
+
+Etty_PracticeVeteranOffer:
+    .string "Want to practise against my\n"
+    .string "level 12 Civilian?$"
+
+Etty_PracticeFinished:
+    release
+    end
+
+Etty_PracticeNeedsStarter:
+    msgbox Etty_PracticeGetStarter, MSGBOX_DEFAULT
+    release
+    end
+
+Etty_PracticeGetStarter:
+    .string "Come back once you have a ROBOMON\n"
+    .string "of your own!$"
+
+Etty_PracticeReady:
+    .string "Let’s practise!$"
+
+Etty_PracticeDefeated:
+    .string "Good match! Come back any time.$"

@@ -12450,3 +12450,21 @@ static const struct TrainerMonNoItemCustomMoves sParty_MiningVillePrower[] = {{
     .species = SPECIES_BEAST_PROWER,
     .moves = { MOVE_ROYAL_SMASH, MOVE_CRUNCH, MOVE_METAL_CLAW, MOVE_HEADBUTT }
 }};
+
+static const struct TrainerMonNoItemDefaultMoves sParty_EttyPracticeBeginner[] = {{
+    .iv = 0,
+    .lvl = 4,
+    .species = SPECIES_CIVILLIAN,
+}};
+
+static const struct TrainerMonNoItemDefaultMoves sParty_EttyPracticeRegular[] = {{
+    .iv = 0,
+    .lvl = 8,
+    .species = SPECIES_CIVILLIAN,
+}};
+
+static const struct TrainerMonNoItemDefaultMoves sParty_EttyPracticeVeteran[] = {{
+    .iv = 0,
+    .lvl = 12,
+    .species = SPECIES_CIVILLIAN,
+}};

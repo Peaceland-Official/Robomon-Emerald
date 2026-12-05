@@ -4504,8 +4504,8 @@
     {
       "id": "LAYOUT_MININGVILLE_ARRIVAL",
       "name": "MiningVille_Arrival_Layout",
-      "width": 20,
-      "height": 17,
+      "width": 33,
+      "height": 23,
       "primary_tileset": "gTileset_General",
       "secondary_tileset": "gTileset_MiningVilleCastle",
       "border_filepath": "data/layouts/MiningVille_Arrival/border.bin",
