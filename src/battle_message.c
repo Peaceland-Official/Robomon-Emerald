@@ -411,6 +411,7 @@ static const u8 sText_LinkTrainer2WithdrewPkmn[] = _("{B_LINK_SCR_TRAINER_NAME} 
 static const u8 sText_WildPkmnPrefix[] = _("Wild ");
 // The unique wild Rouse boss has a 14-character display title. Keep the
 // ten-character species/nickname storage untouched to preserve save formats.
+static const u8 sText_KingTrainerClass[] = _("KING");
 static const u8 sText_BeastProwerBattleName[] = _("BEAST PROWER");
 static const u8 sText_RouseControllerBattleName[] = _("THE CONTROLLER");
 static const u8 sText_FoePkmnPrefix[] = _("Foe ");
@@ -2559,6 +2560,8 @@ u32 BattleStringExpandPlaceholders(const u8 *src, u8 *dst)
                     toCpy = gTrainerClassNames[GetTrainerHillOpponentClass(gTrainerBattleOpponent_A)];
                 else if (gBattleTypeFlags & BATTLE_TYPE_EREADER_TRAINER)
                     toCpy = gTrainerClassNames[GetEreaderTrainerClassId()];
+                else if (gTrainerBattleOpponent_A == TRAINER_MININGVILLE_PROWER)
+                    toCpy = sText_KingTrainerClass;
                 else
                     toCpy = gTrainerClassNames[gTrainers[gTrainerBattleOpponent_A].trainerClass];
                 break;
