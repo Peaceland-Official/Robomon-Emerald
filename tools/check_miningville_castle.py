@@ -357,7 +357,9 @@ assert "closemessage" in basement_gate and "warp " not in basement_gate
 assert "warp MAP_MINING_VILLE_CASTLE_BASEMENT, 6, 8" in basement_entry
 cafeteria = load("MiningVille_Castle_Cafeteria")
 assert cafeteria["layout"] == "LAYOUT_MININGVILLE_CASTLE_CAFETERIA"
-assert tile_at(cafeteria, 2, 1) == 0x061C, "The former stair must be a solid wall"
+assert all(tile_at(cafeteria, x, y) == wall
+           for y, wall in ((0, 0x0615), (1, 0x061D)) for x in range(1, 4)), (
+    "The former staircase and its frame must be solid wall")
 assert len(cafeteria["warp_events"]) == 1 and cafeteria["warp_events"][0]["dest_map"] == hall["id"]
 [note] = cafeteria["bg_events"]
 assert (note["x"], note["y"], note["elevation"]) == (8, 4, 0)
