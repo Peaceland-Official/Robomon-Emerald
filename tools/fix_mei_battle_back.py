@@ -126,55 +126,6 @@ def main():
     ), "Sprite silhouette changed"
     print("Mei battle back: 4 frames reindexed; approved pink palette; silhouette unchanged")
 
-def fix_riku():
-    path = ROOT / "graphics/trainers/back_pics/brendan.png"
-    sprite = Image.open(path)
-    assert sprite.mode == "P" and sprite.size == (64, 256)
-    colors = [tuple(map(int, line.split())) for line in
-              (ROOT / "graphics/trainers/palettes/brendan.pal").read_text().splitlines()[3:19]]
-    assert len(colors) == 16
-    palette = sprite.getpalette()
-    source = [tuple(palette[i*3:i*3+3]) for i in range(16)]
-    # Stock Brendan has a white cap, green headband, red backpack and
-    # exposed arms. Recolour those regions to Riku's hair and blue outfit.
-    pixels = list(sprite.getdata())
-    assert max(pixels) < 16
-    output = []
-    for frame in range(4):
-        opaque = [(x,y) for y in range(64) for x in range(64)
-                  if pixels[(frame*64+y)*64+x]]
-        top = min(y for x,y in opaque)
-        for y in range(64):
-            for x in range(64):
-                i = pixels[(frame*64+y)*64+x]
-                if not i:
-                    output.append(0)
-                    continue
-                red, green, blue = source[i]
-                # Preserve dark outlines.
-                if max(red,green,blue) < 90:
-                    slot = 8
-                # White cap and green band become brown hair, retaining shading.
-                elif y < top+24 and (
-                    (min(red,green,blue)>145 and max(red,green,blue)-min(red,green,blue)<55)
-                    or (green>red*1.15 and green>blue*1.1)):
-                    slot = 2 if max(red,green,blue)>180 else 1
-                # Skin below the head becomes long blue sleeves.
-                elif red>green and green>blue and red>145 and y>=top+25:
-                    slot = 15 if red>225 else 6 if red>190 else 11
-                # Red bag and green outfit are unified with the blue shirt.
-                elif (red>green*1.35 and red>blue*1.35) or (green>red*1.1 and green>blue*1.1):
-                    slot = 15 if max(red,green,blue)>210 else 6 if max(red,green,blue)>130 else 10
-                else:
-                    slot = min(range(1,16), key=lambda j:
-                        sum((a-b)**2 for a,b in zip(source[i],colors[j])))
-                output.append(slot)
-    sprite.putdata(output)
-    sprite.putpalette([v for rgb in colors for v in rgb] + [0]*720)
-    sprite.save(path, transparency=0, bits=4)
-    assert sum(i != 0 for i in Image.open(path).getdata()) == sum(i != 0 for i in pixels)
-    print("Riku battle back: brown hair and blue covered outfit across four frames")
 
 if __name__ == "__main__":
     main()
-    fix_riku()
