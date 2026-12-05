@@ -1238,6 +1238,14 @@
       "y": 4,
       "width": 1,
       "height": 1
+    },
+    {
+      "id": "MAPSEC_KRITTY",
+      "name": "KRITTY",
+      "x": 25,
+      "y": 11,
+      "width": 1,
+      "height": 1
     }
   ]
 }

@@ -3,8 +3,8 @@ static const u8 sDummyDesc[] = _(
 
 // Pokeballs
 static const u8 sMasterBallDesc[] = _(
-    "The best BALL that\n"
-    "catches a POKéMON\n"
+    "A board that catches\n"
+    "a ROBOMON\n"
     "without fail.");
 
 static const u8 sUltraBallDesc[] = _(
