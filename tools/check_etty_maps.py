@@ -50,9 +50,9 @@ def main():
                       "Factory NPC approach floor differs from original binary layout")
                 check(cells[7 * fw + 4] == 0x3202,
                       "Factory lower floor row differs from original binary layout")
-                check(cells[1 * fw + 11] == cells[1 * fw + 10]
-                      and cells[1 * fw + 12] == cells[1 * fw + 10],
-                      "Factory hanging WORLD MAP panels were not removed")
+                check(cells[11] == cells[12] == cells[9]
+                      and cells[fw + 11] == cells[fw + 12] == 0x0613,
+                      "Factory hanging WORLD MAP artwork was not fully removed")
                 check(all(cells[y * fw] == 0x3220 and
                           cells[y * fw + 1] == 0x3202 for y in (5, 6, 7)),
                       "Factory unused staircase tiles were not removed safely")

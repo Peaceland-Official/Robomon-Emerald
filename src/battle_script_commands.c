@@ -50,6 +50,7 @@
 #include "constants/party_menu.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
+#include "constants/opponents.h"
 #include "constants/trainers.h"
 
 extern const u8 *const gBattleScriptsForMoveEffects[];
