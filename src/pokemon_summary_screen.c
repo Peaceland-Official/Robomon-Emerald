@@ -2787,7 +2787,10 @@ static void PrintNotEggInfo(void)
     PrintTextOnWindow(PSS_LABEL_WINDOW_PORTRAIT_NICKNAME, GetMonDisplayName(summary->species2, gStringVar1), 0, 1, 0, 1);
     strArray[0] = CHAR_SLASH;
     StringCopy(&strArray[1], GetSpeciesDisplayName(summary->species2));
-    PrintTextOnWindow(PSS_LABEL_WINDOW_PORTRAIT_SPECIES, strArray, 0, 1, 0, 1);
+    if (summary->species2 == SPECIES_BEAST_PROWER)
+        AddTextPrinterParameterized4(PSS_LABEL_WINDOW_PORTRAIT_SPECIES, FONT_SMALL, 0, 1, 0, 0, sTextColors[1], 0, strArray);
+    else
+        PrintTextOnWindow(PSS_LABEL_WINDOW_PORTRAIT_SPECIES, strArray, 0, 1, 0, 1);
     PrintGenderSymbol(mon, summary->species2);
     PutWindowTilemap(PSS_LABEL_WINDOW_PORTRAIT_NICKNAME);
     PutWindowTilemap(PSS_LABEL_WINDOW_PORTRAIT_SPECIES);
