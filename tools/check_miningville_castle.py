@@ -32,7 +32,7 @@ for fragment in ["I feel like something is up", "Something about King Prower",
     assert fragment in guest_scripts, fragment
 
 hall = load("MiningVille_Castle_Hall")
-assert len(hall["warp_events"]) == 7
+assert len(hall["warp_events"]) == 6
 assert [event["script"] for event in hall["coord_events"]] == ["MiningVille_Castle_ExitToFactory"]
 hall_width, hall_height = 40, 30
 raw = (ROOT / "data/layouts/MiningVille_Castle_Hall/map.bin").read_bytes()
@@ -62,7 +62,11 @@ for y, columns in ((6, range(40)), (15, (*range(10, 20), *range(23, 31)))):
             assert tiles[y * hall_width + x] == 0x06C5, (x, y, "gap in wall face")
         else:
             assert open_tile(x, y + 1), (x, y, "blocked approach in front of door")
+assert (17, 15) not in door_tiles
+assert tiles[14 * hall_width + 17] == 0x06C4
+assert tiles[15 * hall_width + 17] == 0x06C5
 assert tiles[23 * hall_width + 8] == 0x36C7
+assert (8, 24) in reachable, "The basement door must be approachable from below"
 assert any(event["script"] == "MiningVille_Castle_BasementLocked"
            and (event["x"], event["y"]) == (8, 23) for event in hall["bg_events"])
 
@@ -122,7 +126,11 @@ assert {(e["x"], e["y"]) for e in king["coord_events"]} == {(3, 7)}
 # layout. Check collision rather than hard-coding one decorative tile ID.
 # Exact metatile appearance is not a requirement for the doorway.
 assert not tile_at(king, 3, 7) & 0x400  # Walkable south exit
-assert not tile_at(king, 3, 6) & 0x400  # Walkable entry landing
+assert not tile_at(king, 3, 6) & 0x400  # Walkable old save position
+assert not king["warp_events"]
+assert "warp MAP_MINING_VILLE_CASTLE_HALL, 17, 16" in (
+    MAPS / "MiningVille_Castle_KingsBedroom/scripts.inc").read_text()
+assert open_tile(17, 16)
 hall_scripts = (MAPS / "MiningVille_Castle_Hall" / "scripts.inc").read_text()
 # The one-off castle preview/tour guide was removed by request. Keep its
 # obsolete yes/no warp script out of the playable story as well as the map.
@@ -276,7 +284,6 @@ castle_routes = {
     "MiningVille_Castle_GuestRoom3": ((8, 7), (8, 8), (24, 8)),
     "MiningVille_Castle_GuestRoom4": ((8, 7), (8, 8), (32, 8)),
     "MiningVille_Castle_ThroneRoom": ((6, 11), (6, 12), (12, 16)),
-    "MiningVille_Castle_KingsBedroom": ((3, 6), (3, 7), (17, 16)),
     "MiningVille_Castle_Cafeteria": ((5, 7), (5, 8), (26, 16)),
 }
 hall_triggers = {(e["x"], e["y"]) for e in hall["coord_events"] + hall["warp_events"]}
@@ -322,6 +329,10 @@ throne = load("MiningVille_Castle_ThroneRoom")
 assert len(throne["object_events"]) == 1
 prower = throne["object_events"][0]
 assert prower["script"] == "MiningVille_Castle_Prower"
+throne_scripts = (MAPS / "MiningVille_Castle_ThroneRoom/scripts.inc").read_text()
+assert "goto_if_set FLAG_MININGVILLE_PROWER_GREETED, MiningVille_Castle_ProwerRepeat" in throne_scripts
+assert throne_scripts.index("msgbox MiningVille_Castle_ProwerText") < throne_scripts.index("setflag FLAG_MININGVILLE_PROWER_GREETED")
+assert '    .string "Enjoying your stay?$"' in throne_scripts
 assert prower["graphics_id"] == "OBJ_EVENT_GFX_PROWER_SEATED"
 assert throne["layout"] == "LAYOUT_MININGVILLE_CASTLE_THRONE_ROOM"
 assert layouts[throne["layout"]]["secondary_tileset"] == "gTileset_MiningVilleThrone"

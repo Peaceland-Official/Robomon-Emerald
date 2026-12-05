@@ -9,7 +9,13 @@ MiningVille_Castle_ThroneExit::
     end
 
 MiningVille_Castle_Prower::
+    goto_if_set FLAG_MININGVILLE_PROWER_GREETED, MiningVille_Castle_ProwerRepeat
     msgbox MiningVille_Castle_ProwerText, MSGBOX_NPC
+    setflag FLAG_MININGVILLE_PROWER_GREETED
+    end
+
+MiningVille_Castle_ProwerRepeat:
+    msgbox MiningVille_Castle_ProwerRepeatText, MSGBOX_NPC
     end
 
 MiningVille_Castle_ProwerText:
@@ -18,3 +24,6 @@ MiningVille_Castle_ProwerText:
     .string "travel and document anywhere\n"
     .string "in the castle!\p"
     .string "Just.. not the basement :)$"
+
+MiningVille_Castle_ProwerRepeatText:
+    .string "Enjoying your stay?$"
