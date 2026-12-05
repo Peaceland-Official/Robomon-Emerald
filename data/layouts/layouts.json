@@ -4530,6 +4530,46 @@
       "secondary_tileset": "gTileset_Cave",
       "border_filepath": "data/layouts/MiningVille_Dungeon/border.bin",
       "blockdata_filepath": "data/layouts/MiningVille_Dungeon/map.bin"
+    },
+    {
+      "id": "LAYOUT_MININGVILLE_CASTLE_GUEST_ROOM1",
+      "name": "MiningVille_Castle_GuestRoom1_Layout",
+      "width": 13,
+      "height": 9,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_MiningVilleGuest",
+      "border_filepath": "data/layouts/LittlerootTown_BrendansHouse_1F/border.bin",
+      "blockdata_filepath": "data/layouts/MiningVille_Castle_GuestRoom1/map.bin"
+    },
+    {
+      "id": "LAYOUT_MININGVILLE_CASTLE_GUEST_ROOM2",
+      "name": "MiningVille_Castle_GuestRoom2_Layout",
+      "width": 13,
+      "height": 9,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_MiningVilleGuest",
+      "border_filepath": "data/layouts/LittlerootTown_BrendansHouse_1F/border.bin",
+      "blockdata_filepath": "data/layouts/MiningVille_Castle_GuestRoom2/map.bin"
+    },
+    {
+      "id": "LAYOUT_MININGVILLE_CASTLE_GUEST_ROOM3",
+      "name": "MiningVille_Castle_GuestRoom3_Layout",
+      "width": 13,
+      "height": 9,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_MiningVilleGuest",
+      "border_filepath": "data/layouts/LittlerootTown_BrendansHouse_1F/border.bin",
+      "blockdata_filepath": "data/layouts/MiningVille_Castle_GuestRoom3/map.bin"
+    },
+    {
+      "id": "LAYOUT_MININGVILLE_CASTLE_GUEST_ROOM4",
+      "name": "MiningVille_Castle_GuestRoom4_Layout",
+      "width": 13,
+      "height": 9,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_MiningVilleGuest",
+      "border_filepath": "data/layouts/LittlerootTown_BrendansHouse_1F/border.bin",
+      "blockdata_filepath": "data/layouts/MiningVille_Castle_GuestRoom4/map.bin"
     }
   ]
 }

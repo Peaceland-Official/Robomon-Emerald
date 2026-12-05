@@ -1643,3 +1643,13 @@ const u16 gTilesetPalettes_MiningVilleThrone[16][16] =
 {
     [6] = INCGFX_U16("data/tilesets/secondary/miningville_throne/gold.pal", ".gbapal"),
 };
+
+const u32 gTilesetTiles_MiningVilleGuest[] = INCGFX_U32("data/tilesets/secondary/miningville_guest/tiles.png", ".4bpp.lz");
+
+const u16 gTilesetPalettes_MiningVilleGuest[16][16] =
+{
+    [6] = INCGFX_U16("data/tilesets/secondary/miningville_guest/palette_0.pal", ".gbapal"),
+    [7] = INCGFX_U16("data/tilesets/secondary/miningville_guest/palette_1.pal", ".gbapal"),
+    [8] = INCGFX_U16("data/tilesets/secondary/miningville_guest/palette_2.pal", ".gbapal"),
+    [9] = INCGFX_U16("data/tilesets/secondary/miningville_guest/palette_3.pal", ".gbapal"),
+};

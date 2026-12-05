@@ -218,8 +218,14 @@ assert hall_scripts.index("setflag FLAG_MININGVILLE_GUARD_ESCORTED") < hall_scri
 # Check guest accessibility from the actual entry tile while treating
 # guests as obstacles. The collision-bit walkability model is a static
 # approximation; mGBA must still verify metatile behaviors and dialogue.
-for room in rooms:
+for room_number, room in enumerate(rooms, 1):
     width, height, values = layout_tiles(room)
+    assert room["layout"] == f"LAYOUT_MININGVILLE_CASTLE_GUEST_ROOM{room_number}"
+    assert layouts[room["layout"]]["secondary_tileset"] == "gTileset_MiningVilleGuest"
+    assert len(room["warp_events"]) == 1 and room["warp_events"][0]["dest_map"] == hall["id"]
+    assert all(event["y"] == height - 1 for event in room["coord_events"])
+    assert tile_at(room, 8, 2) == 0x3201, "Former upstairs threshold must be ordinary floor"
+    assert all(tile_at(room, x, y) & 0x400 for y in (0, 1) for x in range(width))
     blocked = {(npc["x"], npc["y"]) for npc in room["object_events"]}
     start = (8, 7)
     assert start not in blocked and not tile_at(room, *start) & 0x400

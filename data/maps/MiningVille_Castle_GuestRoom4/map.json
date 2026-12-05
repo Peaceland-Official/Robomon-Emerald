@@ -1,7 +1,7 @@
 {
   "id": "MAP_MINING_VILLE_CASTLE_GUEST_ROOM4",
   "name": "MiningVille_Castle_GuestRoom4",
-  "layout": "LAYOUT_ETTY_ROUSE_1F",
+  "layout": "LAYOUT_MININGVILLE_CASTLE_GUEST_ROOM4",
   "music": "MUS_DUMMY",
   "region_map_section": "MAPSEC_LITTLEROOT_TOWN",
   "requires_flash": false,
