@@ -2178,6 +2178,7 @@ static const u8 sText_KrittyJULIET[] = _("JULIET");
 static const u8 sText_KrittyJULITHRA[] = _("JULITHRA");
 static const u8 sText_KrittyCHANCELLOR[] = _("CHANCELLOR");
 static const u8 sText_KrittyKINGSHADOWVI[] = _("KING SHADOW VI");
+static const u8 sText_KrittyShadowList[] = _("SHADOW VI");
 static const u8 sText_KrittyHP[] = _("HP ");
 static const u8 sText_KrittyAttack[] = _("Attack ");
 static const u8 sText_KrittyDefense[] = _("Defense ");
@@ -2191,8 +2192,8 @@ static const u8 sText_KrittyFinalform[] = _("Final form");
 static const u8 sText_KrittyBBack[] = _("B: Back");
 static const u8 sText_KrittyPrincess[] = _("Princess of Kritty.");
 static const u8 sText_KrittyMaid[] = _("Kritty’s maid.");
-static const u8 sText_KrittyJulithraForm[] = _("Juliet’s evolved form.");
-static const u8 sText_KrittyBattlePartner[] = _("Shadow’s battle partner.");
+static const u8 sText_KrittyJulithraForm[] = _("Juliet’s evolution.");
+static const u8 sText_KrittyBattlePartner[] = _("Battles for Shadow.");
 static const u8 sText_KrittyKing[] = _("Kritty’s king.");
 static const u8 sText_KrittyFormerKing[] = _("Once ruled Kritty.");
 
@@ -2517,7 +2518,7 @@ static u8 CreateMonName(u16 num, u8 left, u8 top)
     s8 record = GetKrittyRecordIndex(num);
     const u8 *str;
     if (record >= 0)
-        str = sKrittyRecords[record].name;
+        str = num == NATIONAL_DEX_OLD_UNOWN_J ? sText_KrittyShadowList : sKrittyRecords[record].name;
     else
     {
         num = NationalPokedexNumToSpecies(num);
