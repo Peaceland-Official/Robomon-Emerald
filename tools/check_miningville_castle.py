@@ -32,7 +32,7 @@ for fragment in ["I feel like something is up", "Something about King Prower",
     assert fragment in guest_scripts, fragment
 
 hall = load("MiningVille_Castle_Hall")
-assert len(hall["warp_events"]) == 6
+assert len(hall["warp_events"]) == 7
 assert [event["script"] for event in hall["coord_events"]] == ["MiningVille_Castle_ExitToFactory"]
 hall_width, hall_height = 40, 30
 raw = (ROOT / "data/layouts/MiningVille_Castle_Hall/map.bin").read_bytes()
@@ -62,9 +62,6 @@ for y, columns in ((6, range(40)), (15, (*range(10, 20), *range(23, 31)))):
             assert tiles[y * hall_width + x] == 0x06C5, (x, y, "gap in wall face")
         else:
             assert open_tile(x, y + 1), (x, y, "blocked approach in front of door")
-assert (17, 15) not in door_tiles
-assert tiles[14 * hall_width + 17] == 0x06C4
-assert tiles[15 * hall_width + 17] == 0x06C5
 assert tiles[23 * hall_width + 8] == 0x36C7
 assert (8, 24) in reachable, "The basement door must be approachable from below"
 assert any(event["script"] == "MiningVille_Castle_BasementLocked"
@@ -117,20 +114,13 @@ for name in names:
         assert not tile_at(map_data, npc["x"], npc["y"]) & 0x400, (
             name, "collision-blocked NPC", npc["x"], npc["y"])
 
-# The temporary King's Bedroom reuses the Rouse upstairs layout. Its
-# original (7, 1) exit was on the upper wall rather than the walkable
-# southern floor. Keep the hall landing and south exit connected.
+# The royal suite has its own layout. Old save positions are safe floor.
 king = load("MiningVille_Castle_KingsBedroom")
-assert {(e["x"], e["y"]) for e in king["coord_events"]} == {(3, 7)}
-# Different valid walkable floor metatiles may be used by this reused
-# layout. Check collision rather than hard-coding one decorative tile ID.
-# Exact metatile appearance is not a requirement for the doorway.
-assert not tile_at(king, 3, 7) & 0x400  # Walkable south exit
-assert not tile_at(king, 3, 6) & 0x400  # Walkable old save position
-assert not king["warp_events"]
-assert "warp MAP_MINING_VILLE_CASTLE_HALL, 17, 16" in (
-    MAPS / "MiningVille_Castle_KingsBedroom/scripts.inc").read_text()
-assert open_tile(17, 16)
+assert king["layout"] == "LAYOUT_MININGVILLE_CASTLE_KINGS_BEDROOM"
+assert {(e["x"], e["y"]) for e in king["coord_events"]} == {(7, 10), (8, 10)}
+assert not tile_at(king, 3, 6) & 0x400
+assert not tile_at(king, 3, 7) & 0x400
+assert all(tile_at(king, x, y) & 0x400 for y in (0, 1) for x in range(15))
 hall_scripts = (MAPS / "MiningVille_Castle_Hall" / "scripts.inc").read_text()
 # The one-off castle preview/tour guide was removed by request. Keep its
 # obsolete yes/no warp script out of the playable story as well as the map.
@@ -284,6 +274,7 @@ castle_routes = {
     "MiningVille_Castle_GuestRoom3": ((8, 7), (8, 8), (24, 8)),
     "MiningVille_Castle_GuestRoom4": ((8, 7), (8, 8), (32, 8)),
     "MiningVille_Castle_ThroneRoom": ((6, 11), (6, 12), (12, 16)),
+    "MiningVille_Castle_KingsBedroom": ((7, 9), (7, 10), (17, 16)),
     "MiningVille_Castle_Cafeteria": ((5, 7), (5, 8), (26, 16)),
 }
 hall_triggers = {(e["x"], e["y"]) for e in hall["coord_events"] + hall["warp_events"]}

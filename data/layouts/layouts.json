@@ -4580,6 +4580,16 @@
       "secondary_tileset": "gTileset_MiningVilleCafeteria",
       "border_filepath": "data/layouts/LilycoveCity_CoveLilyMotel_1F/border.bin",
       "blockdata_filepath": "data/layouts/MiningVille_Castle_Cafeteria/map.bin"
+    },
+    {
+      "id": "LAYOUT_MININGVILLE_CASTLE_KINGS_BEDROOM",
+      "name": "MiningVille_Castle_KingsBedroom_Layout",
+      "width": 15,
+      "height": 11,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_MiningVilleRoyalBedroom",
+      "border_filepath": "data/layouts/LittlerootTown_BrendansHouse_1F/border.bin",
+      "blockdata_filepath": "data/layouts/MiningVille_Castle_KingsBedroom/map.bin"
     }
   ]
 }
