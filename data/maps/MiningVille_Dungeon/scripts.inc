@@ -103,13 +103,12 @@ MiningVille_Dungeon_GuardRetreat:
     step_end
 
 MiningVille_Dungeon_ProwerConfronts:
-    .string "WHAT ARE YOU DOING?!p"
-    .string "YOU DISOBEDIENT GUEST?!p"
+    .string "WHAT ARE YOU DOING?!\p"
+    .string "YOU DISOBEDIENT GUEST?!\p"
     .string "FACE ME IN BATTLE. NOW!$"
 
 MiningVille_Dungeon_ServantsHelp:
-    .string "{PLAYER}! We’ll handle the guards!
-"
+    .string "{PLAYER}! We’ll handle the guards!\n"
     .string "You beat Prower!$"
 
 MiningVille_Dungeon_ProwerChallenge:
@@ -119,14 +118,12 @@ MiningVille_Dungeon_TrainerDefeatText:
     .string "$"
 
 MiningVille_Dungeon_ServantsIntervene:
-    .string "We’re not letting you die!
-"
+    .string "We’re not letting you die!\n"
     .string "You’ve done so much for us$"
 
 MiningVille_Dungeon_PartyRestored:
-    .string "The servants poured Normal Oil
-"
-    .string "and threw De-Rusters on yourl"
+    .string "The servants poured Normal Oil\n"
+    .string "and threw De-Rusters on your\l"
     .string "ROBOMON!$"
 
 MiningVille_Dungeon_RetryPrompt:

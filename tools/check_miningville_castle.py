@@ -445,7 +445,7 @@ print("PASS: returning boat man appears after liberation, says exact approved he
 
 dungeon_scripts = (MAPS / "MiningVille_Dungeon/scripts.inc").read_text()
 assert "OBJ_EVENT_GFX_PROWER_ANGRY" in dungeon_scripts
-assert '    .string "{PLAYER}! We’ll handle the guards!\n"' in dungeon_scripts
+assert r'    .string "{PLAYER}! We’ll handle the guards!\n"' in dungeon_scripts
 assert dungeon_scripts.index("setflag FLAG_MININGVILLE_GUARDS_HANDLED") < dungeon_scripts.index(
     "trainerbattle_single TRAINER_MININGVILLE_PROWER")
 assert "goto_if_eq VAR_RESULT, B_OUTCOME_WON, MiningVille_Dungeon_Liberate" in dungeon_scripts

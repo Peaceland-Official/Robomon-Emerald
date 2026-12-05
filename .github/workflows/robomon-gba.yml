@@ -44,7 +44,9 @@ jobs:
             python3 tools/plan_etty_lab_route.py
           } 2>&1 | tee robomon-static-checks.log
       - name: Compile GBA
-        run: make -j2 modern 2>&1 | tee robomon-build.log
+        run: |
+          set -o pipefail
+          make -j2 modern 2>&1 | tee robomon-build.log
       - name: Verify ROM
         run: |
           python3 tools/check_rom_sprite_payloads.py pokeemerald_modern.gba --strict
