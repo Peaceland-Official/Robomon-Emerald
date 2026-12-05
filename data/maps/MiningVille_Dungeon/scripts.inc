@@ -64,6 +64,10 @@ MiningVille_Dungeon_Liberate:
     closemessage
     fadescreen FADE_TO_BLACK
     setflag FLAG_MININGVILLE_PEOPLE_FREED
+    removeobject LOCALID_DUNGEON_SERVANT_WEST
+    removeobject LOCALID_DUNGEON_SERVANT_EAST
+    removeobject LOCALID_DUNGEON_SERVANT_LOWER_WEST
+    removeobject LOCALID_DUNGEON_SERVANT_LOWER_EAST
     removeobject LOCALID_DUNGEON_PROWER
     setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_PROWER_WALKING
     addobject LOCALID_DUNGEON_PROWER
