@@ -2914,3 +2914,111 @@ const u32 gMonPalette_Shadow[] = INCGFX_U32("graphics/pokemon/shadow/normal.pal"
 const u32 gMonShinyPalette_Shadow[] = INCGFX_U32("graphics/pokemon/shadow/shiny.pal", ".gbapal.lz");
 
 const u8 gMonIcon_Shadow[] = INCGFX_U8("graphics/pokemon/shadow/icon.png", ".4bpp");
+
+const u32 gMonFrontPic_Leo[] = INCGFX_U32("graphics/pokemon/leo/anim_front.png", ".4bpp.lz");
+
+const u32 gMonStillFrontPic_Leo[] = INCGFX_U32("graphics/pokemon/leo/front.png", ".4bpp.lz");
+
+const u32 gMonBackPic_Leo[] = INCGFX_U32("graphics/pokemon/leo/back.png", ".4bpp.lz");
+
+const u32 gMonPalette_Leo[] = INCGFX_U32("graphics/pokemon/leo/normal.pal", ".gbapal.lz");
+
+const u32 gMonShinyPalette_Leo[] = INCGFX_U32("graphics/pokemon/leo/shiny.pal", ".gbapal.lz");
+
+const u8 gMonIcon_Leo[] = INCGFX_U8("graphics/pokemon/leo/icon.png", ".4bpp");
+
+const u32 gMonFrontPic_Leon[] = INCGFX_U32("graphics/pokemon/leon/anim_front.png", ".4bpp.lz");
+
+const u32 gMonStillFrontPic_Leon[] = INCGFX_U32("graphics/pokemon/leon/front.png", ".4bpp.lz");
+
+const u32 gMonBackPic_Leon[] = INCGFX_U32("graphics/pokemon/leon/back.png", ".4bpp.lz");
+
+const u32 gMonPalette_Leon[] = INCGFX_U32("graphics/pokemon/leon/normal.pal", ".gbapal.lz");
+
+const u32 gMonShinyPalette_Leon[] = INCGFX_U32("graphics/pokemon/leon/shiny.pal", ".gbapal.lz");
+
+const u8 gMonIcon_Leon[] = INCGFX_U8("graphics/pokemon/leon/icon.png", ".4bpp");
+
+const u32 gMonFrontPic_Leghost[] = INCGFX_U32("graphics/pokemon/leghost/anim_front.png", ".4bpp.lz");
+
+const u32 gMonStillFrontPic_Leghost[] = INCGFX_U32("graphics/pokemon/leghost/front.png", ".4bpp.lz");
+
+const u32 gMonBackPic_Leghost[] = INCGFX_U32("graphics/pokemon/leghost/back.png", ".4bpp.lz");
+
+const u32 gMonPalette_Leghost[] = INCGFX_U32("graphics/pokemon/leghost/normal.pal", ".gbapal.lz");
+
+const u32 gMonShinyPalette_Leghost[] = INCGFX_U32("graphics/pokemon/leghost/shiny.pal", ".gbapal.lz");
+
+const u8 gMonIcon_Leghost[] = INCGFX_U8("graphics/pokemon/leghost/icon.png", ".4bpp");
+
+const u32 gMonFrontPic_Bothanie[] = INCGFX_U32("graphics/pokemon/bothanie/anim_front.png", ".4bpp.lz");
+
+const u32 gMonStillFrontPic_Bothanie[] = INCGFX_U32("graphics/pokemon/bothanie/front.png", ".4bpp.lz");
+
+const u32 gMonBackPic_Bothanie[] = INCGFX_U32("graphics/pokemon/bothanie/back.png", ".4bpp.lz");
+
+const u32 gMonPalette_Bothanie[] = INCGFX_U32("graphics/pokemon/bothanie/normal.pal", ".gbapal.lz");
+
+const u32 gMonShinyPalette_Bothanie[] = INCGFX_U32("graphics/pokemon/bothanie/shiny.pal", ".gbapal.lz");
+
+const u8 gMonIcon_Bothanie[] = INCGFX_U8("graphics/pokemon/bothanie/icon.png", ".4bpp");
+
+const u32 gMonFrontPic_Boqueen[] = INCGFX_U32("graphics/pokemon/boqueen/anim_front.png", ".4bpp.lz");
+
+const u32 gMonStillFrontPic_Boqueen[] = INCGFX_U32("graphics/pokemon/boqueen/front.png", ".4bpp.lz");
+
+const u32 gMonBackPic_Boqueen[] = INCGFX_U32("graphics/pokemon/boqueen/back.png", ".4bpp.lz");
+
+const u32 gMonPalette_Boqueen[] = INCGFX_U32("graphics/pokemon/boqueen/normal.pal", ".gbapal.lz");
+
+const u32 gMonShinyPalette_Boqueen[] = INCGFX_U32("graphics/pokemon/boqueen/shiny.pal", ".gbapal.lz");
+
+const u8 gMonIcon_Boqueen[] = INCGFX_U8("graphics/pokemon/boqueen/icon.png", ".4bpp");
+
+const u32 gMonFrontPic_Boghost[] = INCGFX_U32("graphics/pokemon/boghost/anim_front.png", ".4bpp.lz");
+
+const u32 gMonStillFrontPic_Boghost[] = INCGFX_U32("graphics/pokemon/boghost/front.png", ".4bpp.lz");
+
+const u32 gMonBackPic_Boghost[] = INCGFX_U32("graphics/pokemon/boghost/back.png", ".4bpp.lz");
+
+const u32 gMonPalette_Boghost[] = INCGFX_U32("graphics/pokemon/boghost/normal.pal", ".gbapal.lz");
+
+const u32 gMonShinyPalette_Boghost[] = INCGFX_U32("graphics/pokemon/boghost/shiny.pal", ".gbapal.lz");
+
+const u8 gMonIcon_Boghost[] = INCGFX_U8("graphics/pokemon/boghost/icon.png", ".4bpp");
+
+const u32 gMonFrontPic_Sprit[] = INCGFX_U32("graphics/pokemon/sprit/anim_front.png", ".4bpp.lz");
+
+const u32 gMonStillFrontPic_Sprit[] = INCGFX_U32("graphics/pokemon/sprit/front.png", ".4bpp.lz");
+
+const u32 gMonBackPic_Sprit[] = INCGFX_U32("graphics/pokemon/sprit/back.png", ".4bpp.lz");
+
+const u32 gMonPalette_Sprit[] = INCGFX_U32("graphics/pokemon/sprit/normal.pal", ".gbapal.lz");
+
+const u32 gMonShinyPalette_Sprit[] = INCGFX_U32("graphics/pokemon/sprit/shiny.pal", ".gbapal.lz");
+
+const u8 gMonIcon_Sprit[] = INCGFX_U8("graphics/pokemon/sprit/icon.png", ".4bpp");
+
+const u32 gMonFrontPic_NobleSprit[] = INCGFX_U32("graphics/pokemon/noble_sprit/anim_front.png", ".4bpp.lz");
+
+const u32 gMonStillFrontPic_NobleSprit[] = INCGFX_U32("graphics/pokemon/noble_sprit/front.png", ".4bpp.lz");
+
+const u32 gMonBackPic_NobleSprit[] = INCGFX_U32("graphics/pokemon/noble_sprit/back.png", ".4bpp.lz");
+
+const u32 gMonPalette_NobleSprit[] = INCGFX_U32("graphics/pokemon/noble_sprit/normal.pal", ".gbapal.lz");
+
+const u32 gMonShinyPalette_NobleSprit[] = INCGFX_U32("graphics/pokemon/noble_sprit/shiny.pal", ".gbapal.lz");
+
+const u8 gMonIcon_NobleSprit[] = INCGFX_U8("graphics/pokemon/noble_sprit/icon.png", ".4bpp");
+
+const u32 gMonFrontPic_KingSprit[] = INCGFX_U32("graphics/pokemon/king_sprit/anim_front.png", ".4bpp.lz");
+
+const u32 gMonStillFrontPic_KingSprit[] = INCGFX_U32("graphics/pokemon/king_sprit/front.png", ".4bpp.lz");
+
+const u32 gMonBackPic_KingSprit[] = INCGFX_U32("graphics/pokemon/king_sprit/back.png", ".4bpp.lz");
+
+const u32 gMonPalette_KingSprit[] = INCGFX_U32("graphics/pokemon/king_sprit/normal.pal", ".gbapal.lz");
+
+const u32 gMonShinyPalette_KingSprit[] = INCGFX_U32("graphics/pokemon/king_sprit/shiny.pal", ".gbapal.lz");
+
+const u8 gMonIcon_KingSprit[] = INCGFX_U8("graphics/pokemon/king_sprit/icon.png", ".4bpp");

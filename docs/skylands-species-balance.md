@@ -18,6 +18,8 @@ Leo's line favours physical attacks and speed. Bothanie's line favours special a
 
 ## Proposed level-up moves
 
+Fairy uses a dedicated type ID and summary badge. No Fairy effectiveness rules have been assigned because the ROBOMON type chart has not been established.
+
 Use the listed moves already defined by the engine. These choices give the six prescribed boss forms usable attacks by level 36 to 40. A level listed as 1 is available immediately in Change Moves.
 
 | Species | Moves by level |

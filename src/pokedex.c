@@ -1396,6 +1396,7 @@ static const struct SearchOptionText sDexSearchTypeOptions[NUMBER_OF_MON_TYPES +
     {gText_DexEmptyString, gTypeNames[TYPE_ICE]},
     {gText_DexEmptyString, gTypeNames[TYPE_DRAGON]},
     {gText_DexEmptyString, gTypeNames[TYPE_DARK]},
+    {gText_DexEmptyString, gTypeNames[TYPE_FAIRY]},
     {},
 };
 
@@ -1430,6 +1431,7 @@ static const u8 sDexSearchTypeIds[NUMBER_OF_MON_TYPES] =
     TYPE_ICE,
     TYPE_DRAGON,
     TYPE_DARK,
+    TYPE_FAIRY,
 };
 
 // Number pairs are the task data for tracking the cursor pos and scroll offset of each option list
@@ -2197,47 +2199,89 @@ static const u8 sText_KrittyBattlePartner[] = _("Battles for Shadow.");
 static const u8 sText_KrittyKing[] = _("Kritty’s king.");
 static const u8 sText_KrittyFormerKing[] = _("Once ruled Kritty.");
 
-// These species keep their existing internal IDs and save data. The Kritty
-// archive assigns story numbers without remapping the original dex records.
+static const u8 sText_Skylands0[] = _("LEO");
+static const u8 sText_Skylands1[] = _("LEON");
+static const u8 sText_Skylands2[] = _("LEGHOST");
+static const u8 sText_Skylands3[] = _("BOTHANIE");
+static const u8 sText_Skylands4[] = _("BOQUEEN");
+static const u8 sText_Skylands5[] = _("BOGHOST");
+static const u8 sText_Skylands6[] = _("SPRIT");
+static const u8 sText_Skylands7[] = _("NOBLE SPRIT");
+static const u8 sText_Skylands8[] = _("KING SPRIT");
+static const u8 sText_SkylandsDesc0[] = _("Challenges Skylands.");
+static const u8 sText_SkylandsDesc1[] = _("Wears a gold crown.");
+static const u8 sText_SkylandsDesc2[] = _("Leo’s final form.");
+static const u8 sText_SkylandsDesc3[] = _("Attacks with Leo.");
+static const u8 sText_SkylandsDesc4[] = _("Wears a blue dress.");
+static const u8 sText_SkylandsDesc5[] = _("Bothanie’s final form.");
+static const u8 sText_SkylandsDesc6[] = _("Flies on cyan wings.");
+static const u8 sText_SkylandsDesc7[] = _("Defends Skylands.");
+static const u8 sText_SkylandsDesc8[] = _("Rules Skylands.");
+
+// Chapter numbers are display metadata. Internal IDs and save flags stay stable.
 static const struct
 {
     u16 dexId;
+    u16 displayNumber;
+    u16 unlockFlag;
     const u8 *name;
-} sKrittyRecords[] =
+    const u8 *description;
+} sChapterRecords[] =
 {
-    {NATIONAL_DEX_OLD_UNOWN_G, sText_KrittyJULIET},
-    {NATIONAL_DEX_OLD_UNOWN_H, sText_KrittyJULITHRA},
-    {NATIONAL_DEX_OLD_UNOWN_I, sText_KrittyCHANCELLOR},
-    {NATIONAL_DEX_OLD_UNOWN_J, sText_KrittyKINGSHADOWVI},
+    {NATIONAL_DEX_OLD_UNOWN_G, 54, FLAG_KRITTY_ARRIVED, sText_KrittyJULIET, NULL},
+    {NATIONAL_DEX_OLD_UNOWN_H, 55, FLAG_KRITTY_ARRIVED, sText_KrittyJULITHRA, NULL},
+    {NATIONAL_DEX_OLD_UNOWN_I, 56, FLAG_KRITTY_ARRIVED, sText_KrittyCHANCELLOR, NULL},
+    {NATIONAL_DEX_OLD_UNOWN_J, 57, FLAG_KRITTY_ARRIVED, sText_KrittyKINGSHADOWVI, NULL},
+    {NATIONAL_DEX_OLD_UNOWN_K, 21, FLAG_SKYLANDS_ARRIVED, sText_Skylands0, sText_SkylandsDesc0},
+    {NATIONAL_DEX_OLD_UNOWN_L, 22, FLAG_SKYLANDS_ARRIVED, sText_Skylands1, sText_SkylandsDesc1},
+    {NATIONAL_DEX_OLD_UNOWN_M, 23, FLAG_SKYLANDS_ARRIVED, sText_Skylands2, sText_SkylandsDesc2},
+    {NATIONAL_DEX_OLD_UNOWN_N, 24, FLAG_SKYLANDS_ARRIVED, sText_Skylands3, sText_SkylandsDesc3},
+    {NATIONAL_DEX_OLD_UNOWN_O, 25, FLAG_SKYLANDS_ARRIVED, sText_Skylands4, sText_SkylandsDesc4},
+    {NATIONAL_DEX_OLD_UNOWN_P, 26, FLAG_SKYLANDS_ARRIVED, sText_Skylands5, sText_SkylandsDesc5},
+    {NATIONAL_DEX_OLD_UNOWN_Q, 62, FLAG_SKYLANDS_ARRIVED, sText_Skylands6, sText_SkylandsDesc6},
+    {NATIONAL_DEX_OLD_UNOWN_R, 63, FLAG_SKYLANDS_ARRIVED, sText_Skylands7, sText_SkylandsDesc7},
+    {NATIONAL_DEX_OLD_UNOWN_S, 64, FLAG_SKYLANDS_ARRIVED, sText_Skylands8, sText_SkylandsDesc8},
 };
 
-static s8 GetKrittyRecordIndex(u16 dexId)
+static s8 GetChapterRecordIndex(u16 dexId)
 {
     u8 i;
-    for (i = 0; i < ARRAY_COUNT(sKrittyRecords); i++)
-        if (sKrittyRecords[i].dexId == dexId)
+    for (i = 0; i < ARRAY_COUNT(sChapterRecords); i++)
+        if (sChapterRecords[i].dexId == dexId)
             return i;
     return -1;
 }
 
-static void AddKrittyRecords(void)
+static void AddChapterRecords(void)
 {
     u8 i;
-    u16 oldCount;
+    u16 read, kept = 0, added = 0;
     struct PokedexListItem *list = sPokedexView->pokedexList;
 
-    if (!FlagGet(FLAG_KRITTY_ARRIVED))
-        return;
-
-    oldCount = min(sPokedexView->pokemonListCount, NATIONAL_DEX_COUNT - ARRAY_COUNT(sKrittyRecords));
-    memmove(list + ARRAY_COUNT(sKrittyRecords), list, oldCount * sizeof(*list));
-    for (i = 0; i < ARRAY_COUNT(sKrittyRecords); i++)
+    for (read = 0; read < sPokedexView->pokemonListCount; read++)
     {
-        list[i].dexNum = sKrittyRecords[i].dexId;
-        list[i].seen = TRUE;
-        list[i].owned = FALSE;
+        s8 record = GetChapterRecordIndex(list[read].dexNum);
+        if (record < 0 || !FlagGet(sChapterRecords[record].unlockFlag))
+            list[kept++] = list[read];
     }
-    sPokedexView->pokemonListCount = oldCount + ARRAY_COUNT(sKrittyRecords);
+
+    for (i = 0; i < ARRAY_COUNT(sChapterRecords); i++)
+        if (FlagGet(sChapterRecords[i].unlockFlag))
+            added++;
+
+    kept = min(kept, NATIONAL_DEX_COUNT - added);
+    memmove(list + added, list, kept * sizeof(*list));
+    added = 0;
+    for (i = 0; i < ARRAY_COUNT(sChapterRecords); i++)
+    {
+        if (!FlagGet(sChapterRecords[i].unlockFlag))
+            continue;
+        list[added].dexNum = sChapterRecords[i].dexId;
+        list[added].seen = TRUE;
+        list[added].owned = GetSetPokedexFlag(list[added].dexNum, FLAG_GET_CAUGHT);
+        added++;
+    }
+    sPokedexView->pokemonListCount = kept + added;
 }
 
 static void CreatePokedexList(u8 dexMode, u8 order)
@@ -2378,7 +2422,7 @@ static void CreatePokedexList(u8 dexMode, u8 order)
         break;
     }
 
-    AddKrittyRecords();
+    AddChapterRecords();
 
     for (i = sPokedexView->pokemonListCount; i < NATIONAL_DEX_COUNT; i++)
     {
@@ -2495,8 +2539,8 @@ static void CreateMonDexNum(u16 entryNum, u8 left, u8 top, u16 unused)
 
     memcpy(text, sText_No000, ARRAY_COUNT(text));
     dexNum = sPokedexView->pokedexList[entryNum].dexNum;
-    if (GetKrittyRecordIndex(dexNum) >= 0)
-        dexNum = 54 + GetKrittyRecordIndex(dexNum);
+    if (GetChapterRecordIndex(dexNum) >= 0)
+        dexNum = sChapterRecords[GetChapterRecordIndex(dexNum)].displayNumber;
     else if (sPokedexView->dexMode == DEX_MODE_HOENN)
         dexNum = NationalToHoennOrder(dexNum);
     text[2] = CHAR_0 + dexNum / 100;
@@ -2515,10 +2559,10 @@ static void CreateCaughtBall(bool16 owned, u8 x, u8 y, u16 unused)
 
 static u8 CreateMonName(u16 num, u8 left, u8 top)
 {
-    s8 record = GetKrittyRecordIndex(num);
+    s8 record = GetChapterRecordIndex(num);
     const u8 *str;
     if (record >= 0)
-        str = num == NATIONAL_DEX_OLD_UNOWN_J ? sText_KrittyShadowList : sKrittyRecords[record].name;
+        str = num == NATIONAL_DEX_OLD_UNOWN_J ? sText_KrittyShadowList : sChapterRecords[record].name;
     else
     {
         num = NationalPokedexNumToSpecies(num);
@@ -3329,13 +3373,13 @@ static void Task_LoadInfoScreen(u8 taskId)
         PutWindowTilemap(WIN_INFO);
         PutWindowTilemap(WIN_FOOTPRINT);
         FillWindowPixelBuffer(WIN_FOOTPRINT, PIXEL_FILL(0));
-        if (GetKrittyRecordIndex(sPokedexListItem->dexNum) < 0)
+        if (GetChapterRecordIndex(sPokedexListItem->dexNum) < 0)
             DrawFootprint(WIN_FOOTPRINT, sPokedexListItem->dexNum);
         CopyWindowToVram(WIN_FOOTPRINT, COPYWIN_GFX);
         gMain.state++;
         break;
     case 2:
-        if (GetKrittyRecordIndex(sPokedexListItem->dexNum) < 0)
+        if (GetChapterRecordIndex(sPokedexListItem->dexNum) < 0)
         {
             LoadScreenSelectBarMain(0xD);
             HighlightScreenSelectBarItem(sPokedexView->selectedScreen, 0xD);
@@ -3456,7 +3500,7 @@ static void Task_HandleInfoScreenInput(u8 taskId)
         PlaySE(SE_PC_OFF);
         return;
     }
-    if (GetKrittyRecordIndex(sPokedexListItem->dexNum) >= 0)
+    if (GetChapterRecordIndex(sPokedexListItem->dexNum) >= 0)
         return;
 
     if (JOY_NEW(A_BUTTON))
@@ -4189,7 +4233,7 @@ static void PrintKrittyStat(const u8 *label, u8 value, u8 x, u8 y)
     PrintInfoScreenText(text, x, y);
 }
 
-static void PrintKrittyRecord(u16 dexId, u8 record)
+static void PrintChapterRecord(u16 dexId, u8 record)
 {
     u16 species = NationalPokedexNumToSpecies(dexId);
     const struct SpeciesInfo *info = &gSpeciesInfo[species];
@@ -4197,9 +4241,9 @@ static void PrintKrittyRecord(u16 dexId, u8 record)
     u8 text[44];
     u8 *end;
 
-    ConvertIntToDecimalStringN(StringCopy(text, gText_NumberClear01), 54 + record, STR_CONV_MODE_LEADING_ZEROS, 3);
+    ConvertIntToDecimalStringN(StringCopy(text, gText_NumberClear01), sChapterRecords[record].displayNumber, STR_CONV_MODE_LEADING_ZEROS, 3);
     PrintInfoScreenText(text, 96, 25);
-    PrintInfoScreenText(sKrittyRecords[record].name, 128, 25);
+    PrintInfoScreenText(sChapterRecords[record].name, 128, 25);
 
     end = StringCopy(text, gTypeNames[info->types[0]]);
     if (info->types[0] != info->types[1])
@@ -4208,6 +4252,8 @@ static void PrintKrittyRecord(u16 dexId, u8 record)
         StringCopy(end, info->types[1] == TYPE_FIGHTING ? sText_KrittyFighting : gTypeNames[info->types[1]]);
     }
     PrintInfoScreenText(text, 96, 43);
+    if (sChapterRecords[record].description != NULL)
+        PrintInfoScreenText(sChapterRecords[record].description, 96, 60);
     switch (species)
     {
     case SPECIES_JULIET:
@@ -4231,9 +4277,9 @@ static void PrintKrittyRecord(u16 dexId, u8 record)
     PrintKrittyStat(sText_KrittySpDef, info->baseSpDefense, 128, 118);
     if (evolution->method == EVO_LEVEL)
     {
-        s8 target = GetKrittyRecordIndex(SpeciesToNationalPokedexNum(evolution->targetSpecies));
+        s8 target = GetChapterRecordIndex(SpeciesToNationalPokedexNum(evolution->targetSpecies));
         end = StringCopy(text, sText_KrittyEvolvesinto);
-        end = StringCopy(end, target >= 0 ? sKrittyRecords[target].name : gSpeciesNames[evolution->targetSpecies]);
+        end = StringCopy(end, target >= 0 ? sChapterRecords[target].name : gSpeciesNames[evolution->targetSpecies]);
         end = StringCopy(end, sText_KrittyatLv);
         ConvertIntToDecimalStringN(end, evolution->param, STR_CONV_MODE_LEFT_ALIGN, 3);
         PrintInfoScreenText(text, 15, 135);
@@ -4253,10 +4299,10 @@ static void PrintMonInfo(u32 num, u32 value, u32 owned, u32 newEntry)
     const u8 *category;
     const u8 *description;
 
-    s8 record = GetKrittyRecordIndex(num);
+    s8 record = GetChapterRecordIndex(num);
     if (record >= 0)
     {
-        PrintKrittyRecord(num, record);
+        PrintChapterRecord(num, record);
         return;
     }
 
