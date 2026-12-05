@@ -3309,6 +3309,13 @@ static void Cmd_getexp(void)
 
             calculatedExp = gSpeciesInfo[gBattleMons[gBattlerFainted].species].expYield * gBattleMons[gBattlerFainted].level / 7;
 
+            // Etty's repeatable practice trainers provide a fast levelling route.
+            if ((gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+             && (gTrainerBattleOpponent_A == TRAINER_ETTY_PRACTICE_BEGINNER
+              || gTrainerBattleOpponent_A == TRAINER_ETTY_PRACTICE_REGULAR
+              || gTrainerBattleOpponent_A == TRAINER_ETTY_PRACTICE_VETERAN))
+                calculatedExp *= 20;
+
             if (viaExpShare) // at least one mon is getting exp via exp share
             {
                 *exp = SAFE_DIV(calculatedExp / 2, viaSentIn);

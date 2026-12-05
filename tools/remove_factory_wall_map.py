@@ -3,7 +3,7 @@
 
 The Factory shares PokemonCenter_1F artwork with other maps. Never change
 shared tiles or the Bag WORLD MAP: give Factory private blockdata and replace
-only the two physical map panels with an existing plain wall metatile.
+the complete two-by-two wall-map graphic with matching wall tiles.
 """
 import struct
 from pathlib import Path
@@ -40,10 +40,12 @@ positions = [(x, y) for y in range(height) for x in range(width)
              if is_region_map(cells[y * width + x])]
 assert positions == [(11, 1), (12, 1)], (
     "Factory wall-map panels moved; inspect original art before changing", positions)
-plain_wall = cells[1 * width + 10]
-assert not is_region_map(plain_wall), "Factory replacement is another wall map"
+# The map artwork spans both wall rows. Its top halves have no map behavior,
+# and the adjacent tile in the lower row is the real PC, not a plain wall.
 for x, y in positions:
-    cells[y * width + x] = plain_wall
+    assert cells[x] == 0x060D + (x - 11), (x, hex(cells[x]))
+    cells[x] = cells[9]  # orange upper wall beside the PC
+    cells[y * width + x] = 0x0613  # matching lower wall alongside the real PC
 assert not any(is_region_map(tile) for tile in cells)
 
 # The Factory has no upstairs room or stair warp. The old Pokemon Center

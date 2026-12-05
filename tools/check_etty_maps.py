@@ -447,14 +447,17 @@ def main():
                                 (struct.unpack_from("<H", attrs, tile_id * 2)[0] & 0xff) == 0x85)
                     changed = [i for i, (a, b) in enumerate(zip(source_cells, current))
                                if a != b]
-                    panel_indices = [25, 26]
+                    panel_indices = [11, 12, 25, 26]
                     stair_indices = [70, 71, 84, 85, 98, 99]
                     check(changed == panel_indices + stair_indices,
-                          f"Factory should change two map panels and six staircase tiles: {changed}")
+                          f"Factory should change all four wall-map tiles and six staircase tiles: {changed}")
                     check(not any(is_wall_map(tile) for tile in current),
                           "Factory still contains physical WORLD MAP panels")
-                    check(all(current[i] == source_cells[24] for i in panel_indices),
-                          "Factory wall-map replacements must use existing plain wall")
+                    check(all(current[i] == source_cells[9] for i in (11, 12))
+                          and all(current[i] == 0x0613 for i in (25, 26)),
+                          "Factory wall-map replacements must use matching upper and lower wall")
+                    check(all(current[i] == source_cells[i] for i in (10, 24, 38)),
+                          "Factory real PC must keep its original cap, screen and base")
                     check(all(current[i] == current[56 + i % 14] for i in stair_indices),
                           "Factory unused staircase must match the existing left wall/floor tiles")
             else:
