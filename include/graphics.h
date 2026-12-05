@@ -5122,5 +5122,9 @@ extern const u32 gMonBackPic_BeastPrower[];
 extern const u32 gMonPalette_BeastPrower[];
 extern const u32 gMonShinyPalette_BeastPrower[];
 extern const u8 gMonIcon_BeastPrower[];
+extern const u8 gMonIcon_Juliet[];
+extern const u8 gMonIcon_Julithra[];
+extern const u8 gMonIcon_Chancellor[];
+extern const u8 gMonIcon_Shadow[];
 
 #endif //GUARD_GRAPHICS_H
