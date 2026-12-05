@@ -1,0 +1,45 @@
+{
+  "id": "MAP_MINING_VILLE_CASTLE_BASEMENT",
+  "name": "MiningVille_Castle_Basement",
+  "layout": "LAYOUT_MININGVILLE_CASTLE_BASEMENT",
+  "music": "MUS_DUMMY",
+  "region_map_section": "MAPSEC_LITTLEROOT_TOWN",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 6,
+      "y": 2,
+      "elevation": 3,
+      "dest_map": "MAP_MINING_VILLE_DUNGEON",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 6,
+      "y": 3,
+      "elevation": 3,
+      "dest_map": "MAP_MINING_VILLE_DUNGEON",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 6,
+      "y": 9,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "MiningVille_Basement_StairsUp"
+    }
+  ],
+  "bg_events": []
+}

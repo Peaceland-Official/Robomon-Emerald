@@ -9,11 +9,13 @@ MiningVille_Castle_CafeteriaExit::
     end
 
 MiningVille_Castle_SecretNote::
+    lockall
     msgbox MiningVille_Castle_SecretNoteText, MSGBOX_SIGN
+    closemessage
+    setflag FLAG_MININGVILLE_CAFETERIA_NOTE_READ
+    releaseall
     end
 
 MiningVille_Castle_SecretNoteText:
-    .string "A note has been left here.\p"
-    .string "The miners are trapped beneath\n"
-    .string "the castle. Find the hidden\n"
-    .string "stairs. Please help us!$"
+    .string "THE BASEMENT. THE DOOR.\n"
+    .string "HELP US.$"

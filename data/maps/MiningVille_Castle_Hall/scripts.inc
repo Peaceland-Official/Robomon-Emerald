@@ -223,8 +223,15 @@ MiningVille_Castle_RescueRequiredText:
     .string "Its people need my help!$"
 
 MiningVille_Castle_BasementLocked::
+    goto_if_set FLAG_MININGVILLE_CAFETERIA_NOTE_READ, MiningVille_Castle_BasementEnter
     msgbox MiningVille_Castle_BasementLockedText, MSGBOX_SIGN
     closemessage
+    end
+
+MiningVille_Castle_BasementEnter:
+    lockall
+    warp MAP_MINING_VILLE_CASTLE_BASEMENT, 6, 8
+    waitstate
     end
 
 MiningVille_Castle_BasementLockedText:

@@ -663,8 +663,8 @@
 #define FLAG_ETTY_CONTROLLER_RESOLVED  0x268 // The Controller caught or defeated at Rouse
 #define FLAG_ETTY_BOAT_REPAIRED  0x269 // Spare Civillian delivered
 #define FLAG_MININGVILLE_GUARD_ESCORTED 0x26A // Reached Guest Room 2 with the guard
-#define FLAG_UNUSED_0x26B  0x26B // Unused Flag
-#define FLAG_UNUSED_0x26C  0x26C // Unused Flag
+#define FLAG_MININGVILLE_CAFETERIA_NOTE_READ 0x26B
+#define FLAG_MININGVILLE_JUSWER_WARNED 0x26C
 #define FLAG_UNUSED_0x26D  0x26D // Unused Flag
 #define FLAG_UNUSED_0x26E  0x26E // Unused Flag
 #define FLAG_UNUSED_0x26F  0x26F // Unused Flag

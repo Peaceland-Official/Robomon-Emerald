@@ -97,7 +97,8 @@
     "Etty_PlayerHouse_1F",
     "Etty_PlayerHouse_2F",
     "Etty_Rouse_1F",
-    "Etty_Rouse_2F"
+    "Etty_Rouse_2F",
+    "MiningVille_Arrival"
   ],
   "gMapGroup_IndoorLittleroot": [
     "LittlerootTown_BrendansHouse_1F",
@@ -115,7 +116,9 @@
     "MiningVille_Castle_GuestRoom4",
     "MiningVille_Castle_ThroneRoom",
     "MiningVille_Castle_KingsBedroom",
-    "MiningVille_Castle_Cafeteria"
+    "MiningVille_Castle_Cafeteria",
+    "MiningVille_Castle_Basement",
+    "MiningVille_Dungeon"
   ],
   "gMapGroup_IndoorOldale": [
     "OldaleTown_House1",

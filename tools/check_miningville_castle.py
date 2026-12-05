@@ -330,19 +330,43 @@ assert any((prower_tile[0] + dx, prower_tile[1] + dy) in visited
                "King Prower cannot be approached for dialogue")
 throne_scripts = (MAPS / "MiningVille_Castle_ThroneRoom" / "scripts.inc").read_text()
 assert "Just.. not the basement :)$" in throne_scripts
-# The basement is intentionally OFF LIMITS in this preview; no warp or
-# premature rescue/battle should be attached to its trigger.
-basement_block = hall_scripts.split("MiningVille_Castle_BasementLocked::", 1)[1].split(
-    "MiningVille_Castle_BasementLockedText:", 1)[0]
-assert "msgbox MiningVille_Castle_BasementLockedText" in basement_block
-# Standalone sign text needs explicit dismissal. Otherwise the warning
-# window can linger while the player walks through the castle hallway.
-assert "msgbox MiningVille_Castle_BasementLockedText, MSGBOX_SIGN" in basement_block
-assert "closemessage" in basement_block
-assert basement_block.index("MSGBOX_SIGN") < basement_block.index("closemessage")
-assert not any(command in basement_block for command in (
-    "warp ", "trainerbattle ", "wildbattle ", "giveitem "))
-print("MiningVille Castle: seven reciprocal room routes, Prower approach and locked basement statically checked; mGBA still required.")
+# The door unlocks only after reading the anonymous note.
+basement_gate, basement_entry = hall_scripts.split("MiningVille_Castle_BasementLocked::", 1)[1].split(
+    "MiningVille_Castle_BasementEnter:", 1)
+assert "goto_if_set FLAG_MININGVILLE_CAFETERIA_NOTE_READ, MiningVille_Castle_BasementEnter" in basement_gate
+assert "msgbox MiningVille_Castle_BasementLockedText, MSGBOX_SIGN" in basement_gate
+assert "closemessage" in basement_gate and "warp " not in basement_gate
+assert "warp MAP_MINING_VILLE_CASTLE_BASEMENT, 6, 8" in basement_entry
+cafeteria_scripts = (MAPS / "MiningVille_Castle_Cafeteria/scripts.inc").read_text()
+assert '    .string "THE BASEMENT. THE DOOR.\\n"\n    .string "HELP US.$"' in cafeteria_scripts
+assert cafeteria_scripts.index("msgbox MiningVille_Castle_SecretNoteText") < cafeteria_scripts.index(
+    "setflag FLAG_MININGVILLE_CAFETERIA_NOTE_READ")
+
+arrival = load("MiningVille_Arrival")
+basement = load("MiningVille_Castle_Basement")
+dungeon = load("MiningVille_Dungeon")
+for name, map_data in (("Arrival", arrival), ("Castle_Basement", basement), ("Dungeon", dungeon)):
+    assert f'data/maps/MiningVille_{name}/scripts.inc' in script_index
+    for event in map_data["coord_events"] + map_data["warp_events"] + map_data["object_events"]:
+        assert not tile_at(map_data, event["x"], event["y"]) & 0x400
+
+# The basement has one door into the dungeon. The walkable return landing
+# below it is a warp destination on an ordinary floor tile.
+assert len(basement["warp_events"]) == 2
+door, landing = basement["warp_events"]
+assert door["dest_map"] == dungeon["id"]
+assert tile_at(basement, door["x"], door["y"]) == 0x32C7
+assert tile_at(basement, landing["x"], landing["y"]) == 0x3201
+assert len(basement["coord_events"]) == 1
+assert basement["coord_events"][0]["script"] == "MiningVille_Basement_StairsUp"
+assert [event["dest_map"] for event in dungeon["warp_events"]] == [basement["id"]] * 2
+assert all(event["dest_warp_id"] == "1" for event in dungeon["warp_events"])
+assert tile_at(dungeon, 7, 11) == 0x323F
+arrival_scripts = (MAPS / "MiningVille_Arrival/scripts.inc").read_text()
+assert arrival["object_events"][0]["graphics_id"] == "OBJ_EVENT_GFX_MAN_4"
+assert '    .string "King Prower is forcing us to\\n"\n    .string "mine in these dungeons!$"' in arrival_scripts
+assert "warp MAP_MINING_VILLE_CASTLE_HALL, 32, 26" in arrival_scripts
+print("PASS: Juswer's arrival route, anonymous note, and single basement door into the dungeon.")
 
 # Jaden's approved post-rescue gift is 2 Normal Oil + 40 Roboboards.
 # The two independent flags prevent duplicating the first item when

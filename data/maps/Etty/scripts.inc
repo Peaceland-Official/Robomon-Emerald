@@ -368,7 +368,7 @@ Etty_Dock_Travel:
     waitmovement LOCALID_PLAYER
     showobjectat OBJ_EVENT_ID_PLAYER, MAP_ETTY
     setflag FLAG_MININGVILLE_ARRIVED_BY_BOAT
-    warp MAP_MINING_VILLE_CASTLE_HALL, 32, 26
+    warp MAP_MINING_VILLE_ARRIVAL, 10, 11
     waitstate
     return
 

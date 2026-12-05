@@ -202,6 +202,9 @@ static s8 GetCurrentWorldMapNode(void)
     // original Emerald map ID. Keep the red pin on Etty while inside.
     case MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB:
         return NODE_ETTY;
+    case MAP_MINING_VILLE_ARRIVAL:
+    case MAP_MINING_VILLE_CASTLE_BASEMENT:
+    case MAP_MINING_VILLE_DUNGEON:
     case MAP_MINING_VILLE_CASTLE_HALL:
     case MAP_MINING_VILLE_CASTLE_GUEST_ROOM1:
     case MAP_MINING_VILLE_CASTLE_GUEST_ROOM2:

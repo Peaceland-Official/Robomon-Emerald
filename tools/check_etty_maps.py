@@ -836,7 +836,7 @@ def main():
                   and "goto_if_eq VAR_RESULT, FALSE, Etty_Dock_OnlyOneMon" in handover
                   and handover.index("EttyGiveSpareCivillian") < handover.index("setflag FLAG_ETTY_BOAT_REPAIRED")
                   and "setflag FLAG_MININGVILLE_ARRIVED_BY_BOAT" in travel
-                  and "warp MAP_MINING_VILLE_CASTLE_HALL" in travel
+                  and "warp MAP_MINING_VILLE_ARRIVAL, 10, 11" in travel
                   and first_step.count("warp ") == 1,
                   "Dock travel must follow successful Civillian handover or saved repair")
             check("specialvar VAR_RESULT, EttySelectedCivillianIsShiny" in first_step
@@ -847,7 +847,7 @@ def main():
                   and "applymovement LOCALID_CAMERA, Etty_Dock_BoatDepart" in travel
                   and "waitmovement LOCALID_CAMERA" in travel
                   and "special RemoveCameraObject" in travel
-                  and travel.index("special RemoveCameraObject") < travel.index("warp MAP_MINING_VILLE_CASTLE_HALL"),
+                  and travel.index("special RemoveCameraObject") < travel.index("warp MAP_MINING_VILLE_ARRIVAL, 10, 11"),
                   "Dock shiny cancellation and boat departure must remain wired")
 
     for message in warnings:
