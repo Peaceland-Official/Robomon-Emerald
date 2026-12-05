@@ -207,6 +207,17 @@ const struct Tileset gTileset_PokemonCenter =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_EttyFactory =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_EttyFactory,
+    .palettes = gTilesetPalettes_EttyFactory,
+    .metatiles = gMetatiles_EttyFactory,
+    .metatileAttributes = gMetatileAttributes_PokemonCenter,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_Cave =
 {
     .isCompressed = TRUE,

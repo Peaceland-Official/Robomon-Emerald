@@ -222,3 +222,5 @@ const u16 gMetatileAttributes_MiningVilleCafeteria[] = INCBIN_U16("data/tilesets
 
 const u16 gMetatiles_MiningVilleRoyalBedroom[] = INCBIN_U16("data/tilesets/secondary/miningville_royal_bedroom/metatiles.bin");
 const u16 gMetatileAttributes_MiningVilleRoyalBedroom[] = INCBIN_U16("data/tilesets/secondary/miningville_royal_bedroom/metatile_attributes.bin");
+
+const u16 gMetatiles_EttyFactory[] = INCBIN_U16("data/tilesets/secondary/etty_factory/metatiles.bin");

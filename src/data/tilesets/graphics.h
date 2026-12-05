@@ -394,6 +394,28 @@ const u16 gTilesetPalettes_PokemonCenter[][16] =
 	INCGFX_U16("data/tilesets/secondary/pokemon_center/palettes/15.pal", ".gbapal"),
 };
 
+const u16 gTilesetPalettes_EttyFactory[][16] =
+{
+	INCGFX_U16("data/tilesets/secondary/pokemon_center/palettes/00.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/pokemon_center/palettes/01.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/pokemon_center/palettes/02.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/pokemon_center/palettes/03.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/pokemon_center/palettes/04.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/pokemon_center/palettes/05.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/pokemon_center/palettes/06.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/pokemon_center/palettes/07.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/pokemon_center/palettes/08.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/pokemon_center/palettes/09.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/etty_factory/emblem.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/pokemon_center/palettes/11.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/pokemon_center/palettes/12.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/pokemon_center/palettes/13.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/pokemon_center/palettes/14.pal", ".gbapal"),
+	INCGFX_U16("data/tilesets/secondary/pokemon_center/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_EttyFactory[] = INCGFX_U32("data/tilesets/secondary/etty_factory/tiles.png", ".4bpp.lz");
+
 const u32 gTilesetTiles_Cave[] = INCGFX_U32("data/tilesets/secondary/cave/tiles.png", ".4bpp.lz", "-num_tiles 425 -Wnum_tiles");
 
 const u16 gTilesetPalettes_Cave[][16] =
