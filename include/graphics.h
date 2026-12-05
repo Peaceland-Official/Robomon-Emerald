@@ -2983,6 +2983,8 @@ extern const u32 gTrainerFrontPic_RubySapphireBrendan[];
 extern const u32 gTrainerFrontPic_RubySapphireMay[];
 extern const u32 gTrainerFrontPic_Eree[];
 extern const u32 gTrainerFrontPic_Prower[];
+extern const u32 gTrainerFrontPic_KrittyJuliet[];
+extern const u32 gTrainerFrontPic_KrittyShadow[];
 
 extern const u32 gTrainerPalette_Hiker[];
 extern const u32 gTrainerPalette_AquaGruntM[];
@@ -3079,6 +3081,8 @@ extern const u32 gTrainerPalette_RubySapphireBrendan[];
 extern const u32 gTrainerPalette_RubySapphireMay[];
 extern const u32 gTrainerPalette_Eree[];
 extern const u32 gTrainerPalette_Prower[];
+extern const u32 gTrainerPalette_KrittyJuliet[];
+extern const u32 gTrainerPalette_KrittyShadow[];
 
 extern const u8 gTrainerBackPic_Brendan[];
 extern const u8 gTrainerBackPic_May[];
