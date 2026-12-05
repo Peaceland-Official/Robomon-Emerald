@@ -167,6 +167,14 @@ def main():
             check(all(cells[y * w + x] == 0x34A1
                       for y in range(h) for x in range(land_width, w)),
                   "Etty: eastern sea extension must be unobstructed, collision-protected water")
+            tree_bases_with_fringe = range(0x1DC, 0x1E0)
+            lower_canopies = {0x1D4, 0x1D5, 0x1D6, 0x1D7, 0x1FC, 0x1FD}
+            detached = [
+                (i % w, i // w) for i, cell in enumerate(cells)
+                if cell & 0x3FF in tree_bases_with_fringe
+                and (i + w >= len(cells) or cells[i + w] & 0x3FF not in lower_canopies)
+            ]
+            check(not detached, f"Etty: detached tree-top fringes at {detached}")
             print("ETTY TILE IDS (hex, collision bit included):")
             for y in range(h):
                 print(f"ETTY tiles y={y:02d}: " + " ".join(
