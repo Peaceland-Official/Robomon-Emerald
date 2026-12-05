@@ -412,7 +412,6 @@ static const u8 sText_WildPkmnPrefix[] = _("Wild ");
 // The unique wild Rouse boss has a 14-character display title. Keep the
 // ten-character species/nickname storage untouched to preserve save formats.
 static const u8 sText_KingTrainerClass[] = _("KING");
-static const u8 sText_BeastProwerBattleName[] = _("BEAST PROWER");
 static const u8 sText_RouseControllerBattleName[] = _("THE CONTROLLER");
 static const u8 sText_FoePkmnPrefix[] = _("Foe ");
 static const u8 sText_EmptyString8[] = _("");
@@ -2309,15 +2308,13 @@ static const u8 *TryGetStatusString(u8 *src)
         GetMonData(&gPlayerParty[monIndex], MON_DATA_NICKNAME, text);   \
     }                                                                   \
     StringGet_Nickname(text);                                           \
-    toCpy = text;                                                       \
+    toCpy = GetMonDisplayName(GetMonData(GetBattlerSide(battler) == B_SIDE_PLAYER \
+                 ? &gPlayerParty[monIndex] : &gEnemyParty[monIndex], MON_DATA_SPECIES), text); \
     /* Show the full boss title in wild battle dialogue only. */       \
     if (GetBattlerSide(battler) != B_SIDE_PLAYER                      \
         && !(gBattleTypeFlags & BATTLE_TYPE_TRAINER)                    \
         && GetMonData(&gEnemyParty[monIndex], MON_DATA_SPECIES) == SPECIES_THE_CONTROLLER) \
-        toCpy = sText_RouseControllerBattleName;                              \
-    else if (GetBattlerSide(battler) != B_SIDE_PLAYER                           \
-        && GetMonData(&gEnemyParty[monIndex], MON_DATA_SPECIES) == SPECIES_BEAST_PROWER) \
-        toCpy = sText_BeastProwerBattleName;
+        toCpy = sText_RouseControllerBattleName;
 
 // Ensure the defined length for an item name can contain the full defined length of a berry name.
 // This ensures that custom Enigma Berry names will fit in the text buffer at the top of BattleStringExpandPlaceholders.
@@ -2327,6 +2324,7 @@ u32 BattleStringExpandPlaceholders(const u8 *src, u8 *dst)
 {
     u32 dstID = 0; // if they used dstID, why not use srcID as well?
     const u8 *toCpy = NULL;
+    struct Pokemon *mon;
     // This buffer may hold either the name of a trainer, Pokémon, or item.
     u8 text[max(max(max(32, TRAINER_NAME_LENGTH + 1), POKEMON_NAME_LENGTH + 1), ITEM_NAME_LENGTH)];
     u8 multiplayerId;
@@ -2388,39 +2386,34 @@ u32 BattleStringExpandPlaceholders(const u8 *src, u8 *dst)
             case B_TXT_COPY_VAR_3:
                 toCpy = gStringVar3;
                 break;
-            case B_TXT_PLAYER_MON1_NAME: // first player poke name
-                GetMonData(&gPlayerParty[gBattlerPartyIndexes[GetBattlerAtPosition(B_POSITION_PLAYER_LEFT)]],
-                           MON_DATA_NICKNAME, text);
+            case B_TXT_PLAYER_MON1_NAME:
+                mon = &gPlayerParty[gBattlerPartyIndexes[GetBattlerAtPosition(B_POSITION_PLAYER_LEFT)]];
+                GetMonData(mon, MON_DATA_NICKNAME, text);
                 StringGet_Nickname(text);
-                toCpy = text;
+                toCpy = GetMonDisplayName(GetMonData(mon, MON_DATA_SPECIES), text);
                 break;
-            case B_TXT_OPPONENT_MON1_NAME: // first enemy poke name
-                GetMonData(&gEnemyParty[gBattlerPartyIndexes[GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT)]],
-                           MON_DATA_NICKNAME, text);
+            case B_TXT_OPPONENT_MON1_NAME:
+                mon = &gEnemyParty[gBattlerPartyIndexes[GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT)]];
+                GetMonData(mon, MON_DATA_NICKNAME, text);
                 StringGet_Nickname(text);
-                toCpy = text;
+                toCpy = GetMonDisplayName(GetMonData(mon, MON_DATA_SPECIES), text);
                 if (!(gBattleTypeFlags & BATTLE_TYPE_TRAINER)
-                    && GetMonData(&gEnemyParty[gBattlerPartyIndexes[GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT)]],
-                                  MON_DATA_SPECIES) == SPECIES_THE_CONTROLLER)
+                    && GetMonData(mon, MON_DATA_SPECIES) == SPECIES_THE_CONTROLLER)
                     toCpy = sText_RouseControllerBattleName;
-                else if (GetMonData(&gEnemyParty[gBattlerPartyIndexes[GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT)]],
-                                    MON_DATA_SPECIES) == SPECIES_BEAST_PROWER)
-                    toCpy = sText_BeastProwerBattleName;
                 break;
-            case B_TXT_PLAYER_MON2_NAME: // second player poke name
-                GetMonData(&gPlayerParty[gBattlerPartyIndexes[GetBattlerAtPosition(B_POSITION_PLAYER_RIGHT)]],
-                           MON_DATA_NICKNAME, text);
+            case B_TXT_PLAYER_MON2_NAME:
+                mon = &gPlayerParty[gBattlerPartyIndexes[GetBattlerAtPosition(B_POSITION_PLAYER_RIGHT)]];
+                GetMonData(mon, MON_DATA_NICKNAME, text);
                 StringGet_Nickname(text);
-                toCpy = text;
+                toCpy = GetMonDisplayName(GetMonData(mon, MON_DATA_SPECIES), text);
                 break;
-            case B_TXT_OPPONENT_MON2_NAME: // second enemy poke name
-                GetMonData(&gEnemyParty[gBattlerPartyIndexes[GetBattlerAtPosition(B_POSITION_OPPONENT_RIGHT)]],
-                           MON_DATA_NICKNAME, text);
+            case B_TXT_OPPONENT_MON2_NAME:
+                mon = &gEnemyParty[gBattlerPartyIndexes[GetBattlerAtPosition(B_POSITION_OPPONENT_RIGHT)]];
+                GetMonData(mon, MON_DATA_NICKNAME, text);
                 StringGet_Nickname(text);
-                toCpy = text;
+                toCpy = GetMonDisplayName(GetMonData(mon, MON_DATA_SPECIES), text);
                 if (!(gBattleTypeFlags & BATTLE_TYPE_TRAINER)
-                    && GetMonData(&gEnemyParty[gBattlerPartyIndexes[GetBattlerAtPosition(B_POSITION_OPPONENT_RIGHT)]],
-                                  MON_DATA_SPECIES) == SPECIES_THE_CONTROLLER)
+                    && GetMonData(mon, MON_DATA_SPECIES) == SPECIES_THE_CONTROLLER)
                     toCpy = sText_RouseControllerBattleName;
                 break;
             case B_TXT_LINK_PLAYER_MON1_NAME: // link first player poke name

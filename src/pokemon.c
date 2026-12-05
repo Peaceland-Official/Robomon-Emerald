@@ -4629,6 +4629,23 @@ bool8 IsPokemonStorageFull(void)
     return TRUE;
 }
 
+// Display the full species name without changing the save or link format.
+const u8 *GetSpeciesDisplayName(u16 species)
+{
+    static const u8 sBeastPrower[] = _("BEAST PROWER");
+
+    if (species == SPECIES_BEAST_PROWER)
+        return sBeastPrower;
+    return gSpeciesNames[species];
+}
+
+const u8 *GetMonDisplayName(u16 species, const u8 *nickname)
+{
+    if (species == SPECIES_BEAST_PROWER && StringCompare(nickname, gSpeciesNames[species]) == 0)
+        return GetSpeciesDisplayName(species);
+    return nickname;
+}
+
 void GetSpeciesName(u8 *name, u16 species)
 {
     s32 i;

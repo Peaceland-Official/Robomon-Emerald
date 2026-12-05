@@ -1963,6 +1963,7 @@ static void DrawControllerHealthboxName(u8 *tiles)
 
 static void UpdateNickInHealthbox(u8 healthboxSpriteId, struct Pokemon *mon)
 {
+    static const u8 sCompactBeastPrower[] = _("BEAST{SHIFT_RIGHT 26}PROWER");
     u8 nickname[POKEMON_NAME_LENGTH + 1];
     void *ptr;
     u32 windowId, spriteTileNum;
@@ -1973,10 +1974,12 @@ static void UpdateNickInHealthbox(u8 healthboxSpriteId, struct Pokemon *mon)
     StringCopy(gDisplayedStringBattle, gText_HealthboxNickname);
     GetMonData(mon, MON_DATA_NICKNAME, nickname);
     StringGet_Nickname(nickname);
-    ptr = StringAppend(gDisplayedStringBattle, nickname);
-
     gender = GetMonGender(mon);
     species = GetMonData(mon, MON_DATA_SPECIES);
+    if (GetMonDisplayName(species, nickname) != nickname)
+        ptr = StringAppend(gDisplayedStringBattle, sCompactBeastPrower);
+    else
+        ptr = StringAppend(gDisplayedStringBattle, nickname);
 
     if (species == SPECIES_THE_CONTROLLER
      && GetBattlerSide(gSprites[healthboxSpriteId].data[6]) == B_SIDE_OPPONENT)

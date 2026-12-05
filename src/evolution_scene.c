@@ -253,7 +253,7 @@ void EvolutionScene(struct Pokemon *mon, u16 postEvoSpecies, bool8 canStopEvo, u
 
     GetMonData(mon, MON_DATA_NICKNAME, name);
     StringCopy_Nickname(gStringVar1, name);
-    StringCopy(gStringVar2, gSpeciesNames[postEvoSpecies]);
+    StringCopy(gStringVar2, GetSpeciesDisplayName(postEvoSpecies));
 
     // preEvo sprite
     currSpecies = GetMonData(mon, MON_DATA_SPECIES);
@@ -475,7 +475,7 @@ void TradeEvolutionScene(struct Pokemon *mon, u16 postEvoSpecies, u8 preEvoSprit
 
     GetMonData(mon, MON_DATA_NICKNAME, name);
     StringCopy_Nickname(gStringVar1, name);
-    StringCopy(gStringVar2, gSpeciesNames[postEvoSpecies]);
+    StringCopy(gStringVar2, GetSpeciesDisplayName(postEvoSpecies));
 
     gAffineAnimsDisabled = TRUE;
 
@@ -786,7 +786,8 @@ static void Task_EvolutionScene(u8 taskId)
                 gTasks[taskId].tLearnsFirstMove = FALSE;
                 gTasks[taskId].tLearnMoveState = MVSTATE_INTRO_MSG_1;
                 GetMonData(mon, MON_DATA_NICKNAME, nickname);
-                StringCopy_Nickname(gBattleTextBuff1, nickname);
+                StringGet_Nickname(nickname);
+                StringCopy(gBattleTextBuff1, GetMonDisplayName(GetMonData(mon, MON_DATA_SPECIES), nickname));
 
                 if (var == MON_HAS_MAX_MOVES)
                     gTasks[taskId].tState = EVOSTATE_REPLACE_MOVE;
@@ -1199,7 +1200,8 @@ static void Task_TradeEvolutionScene(u8 taskId)
                 gTasks[taskId].tLearnsFirstMove = FALSE;
                 gTasks[taskId].tLearnMoveState = 0;
                 GetMonData(mon, MON_DATA_NICKNAME, nickname);
-                StringCopy_Nickname(gBattleTextBuff1, nickname);
+                StringGet_Nickname(nickname);
+                StringCopy(gBattleTextBuff1, GetMonDisplayName(GetMonData(mon, MON_DATA_SPECIES), nickname));
 
                 if (var == MON_HAS_MAX_MOVES)
                     gTasks[taskId].tState = T_EVOSTATE_REPLACE_MOVE;
