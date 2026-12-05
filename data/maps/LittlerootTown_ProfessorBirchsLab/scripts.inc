@@ -1153,6 +1153,7 @@ Robomon_Lab_ChosenSapling::
 	goto Robomon_Lab_StarterChosen
 
 Robomon_Lab_StarterChosen::
+	setflag FLAG_SYS_POKEMON_GET
 	setvar VAR_LITTLEROOT_INTRO_STATE, 10
 	call Robomon_Lab_HideChosenBoards
 	msgbox Robomon_Lab_ChosenText, MSGBOX_DEFAULT

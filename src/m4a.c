@@ -1,5 +1,6 @@
 #include "global.h"
 #include "gba/m4a_internal.h"
+#include "constants/songs.h"
 
 extern const u8 gCgb3Vol[];
 
@@ -104,11 +105,18 @@ void m4aSoundMain(void)
     SoundMain();
 }
 
+// The song table places music, fanfares and the bard's sung phonemes after
+// the ordinary sound effects. Some cutscenes play those songs via PlaySE.
+static u16 GetAudibleSong(u16 song)
+{
+    return song >= MUS_LITTLEROOT_TEST ? MUS_DUMMY : song;
+}
+
 void m4aSongNumStart(u16 n)
 {
     const struct MusicPlayer *mplayTable = gMPlayTable;
     const struct Song *songTable = gSongTable;
-    const struct Song *song = &songTable[n];
+    const struct Song *song = &songTable[GetAudibleSong(n)];
     const struct MusicPlayer *mplay = &mplayTable[song->ms];
 
     MPlayStart(mplay->info, song->header);
@@ -118,7 +126,7 @@ void m4aSongNumStartOrChange(u16 n)
 {
     const struct MusicPlayer *mplayTable = gMPlayTable;
     const struct Song *songTable = gSongTable;
-    const struct Song *song = &songTable[n];
+    const struct Song *song = &songTable[GetAudibleSong(n)];
     const struct MusicPlayer *mplay = &mplayTable[song->ms];
 
     if (mplay->info->songHeader != song->header)
@@ -139,7 +147,7 @@ static void UNUSED m4aSongNumStartOrContinue(u16 n)
 {
     const struct MusicPlayer *mplayTable = gMPlayTable;
     const struct Song *songTable = gSongTable;
-    const struct Song *song = &songTable[n];
+    const struct Song *song = &songTable[GetAudibleSong(n)];
     const struct MusicPlayer *mplay = &mplayTable[song->ms];
 
     if (mplay->info->songHeader != song->header)
@@ -165,7 +173,7 @@ static void UNUSED m4aSongNumContinue(u16 n)
 {
     const struct MusicPlayer *mplayTable = gMPlayTable;
     const struct Song *songTable = gSongTable;
-    const struct Song *song = &songTable[n];
+    const struct Song *song = &songTable[GetAudibleSong(n)];
     const struct MusicPlayer *mplay = &mplayTable[song->ms];
 
     if (mplay->info->songHeader == song->header)

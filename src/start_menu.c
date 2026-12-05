@@ -28,6 +28,7 @@
 #include "palette.h"
 #include "party_menu.h"
 #include "pokedex.h"
+#include "pokemon.h"
 #include "pokenav.h"
 #include "safari_zone.h"
 #include "save.h"
@@ -324,7 +325,8 @@ static void BuildNormalStartMenu(void)
     {
         AddStartMenuAction(MENU_ACTION_POKEDEX);
     }
-    if (FlagGet(FLAG_SYS_POKEMON_GET) == TRUE)
+    // Earlier ROBOMON saves could receive a starter without setting this flag.
+    if (FlagGet(FLAG_SYS_POKEMON_GET) || CalculatePlayerPartyCount() != 0)
     {
         AddStartMenuAction(MENU_ACTION_POKEMON);
     }

@@ -657,6 +657,7 @@ struct
     TaskFunc func;
 } static const sCursorOptions[] =
 {
+    [MENU_CHANGE_MOVES] = {sText_ChangeMoves, CursorCb_ChangeMoves},
     [MENU_SUMMARY] = {gText_Summary5, CursorCb_Summary},
     [MENU_SWITCH] = {gText_Switch2, CursorCb_Switch},
     [MENU_CANCEL1] = {gText_Cancel2, CursorCb_Cancel1},

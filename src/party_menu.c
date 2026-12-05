@@ -42,6 +42,7 @@
 #include "overworld.h"
 #include "palette.h"
 #include "party_menu.h"
+#include "robomon_move_menu.h"
 #include "player_pc.h"
 #include "pokemon.h"
 #include "pokemon_jump.h"
@@ -93,6 +94,7 @@ enum {
     MENU_TRADE1,
     MENU_TRADE2,
     MENU_TOSS,
+    MENU_CHANGE_MOVES,
     MENU_FIELD_MOVES
 };
 
@@ -189,7 +191,7 @@ struct PartyMenuInternal
     u32 lastSelectedSlot:3;  // Used to return to same slot when going left/right bewtween columns
     u32 messageId:14;
     u8 windowId[3];
-    u8 actions[8];
+    u8 actions[9];
     u8 numActions;
     // In vanilla Emerald, only the first 0xB0 hwords (0x160 bytes) are actually used.
     // However, a full 0x100 hwords (0x200 bytes) are allocated.
@@ -377,8 +379,7 @@ static void TryUsePPItem(u8);
 static void Task_LearnedMove(u8);
 static void Task_ReplaceMoveYesNo(u8);
 static void Task_DoLearnedMoveFanfareAfterText(u8);
-static void Task_LearnNextMoveOrClosePartyMenu(u8);
-static void Task_TryLearningNextMove(u8);
+static void Task_CloseAfterLearnedMove(u8);
 static void Task_HandleReplaceMoveYesNoInput(u8);
 static void Task_ShowSummaryScreenToForgetMove(u8);
 static void StopLearningMovePrompt(u8);
@@ -389,7 +390,6 @@ static void DisplayPartyMenuForgotMoveMessage(u8);
 static void Task_PartyMenuReplaceMove(u8);
 static void Task_StopLearningMoveYesNo(u8);
 static void Task_HandleStopLearningMoveYesNoInput(u8);
-static void Task_TryLearningNextMoveAfterText(u8);
 static void BufferMonStatsToTaskData(struct Pokemon *, s16 *);
 static void UpdateMonDisplayInfoAfterRareCandy(u8, struct Pokemon *);
 static void Task_ProcessRobomonLevels(u8 taskId);
@@ -403,10 +403,8 @@ static void Task_DisplayLevelUpStatsPg1(u8);
 static void DisplayLevelUpStatsPg1(u8);
 static void Task_DisplayLevelUpStatsPg2(u8);
 static void DisplayLevelUpStatsPg2(u8);
-static void Task_TryLearnNewMoves(u8);
+static void Task_FinishRareCandyLevelUp(u8);
 static void PartyMenuTryEvolution(u8);
-static void DisplayMonNeedsToReplaceMove(u8);
-static void DisplayMonLearnedMove(u8, u16);
 static void UseSacredAsh(u8);
 static void Task_SacredAshLoop(u8);
 static void Task_SacredAshDisplayHPRestored(u8);
@@ -446,6 +444,7 @@ static void ShiftMoveSlot(struct Pokemon *, u8, u8);
 static void BlitBitmapToPartyWindow_LeftColumn(u8, u8, u8, u8, u8, bool8);
 static void BlitBitmapToPartyWindow_RightColumn(u8, u8, u8, u8, u8, bool8);
 static void CursorCb_Summary(u8);
+static void CursorCb_ChangeMoves(u8);
 static void CursorCb_Switch(u8);
 static void CursorCb_Cancel1(u8);
 static void CursorCb_Item(u8);
@@ -471,6 +470,7 @@ static bool8 SetUpFieldMove_Dive(void);
 
 // static const data
 #include "data/pokemon/tutor_learnsets.h"
+static const u8 sText_ChangeMoves[] = _("Change Moves");
 #include "data/party_menu.h"
 
 // code
@@ -2632,6 +2632,8 @@ static void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
 
     sPartyMenuInternal->numActions = 0;
     AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_SUMMARY);
+    if (gPartyMenu.exitCallback == CB2_ReturnToFieldWithOpenMenu)
+        AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_CHANGE_MOVES);
 
     // Add field moves to action list
     for (i = 0; i < MAX_MON_MOVES; i++)
@@ -2787,6 +2789,25 @@ static void Task_HandleSelectionMenuInput(u8 taskId)
             break;
         }
     }
+}
+
+static void ReturnFromRobomonMoveMenu(void)
+{
+    InitPartyMenu(PARTY_MENU_TYPE_FIELD, KEEP_PARTY_LAYOUT, PARTY_ACTION_CHOOSE_MON,
+                  TRUE, PARTY_MSG_DO_WHAT_WITH_MON, Task_TryCreateSelectionWindow,
+                  CB2_ReturnToFieldWithOpenMenu);
+}
+
+static void OpenRobomonMovesFromParty(void)
+{
+    OpenRobomonMoveMenu(gPartyMenu.slotId, ReturnFromRobomonMoveMenu);
+}
+
+static void CursorCb_ChangeMoves(u8 taskId)
+{
+    PlaySE(SE_SELECT);
+    sPartyMenuInternal->exitCallback = OpenRobomonMovesFromParty;
+    Task_ClosePartyMenu(taskId);
 }
 
 static void CursorCb_Summary(u8 taskId)
@@ -4697,25 +4718,14 @@ static void Task_DoLearnedMoveFanfareAfterText(u8 taskId)
     if (IsPartyMenuTextPrinterActive() != TRUE)
     {
         PlayFanfare(MUS_LEVEL_UP);
-        gTasks[taskId].func = Task_LearnNextMoveOrClosePartyMenu;
+        gTasks[taskId].func = Task_CloseAfterLearnedMove;
     }
 }
 
-static void Task_LearnNextMoveOrClosePartyMenu(u8 taskId)
+static void Task_CloseAfterLearnedMove(u8 taskId)
 {
-    if (IsFanfareTaskInactive() && ((JOY_NEW(A_BUTTON)) || (JOY_NEW(B_BUTTON))))
-    {
-        if (gPartyMenu.data[1] == 1)
-        {
-            Task_TryLearningNextMove(taskId);
-        }
-        else
-        {
-            if (gPartyMenu.data[1] == 2) // never occurs
-                gSpecialVar_Result = TRUE;
-            Task_ClosePartyMenu(taskId);
-        }
-    }
+    if (IsFanfareTaskInactive() && JOY_NEW(A_BUTTON | B_BUTTON))
+        Task_ClosePartyMenu(taskId);
 }
 
 static void Task_ReplaceMoveYesNo(u8 taskId)
@@ -4829,16 +4839,7 @@ static void Task_HandleStopLearningMoveYesNoInput(u8 taskId)
         StringCopy(gStringVar2, gMoveNames[gPartyMenu.data[0]]);
         StringExpandPlaceholders(gStringVar4, gText_MoveNotLearned);
         DisplayPartyMenuMessage(gStringVar4, TRUE);
-        if (gPartyMenu.data[1] == 1)
-        {
-            gTasks[taskId].func = Task_TryLearningNextMoveAfterText;
-        }
-        else
-        {
-            if (gPartyMenu.data[1] == 2) // never occurs
-                gSpecialVar_Result = FALSE;
-            gTasks[taskId].func = Task_ClosePartyMenuAfterText;
-        }
+        gTasks[taskId].func = Task_ClosePartyMenuAfterText;
         break;
     case MENU_B_PRESSED:
         PlaySE(SE_SELECT);
@@ -4850,12 +4851,6 @@ static void Task_HandleStopLearningMoveYesNoInput(u8 taskId)
         gTasks[taskId].func = Task_ReplaceMoveYesNo;
         break;
     }
-}
-
-static void Task_TryLearningNextMoveAfterText(u8 taskId)
-{
-    if (IsPartyMenuTextPrinterActive() != TRUE)
-        Task_TryLearningNextMove(taskId);
 }
 
 void SelectRobomonForLevelBatch(MainCallback callback)
@@ -4884,7 +4879,6 @@ static void CB2_ResumeRobomonLevels(void)
 static void Task_ProcessRobomonLevels(u8 taskId)
 {
     struct Pokemon *mon;
-    u16 move;
 
     if (gPaletteFade.active || IsPartyMenuTextPrinterActive())
         return;
@@ -4910,23 +4904,7 @@ static void Task_ProcessRobomonLevels(u8 taskId)
     gPartyMenu.slotId = sRobomonLevelSlot;
     ExecuteTableBasedItemEffect_(sRobomonLevelSlot, ITEM_RARE_CANDY, 0);
     UpdateMonDisplayInfoAfterRareCandy(sRobomonLevelSlot, mon);
-    move = MonTryLearningNewMove(mon, TRUE);
-    gPartyMenu.data[1] = 1;
-    switch (move)
-    {
-    case 0:
-        PartyMenuTryEvolution(taskId);
-        break;
-    case MON_HAS_MAX_MOVES:
-        DisplayMonNeedsToReplaceMove(taskId);
-        break;
-    case MON_ALREADY_KNOWS_MOVE:
-        gTasks[taskId].func = Task_TryLearningNextMove;
-        break;
-    default:
-        DisplayMonLearnedMove(taskId, move);
-        break;
-    }
+    PartyMenuTryEvolution(taskId);
 }
 
 void ItemUseCB_RareCandy(u8 taskId, TaskFunc task)
@@ -4998,7 +4976,7 @@ static void Task_DisplayLevelUpStatsPg2(u8 taskId)
     {
         PlaySE(SE_SELECT);
         DisplayLevelUpStatsPg2(taskId);
-        gTasks[taskId].func = Task_TryLearnNewMoves;
+        gTasks[taskId].func = Task_FinishRareCandyLevelUp;
     }
 }
 
@@ -5021,50 +4999,12 @@ static void DisplayLevelUpStatsPg2(u8 taskId)
     ScheduleBgCopyTilemapToVram(2);
 }
 
-static void Task_TryLearnNewMoves(u8 taskId)
+static void Task_FinishRareCandyLevelUp(u8 taskId)
 {
-    u16 learnMove;
-
-    if (WaitFanfare(FALSE) && ((JOY_NEW(A_BUTTON)) || (JOY_NEW(B_BUTTON))))
+    if (WaitFanfare(FALSE) && JOY_NEW(A_BUTTON | B_BUTTON))
     {
         RemoveLevelUpStatsWindow();
-        learnMove = MonTryLearningNewMove(&gPlayerParty[gPartyMenu.slotId], TRUE);
-        gPartyMenu.data[1] = 1;
-        switch (learnMove)
-        {
-        case 0: // No moves to learn
-            PartyMenuTryEvolution(taskId);
-            break;
-        case MON_HAS_MAX_MOVES:
-            DisplayMonNeedsToReplaceMove(taskId);
-            break;
-        case MON_ALREADY_KNOWS_MOVE:
-            gTasks[taskId].func = Task_TryLearningNextMove;
-            break;
-        default:
-            DisplayMonLearnedMove(taskId, learnMove);
-            break;
-        }
-    }
-}
-
-static void Task_TryLearningNextMove(u8 taskId)
-{
-    u16 result = MonTryLearningNewMove(&gPlayerParty[gPartyMenu.slotId], FALSE);
-
-    switch (result)
-    {
-    case 0: // No moves to learn
         PartyMenuTryEvolution(taskId);
-        break;
-    case MON_HAS_MAX_MOVES:
-        DisplayMonNeedsToReplaceMove(taskId);
-        break;
-    case MON_ALREADY_KNOWS_MOVE:
-        return;
-    default:
-        DisplayMonLearnedMove(taskId, result);
-        break;
     }
 }
 
@@ -5085,28 +5025,6 @@ static void PartyMenuTryEvolution(u8 taskId)
         gTasks[taskId].func = (sRobomonLevelCallback == NULL)
             ? Task_ClosePartyMenuAfterText : Task_ProcessRobomonLevels;
     }
-}
-
-static void DisplayMonNeedsToReplaceMove(u8 taskId)
-{
-    GetMonNickname(&gPlayerParty[gPartyMenu.slotId], gStringVar1);
-    StringCopy(gStringVar2, gMoveNames[gMoveToLearn]);
-    StringExpandPlaceholders(gStringVar4, gText_PkmnNeedsToReplaceMove);
-    DisplayPartyMenuMessage(gStringVar4, TRUE);
-    ScheduleBgCopyTilemapToVram(2);
-    gPartyMenu.data[0] = gMoveToLearn;
-    gTasks[taskId].func = Task_ReplaceMoveYesNo;
-}
-
-static void DisplayMonLearnedMove(u8 taskId, u16 move)
-{
-    GetMonNickname(&gPlayerParty[gPartyMenu.slotId], gStringVar1);
-    StringCopy(gStringVar2, gMoveNames[move]);
-    StringExpandPlaceholders(gStringVar4, gText_PkmnLearnedMove3);
-    DisplayPartyMenuMessage(gStringVar4, TRUE);
-    ScheduleBgCopyTilemapToVram(2);
-    gPartyMenu.data[0] = move;
-    gTasks[taskId].func = Task_DoLearnedMoveFanfareAfterText;
 }
 
 static void BufferMonStatsToTaskData(struct Pokemon *mon, s16 *data)
