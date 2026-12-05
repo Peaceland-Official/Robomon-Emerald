@@ -15,6 +15,7 @@ MiningVille_Castle_Hall_OnTransition:
 
 MiningVille_Castle_ResetTemp::
     setvar VAR_TEMP_0, 0
+    call MiningVille_Castle_UpdateExitGuard
     @ Jaden must not appear before the people have genuinely been freed.
     goto_if_unset FLAG_MININGVILLE_PEOPLE_FREED, MiningVille_Castle_HideJaden
     clearflag FLAG_HIDE_MININGVILLE_JADEN
@@ -33,6 +34,16 @@ MiningVille_Castle_UpdateBoatMan::
 MiningVille_Castle_HideBoatMan::
     setflag FLAG_HIDE_MININGVILLE_BOAT_MAN
     end
+
+MiningVille_Castle_UpdateExitGuard:
+    goto_if_unset FLAG_MININGVILLE_ARRIVED_BY_BOAT, MiningVille_Castle_HideExitGuard
+    goto_if_set FLAG_MININGVILLE_PEOPLE_FREED, MiningVille_Castle_HideExitGuard
+    clearflag FLAG_HIDE_MININGVILLE_EXIT_GUARD
+    return
+
+MiningVille_Castle_HideExitGuard:
+    setflag FLAG_HIDE_MININGVILLE_EXIT_GUARD
+    return
 
 MiningVille_Castle_GuardEscort:
     setvar VAR_TEMP_1, 0
@@ -211,7 +222,6 @@ MiningVille_Castle_ExitToFactory::
     lockall
     goto_if_unset FLAG_MININGVILLE_ARRIVED_BY_BOAT, MiningVille_Castle_ExitToFactory_DoWarp
     goto_if_set FLAG_MININGVILLE_PEOPLE_FREED, MiningVille_Castle_ReturnToEttyDock
-    msgbox MiningVille_Castle_RescueRequiredText, MSGBOX_DEFAULT
     releaseall
     end
 
@@ -225,9 +235,15 @@ MiningVille_Castle_ReturnToEttyDock::
     waitstate
     end
 
-MiningVille_Castle_RescueRequiredText:
-    .string "I can't leave MiningVille!\n"
-    .string "Its people need my help!$"
+MiningVille_Castle_ExitGuard::
+    lock
+    faceplayer
+    msgbox MiningVille_Castle_ExitGuardText, MSGBOX_DEFAULT
+    release
+    end
+
+MiningVille_Castle_ExitGuardText:
+    .string "Stay for longer, will ya!$"
 
 MiningVille_Castle_BasementLocked::
     goto_if_set FLAG_MININGVILLE_CAFETERIA_NOTE_READ, MiningVille_Castle_BasementEnter

@@ -144,9 +144,18 @@ castle_return = re.search(
 assert castle_return is not None, "Castle return script missing"
 gate = castle_return.group(1)
 assert "lockall" in gate and "releaseall" in gate
-assert (gate.index("goto_if_unset FLAG_MININGVILLE_ARRIVED_BY_BOAT")
-        < gate.index("goto_if_set FLAG_MININGVILLE_PEOPLE_FREED")
-        < gate.index("msgbox MiningVille_Castle_RescueRequiredText, MSGBOX_DEFAULT"))
+exit_guard = next(npc for npc in hall["object_events"] if npc["script"] == "MiningVille_Castle_ExitGuard")
+exit_threshold = hall["coord_events"][0]
+assert (exit_guard["x"], exit_guard["y"]) == (exit_threshold["x"], exit_threshold["y"])
+assert (exit_guard["x"], exit_guard["y"]) not in {(warp["x"], warp["y"]) for warp in hall["warp_events"]}
+assert exit_guard["flag"] == "FLAG_HIDE_MININGVILLE_EXIT_GUARD"
+guard_visibility = hall_scripts.split("MiningVille_Castle_UpdateExitGuard:", 1)[1].split("MiningVille_Castle_GuardEscort:", 1)[0]
+assert "goto_if_unset FLAG_MININGVILLE_ARRIVED_BY_BOAT, MiningVille_Castle_HideExitGuard" in guard_visibility
+assert "goto_if_set FLAG_MININGVILLE_PEOPLE_FREED, MiningVille_Castle_HideExitGuard" in guard_visibility
+assert "clearflag FLAG_HIDE_MININGVILLE_EXIT_GUARD" in guard_visibility
+assert "setflag FLAG_HIDE_MININGVILLE_EXIT_GUARD" in guard_visibility
+assert '    .string "Stay for longer, will ya!$"' in hall_scripts
+assert "msgbox" not in gate
 assert "warp " not in gate, "Boat arrivals must not escape before freeing MiningVille"
 return_warp = re.search(
     r"(?ms)^MiningVille_Castle_ExitToFactory_DoWarp::\s*\n(.*?)(?=^[A-Za-z_][A-Za-z_0-9]*::|\Z)",
