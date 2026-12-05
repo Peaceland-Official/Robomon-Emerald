@@ -1135,6 +1135,47 @@ void ItemUseOutOfBattle_WorldMap(u8 taskId)
     }
 }
 
+static const u8 sSkylandsLetter[] = _(
+    "To the esteemed {PLAYER},\p"
+    "It is with the utmost urgency that\n"
+    "we request your assistance.\p"
+    "Our kingdom, the Skylands, has fallen\n"
+    "victim to a relentless assault by\l"
+    "two individuals known as Bothanie\l"
+    "and Leo.\p"
+    "Their intention is to seize authority\n"
+    "over our kingdom and bring its\l"
+    "inhabitants under their control.\p"
+    "Our defences are rapidly diminishing,\n"
+    "and our citizens have been compelled\l"
+    "to seek refuge within their residences.\p"
+    "Word of your remarkable deeds in\n"
+    "MiningVille and Kritty has reached\l"
+    "our kingdom.\p"
+    "We therefore humbly request your\n"
+    "intervention in this most troubling\l"
+    "matter.\p"
+    "A Sprit has been dispatched to your\n"
+    "residence and is presently stationed\l"
+    "outside your front door.\p"
+    "You alone shall be capable of\n"
+    "perceiving him. Upon approaching him,\l"
+    "he shall escort you directly to our\l"
+    "kingdom.\p"
+    "We sincerely hope that you shall\n"
+    "answer our plea.\p"
+    "With the utmost respect,\n"
+    "The King and Queen of the Skylands.\p");
+
+void ItemUseOutOfBattle_SkylandsLetter(u8 taskId)
+{
+    StringExpandPlaceholders(gStringVar4, sSkylandsLetter);
+    if (gTasks[taskId].tUsingRegisteredKeyItem)
+        DisplayItemMessageOnField(taskId, gStringVar4, Task_CloseCantUseKeyItemMessage);
+    else
+        DisplayItemMessage(taskId, FONT_NORMAL, gStringVar4, CloseItemMessage);
+}
+
 void ItemUseOutOfBattle_CannotUse(u8 taskId)
 {
     DisplayDadsAdviceCannotUseItemMessage(taskId, gTasks[taskId].tUsingRegisteredKeyItem);

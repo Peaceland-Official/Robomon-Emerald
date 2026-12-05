@@ -1469,6 +1469,10 @@ static const u8 sBicycleDesc[] = _(
     "that is faster than\n"
     "the RUNNING SHOES.");
 
+static const u8 sSkylandsLetterDesc[] = _(
+    "This letter seems\n"
+    "very important…");
+
 static const u8 sTownMapDesc[] = _(
     "Can be viewed\n"
     "anytime. Shows your\n"

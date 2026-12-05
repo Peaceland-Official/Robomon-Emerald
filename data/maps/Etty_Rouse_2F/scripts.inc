@@ -1,5 +1,68 @@
 Etty_Rouse_2F_MapScripts::
-	.byte 0
+    map_script MAP_SCRIPT_ON_TRANSITION, Rouse_LetterTransition
+    map_script MAP_SCRIPT_ON_FRAME_TABLE, Rouse_LetterOnFrame
+    .byte 0
+
+Rouse_LetterTransition:
+    setflag FLAG_HIDE_ROUSE_LETTER_MOM
+    setvar VAR_TEMP_1, 0
+    goto_if_unset FLAG_KRITTY_LIBERATED, Rouse_LetterTransitionEnd
+    goto_if_set FLAG_SKYLANDS_LETTER_RECEIVED, Rouse_LetterTransitionEnd
+    setvar VAR_TEMP_1, 1
+Rouse_LetterTransitionEnd:
+    end
+
+Rouse_LetterOnFrame:
+    map_script_2 VAR_TEMP_1, 1, Rouse_GiveSkylandsLetter
+    .2byte 0
+
+Rouse_GiveSkylandsLetter:
+    lockall
+    setvar VAR_TEMP_1, 0
+    checkitemspace ITEM_VERY_IMPORTANT_LETTER, 1
+    goto_if_eq VAR_RESULT, FALSE, Rouse_LetterBagFull
+    clearflag FLAG_HIDE_ROUSE_LETTER_MOM
+    addobject LOCALID_ROUSE_LETTER_MOM
+    applymovement LOCALID_ROUSE_LETTER_MOM, Rouse_LetterMomApproach
+    waitmovement 0
+    applymovement LOCALID_PLAYER, Common_Movement_FaceUp
+    waitmovement 0
+    checkplayergender
+    goto_if_eq VAR_RESULT, FEMALE, Rouse_LetterMei
+    msgbox Rouse_LetterRikuText, MSGBOX_DEFAULT
+    goto Rouse_LetterHandover
+Rouse_LetterMei:
+    msgbox Rouse_LetterMeiText, MSGBOX_DEFAULT
+Rouse_LetterHandover:
+    additem ITEM_VERY_IMPORTANT_LETTER, 1
+    setflag FLAG_SKYLANDS_LETTER_RECEIVED
+    msgbox Rouse_LetterReceivedText, MSGBOX_DEFAULT
+    applymovement LOCALID_ROUSE_LETTER_MOM, Rouse_LetterMomDepart
+    waitmovement 0
+    removeobject LOCALID_ROUSE_LETTER_MOM
+    setflag FLAG_HIDE_ROUSE_LETTER_MOM
+    releaseall
+    end
+Rouse_LetterBagFull:
+    msgbox Rouse_LetterBagFullText, MSGBOX_DEFAULT
+    releaseall
+    end
+
+Rouse_LetterMomApproach:
+    walk_down
+    step_end
+Rouse_LetterMomDepart:
+    walk_up
+    step_end
+
+Rouse_LetterRikuText:
+    .string "Hey! Son, someone gave you a\nletter!$"
+Rouse_LetterMeiText:
+    .string "Hey! Sweetie, someone gave you\na letter!$"
+Rouse_LetterReceivedText:
+    .string "MOM gave you a Very Important\nLetter!$"
+Rouse_LetterBagFullText:
+    .string "Your Key Items pocket is full.\pCome back to your room after\nmaking some space.$"
 
 Rouse_GameConsole::
     lockall

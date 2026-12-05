@@ -4330,6 +4330,18 @@ const struct Item gItems[] =
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
     },
 
+    [ITEM_VERY_IMPORTANT_LETTER] =
+    {
+        .name = _("VIP LETTER"),
+        .itemId = ITEM_VERY_IMPORTANT_LETTER,
+        .description = sSkylandsLetterDesc,
+        .importance = 1,
+        .registrability = TRUE,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_SkylandsLetter,
+    },
+
     [ITEM_TOWN_MAP] =
     {
         .name = _("TOWN MAP"),
