@@ -1,7 +1,7 @@
 {
   "id": "MAP_MINING_VILLE_CASTLE_CAFETERIA",
   "name": "MiningVille_Castle_Cafeteria",
-  "layout": "LAYOUT_LILYCOVE_CITY_COVE_LILY_MOTEL_1F",
+  "layout": "LAYOUT_MININGVILLE_CASTLE_CAFETERIA",
   "music": "MUS_DUMMY",
   "region_map_section": "MAPSEC_LITTLEROOT_TOWN",
   "requires_flash": false,
@@ -46,9 +46,9 @@
   "bg_events": [
     {
       "type": "sign",
-      "x": 10,
-      "y": 3,
-      "elevation": 3,
+      "x": 8,
+      "y": 4,
+      "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "MiningVille_Castle_SecretNote"
     }

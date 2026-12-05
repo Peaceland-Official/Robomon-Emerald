@@ -355,6 +355,17 @@ assert "goto_if_set FLAG_MININGVILLE_CAFETERIA_NOTE_READ, MiningVille_Castle_Bas
 assert "msgbox MiningVille_Castle_BasementLockedText, MSGBOX_SIGN" in basement_gate
 assert "closemessage" in basement_gate and "warp " not in basement_gate
 assert "warp MAP_MINING_VILLE_CASTLE_BASEMENT, 6, 8" in basement_entry
+cafeteria = load("MiningVille_Castle_Cafeteria")
+assert cafeteria["layout"] == "LAYOUT_MININGVILLE_CASTLE_CAFETERIA"
+assert tile_at(cafeteria, 2, 1) == 0x061C, "The former stair must be a solid wall"
+assert len(cafeteria["warp_events"]) == 1 and cafeteria["warp_events"][0]["dest_map"] == hall["id"]
+[note] = cafeteria["bg_events"]
+assert (note["x"], note["y"], note["elevation"]) == (8, 4, 0)
+assert note["script"] == "MiningVille_Castle_SecretNote"
+assert tile_at(cafeteria, 8, 4) & 0x400, "The note should be on the table"
+# Walk from the entrance up the central aisle, then right to face the note.
+assert all(not tile_at(cafeteria, x, y) & 0x400
+           for x, y in [(5, y) for y in range(3, 8)] + [(x, 3) for x in range(6, 9)])
 cafeteria_scripts = (MAPS / "MiningVille_Castle_Cafeteria/scripts.inc").read_text()
 assert '    .string "THE BASEMENT. THE DOOR.\\n"\n    .string "HELP US.$"' in cafeteria_scripts
 assert cafeteria_scripts.index("msgbox MiningVille_Castle_SecretNoteText") < cafeteria_scripts.index(

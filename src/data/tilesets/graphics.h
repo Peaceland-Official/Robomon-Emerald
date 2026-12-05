@@ -1653,3 +1653,5 @@ const u16 gTilesetPalettes_MiningVilleGuest[16][16] =
     [8] = INCGFX_U16("data/tilesets/secondary/miningville_guest/palette_2.pal", ".gbapal"),
     [9] = INCGFX_U16("data/tilesets/secondary/miningville_guest/palette_3.pal", ".gbapal"),
 };
+
+const u32 gTilesetTiles_MiningVilleCafeteria[] = INCGFX_U32("data/tilesets/secondary/miningville_cafeteria/tiles.png", ".4bpp.lz");

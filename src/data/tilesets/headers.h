@@ -858,3 +858,14 @@ const struct Tileset gTileset_MiningVilleGuest =
     .metatileAttributes = gMetatileAttributes_MiningVilleGuest,
     .callback = NULL,
 };
+
+const struct Tileset gTileset_MiningVilleCafeteria =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_MiningVilleCafeteria,
+    .palettes = gTilesetPalettes_GenericBuilding,
+    .metatiles = gMetatiles_MiningVilleCafeteria,
+    .metatileAttributes = gMetatileAttributes_MiningVilleCafeteria,
+    .callback = NULL,
+};

@@ -216,3 +216,6 @@ const u16 gMetatileAttributes_MiningVilleThrone[] = INCBIN_U16("data/tilesets/se
 
 const u16 gMetatiles_MiningVilleGuest[] = INCBIN_U16("data/tilesets/secondary/miningville_guest/metatiles.bin");
 const u16 gMetatileAttributes_MiningVilleGuest[] = INCBIN_U16("data/tilesets/secondary/miningville_guest/metatile_attributes.bin");
+
+const u16 gMetatiles_MiningVilleCafeteria[] = INCBIN_U16("data/tilesets/secondary/miningville_cafeteria/metatiles.bin");
+const u16 gMetatileAttributes_MiningVilleCafeteria[] = INCBIN_U16("data/tilesets/secondary/miningville_cafeteria/metatile_attributes.bin");
