@@ -298,11 +298,15 @@ secondary = ROOT / "data/tilesets/secondary"
 stock_tiles = list(struct.iter_unpack("<8H", (secondary / "pokemon_center/metatiles.bin").read_bytes()))
 factory_tiles = list(struct.iter_unpack("<8H", (secondary / "etty_factory/metatiles.bin").read_bytes()))
 emblem_tiles = {row + column for row in (0x30, 0x38, 0x40) for column in range(4)}
+remnant_tiles = {0x6D, 0x6E, 0x6F}
 require(len(stock_tiles) == len(factory_tiles) and
-        {i for i, (stock, custom) in enumerate(zip(stock_tiles, factory_tiles)) if stock != custom} == emblem_tiles,
-        "Factory tileset must replace exactly the twelve floor-emblem metatiles")
+        {i for i, (stock, custom) in enumerate(zip(stock_tiles, factory_tiles)) if stock != custom} == emblem_tiles | remnant_tiles,
+        "Factory tileset must only change the original floor emblem")
 require(all(word >> 12 == 10 for i in emblem_tiles for word in factory_tiles[i][:4]),
         "Factory floor emblem uses the wrong palette")
+require(all(factory_tiles[i][:2] == stock_tiles[i][:2] and
+            factory_tiles[i][4:] == stock_tiles[i][4:] for i in remnant_tiles),
+        "Factory tileset must preserve shading and overlays above the floor emblem")
 factory_npcs = {e["script"]: e for e in factory["object_events"]}
 require(set(factory_npcs) == {"Etty_Factory_Scientist",
                               "Etty_Factory_MysteriousMan"},
