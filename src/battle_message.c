@@ -411,6 +411,7 @@ static const u8 sText_LinkTrainer2WithdrewPkmn[] = _("{B_LINK_SCR_TRAINER_NAME} 
 static const u8 sText_WildPkmnPrefix[] = _("Wild ");
 // The unique wild Rouse boss has a 14-character display title. Keep the
 // ten-character species/nickname storage untouched to preserve save formats.
+static const u8 sText_BeastProwerBattleName[] = _("BEAST PROWER");
 static const u8 sText_RouseControllerBattleName[] = _("THE CONTROLLER");
 static const u8 sText_FoePkmnPrefix[] = _("Foe ");
 static const u8 sText_EmptyString8[] = _("");
@@ -2312,7 +2313,10 @@ static const u8 *TryGetStatusString(u8 *src)
     if (GetBattlerSide(battler) != B_SIDE_PLAYER                      \
         && !(gBattleTypeFlags & BATTLE_TYPE_TRAINER)                    \
         && GetMonData(&gEnemyParty[monIndex], MON_DATA_SPECIES) == SPECIES_THE_CONTROLLER) \
-        toCpy = sText_RouseControllerBattleName;
+        toCpy = sText_RouseControllerBattleName;                              \
+    else if (GetBattlerSide(battler) != B_SIDE_PLAYER                           \
+        && GetMonData(&gEnemyParty[monIndex], MON_DATA_SPECIES) == SPECIES_BEAST_PROWER) \
+        toCpy = sText_BeastProwerBattleName;
 
 // Ensure the defined length for an item name can contain the full defined length of a berry name.
 // This ensures that custom Enigma Berry names will fit in the text buffer at the top of BattleStringExpandPlaceholders.
@@ -2398,6 +2402,9 @@ u32 BattleStringExpandPlaceholders(const u8 *src, u8 *dst)
                     && GetMonData(&gEnemyParty[gBattlerPartyIndexes[GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT)]],
                                   MON_DATA_SPECIES) == SPECIES_THE_CONTROLLER)
                     toCpy = sText_RouseControllerBattleName;
+                else if (GetMonData(&gEnemyParty[gBattlerPartyIndexes[GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT)]],
+                                    MON_DATA_SPECIES) == SPECIES_BEAST_PROWER)
+                    toCpy = sText_BeastProwerBattleName;
                 break;
             case B_TXT_PLAYER_MON2_NAME: // second player poke name
                 GetMonData(&gPlayerParty[gBattlerPartyIndexes[GetBattlerAtPosition(B_POSITION_PLAYER_RIGHT)]],

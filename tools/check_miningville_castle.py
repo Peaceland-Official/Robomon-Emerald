@@ -442,3 +442,27 @@ assert "FLAG_HIDE_MININGVILLE_BOAT_MAN" not in jaden_script
 assert '    .string "YOU’RE SUCH A HERO!$"' in hall_scripts
 assert "setflag FLAG_MININGVILLE_PEOPLE_FREED" not in hall_scripts
 print("PASS: returning boat man appears after liberation, says exact approved hero line; rescue not faked.")
+
+dungeon_scripts = (MAPS / "MiningVille_Dungeon/scripts.inc").read_text()
+assert "OBJ_EVENT_GFX_PROWER_ANGRY" in dungeon_scripts
+assert '    .string "{PLAYER}! We’ll handle the guards!\n"' in dungeon_scripts
+assert dungeon_scripts.index("setflag FLAG_MININGVILLE_GUARDS_HANDLED") < dungeon_scripts.index(
+    "trainerbattle_single TRAINER_MININGVILLE_PROWER")
+assert "goto_if_eq VAR_RESULT, B_OUTCOME_WON, MiningVille_Dungeon_Liberate" in dungeon_scripts
+assert dungeon_scripts.index("special HealPlayerParty") < dungeon_scripts.index(
+    "msgbox MiningVille_Dungeon_PartyRestored")
+assert dungeon_scripts.count("setflag FLAG_MININGVILLE_PEOPLE_FREED") == 1
+liberation = dungeon_scripts.split("MiningVille_Dungeon_Liberate:", 1)[1].split(
+    "MiningVille_Dungeon_CatchPrower:", 1)[0]
+assert liberation.index("msgbox MiningVille_Dungeon_ProwerDefeated") < liberation.index(
+    "fadescreen FADE_TO_BLACK") < liberation.index("setflag FLAG_MININGVILLE_PEOPLE_FREED")
+assert "fadescreen FADE_FROM_BLACK" in liberation
+assert "setwildbattle SPECIES_PROWER, 30" in dungeon_scripts
+assert dungeon_scripts.index("goto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT") < dungeon_scripts.index(
+    "setflag FLAG_MININGVILLE_PROWER_CAUGHT")
+party = (ROOT / "src/data/trainer_parties.h").read_text().split("sParty_MiningVillePrower[]", 1)[1]
+assert ".lvl = 30" in party and ".species = SPECIES_BEAST_PROWER" in party
+assert "MOVE_ROYAL_SMASH, MOVE_CRUNCH, MOVE_METAL_CLAW, MOVE_HEADBUTT" in party
+assert "[SPECIES_PROWER] = {{EVO_LEVEL, 40, SPECIES_BEAST_PROWER}}" in (
+    ROOT / "src/data/pokemon/evolution.h").read_text()
+print("PASS: Beast Prower’s boss party, loss recovery, victory gate, and subsequent Prower capture.")

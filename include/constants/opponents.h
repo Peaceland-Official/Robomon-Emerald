@@ -862,7 +862,8 @@
 //       MAX_TRAINERS_COUNT can be increased but will take up additional saveblock space
 
 #define TRAINER_EREE                         855
-#define TRAINERS_COUNT                      856
+#define TRAINER_MININGVILLE_PROWER          856
+#define TRAINERS_COUNT                      857
 #define MAX_TRAINERS_COUNT                  864
 
 #endif  // GUARD_CONSTANTS_OPPONENTS_H

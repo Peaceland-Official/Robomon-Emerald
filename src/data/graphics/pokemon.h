@@ -2842,3 +2842,27 @@ const u8 gMonIcon_UnownExclamationMark[] = INCGFX_U8("graphics/pokemon/unown/exc
 const u32 gMonStillFrontPic_UnownQuestionMark[] = INCGFX_U32("graphics/pokemon/unown/question_mark/front.png", ".4bpp.lz");
 const u32 gMonBackPic_UnownQuestionMark[] = INCGFX_U32("graphics/pokemon/unown/question_mark/back.png", ".4bpp.lz");
 const u8 gMonIcon_UnownQuestionMark[] = INCGFX_U8("graphics/pokemon/unown/question_mark/icon.png", ".4bpp");
+
+const u32 gMonFrontPic_Prower[] = INCGFX_U32("graphics/pokemon/prower/anim_front.png", ".4bpp.lz");
+
+const u32 gMonStillFrontPic_Prower[] = INCGFX_U32("graphics/pokemon/prower/front.png", ".4bpp.lz");
+
+const u32 gMonBackPic_Prower[] = INCGFX_U32("graphics/pokemon/prower/back.png", ".4bpp.lz");
+
+const u32 gMonPalette_Prower[] = INCGFX_U32("graphics/pokemon/prower/normal.pal", ".gbapal.lz");
+
+const u32 gMonShinyPalette_Prower[] = INCGFX_U32("graphics/pokemon/prower/shiny.pal", ".gbapal.lz");
+
+const u8 gMonIcon_Prower[] = INCGFX_U8("graphics/pokemon/prower/icon.png", ".4bpp");
+
+const u32 gMonFrontPic_BeastPrower[] = INCGFX_U32("graphics/pokemon/beast_prower/anim_front.png", ".4bpp.lz");
+
+const u32 gMonStillFrontPic_BeastPrower[] = INCGFX_U32("graphics/pokemon/beast_prower/front.png", ".4bpp.lz");
+
+const u32 gMonBackPic_BeastPrower[] = INCGFX_U32("graphics/pokemon/beast_prower/back.png", ".4bpp.lz");
+
+const u32 gMonPalette_BeastPrower[] = INCGFX_U32("graphics/pokemon/beast_prower/normal.pal", ".gbapal.lz");
+
+const u32 gMonShinyPalette_BeastPrower[] = INCGFX_U32("graphics/pokemon/beast_prower/shiny.pal", ".gbapal.lz");
+
+const u8 gMonIcon_BeastPrower[] = INCGFX_U8("graphics/pokemon/beast_prower/icon.png", ".4bpp");

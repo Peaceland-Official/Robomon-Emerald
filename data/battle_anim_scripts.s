@@ -371,6 +371,9 @@ gBattleAnims_Moves::
 	.4byte Move_WATER_PULSE
 	.4byte Move_DOOM_DESIRE
 	.4byte Move_PSYCHO_BOOST
+	.4byte Move_METAL_CLAW @ Royal Smash
+	.4byte Move_SWORDS_DANCE @ Beast Rage
+	.4byte Move_IRON_TAIL @ Royal Destruction
 	.4byte Move_COUNT @ cannot be reached, because last move is Psycho Boost
 
 	.align 2

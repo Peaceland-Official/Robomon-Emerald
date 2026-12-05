@@ -1418,6 +1418,12 @@ static const u8 sPsychoBoostDescription[] = _(
     "but sharply lowers SP. ATK.");
 
 // MOVE_NONE is ignored in this table. Make sure to always subtract 1 before getting the right pointer.
+static const u8 sRoyalSmashDescription[] = _("A Steel strike that may\nlower the foe’s DEFENSE.");
+
+static const u8 sBeastRageDescription[] = _("Sharply raises the\nuser’s ATTACK.");
+
+static const u8 sRoyalDestructionDescription[] = _("A crushing blow that\nlowers the user’s DEFENSE.");
+
 const u8 *const gMoveDescriptionPointers[MOVES_COUNT - 1] =
 {
     [MOVE_POUND - 1] = sPoundDescription,
@@ -1774,4 +1780,7 @@ const u8 *const gMoveDescriptionPointers[MOVES_COUNT - 1] =
     [MOVE_WATER_PULSE - 1] = sWaterPulseDescription,
     [MOVE_DOOM_DESIRE - 1] = sDoomDesireDescription,
     [MOVE_PSYCHO_BOOST - 1] = sPsychoBoostDescription,
+    [MOVE_ROYAL_SMASH - 1] = sRoyalSmashDescription,
+    [MOVE_BEAST_RAGE - 1] = sBeastRageDescription,
+    [MOVE_ROYAL_DESTRUCTION - 1] = sRoyalDestructionDescription,
 };

@@ -292,3 +292,6 @@ const u8 gTrainerBackPic_Steven[] = INCGFX_U8("graphics/trainers/back_pics/steve
 const u32 gTrainerBackPicPalette_Brendan[] = INCGFX_U32("graphics/trainers/back_pics/brendan.png", ".gbapal.lz");
 const u32 gTrainerBackPicPalette_Red[] = INCGFX_U32("graphics/trainers/back_pics/red.png", ".gbapal.lz");
 const u32 gTrainerBackPicPalette_Leaf[] = INCGFX_U32("graphics/trainers/back_pics/leaf.png", ".gbapal.lz");
+
+const u32 gTrainerFrontPic_Prower[] = INCGFX_U32("graphics/trainers/front_pics/prower.png", ".4bpp.lz");
+const u32 gTrainerPalette_Prower[] = INCGFX_U32("graphics/trainers/palettes/prower.pal", ".gbapal.lz");

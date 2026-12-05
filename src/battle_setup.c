@@ -1326,7 +1326,8 @@ void BattleSetup_StartTrainerBattle(void)
 
 static void CB2_EndTrainerBattle(void)
 {
-    if (gTrainerBattleOpponent_A == TRAINER_SECRET_BASE)
+    if (gTrainerBattleOpponent_A == TRAINER_SECRET_BASE
+     || (gTrainerBattleOpponent_A == TRAINER_MININGVILLE_PROWER && IsPlayerDefeated(gBattleOutcome)))
     {
         SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
     }

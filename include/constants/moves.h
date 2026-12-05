@@ -357,7 +357,11 @@
 #define MOVE_DOOM_DESIRE 353
 #define MOVE_PSYCHO_BOOST 354
 
-#define MOVES_COUNT 355
+#define MOVE_ROYAL_SMASH 355
+#define MOVE_BEAST_RAGE 356
+#define MOVE_ROYAL_DESTRUCTION 357
+
+#define MOVES_COUNT 358
 
 // Used for checks for moves affected by Disable, Mimic, etc.
 #define MOVE_UNAVAILABLE 0xFFFF

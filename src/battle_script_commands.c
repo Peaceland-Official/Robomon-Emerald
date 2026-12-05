@@ -10089,7 +10089,7 @@ static void Cmd_trysetcaughtmondexflags(void)
 
     // Civillian occupies a legacy Unown slot outside the stock dex pages.
     // Skip the unsupported dex screen, but continue normal capture/naming.
-    if (species == SPECIES_CIVILLIAN)
+    if (species == SPECIES_CIVILLIAN || species == SPECIES_PROWER || species == SPECIES_BEAST_PROWER)
     {
         gBattlescriptCurrInstr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
         return;

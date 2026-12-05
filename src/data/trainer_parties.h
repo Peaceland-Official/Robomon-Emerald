@@ -12443,3 +12443,10 @@ static const struct TrainerMonNoItemDefaultMoves sParty_MayLinkPlaceholder[] = {
     .species = SPECIES_KYOGRE,
     }
 };
+
+static const struct TrainerMonNoItemCustomMoves sParty_MiningVillePrower[] = {{
+    .iv = 100,
+    .lvl = 30,
+    .species = SPECIES_BEAST_PROWER,
+    .moves = { MOVE_ROYAL_SMASH, MOVE_CRUNCH, MOVE_METAL_CLAW, MOVE_HEADBUTT }
+}};
