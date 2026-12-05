@@ -2263,3 +2263,27 @@ static const struct SpriteFrameImage sPicTable_ProwerSeated[] = {
 static const struct SpriteFrameImage sPicTable_ProwerAngry[] = {
     overworld_frame(gObjectEventPic_ProwerAngry, 4, 4, 0),
 };
+
+static const struct SpriteFrameImage sPicTable_KrittyJuliet[] = {
+    overworld_frame(gObjectEventPic_KrittyJuliet, 4, 4, 0),
+    overworld_frame(gObjectEventPic_KrittyJuliet, 4, 4, 1),
+    overworld_frame(gObjectEventPic_KrittyJuliet, 4, 4, 2),
+    overworld_frame(gObjectEventPic_KrittyJuliet, 4, 4, 3),
+    overworld_frame(gObjectEventPic_KrittyJuliet, 4, 4, 4),
+    overworld_frame(gObjectEventPic_KrittyJuliet, 4, 4, 5),
+    overworld_frame(gObjectEventPic_KrittyJuliet, 4, 4, 6),
+    overworld_frame(gObjectEventPic_KrittyJuliet, 4, 4, 7),
+    overworld_frame(gObjectEventPic_KrittyJuliet, 4, 4, 8),
+};
+
+static const struct SpriteFrameImage sPicTable_KrittyShadow[] = {
+    overworld_frame(gObjectEventPic_KrittyShadow, 4, 4, 0),
+    overworld_frame(gObjectEventPic_KrittyShadow, 4, 4, 1),
+    overworld_frame(gObjectEventPic_KrittyShadow, 4, 4, 2),
+    overworld_frame(gObjectEventPic_KrittyShadow, 4, 4, 3),
+    overworld_frame(gObjectEventPic_KrittyShadow, 4, 4, 4),
+    overworld_frame(gObjectEventPic_KrittyShadow, 4, 4, 5),
+    overworld_frame(gObjectEventPic_KrittyShadow, 4, 4, 6),
+    overworld_frame(gObjectEventPic_KrittyShadow, 4, 4, 7),
+    overworld_frame(gObjectEventPic_KrittyShadow, 4, 4, 8),
+};

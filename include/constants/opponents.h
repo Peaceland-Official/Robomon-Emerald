@@ -866,7 +866,9 @@
 #define TRAINER_ETTY_PRACTICE_BEGINNER       857
 #define TRAINER_ETTY_PRACTICE_REGULAR        858
 #define TRAINER_ETTY_PRACTICE_VETERAN        859
-#define TRAINERS_COUNT                      860
+#define TRAINER_KRITTY_JULIET                860
+#define TRAINER_KRITTY_SHADOW                861
+#define TRAINERS_COUNT                      862
 #define MAX_TRAINERS_COUNT                  864
 
 #endif  // GUARD_CONSTANTS_OPPONENTS_H

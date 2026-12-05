@@ -98,7 +98,8 @@
     "Etty_PlayerHouse_2F",
     "Etty_Rouse_1F",
     "Etty_Rouse_2F",
-    "MiningVille_Arrival"
+    "MiningVille_Arrival",
+    "Kritty_Docks"
   ],
   "gMapGroup_IndoorLittleroot": [
     "LittlerootTown_BrendansHouse_1F",
@@ -118,7 +119,11 @@
     "MiningVille_Castle_KingsBedroom",
     "MiningVille_Castle_Cafeteria",
     "MiningVille_Castle_Basement",
-    "MiningVille_Dungeon"
+    "MiningVille_Dungeon",
+    "Kritty_Hall",
+    "Kritty_Dungeon",
+    "Kritty_Juliet_Room",
+    "Kritty_Training_Station"
   ],
   "gMapGroup_IndoorOldale": [
     "OldaleTown_House1",

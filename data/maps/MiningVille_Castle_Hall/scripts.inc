@@ -192,8 +192,19 @@ MiningVille_Castle_BoatManHero::
     lock
     faceplayer
     msgbox MiningVille_Castle_BoatManHeroText, MSGBOX_DEFAULT
+    goto_if_unset FLAG_MININGVILLE_PEOPLE_FREED, MiningVille_Castle_BoatManDone
+    msgbox MiningVille_Castle_KrittyOffer, MSGBOX_YESNO
+    goto_if_ne VAR_RESULT, YES, MiningVille_Castle_BoatManDone
+    warp MAP_KRITTY_DOCKS, 10, 14
+    waitstate
+    end
+
+MiningVille_Castle_BoatManDone:
     release
     end
+
+MiningVille_Castle_KrittyOffer:
+    .string "Ready to sail to Kritty?$"
 
 MiningVille_Castle_BoatManHeroText:
     .string "YOU’RE SUCH A HERO!$"

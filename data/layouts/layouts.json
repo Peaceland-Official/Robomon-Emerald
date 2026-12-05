@@ -4590,6 +4590,56 @@
       "secondary_tileset": "gTileset_MiningVilleRoyalBedroom",
       "border_filepath": "data/layouts/LittlerootTown_BrendansHouse_1F/border.bin",
       "blockdata_filepath": "data/layouts/MiningVille_Castle_KingsBedroom/map.bin"
+    },
+    {
+      "id": "LAYOUT_KRITTY_DOCKS",
+      "name": "Kritty_Docks_Layout",
+      "width": 21,
+      "height": 17,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_KrittyPalace",
+      "border_filepath": "data/layouts/Kritty_Docks/border.bin",
+      "blockdata_filepath": "data/layouts/Kritty_Docks/map.bin"
+    },
+    {
+      "id": "LAYOUT_KRITTY_HALL",
+      "name": "Kritty_Hall_Layout",
+      "width": 21,
+      "height": 14,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_KrittyPalace",
+      "border_filepath": "data/layouts/Kritty_Hall/border.bin",
+      "blockdata_filepath": "data/layouts/Kritty_Hall/map.bin"
+    },
+    {
+      "id": "LAYOUT_KRITTY_DUNGEON",
+      "name": "Kritty_Dungeon_Layout",
+      "width": 15,
+      "height": 12,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_KrittyPalace",
+      "border_filepath": "data/layouts/Kritty_Dungeon/border.bin",
+      "blockdata_filepath": "data/layouts/Kritty_Dungeon/map.bin"
+    },
+    {
+      "id": "LAYOUT_KRITTY_JULIET_ROOM",
+      "name": "Kritty_Juliet_Room_Layout",
+      "width": 15,
+      "height": 11,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_KrittyPalace",
+      "border_filepath": "data/layouts/Kritty_Juliet_Room/border.bin",
+      "blockdata_filepath": "data/layouts/Kritty_Juliet_Room/map.bin"
+    },
+    {
+      "id": "LAYOUT_KRITTY_TRAINING_STATION",
+      "name": "Kritty_Training_Station_Layout",
+      "width": 13,
+      "height": 9,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_KrittyPalace",
+      "border_filepath": "data/layouts/Kritty_Training_Station/border.bin",
+      "blockdata_filepath": "data/layouts/Kritty_Training_Station/map.bin"
     }
   ]
 }

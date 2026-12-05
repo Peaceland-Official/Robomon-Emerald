@@ -471,6 +471,7 @@ const u8 gInitialMovementTypeFacingDirections[] = {
 #define OBJ_EVENT_PAL_TAG_YUTO                    0x1124
 #define OBJ_EVENT_PAL_TAG_YUNA                    0x1125
 #define OBJ_EVENT_PAL_TAG_EREE                    0x1126
+#define OBJ_EVENT_PAL_TAG_KRITTY_ROYALS 0x1128
 #define OBJ_EVENT_PAL_TAG_PROWER                  0x1127
 #define OBJ_EVENT_PAL_TAG_NONE                    0x11FF
 
@@ -521,6 +522,7 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Yuto,                  OBJ_EVENT_PAL_TAG_YUTO},
     {gObjectEventPal_Yuna,                  OBJ_EVENT_PAL_TAG_YUNA},
     {gObjectEventPal_Eree,                  OBJ_EVENT_PAL_TAG_EREE},
+    {gObjectEventPal_KrittyRoyals,          OBJ_EVENT_PAL_TAG_KRITTY_ROYALS},
     {gObjectEventPal_Prower,                OBJ_EVENT_PAL_TAG_PROWER},
 #ifdef BUGFIX
     {NULL,                                  OBJ_EVENT_PAL_TAG_NONE},

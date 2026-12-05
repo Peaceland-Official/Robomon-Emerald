@@ -12468,3 +12468,17 @@ static const struct TrainerMonNoItemDefaultMoves sParty_EttyPracticeVeteran[] = 
     .lvl = 12,
     .species = SPECIES_CIVILLIAN,
 }};
+
+static const struct TrainerMonNoItemCustomMoves sParty_KrittyJuliet[] = {{
+    .iv = 160,
+    .lvl = 35,
+    .species = SPECIES_JULIET,
+    .moves = { MOVE_DRAGON_BREATH, MOVE_WATER_PULSE, MOVE_BITE, MOVE_TWISTER },
+}};
+
+static const struct TrainerMonNoItemCustomMoves sParty_KrittyShadow[] = {{
+    .iv = 160,
+    .lvl = 40,
+    .species = SPECIES_CHANCELLOR,
+    .moves = { MOVE_HEADBUTT, MOVE_BRICK_BREAK, MOVE_CRUNCH, MOVE_CONFUSION },
+}};

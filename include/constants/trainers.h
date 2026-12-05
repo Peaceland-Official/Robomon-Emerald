@@ -112,6 +112,10 @@
 #define TRAINER_PIC_EREE                  93
 #define TRAINER_PIC_PROWER                94
 
+#define TRAINER_PIC_KRITTY_JULIET 95
+
+#define TRAINER_PIC_KRITTY_SHADOW 96
+
 // The player back pics are assumed to alternate according to the gender values (MALE/FEMALE)
 #define TRAINER_BACK_PIC_BRENDAN                0
 #define TRAINER_BACK_PIC_MAY                    1

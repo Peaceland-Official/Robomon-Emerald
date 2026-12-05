@@ -470,5 +470,7 @@ const union AnimCmd *const *const gTrainerFrontAnimsPtrTable[] =
     [TRAINER_PIC_RS_BRENDAN] = sAnims_RubySapphireBrendan,
     [TRAINER_PIC_RS_MAY] = sAnims_RubySapphireMay,
     [TRAINER_PIC_EREE] = sAnims_Eree,
+    [TRAINER_PIC_KRITTY_JULIET] = sAnims_Gentleman,
+    [TRAINER_PIC_KRITTY_SHADOW] = sAnims_Gentleman,
     [TRAINER_PIC_PROWER] = sAnims_Gentleman,
 };

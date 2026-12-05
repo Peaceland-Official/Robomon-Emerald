@@ -794,6 +794,16 @@ static const struct MenuAction MultichoiceList_EttyShinyConfirm[] =
     {sEttyShinyNo},
 };
 
+static const u8 sKrittyProwerOne[] = _("He imprisoned his residents!");
+static const u8 sKrittyProwerTwo[] = _("He enslaved his own people!");
+static const u8 sKrittyProwerThree[] = _("He deserved to be rusted!");
+static const struct MenuAction MultichoiceList_KrittyPrower[] =
+{
+    {sKrittyProwerOne},
+    {sKrittyProwerTwo},
+    {sKrittyProwerThree},
+};
+
 static const u8 sEttyGearQuizLevelUp[] = _("They level up your ROBOMON");
 static const u8 sEttyGearQuizRevive[] = _("They revive your ROBOMON!");
 static const u8 sEttyGearQuizPoison[] = _("They poison your ROBOMON!");
@@ -927,6 +937,7 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_FALLARBOR_TENT_RULES]       = MULTICHOICE(MultichoiceList_FallarborTentRules),
     [MULTI_TAG_MATCH_TYPE]             = MULTICHOICE(MultichoiceList_TagMatchType),
     [MULTI_ETTY_DOCK_CHOOSE]            = MULTICHOICE(MultichoiceList_EttyDockChoose),
+    [MULTI_KRITTY_PROWER] = MULTICHOICE(MultichoiceList_KrittyPrower),
     [MULTI_ETTY_GEAR_QUIZ]               = MULTICHOICE(MultichoiceList_EttyGearQuiz),
     [MULTI_ETTY_SHINY_CONFIRM]          = MULTICHOICE(MultichoiceList_EttyShinyConfirm),
 };

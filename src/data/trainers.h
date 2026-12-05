@@ -10271,6 +10271,24 @@ const struct Trainer gTrainers[] = {
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
         .party = NO_ITEM_CUSTOM_MOVES(sParty_Eree),
     },
+    [TRAINER_KRITTY_JULIET] =
+    {
+        .trainerClass = TRAINER_CLASS_PKMN_TRAINER_1,
+        .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_FEMALE | F_TRAINER_FEMALE,
+        .trainerPic = TRAINER_PIC_KRITTY_JULIET,
+        .trainerName = _("JULIET"),
+        .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_KrittyJuliet),
+    },
+    [TRAINER_KRITTY_SHADOW] =
+    {
+        .trainerClass = TRAINER_CLASS_PKMN_TRAINER_1,
+        .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_MALE,
+        .trainerPic = TRAINER_PIC_KRITTY_SHADOW,
+        .trainerName = _("SHADOW VI"),
+        .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_KrittyShadow),
+    },
     [TRAINER_MININGVILLE_PROWER] =
     {
         .trainerClass = TRAINER_CLASS_PKMN_TRAINER_1,
