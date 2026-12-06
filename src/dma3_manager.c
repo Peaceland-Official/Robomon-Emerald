@@ -10,11 +10,14 @@
 
 struct Dma3Request
 {
-    const u8 *src;
+    union
+    {
+        const u8 *src;
+        u32 value;
+    } data;
     u8 *dest;
     u16 size;
     u16 mode;
-    u32 value;
 };
 
 static struct Dma3Request sDma3Requests[MAX_DMA_REQUESTS];
@@ -32,7 +35,7 @@ void ClearDma3Requests(void)
     for (i = 0; i < MAX_DMA_REQUESTS; i++)
     {
         sDma3Requests[i].size = 0;
-        sDma3Requests[i].src = NULL;
+        sDma3Requests[i].data.src = NULL;
         sDma3Requests[i].dest = NULL;
     }
 
@@ -61,33 +64,32 @@ void ProcessDma3Requests(void)
         switch (sDma3Requests[sDma3RequestCursor].mode)
         {
         case DMA_REQUEST_COPY32: // regular 32-bit copy
-            Dma3CopyLarge32_(sDma3Requests[sDma3RequestCursor].src,
+            Dma3CopyLarge32_(sDma3Requests[sDma3RequestCursor].data.src,
                              sDma3Requests[sDma3RequestCursor].dest,
                              sDma3Requests[sDma3RequestCursor].size);
             break;
         case DMA_REQUEST_FILL32: // repeat a single 32-bit value across RAM
-            Dma3FillLarge32_(sDma3Requests[sDma3RequestCursor].value,
+            Dma3FillLarge32_(sDma3Requests[sDma3RequestCursor].data.value,
                              sDma3Requests[sDma3RequestCursor].dest,
                              sDma3Requests[sDma3RequestCursor].size);
             break;
         case DMA_REQUEST_COPY16:    // regular 16-bit copy
-            Dma3CopyLarge16_(sDma3Requests[sDma3RequestCursor].src,
+            Dma3CopyLarge16_(sDma3Requests[sDma3RequestCursor].data.src,
                              sDma3Requests[sDma3RequestCursor].dest,
                              sDma3Requests[sDma3RequestCursor].size);
             break;
         case DMA_REQUEST_FILL16: // repeat a single 16-bit value across RAM
-            Dma3FillLarge16_(sDma3Requests[sDma3RequestCursor].value,
+            Dma3FillLarge16_(sDma3Requests[sDma3RequestCursor].data.value,
                              sDma3Requests[sDma3RequestCursor].dest,
                              sDma3Requests[sDma3RequestCursor].size);
             break;
         }
 
         // Free the request
-        sDma3Requests[sDma3RequestCursor].src = NULL;
+        sDma3Requests[sDma3RequestCursor].data.src = NULL;
         sDma3Requests[sDma3RequestCursor].dest = NULL;
         sDma3Requests[sDma3RequestCursor].size = 0;
         sDma3Requests[sDma3RequestCursor].mode = 0;
-        sDma3Requests[sDma3RequestCursor].value = 0;
         sDma3RequestCursor++;
 
         if (sDma3RequestCursor >= MAX_DMA_REQUESTS) // loop back to the first DMA request
@@ -107,7 +109,7 @@ s16 RequestDma3Copy(const void *src, void *dest, u16 size, u8 mode)
     {
         if (sDma3Requests[cursor].size == 0) // an empty request was found.
         {
-            sDma3Requests[cursor].src = src;
+            sDma3Requests[cursor].data.src = src;
             sDma3Requests[cursor].dest = dest;
             sDma3Requests[cursor].size = size;
 
@@ -142,7 +144,7 @@ s16 RequestDma3Fill(s32 value, void *dest, u16 size, u8 mode)
             sDma3Requests[cursor].dest = dest;
             sDma3Requests[cursor].size = size;
             sDma3Requests[cursor].mode = mode;
-            sDma3Requests[cursor].value = value;
+            sDma3Requests[cursor].data.value = value;
 
             if(mode == 1)
                 sDma3Requests[cursor].mode = DMA_REQUEST_FILL32;
