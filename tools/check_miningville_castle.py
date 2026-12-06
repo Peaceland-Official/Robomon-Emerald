@@ -498,7 +498,14 @@ assert "goto_if_unset FLAG_MININGVILLE_PEOPLE_FREED, MiningVille_Castle_HideBoat
 assert "setflag FLAG_HIDE_MININGVILLE_BOAT_MAN" in hall_scripts
 assert "clearflag FLAG_HIDE_MININGVILLE_BOAT_MAN" in hall_scripts
 assert "FLAG_HIDE_MININGVILLE_BOAT_MAN" not in jaden_script
-assert '    .string "YOU’RE SUCH A HERO!$"' in hall_scripts
+assert '    .string "Boatman: YOU’RE SUCH A HERO!$"' in hall_scripts
+boat_routes = hall_scripts.split("MiningVille_Castle_BoatManHero::", 1)[1].split(
+    "MiningVille_Castle_KrittyOffer:", 1)[0]
+assert "MULTI_MININGVILLE_BOAT, FALSE" in boat_routes
+assert "goto_if_eq VAR_RESULT, 0, MiningVille_Castle_BoatToEtty" in boat_routes
+assert "goto_if_ne VAR_RESULT, 1, MiningVille_Castle_BoatManDone" in boat_routes
+assert "warp MAP_KRITTY_DOCKS, 10, 14" in boat_routes
+assert "warp MAP_ETTY, 88, 22" in boat_routes
 assert "setflag FLAG_MININGVILLE_PEOPLE_FREED" not in hall_scripts
 print("PASS: returning boat man appears after liberation, says exact approved hero line; rescue not faked.")
 
