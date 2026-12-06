@@ -639,6 +639,7 @@ static bool8 HandleStartMenuInput(void)
         gMenuCallback = sStartMenuItems[sCurrentStartMenuActions[sStartMenuCursorPos]].func.u8_void;
 
         if (gMenuCallback != StartMenuSaveCallback
+            && gMenuCallback != StartMenuCheatCodesCallback
             && gMenuCallback != StartMenuExitCallback
             && gMenuCallback != StartMenuSafariZoneRetireCallback
             && gMenuCallback != StartMenuBattlePyramidRetireCallback)
@@ -664,7 +665,8 @@ static bool8 StartMenuCheatCodesCallback(void)
     if (gPaletteFade.active)
         return FALSE;
 
-    CleanupOverworldWindowsAndTilemaps();
+    ClearStdWindowAndFrame(GetStartMenuWindowId(), TRUE);
+    RemoveStartMenuWindow();
     OpenRobomonCheatEntry();
     return TRUE;
 }
