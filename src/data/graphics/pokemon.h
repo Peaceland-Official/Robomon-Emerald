@@ -485,3 +485,15 @@ const u32 gMonPalette_TigerClaw[] = INCGFX_U32("graphics/pokemon/tigerclaw/norma
 const u32 gMonShinyPalette_TigerClaw[] = INCGFX_U32("graphics/pokemon/tigerclaw/shiny.pal", ".gbapal.lz");
 
 const u8 gMonIcon_TigerClaw[] = INCGFX_U8("graphics/pokemon/tigerclaw/icon.png", ".4bpp");
+
+const u32 gMonFrontPic_Billy[] = INCGFX_U32("graphics/pokemon/billy/anim_front.png", ".4bpp.lz");
+
+const u32 gMonStillFrontPic_Billy[] = INCGFX_U32("graphics/pokemon/billy/front.png", ".4bpp.lz");
+
+const u32 gMonBackPic_Billy[] = INCGFX_U32("graphics/pokemon/billy/back.png", ".4bpp.lz");
+
+const u32 gMonPalette_Billy[] = INCGFX_U32("graphics/pokemon/billy/normal.pal", ".gbapal.lz");
+
+const u32 gMonShinyPalette_Billy[] = INCGFX_U32("graphics/pokemon/billy/shiny.pal", ".gbapal.lz");
+
+const u8 gMonIcon_Billy[] = INCGFX_U8("graphics/pokemon/billy/icon.png", ".4bpp");

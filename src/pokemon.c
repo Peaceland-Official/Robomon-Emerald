@@ -5730,6 +5730,7 @@ bool8 IsRobomonSpecies(u16 species)
         || (species >= SPECIES_PIZZA_JUDGE && species <= SPECIES_CRIMINAL_STEAK)
         || species == SPECIES_TIGERCLAW
         || species == SPECIES_COSMICCLAW
+        || species == SPECIES_BILLY
         || species == SPECIES_ARON
         || species == SPECIES_ZIGZAGOON
         || species == SPECIES_TREECKO;

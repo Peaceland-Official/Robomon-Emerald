@@ -2247,6 +2247,7 @@ static const u8 sText_Food79[] = _("Pizza Judge");
 static const u8 sText_Food80[] = _("Crime Steak");
 static const u8 sText_Food81[] = _("Criminal Steak");
 static const u8 sText_Food82[] = _("TigerClaw");
+static const u8 sText_Billy[] = _("Billy");
 static const u8 sText_Food83[] = _("CosmicClaw");
 // Chapter numbers are display metadata. Internal IDs and save flags stay stable.
 static const struct
@@ -2275,7 +2276,8 @@ static const struct
     {NATIONAL_DEX_LOMBRE, 79, FLAG_FOOD_EVIDENCE, sText_Food79, NULL},
     {NATIONAL_DEX_LUDICOLO, 80, FLAG_FOOD_EVIDENCE, sText_Food80, NULL},
     {NATIONAL_DEX_SEEDOT, 81, FLAG_FOOD_EVIDENCE, sText_Food81, NULL},
-    {NATIONAL_DEX_NUZLEAF, 82, FLAG_FOOD_EVIDENCE, sText_Food82, NULL},
+    {NATIONAL_DEX_NUZLEAF, 82, 0, sText_Food82, NULL},
+    {NATIONAL_DEX_NINCADA, 84, 0, sText_Billy, NULL},
     {NATIONAL_DEX_SHIFTRY, 83, FLAG_FOOD_EVIDENCE, sText_Food83, NULL},
     {NATIONAL_DEX_OLD_UNOWN_T, 37, 0, sText_BabyCivillian, sText_BabyCivillianDesc},
     {NATIONAL_DEX_OLD_UNOWN_U, 39, 0, sText_BabyTricky, sText_BabyTrickyDesc},
