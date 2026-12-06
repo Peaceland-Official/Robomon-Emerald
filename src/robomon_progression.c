@@ -6,6 +6,11 @@
 #include "mail.h"
 #include "money.h"
 #include "naming_screen.h"
+#include "list_menu.h"
+#include "palette.h"
+#include "task.h"
+#include "sound.h"
+#include "constants/songs.h"
 #include "overworld.h"
 #include "party_menu.h"
 #include "pokemon.h"
@@ -217,10 +222,64 @@ static void CB2_ApplyRobomonCheat(void)
     }
 }
 
+static const struct ListMenuItem sSelectableCheats[] =
+{
+    {sCheatCodes[CHEAT_RICHROBOT], CHEAT_RICHROBOT},
+    {sCheatCodes[CHEAT_GEARUP], CHEAT_GEARUP},
+    {sCheatCodes[CHEAT_SHINYTIME], CHEAT_SHINYTIME},
+    {sCheatCodes[CHEAT_MOTHERBOARD], CHEAT_MOTHERBOARD},
+    {sCheatCodes[CHEAT_NEVERRUST], CHEAT_NEVERRUST},
+    {sCheatCodes[CHEAT_LEVELUP], CHEAT_LEVELUP},
+    {sCheatCodes[CHEAT_OILUP], CHEAT_OILUP},
+    {sCheatCodes[CHEAT_NOBATTLES], CHEAT_NOBATTLES},
+    {sCheatCodes[CHEAT_MAXGEAR], CHEAT_MAXGEAR},
+    {sCheatCodes[CHEAT_MAXPARTY], CHEAT_MAXPARTY},
+};
+
+static void Task_SelectRobomonCheat(u8 taskId)
+{
+    s32 choice = ListMenu_ProcessInput(gTasks[taskId].data[0]);
+    if (choice == LIST_NOTHING_CHOSEN)
+        return;
+    DestroyListMenuTask(gTasks[taskId].data[0], NULL, NULL);
+    ClearStdWindowAndFrame(gTasks[taskId].data[1], TRUE);
+    RemoveWindow(gTasks[taskId].data[1]);
+    DestroyTask(taskId);
+    if (choice >= 0 && choice < ARRAY_COUNT(sCheatCodes))
+    {
+        StringCopy(sCheatEntry, sCheatCodes[choice]);
+        CleanupOverworldWindowsAndTilemaps();
+        CB2_ApplyRobomonCheat();
+    }
+    else
+    {
+        CleanupOverworldWindowsAndTilemaps();
+        CB2_ReturnToFieldWithOpenMenu();
+    }
+}
+
 void OpenRobomonCheatEntry(void)
 {
-    sCheatEntry[0] = EOS;
-    DoNamingScreen(NAMING_SCREEN_CHEAT_CODE, sCheatEntry, 0, 0, 0, CB2_ApplyRobomonCheat);
+    struct WindowTemplate window = {0, 2, 1, 17, 18, 15, 0x139};
+    struct ListMenuTemplate list = {0};
+    u8 taskId = CreateTask(Task_SelectRobomonCheat, 80);
+    u8 windowId = AddWindow(&window);
+    LoadMessageBoxAndBorderGfx();
+    DrawStdWindowFrame(windowId, FALSE);
+    list.items = sSelectableCheats;
+    list.totalItems = ARRAY_COUNT(sSelectableCheats);
+    list.maxShowed = 8;
+    list.windowId = windowId;
+    list.item_X = 8;
+    list.cursor_X = 0;
+    list.upText_Y = 3;
+    list.cursorPal = TEXT_COLOR_DARK_GRAY;
+    list.fillValue = TEXT_COLOR_WHITE;
+    list.cursorShadowPal = TEXT_COLOR_LIGHT_GRAY;
+    list.fontId = FONT_NORMAL;
+    gTasks[taskId].data[0] = ListMenuInit(&list, 0, 0);
+    gTasks[taskId].data[1] = windowId;
+    CopyWindowToVram(windowId, COPYWIN_FULL);
 }
 
 bool8 CanRobomonTrain(void)
