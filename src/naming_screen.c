@@ -2109,6 +2109,8 @@ static const struct NamingScreenTemplate sPCBoxNamingTemplate =
     .title = gText_BoxName,
 };
 
+static const u8 sText_MonNicknameSuffix[] = _("'s nickname?");
+
 static const struct NamingScreenTemplate sMonNamingScreenTemplate =
 {
     .copyExistingString = FALSE,
@@ -2117,7 +2119,7 @@ static const struct NamingScreenTemplate sMonNamingScreenTemplate =
     .addGenderIcon = TRUE,
     .initialPage = KBPAGE_LETTERS_UPPER,
     .unused = 35,
-    .title = gText_PkmnsNickname,
+    .title = sText_MonNicknameSuffix,
 };
 
 static const struct NamingScreenTemplate sWaldaWordsScreenTemplate =
