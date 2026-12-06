@@ -1,4 +1,5 @@
 #include "global.h"
+#include "constants/items.h"
 #include "battle_main.h"
 #include "bg.h"
 #include "data.h"
@@ -2192,6 +2193,7 @@ static const u8 sText_KrittySpDef[] = _("Sp. Def ");
 static const u8 sText_KrittyEvolvesinto[] = _("Evolves into ");
 static const u8 sText_KrittyatLv[] = _(" at Lv. ");
 static const u8 sText_KrittyFighting[] = _("FIGHTING");
+static const u8 sText_TigerClawEvolution[] = _("CosmicClaw via Cosmic Stone");
 static const u8 sText_KrittyFinalform[] = _("Final form");
 static const u8 sText_KrittyBBack[] = _("B: Back");
 static const u8 sText_KrittyPrincess[] = _("Princess of Kritty.");
@@ -4342,6 +4344,8 @@ static void PrintChapterRecord(u16 dexId, u8 record)
         ConvertIntToDecimalStringN(end, evolution->param, STR_CONV_MODE_LEFT_ALIGN, 3);
         PrintInfoScreenText(text, 15, 135);
     }
+    else if (evolution->method == EVO_ITEM && evolution->param == ITEM_COSMIC_STONE)
+        PrintInfoScreenText(sText_TigerClawEvolution, 15, 135);
     else
         PrintInfoScreenText(sText_KrittyFinalform, 15, 135);
     PrintInfoScreenText(sText_KrittyBBack, 16, 1);
