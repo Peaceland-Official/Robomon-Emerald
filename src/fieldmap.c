@@ -26,6 +26,7 @@ struct ConnectionFlags
 };
 
 EWRAM_DATA static u16 ALIGNED(4) sBackupMapData[MAX_MAP_DATA_SIZE] = {0};
+STATIC_ASSERT(sizeof(sBackupMapData) % 32 == 0, MapBufferMustUseWholeCpuFastSetBlocks);
 EWRAM_DATA struct MapHeader gMapHeader = {0};
 EWRAM_DATA struct Camera gCamera = {0};
 EWRAM_DATA static struct ConnectionFlags sMapConnectionFlags = {0};

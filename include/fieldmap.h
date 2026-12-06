@@ -7,8 +7,8 @@
 #define NUM_METATILES_TOTAL 1024
 #define NUM_PALS_IN_PRIMARY 6
 #define NUM_PALS_TOTAL 13
-// The largest padded layouts use 8,930 metatiles. Round up for CpuFastFill.
-#define MAX_MAP_DATA_SIZE 8932
+// The largest padded layouts use 8,930 metatiles. CpuFastFill writes 32-byte blocks.
+#define MAX_MAP_DATA_SIZE 8944
 
 #define NUM_TILES_PER_METATILE 8
 

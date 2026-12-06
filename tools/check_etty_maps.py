@@ -24,6 +24,7 @@ def main():
     layouts = {item["id"]: item for item in layout_data["layouts"]}
     fieldmap = (ROOT / "include/fieldmap.h").read_text(encoding="utf-8")
     capacity = int(re.search(r"^#define MAX_MAP_DATA_SIZE (\d+)", fieldmap, re.M)[1])
+    check(capacity % 16 == 0, "Overworld map buffer must be 32-byte aligned in size")
     for layout in layouts.values():
         width, height = layout["width"], layout["height"]
         if layout["id"] == "LAYOUT_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR":
