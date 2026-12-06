@@ -246,3 +246,10 @@ const u32 gMonBackPic_BabyTricky[] = INCGFX_U32("graphics/pokemon/baby_tricky/ba
 const u32 gMonPalette_BabyTricky[] = INCGFX_U32("graphics/pokemon/baby_tricky/normal.pal", ".gbapal.lz");
 const u32 gMonShinyPalette_BabyTricky[] = INCGFX_U32("graphics/pokemon/baby_tricky/shiny.pal", ".gbapal.lz");
 const u8 gMonIcon_BabyTricky[] = INCGFX_U8("graphics/pokemon/baby_tricky/icon.png", ".4bpp");
+
+const u32 gMonFrontPic_Tricky[] = INCGFX_U32("graphics/pokemon/tricky/anim_front.png", ".4bpp.lz");
+const u32 gMonStillFrontPic_Tricky[] = INCGFX_U32("graphics/pokemon/tricky/front.png", ".4bpp.lz");
+const u32 gMonBackPic_Tricky[] = INCGFX_U32("graphics/pokemon/tricky/back.png", ".4bpp.lz");
+const u32 gMonPalette_Tricky[] = INCGFX_U32("graphics/pokemon/tricky/normal.pal", ".gbapal.lz");
+const u32 gMonShinyPalette_Tricky[] = INCGFX_U32("graphics/pokemon/tricky/shiny.pal", ".gbapal.lz");
+const u8 gMonIcon_Tricky[] = INCGFX_U8("graphics/pokemon/tricky/icon.png", ".4bpp");

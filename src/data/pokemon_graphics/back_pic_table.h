@@ -272,7 +272,7 @@ const struct CompressedSpriteSheet gMonBackPicTable[] =
     SPECIES_SPRITE(KING_SPRIT, gMonBackPic_KingSprit),
     SPECIES_SPRITE(BABY_CIVILLIAN, gMonBackPic_BabyCivillian),
     SPECIES_SPRITE(BABY_TRICKY, gMonBackPic_BabyTricky),
-    SPECIES_SPRITE(OLD_UNOWN_V, gMonBackPic_CircledQuestionMark),
+    SPECIES_SPRITE(TRICKY, gMonBackPic_Tricky),
     SPECIES_SPRITE(OLD_UNOWN_W, gMonBackPic_CircledQuestionMark),
     SPECIES_SPRITE(OLD_UNOWN_X, gMonBackPic_CircledQuestionMark),
     SPECIES_SPRITE(OLD_UNOWN_Y, gMonBackPic_CircledQuestionMark),

@@ -18,6 +18,7 @@ ICONS = (
     ("Civilian", "civillian", 254, 3),
     ("Baby Civillian", "baby_civillian", 270, 3),
     ("Baby Tricky", "baby_tricky", 271, 3),
+    ("Tricky", "tricky", 272, 3),
     ("Prower", "prower", 255, 2),
     ("Juliet", "juliet", 257, 1),
     ("Julithra", "julithra", 258, 2),

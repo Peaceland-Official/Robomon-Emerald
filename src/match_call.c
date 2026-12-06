@@ -1856,7 +1856,6 @@ static const u16 sBadgeFlags[NUM_BADGES] =
     FLAG_BADGE05_GET,
     FLAG_BADGE06_GET,
     FLAG_BADGE07_GET,
-    FLAG_BADGE08_GET,
 };
 
 static int GetNumOwnedBadges(void)

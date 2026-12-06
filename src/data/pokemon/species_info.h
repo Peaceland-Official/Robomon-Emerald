@@ -7994,7 +7994,25 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .bodyColor = BODY_COLOR_YELLOW,
     },
 
-    [SPECIES_OLD_UNOWN_V] = OLD_UNOWN_SPECIES_INFO,
+    [SPECIES_TRICKY] =
+    {
+        .baseHP = 52,
+        .baseAttack = 51,
+        .baseDefense = 45,
+        .baseSpAttack = 48,
+        .baseSpDefense = 44,
+        .baseSpeed = 55,
+        .types = { TYPE_NORMAL, TYPE_LIGHT },
+        .catchRate = 230,
+        .expYield = 50,
+        .genderRatio = MON_GENDERLESS,
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = { EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED },
+        .abilities = { ABILITY_NONE, ABILITY_NONE },
+        .bodyColor = BODY_COLOR_YELLOW,
+    },
 
     [SPECIES_OLD_UNOWN_W] = OLD_UNOWN_SPECIES_INFO,
 

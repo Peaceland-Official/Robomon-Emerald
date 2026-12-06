@@ -1397,6 +1397,7 @@ static const struct SearchOptionText sDexSearchTypeOptions[NUMBER_OF_MON_TYPES +
     {gText_DexEmptyString, gTypeNames[TYPE_DRAGON]},
     {gText_DexEmptyString, gTypeNames[TYPE_DARK]},
     {gText_DexEmptyString, gTypeNames[TYPE_FAIRY]},
+    {gText_DexEmptyString, gTypeNames[TYPE_LIGHT]},
     {},
 };
 
@@ -1432,6 +1433,7 @@ static const u8 sDexSearchTypeIds[NUMBER_OF_MON_TYPES] =
     TYPE_DRAGON,
     TYPE_DARK,
     TYPE_FAIRY,
+    TYPE_LIGHT,
 };
 
 // Number pairs are the task data for tracking the cursor pos and scroll offset of each option list
@@ -2221,6 +2223,8 @@ static const u8 sText_SkylandsDesc8[] = _("Rules Skylands.");
 static const u8 sText_BabyCivillian[] = _("BABY CIVILLIAN");
 static const u8 sText_BabyTricky[] = _("BABY TRICKY");
 static const u8 sText_BabyCivillianDesc[] = _("Wrapped up snugly.");
+static const u8 sText_Tricky[] = _("TRICKY");
+static const u8 sText_TrickyDesc[] = _("Stands up for others.");
 static const u8 sText_BabyTrickyDesc[] = _("Wears a tiny cap.");
 
 // Chapter numbers are display metadata. Internal IDs and save flags stay stable.
@@ -2235,6 +2239,7 @@ static const struct
 {
     {NATIONAL_DEX_OLD_UNOWN_T, 37, 0, sText_BabyCivillian, sText_BabyCivillianDesc},
     {NATIONAL_DEX_OLD_UNOWN_U, 39, 0, sText_BabyTricky, sText_BabyTrickyDesc},
+    {NATIONAL_DEX_OLD_UNOWN_V, 40, 0, sText_Tricky, sText_TrickyDesc},
     {NATIONAL_DEX_OLD_UNOWN_G, 54, FLAG_KRITTY_ARRIVED, sText_KrittyJULIET, NULL},
     {NATIONAL_DEX_OLD_UNOWN_H, 55, FLAG_KRITTY_ARRIVED, sText_KrittyJULITHRA, NULL},
     {NATIONAL_DEX_OLD_UNOWN_I, 56, FLAG_KRITTY_ARRIVED, sText_KrittyCHANCELLOR, NULL},

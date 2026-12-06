@@ -276,7 +276,7 @@ const struct MonCoords gMonFrontPicCoords[] =
     [SPECIES_KING_SPRIT] = { .size = MON_COORDS_SIZE(64, 64), .y_offset = 0 },
     [SPECIES_BABY_CIVILLIAN] = { .size = MON_COORDS_SIZE(64, 64), .y_offset = 0 },
     [SPECIES_BABY_TRICKY] = { .size = MON_COORDS_SIZE(64, 64), .y_offset = 0 },
-    [SPECIES_OLD_UNOWN_V] = { .size = MON_COORDS_SIZE(64, 56), .y_offset =  4 },
+    [SPECIES_TRICKY] = { .size = MON_COORDS_SIZE(64, 64), .y_offset = 0 },
     [SPECIES_OLD_UNOWN_W] = { .size = MON_COORDS_SIZE(64, 56), .y_offset =  4 },
     [SPECIES_OLD_UNOWN_X] = { .size = MON_COORDS_SIZE(64, 56), .y_offset =  4 },
     [SPECIES_OLD_UNOWN_Y] = { .size = MON_COORDS_SIZE(64, 56), .y_offset =  4 },

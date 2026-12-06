@@ -82,7 +82,7 @@ struct TrainerCardData
     u16 frontTilemap[600];
     u16 backTilemap[600];
     u16 bgTilemap[600];
-    u8 badgeTiles[0x80 * NUM_BADGES];
+    u8 badgeTiles[0x100];
     u8 stickerTiles[0x200];
     u8 cardTiles[0x2300];
     u16 cardTilemapBuffer[0x1000];
@@ -1501,22 +1501,20 @@ static void DrawStarsAndBadgesOnCard(void)
     static const u8 yOffsets[] = {7, 7};
 
     s16 i, x;
-    u16 tileNum = 192;
+    u16 tileNum;
     u8 palNum = 3;
 
     FillBgTilemapBufferRect(3, 143, 15, yOffsets[sData->isHoenn], sData->trainerCard.stars, 1, 4);
     if (!sData->isLink)
     {
-        x = 4;
-        for (i = 0; i < NUM_BADGES; i++, tileNum += 2, x += 3)
+        x = 5;
+        for (i = 0; i < NUM_BADGES; i++, x += 3)
         {
-            if (sData->badgeCount[i])
-            {
-                FillBgTilemapBufferRect(3, tileNum, x, 15, 1, 1, palNum);
-                FillBgTilemapBufferRect(3, tileNum + 1, x + 1, 15, 1, 1, palNum);
-                FillBgTilemapBufferRect(3, tileNum + 16, x, 16, 1, 1, palNum);
-                FillBgTilemapBufferRect(3, tileNum + 17, x + 1, 16, 1, 1, palNum);
-            }
+            tileNum = sData->badgeCount[i] ? 194 : 192;
+            FillBgTilemapBufferRect(3, tileNum, x, 15, 1, 1, palNum);
+            FillBgTilemapBufferRect(3, tileNum + 1, x + 1, 15, 1, 1, palNum);
+            FillBgTilemapBufferRect(3, tileNum + 4, x, 16, 1, 1, palNum);
+            FillBgTilemapBufferRect(3, tileNum + 5, x + 1, 16, 1, 1, palNum);
         }
     }
     CopyBgTilemapBufferToVram(3);

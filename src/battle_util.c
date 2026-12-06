@@ -3927,7 +3927,7 @@ u8 IsMonDisobedient(void)
             return DISOBEDIENCE_OBEDIENT;
         if (!IsOtherTrainer(gBattleMons[gBattlerAttacker].otId, gBattleMons[gBattlerAttacker].otName))
             return DISOBEDIENCE_OBEDIENT;
-        if (FlagGet(FLAG_BADGE08_GET))
+        if (FlagGet(FLAG_BADGE07_GET) || FlagGet(FLAG_BADGE08_GET))
             return DISOBEDIENCE_OBEDIENT;
 
         obedienceLevel = 10;
