@@ -8,6 +8,7 @@ BattleFrontier_Lounge6_EventScript_Trader::
 	setvar VAR_0x8008, INGAME_TRADE_MEOWTH
 	copyvar VAR_0x8004, VAR_0x8008
 	specialvar VAR_RESULT, GetInGameTradeSpeciesInfo
+	goto_if_eq VAR_RESULT, SPECIES_NONE, BattleFrontier_Lounge6_EventScript_TradeUnavailable
 	copyvar VAR_0x8009, VAR_RESULT
 	msgbox BattleFrontier_Lounge6_Text_WouldYouLikeToTrade, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, BattleFrontier_Lounge6_EventScript_DeclineTrade
@@ -73,3 +74,11 @@ BattleFrontier_Lounge6_Text_SkittySoMuchCuterThanImagined:
 	.string "Giggle!\n"
 	.string "A SKITTY is so much cuter than I had\l"
 	.string "imagined. I'm delighted!$"
+
+BattleFrontier_Lounge6_EventScript_TradeUnavailable:
+    msgbox BattleFrontier_Lounge6_Text_TradeUnavailable, MSGBOX_DEFAULT
+    release
+    end
+
+BattleFrontier_Lounge6_Text_TradeUnavailable:
+    .string "I have no ROBOMON to trade.$"

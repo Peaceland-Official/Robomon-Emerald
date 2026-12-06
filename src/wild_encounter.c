@@ -455,6 +455,8 @@ static bool8 TryGenerateWildMon(const struct WildPokemonInfo *wildMonInfo, u8 ar
         break;
     }
 
+    if (!IsRobomonSpecies(wildMonInfo->wildPokemon[wildMonIndex].species))
+        return FALSE;
     level = ChooseWildMonLevel(&wildMonInfo->wildPokemon[wildMonIndex]);
     if (flags & WILD_CHECK_REPEL && !IsWildLevelAllowedByRepel(level))
         return FALSE;
@@ -481,6 +483,8 @@ static bool8 SetUpMassOutbreakEncounter(u8 flags)
     if (flags & WILD_CHECK_REPEL && !IsWildLevelAllowedByRepel(gSaveBlock1Ptr->outbreakPokemonLevel))
         return FALSE;
 
+    if (!IsRobomonSpecies(gSaveBlock1Ptr->outbreakPokemonSpecies))
+        return FALSE;
     CreateWildMon(gSaveBlock1Ptr->outbreakPokemonSpecies, gSaveBlock1Ptr->outbreakPokemonLevel);
     for (i = 0; i < MAX_MON_MOVES; i++)
         SetMonMoveSlot(&gEnemyParty[0], gSaveBlock1Ptr->outbreakPokemonMoves[i], i);
@@ -812,17 +816,27 @@ bool8 DoesCurrentMapHaveFishingMons(void)
 {
     u16 headerId = GetCurrentMapWildMonHeaderId();
 
-    if (!FlagGet(FLAG_ROBOMON_CHEAT_NO_WILD) && headerId != HEADER_NONE && gWildMonHeaders[headerId].fishingMonsInfo != NULL)
-        return TRUE;
-    else
+    const struct WildPokemonInfo *info;
+    u8 slot;
+
+    if (FlagGet(FLAG_ROBOMON_CHEAT_NO_WILD) || headerId == HEADER_NONE)
         return FALSE;
+    info = gWildMonHeaders[headerId].fishingMonsInfo;
+    if (info == NULL)
+        return FALSE;
+
+    // All ten slots must be supported before advertising bites for every rod.
+    for (slot = 0; slot < 10; slot++)
+        if (!IsRobomonSpecies(info->wildPokemon[slot].species))
+            return FALSE;
+    return TRUE;
 }
 
 void FishingWildEncounter(u8 rod)
 {
     u16 species;
 
-    if (CheckFeebas() == TRUE)
+    if (IsRobomonSpecies(sWildFeebas.species) && CheckFeebas() == TRUE)
     {
         u8 level = ChooseWildMonLevel(&sWildFeebas);
 

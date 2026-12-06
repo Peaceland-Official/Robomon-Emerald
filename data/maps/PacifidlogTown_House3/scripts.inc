@@ -8,6 +8,7 @@ PacifidlogTown_House3_EventScript_Trader::
 	setvar VAR_0x8008, INGAME_TRADE_HORSEA
 	copyvar VAR_0x8004, VAR_0x8008
 	specialvar VAR_RESULT, GetInGameTradeSpeciesInfo
+	goto_if_eq VAR_RESULT, SPECIES_NONE, PacifidlogTown_House3_EventScript_TradeUnavailable
 	copyvar VAR_0x8009, VAR_RESULT
 	msgbox PacifidlogTown_House3_Text_WillingToTradeIt, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, PacifidlogTown_House3_EventScript_DeclineTrade
@@ -85,3 +86,11 @@ PacifidlogTown_House3_Text_IsThatAPokedex:
 	.string "POKéMON?\p"
 	.string "I wish I was like you.$"
 
+
+PacifidlogTown_House3_EventScript_TradeUnavailable:
+    msgbox PacifidlogTown_House3_Text_TradeUnavailable, MSGBOX_DEFAULT
+    release
+    end
+
+PacifidlogTown_House3_Text_TradeUnavailable:
+    .string "I have no ROBOMON to trade.$"

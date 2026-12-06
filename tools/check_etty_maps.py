@@ -22,6 +22,16 @@ def check(cond, message):
 def main():
     layout_data = load(LAYOUTS)
     layouts = {item["id"]: item for item in layout_data["layouts"]}
+    fieldmap = (ROOT / "include/fieldmap.h").read_text(encoding="utf-8")
+    capacity = int(re.search(r"^#define MAX_MAP_DATA_SIZE (\d+)", fieldmap, re.M)[1])
+    for layout in layouts.values():
+        width, height = layout["width"], layout["height"]
+        if layout["id"] == "LAYOUT_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR":
+            pyramid = (ROOT / "include/constants/battle_pyramid.h").read_text(encoding="utf-8")
+            width *= int(re.search(r"^#define PYRAMID_FLOOR_SQUARES_WIDE (\d+)", pyramid, re.M)[1])
+            height *= int(re.search(r"^#define PYRAMID_FLOOR_SQUARES_HIGH (\d+)", pyramid, re.M)[1])
+        check((width + 15) * (height + 14) <= capacity,
+              f'{layout["id"]}: padded layout exceeds the overworld map buffer')
     maps = {}
     for path in MAPS.glob("*/map.json"):
         m = load(path)

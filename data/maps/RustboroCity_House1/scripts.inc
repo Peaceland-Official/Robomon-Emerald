@@ -8,6 +8,7 @@ RustboroCity_House1_EventScript_Trader::
 	setvar VAR_0x8008, INGAME_TRADE_SEEDOT
 	copyvar VAR_0x8004, VAR_0x8008
 	specialvar VAR_RESULT, GetInGameTradeSpeciesInfo
+	goto_if_eq VAR_RESULT, SPECIES_NONE, RustboroCity_House1_EventScript_TradeUnavailable
 	copyvar VAR_0x8009, VAR_RESULT
 	msgbox RustboroCity_House1_Text_IllTradeIfYouWant, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, RustboroCity_House1_EventScript_DeclineTrade
@@ -77,3 +78,11 @@ RustboroCity_House1_Text_AllSortsOfPlaces:
 	.string "I find that fascinating, so I go to all\n"
 	.string "sorts of places.$"
 
+
+RustboroCity_House1_EventScript_TradeUnavailable:
+    msgbox RustboroCity_House1_Text_TradeUnavailable, MSGBOX_DEFAULT
+    release
+    end
+
+RustboroCity_House1_Text_TradeUnavailable:
+    .string "I have no ROBOMON to trade.$"

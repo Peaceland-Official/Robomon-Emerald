@@ -66,6 +66,8 @@ u8 ScriptGiveMon(u16 species, u8 level, u16 item, u32 unused1, u32 unused2, u8 u
     struct Pokemon mon;
     const u8 origin = ROBOMON_ORIGIN_SCRIPTED;
 
+    if (!IsRobomonSpecies(species))
+        return MON_CANT_GIVE;
     CreateMon(&mon, species, level, USE_RANDOM_IVS, FALSE, 0, OT_ID_PLAYER_ID, 0);
     heldItem[0] = item;
     heldItem[1] = item >> 8;
@@ -91,6 +93,8 @@ u8 ScriptGiveEgg(u16 species)
     struct Pokemon mon;
     u8 isEgg;
 
+    if (!IsRobomonSpecies(species))
+        return MON_CANT_GIVE;
     CreateEgg(&mon, species, TRUE);
     isEgg = TRUE;
     SetMonData(&mon, MON_DATA_IS_EGG, &isEgg);

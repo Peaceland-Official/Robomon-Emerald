@@ -698,6 +698,18 @@ static void CB2_InitBattleInternal(void)
         CreateNPCTrainerParty(&gEnemyParty[0], gTrainerBattleOpponent_A, TRUE);
         if (gBattleTypeFlags & BATTLE_TYPE_TWO_OPPONENTS)
             CreateNPCTrainerParty(&gEnemyParty[PARTY_SIZE / 2], gTrainerBattleOpponent_B, FALSE);
+        // Legacy event and facility battles can still run without introducing
+        // retired species. Keep their levels and the original party positions.
+        for (i = 0; i < PARTY_SIZE; i++)
+        {
+            struct Pokemon *mon = &gEnemyParty[i];
+            u16 species = GetMonData(mon, MON_DATA_SPECIES_OR_EGG);
+            if (species != SPECIES_NONE && species != SPECIES_EGG && !IsRobomonSpecies(species))
+            {
+                u8 level = GetMonData(mon, MON_DATA_LEVEL);
+                CreateMon(mon, SPECIES_CIVILLIAN, level, USE_RANDOM_IVS, FALSE, 0, OT_ID_RANDOM_NO_SHINY, 0);
+            }
+        }
         SetWildMonHeldItem();
     }
 

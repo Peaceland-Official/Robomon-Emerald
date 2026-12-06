@@ -5715,6 +5715,15 @@ u16 HoennToNationalOrder(u16 hoennNum)
     return sHoennToNationalOrder[hoennNum - 1];
 }
 
+bool8 IsRobomonSpecies(u16 species)
+{
+    // Preserve the numeric IDs used in existing party, PC and training data.
+    return (species >= SPECIES_WATCHEREE && species <= SPECIES_KING_SPRIT)
+        || species == SPECIES_ARON
+        || species == SPECIES_ZIGZAGOON
+        || species == SPECIES_TREECKO;
+}
+
 u16 SpeciesToCryId(u16 species)
 {
     if (species <= SPECIES_CELEBI - 1)

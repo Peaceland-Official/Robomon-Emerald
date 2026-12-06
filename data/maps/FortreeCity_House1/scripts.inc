@@ -8,6 +8,7 @@ FortreeCity_House1_EventScript_Trader::
 	setvar VAR_0x8008, INGAME_TRADE_PLUSLE
 	copyvar VAR_0x8004, VAR_0x8008
 	specialvar VAR_RESULT, GetInGameTradeSpeciesInfo
+	goto_if_eq VAR_RESULT, SPECIES_NONE, FortreeCity_House1_EventScript_TradeUnavailable
 	copyvar VAR_0x8009, VAR_RESULT
 	msgbox FortreeCity_House1_Text_YouWillTradeWontYou, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, FortreeCity_House1_EventScript_DeclineTrade
@@ -94,3 +95,11 @@ FortreeCity_House1_Text_TradingMemoriesWithOthers:
 FortreeCity_House1_Text_Zigzagoon:
 	.string "ZIGZAGOON: Gumomoh?$"
 
+
+FortreeCity_House1_EventScript_TradeUnavailable:
+    msgbox FortreeCity_House1_Text_TradeUnavailable, MSGBOX_DEFAULT
+    release
+    end
+
+FortreeCity_House1_Text_TradeUnavailable:
+    .string "I have no ROBOMON to trade.$"
