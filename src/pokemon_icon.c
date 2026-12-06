@@ -472,7 +472,7 @@ const u8 *const gMonIconTable[] =
     [SPECIES_UNOWN_QMARK] = gMonIcon_QuestionMark,
 };
 
-const u8 gMonIconPaletteIndices[SPECIES_UNOWN_QMARK + 1] =
+const u8 gMonIconPaletteIndices[] =
 {
     [SPECIES_NONE] = 0,
     [SPECIES_OLD_UNOWN_B] = 1,
@@ -497,6 +497,7 @@ const u8 gMonIconPaletteIndices[SPECIES_UNOWN_QMARK + 1] =
     [SPECIES_ZIGZAGOON] = 2,
     [SPECIES_ARON] = 2,
     [SPECIES_EGG] = 1,
+    [SPECIES_UNOWN_QMARK] = 0,
 };
 
 const struct SpritePalette gMonIconPaletteTable[] =

@@ -71,9 +71,21 @@ def check_icon_sprite_lifetime():
     palette_index_table = source.split("const u8 gMonIconPaletteIndices[] =", 1)[1].split(
         "const struct SpritePalette gMonIconPaletteTable", 1)[0]
     import re
-    indices = [int(value) for value in re.findall(r"\]\s*=\s*(\d+)", palette_index_table)]
-    assert len(indices) >= 400 and set(indices) == {0, 1, 2, 3}, (
-        "Species reference invalid or placeholder icon palettes", set(indices))
+    indices = dict(re.findall(r"\[(SPECIES_\w+)\]\s*=\s*(\d+)", palette_index_table))
+    assert set(map(int, indices.values())) == {0, 1, 2, 3}, (
+        "Species reference invalid or placeholder icon palettes", indices)
+    assert indices.get("SPECIES_UNOWN_QMARK") == "0", "Palette table must cover legacy form IDs"
+    species_header = (ROOT / "include/constants/species.h").read_text()
+    aliases = dict(re.findall(r"^#define (SPECIES_\w+) (SPECIES_\w+)\b", species_header, re.M))
+    graphics_table = source.split("const u8 *const gMonIconTable[] =", 1)[1].split(
+        "const u8 gMonIconPaletteIndices", 1)[0]
+    icon_species = {
+        aliases.get(species, species)
+        for species, graphic in re.findall(r"\[(SPECIES_\w+)\]\s*=\s*(gMonIcon_\w+)", graphics_table)
+        if graphic != "gMonIcon_QuestionMark"
+    }
+    palette_species = {aliases.get(species, species) for species in indices}
+    assert icon_species <= palette_species, ("Missing explicit custom icon palette", icon_species - palette_species)
     assert len(list((ROOT / "graphics/pokemon/icon_palettes").glob("icon_palette_*.pal"))) == 4
     assert body.index("LoadSpritePalette(&gMonIconPaletteTable[paletteIndex]);") < body.index("spriteId = CreateSprite(spriteTemplate")
     assert body.index("if (spriteId == MAX_SPRITES)") < body.index("gSprites[spriteId].animPaused")
