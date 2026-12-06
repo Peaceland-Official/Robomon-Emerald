@@ -1336,7 +1336,8 @@ static void CB2_EndTrainerBattle(void)
     if (gTrainerBattleOpponent_A == TRAINER_SECRET_BASE
      || ((gTrainerBattleOpponent_A == TRAINER_MININGVILLE_PROWER
           || gTrainerBattleOpponent_A == TRAINER_KRITTY_JULIET
-          || gTrainerBattleOpponent_A == TRAINER_KRITTY_SHADOW) && IsPlayerDefeated(gBattleOutcome)))
+          || gTrainerBattleOpponent_A == TRAINER_KRITTY_SHADOW
+          || gTrainerBattleOpponent_A == TRAINER_CHIBI_KING) && IsPlayerDefeated(gBattleOutcome)))
     {
         SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
     }

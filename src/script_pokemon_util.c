@@ -153,7 +153,7 @@ void CreateScriptedWildMon(u16 species, u8 level, u16 item)
         u16 low = Random();
         u16 high = low ^ (u16)owner ^ (owner >> 16);
         if (species != SPECIES_CHIBI_KING)
-            high ^= 8; // These ordinary ChibiVerse encounters must never be shiny.
+            high ^= SHINY_ODDS; // These ordinary ChibiVerse encounters must never be shiny.
         CreateMon(&gEnemyParty[0], species, level, USE_RANDOM_IVS, TRUE,
                   ((u32)high << 16) | low, OT_ID_PLAYER_ID, 0);
     }
