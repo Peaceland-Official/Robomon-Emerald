@@ -1503,6 +1503,7 @@ static void DrawStarsAndBadgesOnCard(void)
     s16 i, x;
     u16 tileNum;
     u8 palNum = 3;
+    u8 row = sData->cardType == CARD_TYPE_FRLG ? 16 : 15;
 
     FillBgTilemapBufferRect(3, 143, 15, yOffsets[sData->isHoenn], sData->trainerCard.stars, 1, 4);
     if (!sData->isLink)
@@ -1511,10 +1512,10 @@ static void DrawStarsAndBadgesOnCard(void)
         for (i = 0; i < NUM_BADGES; i++, x += 3)
         {
             tileNum = sData->badgeCount[i] ? 194 : 192;
-            FillBgTilemapBufferRect(3, tileNum, x, 15, 1, 1, palNum);
-            FillBgTilemapBufferRect(3, tileNum + 1, x + 1, 15, 1, 1, palNum);
-            FillBgTilemapBufferRect(3, tileNum + 4, x, 16, 1, 1, palNum);
-            FillBgTilemapBufferRect(3, tileNum + 5, x + 1, 16, 1, 1, palNum);
+            FillBgTilemapBufferRect(3, tileNum, x, row, 1, 1, palNum);
+            FillBgTilemapBufferRect(3, tileNum + 1, x + 1, row, 1, 1, palNum);
+            FillBgTilemapBufferRect(3, tileNum + 4, x, row + 1, 1, 1, palNum);
+            FillBgTilemapBufferRect(3, tileNum + 5, x + 1, row + 1, 1, 1, palNum);
         }
     }
     CopyBgTilemapBufferToVram(3);
