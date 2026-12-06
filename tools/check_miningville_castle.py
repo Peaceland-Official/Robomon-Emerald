@@ -144,7 +144,7 @@ castle_return = re.search(
     hall_scripts)
 assert castle_return is not None, "Castle return script missing"
 gate = castle_return.group(1)
-assert "lockall" in gate and "releaseall" in gate
+assert "MiningVille_Castle_ExitDenied:\n    end" in gate
 exit_guard = next(npc for npc in hall["object_events"] if npc["script"] == "MiningVille_Castle_ExitGuard")
 exit_threshold = hall["coord_events"][0]
 assert (exit_guard["x"], exit_guard["y"]) == (exit_threshold["x"], exit_threshold["y"])
@@ -164,8 +164,10 @@ return_warp = re.search(
 assert return_warp is not None, "Conditional castle return destination missing"
 assert re.search(r"(?m)^\s*warp MAP_ETTY_FACTORY, 7, 7\s*$",
                  return_warp.group(1)), "Legacy preview return must land at (7,7)"
-assert "goto_if_set FLAG_MININGVILLE_PEOPLE_FREED, MiningVille_Castle_ReturnToEttyDock" in gate
-assert "MiningVille_Castle_ReturnToEttyDock::\n    warp MAP_ETTY, 89, 21" in hall_scripts
+liberation_gate = gate.index("goto_if_unset FLAG_MININGVILLE_PEOPLE_FREED, MiningVille_Castle_ExitDenied")
+for flag in ("FLAG_MININGVILLE_JADEN_BOARDS_GIVEN", "FLAG_MININGVILLE_JADEN_GIFT_DEFERRED"):
+    assert liberation_gate < gate.index(f"goto_if_set {flag}, MiningVille_Castle_ReturnToEttyDock")
+assert "MiningVille_Castle_ReturnToEttyDock::\n    lockall\n    warp MAP_ETTY, 89, 21" in hall_scripts
 assert not tile_at(load("Etty"), 89, 21) & 0x400, "Etty dock return landing is blocked"
 flags = (ROOT / "include/constants/flags.h").read_text()
 assert "#define FLAG_MININGVILLE_ARRIVED_BY_BOAT      0x1DF" in flags
@@ -437,7 +439,9 @@ jaden_npcs = [npc for npc in hall["object_events"]
               if npc["script"] == "MiningVille_Castle_Jaden"]
 assert len(jaden_npcs) == 1, "Jaden must have exactly one post-rescue NPC"
 jaden = jaden_npcs[0]
-assert (jaden["x"], jaden["y"]) == (31, 26) and open_tile(31, 26)
+assert (jaden["x"], jaden["y"]) == (exit_threshold["x"], exit_threshold["y"])
+assert open_tile(jaden["x"], jaden["y"]) and open_tile(31, 26)
+assert "setobjectxyperm LOCALID_MININGVILLE_JADEN, 31, 26" in hall_scripts
 assert jaden["flag"] == "FLAG_HIDE_MININGVILLE_JADEN"
 assert "goto_if_unset FLAG_MININGVILLE_PEOPLE_FREED, MiningVille_Castle_HideJaden" in hall_scripts
 assert "clearflag FLAG_HIDE_MININGVILLE_JADEN" in hall_scripts
@@ -451,6 +455,12 @@ assert jaden_script.index("goto_if_set FLAG_MININGVILLE_JADEN_OIL_GIVEN") < jade
     "additem ITEM_POTION, 2")
 assert jaden_script.count("goto_if_eq VAR_RESULT, FALSE, MiningVille_Castle_JadenBagFull") == 2
 assert "setflag FLAG_MININGVILLE_JADEN_BOARDS_GIVEN" in jaden_script
+leave_script = jaden_script.split("MiningVille_Castle_JadenLeave:", 1)[1].split(
+    "MiningVille_Castle_JadenBagFull:", 1)[0]
+assert leave_script.index("fadescreen FADE_TO_BLACK") < leave_script.index(
+    "removeobject LOCALID_MININGVILLE_JADEN") < leave_script.index("fadescreen FADE_FROM_BLACK")
+assert "setflag FLAG_HIDE_MININGVILLE_JADEN" in leave_script
+assert "goto_if_set FLAG_MININGVILLE_JADEN_BOARDS_GIVEN, MiningVille_Castle_HideJaden" in hall_scripts
 assert "setflag FLAG_MININGVILLE_PEOPLE_FREED" not in hall_scripts, (
     "Jaden must not fake completion of the rescue")
 assert "#define FLAG_MININGVILLE_JADEN_OIL_GIVEN     0x1E1" in flags
