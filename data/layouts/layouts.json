@@ -4640,6 +4640,56 @@
       "secondary_tileset": "gTileset_KrittyPalace",
       "border_filepath": "data/layouts/Kritty_Training_Station/border.bin",
       "blockdata_filepath": "data/layouts/Kritty_Training_Station/map.bin"
+    },
+    {
+      "id": "LAYOUT_SKYLANDS_DESTROYED",
+      "name": "SKYLANDS_DESTROYED_Layout",
+      "width": 32,
+      "height": 25,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Skylands",
+      "border_filepath": "data/layouts/Skylands_Destroyed/border.bin",
+      "blockdata_filepath": "data/layouts/Skylands_Destroyed/map.bin"
+    },
+    {
+      "id": "LAYOUT_SKYLANDS_RESTORED",
+      "name": "SKYLANDS_RESTORED_Layout",
+      "width": 32,
+      "height": 25,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Skylands",
+      "border_filepath": "data/layouts/Skylands_Restored/border.bin",
+      "blockdata_filepath": "data/layouts/Skylands_Restored/map.bin"
+    },
+    {
+      "id": "LAYOUT_SKYLANDS_PALACE",
+      "name": "SKYLANDS_PALACE_Layout",
+      "width": 17,
+      "height": 13,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Skylands",
+      "border_filepath": "data/layouts/Skylands_Palace/border.bin",
+      "blockdata_filepath": "data/layouts/Skylands_Palace/map.bin"
+    },
+    {
+      "id": "LAYOUT_SKYLANDS_RESIDENCE",
+      "name": "SKYLANDS_RESIDENCE_Layout",
+      "width": 11,
+      "height": 9,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Skylands",
+      "border_filepath": "data/layouts/Skylands_Residence/border.bin",
+      "blockdata_filepath": "data/layouts/Skylands_Residence/map.bin"
+    },
+    {
+      "id": "LAYOUT_SKYLANDS_PLAZA",
+      "name": "SKYLANDS_PLAZA_Layout",
+      "width": 21,
+      "height": 15,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Skylands",
+      "border_filepath": "data/layouts/Skylands_Plaza/border.bin",
+      "blockdata_filepath": "data/layouts/Skylands_Plaza/map.bin"
     }
   ]
 }

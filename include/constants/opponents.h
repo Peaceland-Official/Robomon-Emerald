@@ -868,7 +868,9 @@
 #define TRAINER_ETTY_PRACTICE_VETERAN        859
 #define TRAINER_KRITTY_JULIET                860
 #define TRAINER_KRITTY_SHADOW                861
-#define TRAINERS_COUNT                      862
+#define TRAINER_SKYLANDS_BOTHANIE 862
+#define TRAINER_SKYLANDS_LEO 863
+#define TRAINERS_COUNT                      864
 #define MAX_TRAINERS_COUNT                  864
 
 #endif  // GUARD_CONSTANTS_OPPONENTS_H

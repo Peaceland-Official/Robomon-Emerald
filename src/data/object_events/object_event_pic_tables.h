@@ -2287,3 +2287,81 @@ static const struct SpriteFrameImage sPicTable_KrittyShadow[] = {
     overworld_frame(gObjectEventPic_KrittyShadow, 4, 4, 7),
     overworld_frame(gObjectEventPic_KrittyShadow, 4, 4, 8),
 };
+
+static const struct SpriteFrameImage sPicTable_SkySprit[] =
+{
+    overworld_frame(gObjectEventPic_SkySprit, 4, 4, 0),
+    overworld_frame(gObjectEventPic_SkySprit, 4, 4, 1),
+    overworld_frame(gObjectEventPic_SkySprit, 4, 4, 2),
+    overworld_frame(gObjectEventPic_SkySprit, 4, 4, 3),
+    overworld_frame(gObjectEventPic_SkySprit, 4, 4, 4),
+    overworld_frame(gObjectEventPic_SkySprit, 4, 4, 5),
+    overworld_frame(gObjectEventPic_SkySprit, 4, 4, 6),
+    overworld_frame(gObjectEventPic_SkySprit, 4, 4, 7),
+    overworld_frame(gObjectEventPic_SkySprit, 4, 4, 8),
+};
+
+static const struct SpriteFrameImage sPicTable_SkyNoble[] =
+{
+    overworld_frame(gObjectEventPic_SkyNoble, 4, 4, 0),
+    overworld_frame(gObjectEventPic_SkyNoble, 4, 4, 1),
+    overworld_frame(gObjectEventPic_SkyNoble, 4, 4, 2),
+    overworld_frame(gObjectEventPic_SkyNoble, 4, 4, 3),
+    overworld_frame(gObjectEventPic_SkyNoble, 4, 4, 4),
+    overworld_frame(gObjectEventPic_SkyNoble, 4, 4, 5),
+    overworld_frame(gObjectEventPic_SkyNoble, 4, 4, 6),
+    overworld_frame(gObjectEventPic_SkyNoble, 4, 4, 7),
+    overworld_frame(gObjectEventPic_SkyNoble, 4, 4, 8),
+};
+
+static const struct SpriteFrameImage sPicTable_SkyKing[] =
+{
+    overworld_frame(gObjectEventPic_SkyKing, 4, 4, 0),
+    overworld_frame(gObjectEventPic_SkyKing, 4, 4, 1),
+    overworld_frame(gObjectEventPic_SkyKing, 4, 4, 2),
+    overworld_frame(gObjectEventPic_SkyKing, 4, 4, 3),
+    overworld_frame(gObjectEventPic_SkyKing, 4, 4, 4),
+    overworld_frame(gObjectEventPic_SkyKing, 4, 4, 5),
+    overworld_frame(gObjectEventPic_SkyKing, 4, 4, 6),
+    overworld_frame(gObjectEventPic_SkyKing, 4, 4, 7),
+    overworld_frame(gObjectEventPic_SkyKing, 4, 4, 8),
+};
+
+static const struct SpriteFrameImage sPicTable_SkyQueen[] =
+{
+    overworld_frame(gObjectEventPic_SkyQueen, 4, 4, 0),
+    overworld_frame(gObjectEventPic_SkyQueen, 4, 4, 1),
+    overworld_frame(gObjectEventPic_SkyQueen, 4, 4, 2),
+    overworld_frame(gObjectEventPic_SkyQueen, 4, 4, 3),
+    overworld_frame(gObjectEventPic_SkyQueen, 4, 4, 4),
+    overworld_frame(gObjectEventPic_SkyQueen, 4, 4, 5),
+    overworld_frame(gObjectEventPic_SkyQueen, 4, 4, 6),
+    overworld_frame(gObjectEventPic_SkyQueen, 4, 4, 7),
+    overworld_frame(gObjectEventPic_SkyQueen, 4, 4, 8),
+};
+
+static const struct SpriteFrameImage sPicTable_SkyBothanie[] =
+{
+    overworld_frame(gObjectEventPic_SkyBothanie, 4, 4, 0),
+    overworld_frame(gObjectEventPic_SkyBothanie, 4, 4, 1),
+    overworld_frame(gObjectEventPic_SkyBothanie, 4, 4, 2),
+    overworld_frame(gObjectEventPic_SkyBothanie, 4, 4, 3),
+    overworld_frame(gObjectEventPic_SkyBothanie, 4, 4, 4),
+    overworld_frame(gObjectEventPic_SkyBothanie, 4, 4, 5),
+    overworld_frame(gObjectEventPic_SkyBothanie, 4, 4, 6),
+    overworld_frame(gObjectEventPic_SkyBothanie, 4, 4, 7),
+    overworld_frame(gObjectEventPic_SkyBothanie, 4, 4, 8),
+};
+
+static const struct SpriteFrameImage sPicTable_SkyLeo[] =
+{
+    overworld_frame(gObjectEventPic_SkyLeo, 4, 4, 0),
+    overworld_frame(gObjectEventPic_SkyLeo, 4, 4, 1),
+    overworld_frame(gObjectEventPic_SkyLeo, 4, 4, 2),
+    overworld_frame(gObjectEventPic_SkyLeo, 4, 4, 3),
+    overworld_frame(gObjectEventPic_SkyLeo, 4, 4, 4),
+    overworld_frame(gObjectEventPic_SkyLeo, 4, 4, 5),
+    overworld_frame(gObjectEventPic_SkyLeo, 4, 4, 6),
+    overworld_frame(gObjectEventPic_SkyLeo, 4, 4, 7),
+    overworld_frame(gObjectEventPic_SkyLeo, 4, 4, 8),
+};

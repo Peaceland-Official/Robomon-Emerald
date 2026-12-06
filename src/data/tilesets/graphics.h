@@ -1690,3 +1690,9 @@ const u16 gTilesetPalettes_KrittyPalace[16][16] =
 {
     [6] = INCGFX_U16("data/tilesets/secondary/kritty_palace/palace.pal", ".gbapal"),
 };
+
+const u32 gTilesetTiles_Skylands[] = INCGFX_U32("data/tilesets/secondary/skylands/tiles.png", ".4bpp.lz");
+const u16 gTilesetPalettes_Skylands[16][16] =
+{
+    [6] = INCGFX_U16("data/tilesets/secondary/skylands/skylands.pal", ".gbapal"),
+};

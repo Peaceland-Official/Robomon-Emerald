@@ -54,6 +54,7 @@
 #include "constants/field_effects.h"
 #include "constants/field_specials.h"
 #include "constants/items.h"
+#include "constants/rgb.h"
 #include "constants/species.h"
 #include "constants/heal_locations.h"
 #include "constants/map_types.h"
@@ -4296,4 +4297,95 @@ void SetPlayerGotFirstFans(void)
 u8 Script_TryGainNewFanFromCounter(void)
 {
     return TryGainNewFanFromCounter(gSpecialVar_0x8004);
+}
+
+static void Task_SkylandsAscent(u8 taskId)
+{
+    struct Task *task = &gTasks[taskId];
+    s16 frame = ++task->data[0];
+
+    if (task->data[1] < OBJECT_EVENTS_COUNT)
+    {
+        struct Sprite *sprit = &gSprites[gObjectEvents[task->data[1]].spriteId];
+        sprit->y2 = -frame + ((frame & 7) / 2);
+    }
+    if (task->data[2] < OBJECT_EVENTS_COUNT)
+        gSprites[gObjectEvents[task->data[2]].spriteId].y2 = -frame;
+
+    if (frame == 28)
+        FadeScreen(FADE_TO_BLACK, 0);
+    if (frame >= 28 && !gPaletteFade.active)
+    {
+        DestroyTask(taskId);
+        ScriptContext_Enable();
+    }
+}
+
+void SkylandsAscent(void)
+{
+    u8 task = CreateTask(Task_SkylandsAscent, 8);
+    u8 group = gSaveBlock1Ptr->location.mapGroup;
+    u8 map = gSaveBlock1Ptr->location.mapNum;
+    if (task == TASK_NONE)
+    {
+        ScriptContext_Enable();
+        return;
+    }
+    gTasks[task].data[1] = GetObjectEventIdByLocalIdAndMap(gSpecialVar_0x8004, map, group);
+    gTasks[task].data[2] = GetObjectEventIdByLocalIdAndMap(LOCALID_PLAYER, map, group);
+}
+
+static const struct WindowTemplate sSkylandsDaysWindow =
+{
+    .bg = 0,
+    .tilemapLeft = 3,
+    .tilemapTop = 9,
+    .width = 24,
+    .height = 2,
+    .paletteNum = 15,
+    .baseBlock = 0x64,
+};
+
+static const u8 sSkylandsDaysLaterText[] = _("Several Days Later…");
+
+static void Task_SkylandsDaysLater(u8 taskId)
+{
+    u8 window = gTasks[taskId].data[1];
+    if (++gTasks[taskId].data[0] < 160)
+    {
+        // The field VBlank continues to upload faded palettes during the card.
+        gPlttBufferFaded[15 * 16 + 2] = RGB_WHITE;
+        return;
+    }
+    gPlttBufferFaded[15 * 16 + 2] = RGB_BLACK;
+    if (window != WINDOW_NONE)
+    {
+        ClearWindowTilemap(window);
+        RemoveWindow(window);
+        ScheduleBgCopyTilemapToVram(0);
+    }
+    DestroyTask(taskId);
+    ScriptContext_Enable();
+}
+
+void SkylandsDaysLater(void)
+{
+    static const u8 colors[] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_TRANSPARENT};
+    u8 task = CreateTask(Task_SkylandsDaysLater, 8);
+    u8 window;
+    if (task == TASK_NONE)
+    {
+        ScriptContext_Enable();
+        return;
+    }
+    window = AddWindow(&sSkylandsDaysWindow);
+    gTasks[task].data[1] = window;
+    if (window == WINDOW_NONE)
+        return;
+    FillWindowPixelBuffer(window, PIXEL_FILL(0));
+    AddTextPrinterParameterized4(window, FONT_NORMAL,
+                                 GetStringCenterAlignXOffset(FONT_NORMAL, sSkylandsDaysLaterText, 192),
+                                 0, 0, 0, colors, TEXT_SKIP_DRAW, sSkylandsDaysLaterText);
+    PutWindowTilemap(window);
+    CopyWindowToVram(window, COPYWIN_FULL);
 }

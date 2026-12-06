@@ -2983,6 +2983,10 @@ extern const u32 gTrainerFrontPic_RubySapphireBrendan[];
 extern const u32 gTrainerFrontPic_RubySapphireMay[];
 extern const u32 gTrainerFrontPic_Eree[];
 extern const u32 gTrainerFrontPic_Prower[];
+extern const u32 gTrainerFrontPic_SkyBothanie[];
+extern const u32 gTrainerPalette_SkyBothanie[];
+extern const u32 gTrainerFrontPic_SkyLeo[];
+extern const u32 gTrainerPalette_SkyLeo[];
 extern const u32 gTrainerFrontPic_KrittyJuliet[];
 extern const u32 gTrainerFrontPic_KrittyShadow[];
 

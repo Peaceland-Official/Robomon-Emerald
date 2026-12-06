@@ -1,4 +1,5 @@
 Etty_MapScripts::
+    map_script MAP_SCRIPT_ON_TRANSITION, Skylands_SetEttySprits
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, Etty_OnFrame
 	.byte 0
 

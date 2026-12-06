@@ -123,7 +123,12 @@
     "Kritty_Hall",
     "Kritty_Dungeon",
     "Kritty_Juliet_Room",
-    "Kritty_Training_Station"
+    "Kritty_Training_Station",
+    "Skylands_Destroyed",
+    "Skylands_Restored",
+    "Skylands_Palace",
+    "Skylands_Residence",
+    "Skylands_Plaza"
   ],
   "gMapGroup_IndoorOldale": [
     "OldaleTown_House1",

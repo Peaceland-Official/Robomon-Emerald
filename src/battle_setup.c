@@ -1890,3 +1890,59 @@ u16 CountBattledRematchTeams(u16 trainerId)
 
     return i;
 }
+
+static EWRAM_DATA u8 sSkylandsLoanSlot = PARTY_SIZE;
+
+u16 SkylandsPrepareDoubles(void)
+{
+    u8 slot;
+
+    sSkylandsLoanSlot = PARTY_SIZE;
+    if (GetMonsStateToDoubles() == PLAYER_HAS_TWO_USABLE_MONS)
+        return 1;
+
+    for (slot = 0; slot < PARTY_SIZE; slot++)
+        if (GetMonData(&gPlayerParty[slot], MON_DATA_HP) != 0)
+            break;
+    if (slot == PARTY_SIZE)
+        return 0;
+
+    for (slot = 0; slot < PARTY_SIZE; slot++)
+    {
+        if (GetMonData(&gPlayerParty[slot], MON_DATA_SPECIES_OR_EGG) != SPECIES_NONE)
+            continue;
+        sSkylandsLoanSlot = slot;
+        CreateMon(&gPlayerParty[slot], SPECIES_NOBLE_SPRIT, 35, 15, FALSE, 0, OT_ID_PLAYER_ID, 0);
+        CalculatePlayerPartyCount();
+        return 2;
+    }
+    return 0;
+}
+
+static void ReturnFromSkylandsDoubleBattle(void)
+{
+    if (sSkylandsLoanSlot < PARTY_SIZE)
+    {
+        ZeroMonData(&gPlayerParty[sSkylandsLoanSlot]);
+        CalculatePlayerPartyCount();
+        sSkylandsLoanSlot = PARTY_SIZE;
+    }
+    SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
+}
+
+void SkylandsStartBattle(void)
+{
+    gApproachingTrainerId = 0;
+    InitTrainerBattleVariables();
+    gApproachingTrainerId = 1;
+    InitTrainerBattleVariables();
+    gApproachingTrainerId = 0;
+    gTrainerBattleOpponent_A = TRAINER_SKYLANDS_BOTHANIE;
+    gTrainerBattleOpponent_B = TRAINER_SKYLANDS_LEO;
+    gBattleTypeFlags = BATTLE_TYPE_TRAINER | BATTLE_TYPE_DOUBLE | BATTLE_TYPE_TWO_OPPONENTS;
+    gNoOfApproachingTrainers = 0;
+    sNoOfPossibleTrainerRetScripts = 0;
+    gMain.savedCallback = ReturnFromSkylandsDoubleBattle;
+    DoTrainerBattle();
+    ScriptContext_Stop();
+}

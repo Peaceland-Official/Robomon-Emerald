@@ -227,3 +227,6 @@ const u16 gMetatiles_EttyFactory[] = INCBIN_U16("data/tilesets/secondary/etty_fa
 
 const u16 gMetatiles_KrittyPalace[] = INCBIN_U16("data/tilesets/secondary/kritty_palace/metatiles.bin");
 const u16 gMetatileAttributes_KrittyPalace[] = INCBIN_U16("data/tilesets/secondary/kritty_palace/metatile_attributes.bin");
+
+const u16 gMetatiles_Skylands[] = INCBIN_U16("data/tilesets/secondary/skylands/metatiles.bin");
+const u16 gMetatileAttributes_Skylands[] = INCBIN_U16("data/tilesets/secondary/skylands/metatile_attributes.bin");

@@ -549,3 +549,7 @@ gSpecials::
 	def_special DepositRobomonForTraining
 	def_special CollectRobomonFromTraining, waitstate=1
 	def_special ApplyRobomonMaxGear, waitstate=1
+	def_special SkylandsPrepareDoubles
+	def_special SkylandsStartBattle
+	def_special SkylandsAscent
+	def_special SkylandsDaysLater

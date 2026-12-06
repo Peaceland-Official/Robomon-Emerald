@@ -248,6 +248,12 @@
 // The fixed IDs occupy 0–239. Keep the variable graphics IDs at 240–255
 // so existing object events and saves retain their meaning.
 #define OBJ_EVENT_GFX_KRITTY_SHADOW              239
+#define OBJ_EVENT_GFX_SKY_SPRIT 167
+#define OBJ_EVENT_GFX_SKY_NOBLE 168
+#define OBJ_EVENT_GFX_SKY_KING 169
+#define OBJ_EVENT_GFX_SKY_QUEEN 170
+#define OBJ_EVENT_GFX_SKY_BOTHANIE 171
+#define OBJ_EVENT_GFX_SKY_LEO 172
 #define NUM_OBJ_EVENT_GFX                        240
 
 

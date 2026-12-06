@@ -12482,3 +12482,17 @@ static const struct TrainerMonNoItemCustomMoves sParty_KrittyShadow[] = {{
     .species = SPECIES_CHANCELLOR,
     .moves = { MOVE_HEADBUTT, MOVE_BRICK_BREAK, MOVE_CRUNCH, MOVE_CONFUSION },
 }};
+
+static const struct TrainerMonNoItemCustomMoves sParty_SkyBothanie[] =
+{
+    {.iv = 100, .lvl = 36, .species = SPECIES_BOTHANIE, .moves = {MOVE_CRUNCH, MOVE_BITE, MOVE_FAKE_TEARS, MOVE_FAINT_ATTACK}},
+    {.iv = 100, .lvl = 38, .species = SPECIES_BOQUEEN, .moves = {MOVE_SLUDGE, MOVE_CRUNCH, MOVE_FAKE_TEARS, MOVE_ACID}},
+    {.iv = 100, .lvl = 40, .species = SPECIES_BOGHOST, .moves = {MOVE_SHADOW_BALL, MOVE_CRUNCH, MOVE_SLUDGE, MOVE_FAKE_TEARS}},
+};
+
+static const struct TrainerMonNoItemCustomMoves sParty_SkyLeo[] =
+{
+    {.iv = 100, .lvl = 36, .species = SPECIES_LEO, .moves = {MOVE_CRUNCH, MOVE_QUICK_ATTACK, MOVE_FAINT_ATTACK, MOVE_BITE}},
+    {.iv = 100, .lvl = 38, .species = SPECIES_LEON, .moves = {MOVE_BRICK_BREAK, MOVE_CRUNCH, MOVE_QUICK_ATTACK, MOVE_KARATE_CHOP}},
+    {.iv = 100, .lvl = 40, .species = SPECIES_LEGHOST, .moves = {MOVE_SHADOW_BALL, MOVE_BRICK_BREAK, MOVE_CRUNCH, MOVE_QUICK_ATTACK}},
+};

@@ -26,6 +26,8 @@
 #include "constants/event_objects.h"
 #include "constants/field_effects.h"
 #include "constants/items.h"
+#include "constants/maps.h"
+#include "constants/region_map_sections.h"
 #include "constants/mauville_old_man.h"
 #include "constants/trainer_types.h"
 #include "constants/union_room.h"
@@ -472,6 +474,7 @@ const u8 gInitialMovementTypeFacingDirections[] = {
 #define OBJ_EVENT_PAL_TAG_YUNA                    0x1125
 #define OBJ_EVENT_PAL_TAG_EREE                    0x1126
 #define OBJ_EVENT_PAL_TAG_KRITTY_ROYALS 0x1128
+#define OBJ_EVENT_PAL_TAG_SKYLANDS 0x1129
 #define OBJ_EVENT_PAL_TAG_PROWER                  0x1127
 #define OBJ_EVENT_PAL_TAG_NONE                    0x11FF
 
@@ -522,6 +525,7 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Yuto,                  OBJ_EVENT_PAL_TAG_YUTO},
     {gObjectEventPal_Yuna,                  OBJ_EVENT_PAL_TAG_YUNA},
     {gObjectEventPal_Eree,                  OBJ_EVENT_PAL_TAG_EREE},
+    {gObjectEventPal_Skylands, OBJ_EVENT_PAL_TAG_SKYLANDS},
     {gObjectEventPal_KrittyRoyals,          OBJ_EVENT_PAL_TAG_KRITTY_ROYALS},
     {gObjectEventPal_Prower,                OBJ_EVENT_PAL_TAG_PROWER},
 #ifdef BUGFIX
@@ -1927,6 +1931,21 @@ const struct ObjectEventGraphicsInfo *GetObjectEventGraphicsInfo(u8 graphicsId)
 
     if (graphicsId >= OBJ_EVENT_GFX_VARS)
         graphicsId = VarGetObjectEventGraphicsId(graphicsId - OBJ_EVENT_GFX_VARS);
+
+    // Skylands uses a map-local interpretation of decoration sprite IDs.
+    // The original decoration graphics remain available on all other maps.
+    if (gMapHeader.regionMapSectionId == MAPSEC_SKYLANDS || (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_ETTY) && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_ETTY)))
+    {
+        switch (graphicsId)
+        {
+        case OBJ_EVENT_GFX_SKY_SPRIT: return &sObjectEventGraphicsInfo_SkySprit;
+        case OBJ_EVENT_GFX_SKY_NOBLE: return &sObjectEventGraphicsInfo_SkyNoble;
+        case OBJ_EVENT_GFX_SKY_KING: return &sObjectEventGraphicsInfo_SkyKing;
+        case OBJ_EVENT_GFX_SKY_QUEEN: return &sObjectEventGraphicsInfo_SkyQueen;
+        case OBJ_EVENT_GFX_SKY_BOTHANIE: return &sObjectEventGraphicsInfo_SkyBothanie;
+        case OBJ_EVENT_GFX_SKY_LEO: return &sObjectEventGraphicsInfo_SkyLeo;
+        }
+    }
 
     if (graphicsId == OBJ_EVENT_GFX_BARD)
     {

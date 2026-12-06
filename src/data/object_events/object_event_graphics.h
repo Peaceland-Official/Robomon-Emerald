@@ -379,3 +379,17 @@ const u16 gObjectEventPal_Prower[] = INCGFX_U16("graphics/object_events/palettes
 const u32 gObjectEventPic_KrittyJuliet[] = INCGFX_U32("graphics/object_events/pics/people/juliet.png", ".4bpp", "-mwidth 4 -mheight 4");
 const u32 gObjectEventPic_KrittyShadow[] = INCGFX_U32("graphics/object_events/pics/people/shadow.png", ".4bpp", "-mwidth 4 -mheight 4");
 const u16 gObjectEventPal_KrittyRoyals[] = INCGFX_U16("graphics/object_events/palettes/kritty_royals.pal", ".gbapal");
+
+const u32 gObjectEventPic_SkySprit[] = INCGFX_U32("graphics/object_events/pics/people/sky_sprit.png", ".4bpp", "-mwidth 4 -mheight 4");
+
+const u32 gObjectEventPic_SkyNoble[] = INCGFX_U32("graphics/object_events/pics/people/sky_noble.png", ".4bpp", "-mwidth 4 -mheight 4");
+
+const u32 gObjectEventPic_SkyKing[] = INCGFX_U32("graphics/object_events/pics/people/sky_king.png", ".4bpp", "-mwidth 4 -mheight 4");
+
+const u32 gObjectEventPic_SkyQueen[] = INCGFX_U32("graphics/object_events/pics/people/sky_queen.png", ".4bpp", "-mwidth 4 -mheight 4");
+
+const u32 gObjectEventPic_SkyBothanie[] = INCGFX_U32("graphics/object_events/pics/people/sky_bothanie.png", ".4bpp", "-mwidth 4 -mheight 4");
+
+const u32 gObjectEventPic_SkyLeo[] = INCGFX_U32("graphics/object_events/pics/people/sky_leo.png", ".4bpp", "-mwidth 4 -mheight 4");
+
+const u16 gObjectEventPal_Skylands[] = INCGFX_U16("graphics/pokemon/sprit/normal.pal", ".gbapal");

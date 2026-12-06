@@ -214,6 +214,12 @@ static s8 GetCurrentWorldMapNode(void)
     case MAP_MINING_VILLE_CASTLE_KINGS_BEDROOM:
     case MAP_MINING_VILLE_CASTLE_CAFETERIA:
         return NODE_MININGVILLE;
+    case MAP_SKYLANDS_DESTROYED:
+    case MAP_SKYLANDS_RESTORED:
+    case MAP_SKYLANDS_PALACE:
+    case MAP_SKYLANDS_RESIDENCE:
+    case MAP_SKYLANDS_PLAZA:
+        return NODE_SKYLANDS;
     default:
         return -1;
     }

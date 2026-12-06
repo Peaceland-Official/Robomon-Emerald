@@ -1,0 +1,100 @@
+{
+  "id": "MAP_SKYLANDS_PALACE",
+  "name": "Skylands_Palace",
+  "layout": "LAYOUT_SKYLANDS_PALACE",
+  "music": "MUS_DUMMY",
+  "region_map_section": "MAPSEC_SKYLANDS",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "local_id": "LOCALID_SKY_KING",
+      "graphics_id": "OBJ_EVENT_GFX_SKY_KING",
+      "x": 7,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Skylands_King",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_SKY_QUEEN",
+      "graphics_id": "OBJ_EVENT_GFX_SKY_QUEEN",
+      "x": 9,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Skylands_Queen",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_SKY_NOBLE",
+      "graphics_id": "OBJ_EVENT_GFX_SKY_NOBLE",
+      "x": 5,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Skylands_Guard",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_SKY_MESSENGER",
+      "graphics_id": "OBJ_EVENT_GFX_SKY_NOBLE",
+      "x": 8,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_SKYLANDS_HIDE_MESSENGER"
+    },
+    {
+      "local_id": "LOCALID_SKY_PALACE_ESCORT",
+      "graphics_id": "OBJ_EVENT_GFX_SKY_SPRIT",
+      "x": 8,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_SKYLANDS_PALACE_BRIEFED"
+    }
+  ],
+  "warp_events": [],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 12,
+      "elevation": 3,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Skylands_ExitPalace"
+    }
+  ]
+}

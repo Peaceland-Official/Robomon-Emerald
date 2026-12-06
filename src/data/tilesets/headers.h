@@ -902,3 +902,13 @@ const struct Tileset gTileset_KrittyPalace =
     .metatileAttributes = gMetatileAttributes_KrittyPalace,
     .callback = NULL,
 };
+
+const struct Tileset gTileset_Skylands =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Skylands,
+    .palettes = gTilesetPalettes_Skylands,
+    .metatiles = gMetatiles_Skylands,
+    .metatileAttributes = gMetatileAttributes_Skylands,
+};

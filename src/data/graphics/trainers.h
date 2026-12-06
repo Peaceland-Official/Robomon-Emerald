@@ -301,3 +301,9 @@ const u32 gTrainerPalette_KrittyJuliet[] = INCGFX_U32("graphics/trainers/palette
 
 const u32 gTrainerFrontPic_KrittyShadow[] = INCGFX_U32("graphics/trainers/front_pics/kritty_shadow.png", ".4bpp.lz");
 const u32 gTrainerPalette_KrittyShadow[] = INCGFX_U32("graphics/trainers/palettes/kritty_shadow.pal", ".gbapal.lz");
+
+const u32 gTrainerFrontPic_SkyBothanie[] = INCGFX_U32("graphics/trainers/front_pics/sky_bothanie.png", ".4bpp.lz");
+const u32 gTrainerPalette_SkyBothanie[] = INCGFX_U32("graphics/trainers/palettes/sky_bothanie.pal", ".gbapal.lz");
+
+const u32 gTrainerFrontPic_SkyLeo[] = INCGFX_U32("graphics/trainers/front_pics/sky_leo.png", ".4bpp.lz");
+const u32 gTrainerPalette_SkyLeo[] = INCGFX_U32("graphics/trainers/palettes/sky_leo.pal", ".gbapal.lz");
