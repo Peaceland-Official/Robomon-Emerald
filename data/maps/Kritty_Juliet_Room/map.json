@@ -31,8 +31,8 @@
     {
       "local_id": "LOCALID_KRITTY_BED_SHADOW",
       "graphics_id": "OBJ_EVENT_GFX_KRITTY_SHADOW",
-      "x": 8,
-      "y": 4,
+      "x": 9,
+      "y": 3,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 0,
@@ -45,8 +45,8 @@
     {
       "local_id": "LOCALID_KRITTY_BED_GUARD_LEFT",
       "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
-      "x": 8,
-      "y": 5,
+      "x": 5,
+      "y": 6,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_UP",
       "movement_range_x": 0,
@@ -59,8 +59,8 @@
     {
       "local_id": "LOCALID_KRITTY_BED_GUARD_RIGHT",
       "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
-      "x": 9,
-      "y": 5,
+      "x": 11,
+      "y": 6,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_UP",
       "movement_range_x": 0,

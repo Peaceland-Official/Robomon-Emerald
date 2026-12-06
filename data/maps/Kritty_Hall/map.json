@@ -45,7 +45,7 @@
     {
       "local_id": "LOCALID_KRITTY_HALL_GUARD_LEFT",
       "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
-      "x": 6,
+      "x": 2,
       "y": 7,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
@@ -59,8 +59,8 @@
     {
       "local_id": "LOCALID_KRITTY_HALL_GUARD_RIGHT",
       "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
-      "x": 7,
-      "y": 8,
+      "x": 9,
+      "y": 7,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 0,
