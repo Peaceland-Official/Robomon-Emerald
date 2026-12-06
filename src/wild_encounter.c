@@ -28,6 +28,9 @@ extern const u8 EventScript_RepelWoreOff[];
 
 #define NUM_FEEBAS_SPOTS 6
 
+#define CHIBI_PARK_GRASS 515
+#define CHIBI_RESIDENTIAL_GRASS 556
+
 // Number of accessible fishing spots in each section of Route 119
 // Each section is an area of the route between the y coordinates in sRoute119WaterTileData
 #define NUM_FISHING_SPOTS_1 131
@@ -578,10 +581,9 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
         u16 species;
         u8 level;
         PlayerGetDestCoords(&x, &y);
-        x -= 7;
-        y -= 7;
-        if (gPlayerPartyCount == 0 || y < 10 || y > 13
-         || !((x >= 3 && x <= 7) || (x >= 16 && x <= 20)))
+        u16 tile = MapGridGetMetatileIdAt(x, y);
+        bool8 residential = tile == CHIBI_RESIDENTIAL_GRASS;
+        if (gPlayerPartyCount == 0 || (tile != CHIBI_PARK_GRASS && !residential))
             return FALSE;
         if (Random() % 100 >= 16)
             return FALSE;
@@ -590,7 +592,7 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
             return FALSE;
         roll = Random() % 100;
         species = roll < 18 ? SPECIES_SPOILED_CHIBI_KID
-            : x >= 16 ? SPECIES_CHIBI_MAN : SPECIES_CHIBI_KID;
+            : residential ? SPECIES_CHIBI_MAN : SPECIES_CHIBI_KID;
         CreateWildMon(species, level);
         BattleSetup_StartWildBattle();
         return TRUE;

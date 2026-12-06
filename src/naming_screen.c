@@ -19,10 +19,10 @@
 #include "sound.h"
 #include "trig.h"
 #include "field_effect.h"
-#include "pokemon_icon.h"
 #include "data.h"
 #include "strings.h"
 #include "menu.h"
+#include "international_string_util.h"
 #include "text_window.h"
 #include "overworld.h"
 #include "walda_phrase.h"
@@ -617,9 +617,21 @@ static u8 CurrentPageToKeyboardId(void)
     return sPageToKeyboardId[sNamingScreen->currentPage];
 }
 
+static bool8 IsMonNicknameScreen(void)
+{
+    return sNamingScreen->templateNum == NAMING_SCREEN_CAUGHT_MON
+        || sNamingScreen->templateNum == NAMING_SCREEN_NICKNAME;
+}
+
 static bool8 MainState_FadeIn(void)
 {
     DrawBgTilemap(3, gNamingScreenBackground_Tilemap);
+    if (IsMonNicknameScreen())
+    {
+        // Replace the icon shadow with the adjacent plain tile inside the panel.
+        FillBgTilemapBufferRect_Palette0(3, 0xD, 6, 6, 2, 1);
+        SetWindowAttribute(sNamingScreen->windows[WIN_TEXT_ENTRY_BOX], WINDOW_TILEMAP_LEFT, 6);
+    }
     sNamingScreen->currentPage = KBPAGE_LETTERS_UPPER;
     DrawBgTilemap(2, gNamingScreenKeyboardLower_Tilemap);
     DrawBgTilemap(1, gNamingScreenKeyboardUpper_Tilemap);
@@ -1371,7 +1383,6 @@ static void CreateTextEntrySprites(void)
 static void NamingScreen_NoIcon(void);
 static void NamingScreen_CreatePlayerIcon(void);
 static void NamingScreen_CreatePCIcon(void);
-static void NamingScreen_CreateMonIcon(void);
 static void NamingScreen_CreateWaldaDadIcon(void);
 
 static void (*const sIconFunctions[])(void) =
@@ -1379,7 +1390,7 @@ static void (*const sIconFunctions[])(void) =
     NamingScreen_NoIcon,
     NamingScreen_CreatePlayerIcon,
     NamingScreen_CreatePCIcon,
-    NamingScreen_CreateMonIcon,
+    NamingScreen_NoIcon,
     NamingScreen_CreateWaldaDadIcon,
 };
 
@@ -1410,15 +1421,6 @@ static void NamingScreen_CreatePCIcon(void)
 
     spriteId = CreateSprite(&sSpriteTemplate_PCIcon, 56, 41, 0);
     SetSubspriteTables(&gSprites[spriteId], sSubspriteTable_PCIcon);
-    gSprites[spriteId].oam.priority = 3;
-}
-
-static void NamingScreen_CreateMonIcon(void)
-{
-    u8 spriteId;
-
-    LoadMonIconPalettes();
-    spriteId = CreateMonIcon(sNamingScreen->monSpecies, SpriteCallbackDummy, 56, 40, 0, sNamingScreen->monPersonality, 1);
     gSprites[spriteId].oam.priority = 3;
 }
 
@@ -1715,7 +1717,7 @@ static void DrawMonTextEntryBox(void)
     StringCopy(buffer, gSpeciesNames[sNamingScreen->monSpecies]);
     StringAppendN(buffer, sNamingScreen->template->title, 15);
     FillWindowPixelBuffer(sNamingScreen->windows[WIN_TEXT_ENTRY_BOX], PIXEL_FILL(1));
-    AddTextPrinterParameterized(sNamingScreen->windows[WIN_TEXT_ENTRY_BOX], FONT_NORMAL, buffer, 8, 1, 0, 0);
+    AddTextPrinterParameterized(sNamingScreen->windows[WIN_TEXT_ENTRY_BOX], FONT_NORMAL, buffer, GetStringCenterAlignXOffset(FONT_NORMAL, buffer, 144), 1, 0, 0);
     PutWindowTilemap(sNamingScreen->windows[WIN_TEXT_ENTRY_BOX]);
 }
 

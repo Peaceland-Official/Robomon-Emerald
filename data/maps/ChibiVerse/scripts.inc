@@ -158,3 +158,88 @@ ChibiVerse_EnterPalace:
     warp MAP_CHIBI_PALACE, 7, 9
     waitstate
     end
+
+ChibiVerse_SquareSign::
+    msgbox ChibiVerse_SquareText, MSGBOX_SIGN
+    closemessage
+    end
+ChibiVerse_SquareText:
+    .string "Welcome Square$"
+
+ChibiVerse_GardensSign::
+    msgbox ChibiVerse_GardensText, MSGBOX_SIGN
+    closemessage
+    end
+ChibiVerse_GardensText:
+    .string "Community Gardens$"
+
+ChibiVerse_RecreationSign::
+    msgbox ChibiVerse_RecreationText, MSGBOX_SIGN
+    closemessage
+    end
+ChibiVerse_RecreationText:
+    .string "Neighbourhood Play Court$"
+
+ChibiVerse_BuildEast::
+    lockall
+    goto_if_set FLAG_CHIBI_BUILD_EAST_CAUGHT, ChibiVerse_EnterBuildEast
+    msgbox ChibiVerse_BuildingOffer, MSGBOX_YESNO
+    goto_if_ne VAR_RESULT, YES, ChibiVerse_Release
+    setwildbattle SPECIES_CHIBIBUILD, 34
+    dowildbattle
+    specialvar VAR_RESULT, GetBattleOutcome
+    goto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, ChibiVerse_Release
+    setflag FLAG_CHIBI_BUILD_EAST_CAUGHT
+    goto ChibiVerse_Release
+ChibiVerse_EnterBuildEast:
+    warp MAP_CHIBI_BUILD_EAST, 7, 9
+    waitstate
+    end
+
+ChibiVerse_SockEast::
+    lockall
+    goto_if_set FLAG_CHIBI_SOCK_EAST_CAUGHT, ChibiVerse_EnterSockEast
+    msgbox ChibiVerse_BuildingOffer, MSGBOX_YESNO
+    goto_if_ne VAR_RESULT, YES, ChibiVerse_Release
+    setwildbattle SPECIES_CHIBISOCK, 35
+    dowildbattle
+    specialvar VAR_RESULT, GetBattleOutcome
+    goto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, ChibiVerse_Release
+    setflag FLAG_CHIBI_SOCK_EAST_CAUGHT
+    goto ChibiVerse_Release
+ChibiVerse_EnterSockEast:
+    warp MAP_CHIBI_SOCK_EAST, 7, 9
+    waitstate
+    end
+
+ChibiVerse_BuildSouth::
+    lockall
+    goto_if_set FLAG_CHIBI_BUILD_SOUTH_CAUGHT, ChibiVerse_EnterBuildSouth
+    msgbox ChibiVerse_BuildingOffer, MSGBOX_YESNO
+    goto_if_ne VAR_RESULT, YES, ChibiVerse_Release
+    setwildbattle SPECIES_CHIBIBUILD, 36
+    dowildbattle
+    specialvar VAR_RESULT, GetBattleOutcome
+    goto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, ChibiVerse_Release
+    setflag FLAG_CHIBI_BUILD_SOUTH_CAUGHT
+    goto ChibiVerse_Release
+ChibiVerse_EnterBuildSouth:
+    warp MAP_CHIBI_BUILD_SOUTH, 7, 9
+    waitstate
+    end
+
+ChibiVerse_SockSouth::
+    lockall
+    goto_if_set FLAG_CHIBI_SOCK_SOUTH_CAUGHT, ChibiVerse_EnterSockSouth
+    msgbox ChibiVerse_BuildingOffer, MSGBOX_YESNO
+    goto_if_ne VAR_RESULT, YES, ChibiVerse_Release
+    setwildbattle SPECIES_CHIBISOCK, 37
+    dowildbattle
+    specialvar VAR_RESULT, GetBattleOutcome
+    goto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, ChibiVerse_Release
+    setflag FLAG_CHIBI_SOCK_SOUTH_CAUGHT
+    goto ChibiVerse_Release
+ChibiVerse_EnterSockSouth:
+    warp MAP_CHIBI_SOCK_SOUTH, 7, 9
+    waitstate
+    end

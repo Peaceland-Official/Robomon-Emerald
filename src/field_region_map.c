@@ -230,6 +230,10 @@ static s8 GetCurrentWorldMapNode(void)
     case MAP_CHIBI_HOME:
     case MAP_CHIBI_SOCK_HOME:
     case MAP_CHIBI_PALACE:
+    case MAP_CHIBI_BUILD_EAST:
+    case MAP_CHIBI_SOCK_EAST:
+    case MAP_CHIBI_BUILD_SOUTH:
+    case MAP_CHIBI_SOCK_SOUTH:
         return NODE_CHIBI_VERSE;
     default:
         return -1;

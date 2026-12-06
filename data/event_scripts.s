@@ -152,6 +152,10 @@ gStdScripts_End::
 	.include "data/maps/ChibiHome/scripts.inc"
 	.include "data/maps/ChibiSockHome/scripts.inc"
 	.include "data/maps/ChibiPalace/scripts.inc"
+	.include "data/maps/ChibiSockSouth/scripts.inc"
+	.include "data/maps/ChibiBuildSouth/scripts.inc"
+	.include "data/maps/ChibiSockEast/scripts.inc"
+	.include "data/maps/ChibiBuildEast/scripts.inc"
 
 	.include "data/maps/LittlerootTown/scripts.inc"
 	.include "data/maps/OldaleTown/scripts.inc"

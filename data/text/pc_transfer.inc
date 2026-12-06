@@ -23,8 +23,8 @@ gText_PkmnTransferredLanettesPCBoxFull::
 	.string "BOX “{STR_VAR_1}.”$"
 
 gText_NoMoreRoomForPokemon::
-	.string "There's no more room for POKéMON!\p"
-	.string "The POKéMON BOXES are full and\n"
+	.string "There's no more room for ROBOMON!\p"
+	.string "The ROBOMON BOXES are full and\n"
 	.string "can't accept any more!$"
 
 gText_NicknameThisPokemon::

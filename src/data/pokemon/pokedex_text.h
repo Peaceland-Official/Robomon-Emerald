@@ -17,7 +17,7 @@ const u8 gZigzagoonPokedexText[] = _(
     "by the zigzag footprints it leaves.");
 
 const u8 gAronPokedexText[] = _(
-    "A POKéMON that is clad in steel armor.\n"
+    "A ROBOMON that is clad in steel armor.\n"
     "A new suit of armor is made when it evolves.\n"
     "The old, discarded armor is salvaged as\n"
     "metal for making iron products.");
