@@ -40,7 +40,7 @@ Kritty_Dungeon_AnswerThree:
 Kritty_Dungeon_Leave:
     msgbox Kritty_Dungeon_VisitJuliet, MSGBOX_DEFAULT
     setflag FLAG_KRITTY_BEDROOM_SCENE
-    warp MAP_KRITTY_JULIET_ROOM, 7, 5
+    warp MAP_KRITTY_JULIET_ROOM, 7, 4
     waitstate
     end
 
