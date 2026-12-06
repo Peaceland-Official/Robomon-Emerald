@@ -1387,8 +1387,8 @@ gTVBreakingNewsText02::
 	.string "the ROBOMON {STR_VAR_3}.$"
 
 gTVBreakingNewsText03::
-	.string "In the battle, the number of POKé\n"
-	.string "BALLS thrown by the TRAINER was {STR_VAR_1}.\p"
+	.string "The TRAINER threw this many\n"
+	.string "ROBOBOARDS: {STR_VAR_1}.\p"
 	.string "Ultimately, the rare ROBOMON was\n"
 	.string "caught by the {STR_VAR_2} used last.$"
 
