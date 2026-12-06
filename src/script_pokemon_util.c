@@ -146,7 +146,19 @@ void CreateScriptedWildMon(u16 species, u8 level, u16 item)
     const u8 origin = ROBOMON_ORIGIN_SCRIPTED;
 
     ZeroEnemyPartyMons();
-    CreateMon(&gEnemyParty[0], species, level, USE_RANDOM_IVS, 0, 0, OT_ID_PLAYER_ID, 0);
+    if ((species >= SPECIES_CHIBIBUILD && species <= SPECIES_CHIBIKING_BUILDING)
+     || (species == SPECIES_CHIBI_KING && FlagGet(FLAG_ROBOMON_CHEAT_SHINY)))
+    {
+        u32 owner = GetPlayerIDAsU32();
+        u16 low = Random();
+        u16 high = low ^ (u16)owner ^ (owner >> 16);
+        if (species != SPECIES_CHIBI_KING)
+            high ^= 8; // These ordinary ChibiVerse encounters must never be shiny.
+        CreateMon(&gEnemyParty[0], species, level, USE_RANDOM_IVS, TRUE,
+                  ((u32)high << 16) | low, OT_ID_PLAYER_ID, 0);
+    }
+    else
+        CreateMon(&gEnemyParty[0], species, level, USE_RANDOM_IVS, FALSE, 0, OT_ID_PLAYER_ID, 0);
     SetMonData(&gEnemyParty[0], MON_DATA_UNUSED_RIBBONS, &origin);
     if (item)
     {

@@ -2227,6 +2227,13 @@ static const u8 sText_Tricky[] = _("TRICKY");
 static const u8 sText_TrickyDesc[] = _("Stands up for others.");
 static const u8 sText_BabyTrickyDesc[] = _("Wears a tiny cap.");
 
+static const u8 sText_Chapter65[] = _("CHIBI KID");
+static const u8 sText_Chapter66[] = _("CHIBI MAN");
+static const u8 sText_Chapter67[] = _("SPOILED CHIBIKID");
+static const u8 sText_Chapter68[] = _("CHIBI KING");
+static const u8 sText_Chapter69[] = _("CHIBIBUILD");
+static const u8 sText_Chapter70[] = _("CHIBISOCK");
+static const u8 sText_Chapter71[] = _("CHIBIKING BUILDING");
 // Chapter numbers are display metadata. Internal IDs and save flags stay stable.
 static const struct
 {
@@ -2237,6 +2244,13 @@ static const struct
     const u8 *description;
 } sChapterRecords[] =
 {
+    {NATIONAL_DEX_OLD_UNOWN_W, 65, FLAG_CHIBI_WELCOMED, sText_Chapter65, NULL},
+    {NATIONAL_DEX_OLD_UNOWN_X, 66, FLAG_CHIBI_WELCOMED, sText_Chapter66, NULL},
+    {NATIONAL_DEX_OLD_UNOWN_Y, 67, FLAG_CHIBI_WELCOMED, sText_Chapter67, NULL},
+    {NATIONAL_DEX_OLD_UNOWN_Z, 68, FLAG_CHIBI_WELCOMED, sText_Chapter68, NULL},
+    {NATIONAL_DEX_TORCHIC, 69, FLAG_CHIBI_WELCOMED, sText_Chapter69, NULL},
+    {NATIONAL_DEX_COMBUSKEN, 70, FLAG_CHIBI_WELCOMED, sText_Chapter70, NULL},
+    {NATIONAL_DEX_BLAZIKEN, 71, FLAG_CHIBI_WELCOMED, sText_Chapter71, NULL},
     {NATIONAL_DEX_OLD_UNOWN_T, 37, 0, sText_BabyCivillian, sText_BabyCivillianDesc},
     {NATIONAL_DEX_OLD_UNOWN_U, 39, 0, sText_BabyTricky, sText_BabyTrickyDesc},
     {NATIONAL_DEX_OLD_UNOWN_V, 40, 0, sText_Tricky, sText_TrickyDesc},

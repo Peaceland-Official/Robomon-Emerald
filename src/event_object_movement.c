@@ -27,6 +27,7 @@
 #include "constants/field_effects.h"
 #include "constants/items.h"
 #include "constants/maps.h"
+#include "constants/layouts.h"
 #include "constants/region_map_sections.h"
 #include "constants/mauville_old_man.h"
 #include "constants/trainer_types.h"
@@ -474,6 +475,7 @@ const u8 gInitialMovementTypeFacingDirections[] = {
 #define OBJ_EVENT_PAL_TAG_YUNA                    0x1125
 #define OBJ_EVENT_PAL_TAG_EREE                    0x1126
 #define OBJ_EVENT_PAL_TAG_KRITTY_ROYALS 0x1128
+#define OBJ_EVENT_PAL_TAG_CHIBI 0x112A
 #define OBJ_EVENT_PAL_TAG_SKYLANDS 0x1129
 #define OBJ_EVENT_PAL_TAG_PROWER                  0x1127
 #define OBJ_EVENT_PAL_TAG_NONE                    0x11FF
@@ -525,6 +527,7 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Yuto,                  OBJ_EVENT_PAL_TAG_YUTO},
     {gObjectEventPal_Yuna,                  OBJ_EVENT_PAL_TAG_YUNA},
     {gObjectEventPal_Eree,                  OBJ_EVENT_PAL_TAG_EREE},
+    {gObjectEventPal_Chibi, OBJ_EVENT_PAL_TAG_CHIBI},
     {gObjectEventPal_Skylands, OBJ_EVENT_PAL_TAG_SKYLANDS},
     {gObjectEventPal_KrittyRoyals,          OBJ_EVENT_PAL_TAG_KRITTY_ROYALS},
     {gObjectEventPal_Prower,                OBJ_EVENT_PAL_TAG_PROWER},
@@ -1931,6 +1934,27 @@ const struct ObjectEventGraphicsInfo *GetObjectEventGraphicsInfo(u8 graphicsId)
 
     if (graphicsId >= OBJ_EVENT_GFX_VARS)
         graphicsId = VarGetObjectEventGraphicsId(graphicsId - OBJ_EVENT_GFX_VARS);
+
+    switch (gMapHeader.mapLayoutId)
+    {
+    case LAYOUT_ETTY:
+        if (graphicsId == OBJ_EVENT_GFX_ETTY_MAYOR)
+            return &sObjectEventGraphicsInfo_EttyMayor;
+        break;
+    case LAYOUT_REALM_KEEPER:
+        if (graphicsId == OBJ_EVENT_GFX_REALM_KEEPER)
+            return &sObjectEventGraphicsInfo_RealmKeeper;
+        break;
+    case LAYOUT_CHIBI_VERSE:
+    case LAYOUT_CHIBI_HOME:
+    case LAYOUT_CHIBI_SOCK_HOME:
+    case LAYOUT_CHIBI_PALACE:
+        if (graphicsId == OBJ_EVENT_GFX_CHIBI_KING)
+            return &sObjectEventGraphicsInfo_ChibiKing;
+        if (graphicsId == OBJ_EVENT_GFX_CHIBI_RESIDENT)
+            return &sObjectEventGraphicsInfo_ChibiResident;
+        break;
+    }
 
     // Skylands uses a map-local interpretation of decoration sprite IDs.
     // The original decoration graphics remain available on all other maps.

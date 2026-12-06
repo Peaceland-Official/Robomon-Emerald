@@ -253,3 +253,87 @@ const u32 gMonBackPic_Tricky[] = INCGFX_U32("graphics/pokemon/tricky/back.png", 
 const u32 gMonPalette_Tricky[] = INCGFX_U32("graphics/pokemon/tricky/normal.pal", ".gbapal.lz");
 const u32 gMonShinyPalette_Tricky[] = INCGFX_U32("graphics/pokemon/tricky/shiny.pal", ".gbapal.lz");
 const u8 gMonIcon_Tricky[] = INCGFX_U8("graphics/pokemon/tricky/icon.png", ".4bpp");
+
+const u32 gMonFrontPic_ChibiKid[] = INCGFX_U32("graphics/pokemon/chibi_kid/anim_front.png", ".4bpp.lz");
+
+const u32 gMonStillFrontPic_ChibiKid[] = INCGFX_U32("graphics/pokemon/chibi_kid/front.png", ".4bpp.lz");
+
+const u32 gMonBackPic_ChibiKid[] = INCGFX_U32("graphics/pokemon/chibi_kid/back.png", ".4bpp.lz");
+
+const u32 gMonPalette_ChibiKid[] = INCGFX_U32("graphics/pokemon/chibi_kid/normal.pal", ".gbapal.lz");
+
+const u32 gMonShinyPalette_ChibiKid[] = INCGFX_U32("graphics/pokemon/chibi_kid/shiny.pal", ".gbapal.lz");
+
+const u8 gMonIcon_ChibiKid[] = INCGFX_U8("graphics/pokemon/chibi_kid/icon.png", ".4bpp");
+
+const u32 gMonFrontPic_ChibiMan[] = INCGFX_U32("graphics/pokemon/chibi_man/anim_front.png", ".4bpp.lz");
+
+const u32 gMonStillFrontPic_ChibiMan[] = INCGFX_U32("graphics/pokemon/chibi_man/front.png", ".4bpp.lz");
+
+const u32 gMonBackPic_ChibiMan[] = INCGFX_U32("graphics/pokemon/chibi_man/back.png", ".4bpp.lz");
+
+const u32 gMonPalette_ChibiMan[] = INCGFX_U32("graphics/pokemon/chibi_man/normal.pal", ".gbapal.lz");
+
+const u32 gMonShinyPalette_ChibiMan[] = INCGFX_U32("graphics/pokemon/chibi_man/shiny.pal", ".gbapal.lz");
+
+const u8 gMonIcon_ChibiMan[] = INCGFX_U8("graphics/pokemon/chibi_man/icon.png", ".4bpp");
+
+const u32 gMonFrontPic_SpoiledChibiKid[] = INCGFX_U32("graphics/pokemon/spoiled_chibi_kid/anim_front.png", ".4bpp.lz");
+
+const u32 gMonStillFrontPic_SpoiledChibiKid[] = INCGFX_U32("graphics/pokemon/spoiled_chibi_kid/front.png", ".4bpp.lz");
+
+const u32 gMonBackPic_SpoiledChibiKid[] = INCGFX_U32("graphics/pokemon/spoiled_chibi_kid/back.png", ".4bpp.lz");
+
+const u32 gMonPalette_SpoiledChibiKid[] = INCGFX_U32("graphics/pokemon/spoiled_chibi_kid/normal.pal", ".gbapal.lz");
+
+const u32 gMonShinyPalette_SpoiledChibiKid[] = INCGFX_U32("graphics/pokemon/spoiled_chibi_kid/shiny.pal", ".gbapal.lz");
+
+const u8 gMonIcon_SpoiledChibiKid[] = INCGFX_U8("graphics/pokemon/spoiled_chibi_kid/icon.png", ".4bpp");
+
+const u32 gMonFrontPic_ChibiKing[] = INCGFX_U32("graphics/pokemon/chibi_king/anim_front.png", ".4bpp.lz");
+
+const u32 gMonStillFrontPic_ChibiKing[] = INCGFX_U32("graphics/pokemon/chibi_king/front.png", ".4bpp.lz");
+
+const u32 gMonBackPic_ChibiKing[] = INCGFX_U32("graphics/pokemon/chibi_king/back.png", ".4bpp.lz");
+
+const u32 gMonPalette_ChibiKing[] = INCGFX_U32("graphics/pokemon/chibi_king/normal.pal", ".gbapal.lz");
+
+const u32 gMonShinyPalette_ChibiKing[] = INCGFX_U32("graphics/pokemon/chibi_king/shiny.pal", ".gbapal.lz");
+
+const u8 gMonIcon_ChibiKing[] = INCGFX_U8("graphics/pokemon/chibi_king/icon.png", ".4bpp");
+
+const u32 gMonFrontPic_ChibiBuild[] = INCGFX_U32("graphics/pokemon/chibibuild/anim_front.png", ".4bpp.lz");
+
+const u32 gMonStillFrontPic_ChibiBuild[] = INCGFX_U32("graphics/pokemon/chibibuild/front.png", ".4bpp.lz");
+
+const u32 gMonBackPic_ChibiBuild[] = INCGFX_U32("graphics/pokemon/chibibuild/back.png", ".4bpp.lz");
+
+const u32 gMonPalette_ChibiBuild[] = INCGFX_U32("graphics/pokemon/chibibuild/normal.pal", ".gbapal.lz");
+
+const u32 gMonShinyPalette_ChibiBuild[] = INCGFX_U32("graphics/pokemon/chibibuild/shiny.pal", ".gbapal.lz");
+
+const u8 gMonIcon_ChibiBuild[] = INCGFX_U8("graphics/pokemon/chibibuild/icon.png", ".4bpp");
+
+const u32 gMonFrontPic_ChibiSock[] = INCGFX_U32("graphics/pokemon/chibisock/anim_front.png", ".4bpp.lz");
+
+const u32 gMonStillFrontPic_ChibiSock[] = INCGFX_U32("graphics/pokemon/chibisock/front.png", ".4bpp.lz");
+
+const u32 gMonBackPic_ChibiSock[] = INCGFX_U32("graphics/pokemon/chibisock/back.png", ".4bpp.lz");
+
+const u32 gMonPalette_ChibiSock[] = INCGFX_U32("graphics/pokemon/chibisock/normal.pal", ".gbapal.lz");
+
+const u32 gMonShinyPalette_ChibiSock[] = INCGFX_U32("graphics/pokemon/chibisock/shiny.pal", ".gbapal.lz");
+
+const u8 gMonIcon_ChibiSock[] = INCGFX_U8("graphics/pokemon/chibisock/icon.png", ".4bpp");
+
+const u32 gMonFrontPic_ChibiKingBuilding[] = INCGFX_U32("graphics/pokemon/chibiking_building/anim_front.png", ".4bpp.lz");
+
+const u32 gMonStillFrontPic_ChibiKingBuilding[] = INCGFX_U32("graphics/pokemon/chibiking_building/front.png", ".4bpp.lz");
+
+const u32 gMonBackPic_ChibiKingBuilding[] = INCGFX_U32("graphics/pokemon/chibiking_building/back.png", ".4bpp.lz");
+
+const u32 gMonPalette_ChibiKingBuilding[] = INCGFX_U32("graphics/pokemon/chibiking_building/normal.pal", ".gbapal.lz");
+
+const u32 gMonShinyPalette_ChibiKingBuilding[] = INCGFX_U32("graphics/pokemon/chibiking_building/shiny.pal", ".gbapal.lz");
+
+const u8 gMonIcon_ChibiKingBuilding[] = INCGFX_U8("graphics/pokemon/chibiking_building/icon.png", ".4bpp");

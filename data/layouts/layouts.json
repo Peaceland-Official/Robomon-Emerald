@@ -4690,6 +4690,66 @@
       "secondary_tileset": "gTileset_Skylands",
       "border_filepath": "data/layouts/Skylands_Plaza/border.bin",
       "blockdata_filepath": "data/layouts/Skylands_Plaza/map.bin"
+    },
+    {
+      "id": "LAYOUT_REALM_KEEPER",
+      "name": "RealmKeeper_Layout",
+      "width": 13,
+      "height": 10,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_ChibiVerse",
+      "border_filepath": "data/layouts/RealmKeeper/border.bin",
+      "blockdata_filepath": "data/layouts/RealmKeeper/map.bin"
+    },
+    {
+      "id": "LAYOUT_REALM_VOID",
+      "name": "RealmVoid_Layout",
+      "width": 19,
+      "height": 15,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_ChibiVerse",
+      "border_filepath": "data/layouts/RealmVoid/border.bin",
+      "blockdata_filepath": "data/layouts/RealmVoid/map.bin"
+    },
+    {
+      "id": "LAYOUT_CHIBI_VERSE",
+      "name": "ChibiVerse_Layout",
+      "width": 24,
+      "height": 18,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_ChibiVerse",
+      "border_filepath": "data/layouts/ChibiVerse/border.bin",
+      "blockdata_filepath": "data/layouts/ChibiVerse/map.bin"
+    },
+    {
+      "id": "LAYOUT_CHIBI_HOME",
+      "name": "ChibiHome_Layout",
+      "width": 15,
+      "height": 11,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_ChibiVerse",
+      "border_filepath": "data/layouts/ChibiHome/border.bin",
+      "blockdata_filepath": "data/layouts/ChibiHome/map.bin"
+    },
+    {
+      "id": "LAYOUT_CHIBI_SOCK_HOME",
+      "name": "ChibiSockHome_Layout",
+      "width": 15,
+      "height": 11,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_ChibiVerse",
+      "border_filepath": "data/layouts/ChibiSockHome/border.bin",
+      "blockdata_filepath": "data/layouts/ChibiSockHome/map.bin"
+    },
+    {
+      "id": "LAYOUT_CHIBI_PALACE",
+      "name": "ChibiPalace_Layout",
+      "width": 15,
+      "height": 11,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_ChibiVerse",
+      "border_filepath": "data/layouts/ChibiPalace/border.bin",
+      "blockdata_filepath": "data/layouts/ChibiPalace/map.bin"
     }
   ]
 }

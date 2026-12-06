@@ -5,12 +5,23 @@ Etty_RoboMart_Clerk::
 	lock
 	faceplayer
 	msgbox Etty_RoboMart_Welcome, MSGBOX_DEFAULT
+	goto_if_set FLAG_CHIBI_DISC_GIVEN, Etty_RoboMart_DiscShop
 	pokemart Etty_RoboMart_Stock
+	goto Etty_RoboMart_EndShop
+Etty_RoboMart_DiscShop::
+	pokemart Etty_RoboMart_DiscStock
+Etty_RoboMart_EndShop:
 	msgbox Etty_RoboMart_Thanks, MSGBOX_DEFAULT
 	release
 	end
 
 	.align 2
+Etty_RoboMart_DiscStock:
+    .2byte ITEM_ULTRA_BALL
+    .2byte ITEM_POKE_BALL
+    .2byte ITEM_POTION
+    .2byte ITEM_ANTIDOTE
+    pokemartlistend
 Etty_RoboMart_Stock:
 	.2byte ITEM_POKE_BALL
 	.2byte ITEM_POTION

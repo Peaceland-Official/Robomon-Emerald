@@ -60,17 +60,17 @@
 #define FLAG_UNUSED_0x02E    0x2E // Unused Flag
 #define FLAG_UNUSED_0x02F    0x2F // Unused Flag
 #define FLAG_MININGVILLE_JADEN_GIFT_DEFERRED 0x30
-#define FLAG_UNUSED_0x031    0x31 // Unused Flag
-#define FLAG_UNUSED_0x032    0x32 // Unused Flag
-#define FLAG_UNUSED_0x033    0x33 // Unused Flag
-#define FLAG_UNUSED_0x034    0x34 // Unused Flag
-#define FLAG_UNUSED_0x035    0x35 // Unused Flag
-#define FLAG_UNUSED_0x036    0x36 // Unused Flag
-#define FLAG_UNUSED_0x037    0x37 // Unused Flag
-#define FLAG_UNUSED_0x038    0x38 // Unused Flag
-#define FLAG_UNUSED_0x039    0x39 // Unused Flag
-#define FLAG_UNUSED_0x03A    0x3A // Unused Flag
-#define FLAG_UNUSED_0x03B    0x3B // Unused Flag
+#define FLAG_CHIBI_WELCOMED 0x31
+#define FLAG_CHIBI_BUILD_CAUGHT 0x32
+#define FLAG_CHIBI_SOCK_CAUGHT 0x33
+#define FLAG_CHIBI_PALACE_CAUGHT 0x34
+#define FLAG_CHIBI_LIBERATED 0x35
+#define FLAG_CHIBI_KING_CAUGHT 0x36
+#define FLAG_CHIBI_DISC_GIVEN 0x37
+#define FLAG_CHIBI_MAYOR_MET 0x38
+#define FLAG_CHIBI_TRAINER_WON 0x39
+#define FLAG_HIDE_CHIBI_JADEN 0x3A
+#define FLAG_HIDE_ETTY_CHIBI_MAYOR    0x3B // Unused Flag
 #define FLAG_UNUSED_0x03C    0x3C // Unused Flag
 #define FLAG_UNUSED_0x03D    0x3D // Unused Flag
 #define FLAG_UNUSED_0x03E    0x3E // Unused Flag

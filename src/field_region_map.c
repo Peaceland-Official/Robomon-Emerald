@@ -226,6 +226,11 @@ static s8 GetCurrentWorldMapNode(void)
     case MAP_SKYLANDS_RESIDENCE:
     case MAP_SKYLANDS_PLAZA:
         return NODE_SKYLANDS;
+    case MAP_CHIBI_VERSE:
+    case MAP_CHIBI_HOME:
+    case MAP_CHIBI_SOCK_HOME:
+    case MAP_CHIBI_PALACE:
+        return NODE_CHIBI_VERSE;
     default:
         return -1;
     }

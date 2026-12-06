@@ -64,6 +64,7 @@ Etty_WemRivalFemaleText:
 @ Etty expansion: these scripts are prepared for placement once the
 @ corresponding sign and NPC coordinates have been mapped.
 Etty_RandomPersonsHouseSign::
+    goto_if_set FLAG_SKYLANDS_LIBERATED, Etty_ChibiEnterKeeper
     msgbox Etty_RandomPersonsHouseText, MSGBOX_SIGN
     closemessage
     end
@@ -533,3 +534,41 @@ Etty_PracticeReady:
 
 Etty_PracticeDefeated:
     .string "Good match! Come back any time.$"
+
+Etty_ChibiMayor::
+    lockall
+    goto_if_unset FLAG_SKYLANDS_LIBERATED, Etty_ChibiClosed
+    goto_if_set FLAG_CHIBI_MAYOR_MET, Etty_ChibiMayorDirections
+    msgbox Etty_ChibiMayorText, MSGBOX_DEFAULT
+    setflag FLAG_CHIBI_MAYOR_MET
+    releaseall
+    end
+Etty_ChibiMayorDirections:
+    msgbox Etty_ChibiMayorDirectionsText, MSGBOX_DEFAULT
+    releaseall
+    end
+Etty_ChibiEnterKeeper::
+    lockall
+    goto_if_unset FLAG_SKYLANDS_LIBERATED, Etty_ChibiClosed
+    warp MAP_REALM_KEEPER, 6, 8
+    waitstate
+    end
+Etty_ChibiClosed:
+    msgbox Etty_ChibiClosedText, MSGBOX_DEFAULT
+    releaseall
+    end
+Etty_ChibiClosedText:
+    .string "The Realm Keeper is away.$"
+Etty_ChibiMayorText:
+    .string "Mayor: Ah! {PLAYER}! Just the robot\n"
+    .string "I was looking for!\p"
+    .string "Word of your adventures has spread\n"
+    .string "throughout Etty!\p"
+    .string "I have recently hired a Realm Keeper.\n"
+    .string "He can transport you to realms\l"
+    .string "beyond our own!\p"
+    .string "Why don’t you pay him a visit?$"
+
+Etty_ChibiMayorDirectionsText:
+    .string "Mayor: The Realm Keeper lives\n"
+    .string "in the house just east of here.$"

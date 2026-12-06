@@ -47,6 +47,7 @@ Skylands_GuardRestored:
     .string "safe again.$"
 
 Skylands_SetEttySprits::
+    setflag FLAG_HIDE_ETTY_CHIBI_MAYOR
     setflag FLAG_HIDE_ETTY_SKY_MESSENGER
     setflag FLAG_HIDE_ETTY_SKY_FERRY
     goto_if_set FLAG_SKYLANDS_LIBERATED, Skylands_ShowFerry
@@ -54,6 +55,7 @@ Skylands_SetEttySprits::
     clearflag FLAG_HIDE_ETTY_SKY_MESSENGER
     end
 Skylands_ShowFerry:
+    clearflag FLAG_HIDE_ETTY_CHIBI_MAYOR
     clearflag FLAG_HIDE_ETTY_SKY_FERRY
     end
 

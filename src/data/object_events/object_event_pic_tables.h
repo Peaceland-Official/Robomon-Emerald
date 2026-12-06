@@ -2365,3 +2365,51 @@ static const struct SpriteFrameImage sPicTable_SkyLeo[] =
     overworld_frame(gObjectEventPic_SkyLeo, 4, 4, 7),
     overworld_frame(gObjectEventPic_SkyLeo, 4, 4, 8),
 };
+
+static const struct SpriteFrameImage sPicTable_ChibiKing[] = {
+    overworld_frame(gObjectEventPic_ChibiKing, 4, 4, 0),
+    overworld_frame(gObjectEventPic_ChibiKing, 4, 4, 1),
+    overworld_frame(gObjectEventPic_ChibiKing, 4, 4, 2),
+    overworld_frame(gObjectEventPic_ChibiKing, 4, 4, 3),
+    overworld_frame(gObjectEventPic_ChibiKing, 4, 4, 4),
+    overworld_frame(gObjectEventPic_ChibiKing, 4, 4, 5),
+    overworld_frame(gObjectEventPic_ChibiKing, 4, 4, 6),
+    overworld_frame(gObjectEventPic_ChibiKing, 4, 4, 7),
+    overworld_frame(gObjectEventPic_ChibiKing, 4, 4, 8),
+};
+
+static const struct SpriteFrameImage sPicTable_RealmKeeper[] = {
+    overworld_frame(gObjectEventPic_RealmKeeper, 4, 4, 0),
+    overworld_frame(gObjectEventPic_RealmKeeper, 4, 4, 1),
+    overworld_frame(gObjectEventPic_RealmKeeper, 4, 4, 2),
+    overworld_frame(gObjectEventPic_RealmKeeper, 4, 4, 3),
+    overworld_frame(gObjectEventPic_RealmKeeper, 4, 4, 4),
+    overworld_frame(gObjectEventPic_RealmKeeper, 4, 4, 5),
+    overworld_frame(gObjectEventPic_RealmKeeper, 4, 4, 6),
+    overworld_frame(gObjectEventPic_RealmKeeper, 4, 4, 7),
+    overworld_frame(gObjectEventPic_RealmKeeper, 4, 4, 8),
+};
+
+static const struct SpriteFrameImage sPicTable_EttyMayor[] = {
+    overworld_frame(gObjectEventPic_EttyMayor, 4, 4, 0),
+    overworld_frame(gObjectEventPic_EttyMayor, 4, 4, 1),
+    overworld_frame(gObjectEventPic_EttyMayor, 4, 4, 2),
+    overworld_frame(gObjectEventPic_EttyMayor, 4, 4, 3),
+    overworld_frame(gObjectEventPic_EttyMayor, 4, 4, 4),
+    overworld_frame(gObjectEventPic_EttyMayor, 4, 4, 5),
+    overworld_frame(gObjectEventPic_EttyMayor, 4, 4, 6),
+    overworld_frame(gObjectEventPic_EttyMayor, 4, 4, 7),
+    overworld_frame(gObjectEventPic_EttyMayor, 4, 4, 8),
+};
+
+static const struct SpriteFrameImage sPicTable_ChibiResident[] = {
+    overworld_frame(gObjectEventPic_ChibiResident, 4, 4, 0),
+    overworld_frame(gObjectEventPic_ChibiResident, 4, 4, 1),
+    overworld_frame(gObjectEventPic_ChibiResident, 4, 4, 2),
+    overworld_frame(gObjectEventPic_ChibiResident, 4, 4, 3),
+    overworld_frame(gObjectEventPic_ChibiResident, 4, 4, 4),
+    overworld_frame(gObjectEventPic_ChibiResident, 4, 4, 5),
+    overworld_frame(gObjectEventPic_ChibiResident, 4, 4, 6),
+    overworld_frame(gObjectEventPic_ChibiResident, 4, 4, 7),
+    overworld_frame(gObjectEventPic_ChibiResident, 4, 4, 8),
+};

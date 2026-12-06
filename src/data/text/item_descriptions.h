@@ -8,9 +8,9 @@ static const u8 sMasterBallDesc[] = _(
     "without fail.");
 
 static const u8 sUltraBallDesc[] = _(
-    "A better BALL with\n"
-    "a higher catch rate\n"
-    "than a GREAT BALL.");
+    "A disc with twice a\n"
+    "Roboboard’s catch\n"
+    "multiplier.");
 
 static const u8 sGreatBallDesc[] = _(
     "A good BALL with a\n"

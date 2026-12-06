@@ -12496,3 +12496,9 @@ static const struct TrainerMonNoItemCustomMoves sParty_SkyLeo[] =
     {.iv = 100, .lvl = 38, .species = SPECIES_LEON, .moves = {MOVE_BRICK_BREAK, MOVE_CRUNCH, MOVE_QUICK_ATTACK, MOVE_KARATE_CHOP}},
     {.iv = 100, .lvl = 40, .species = SPECIES_LEGHOST, .moves = {MOVE_SHADOW_BALL, MOVE_BRICK_BREAK, MOVE_CRUNCH, MOVE_QUICK_ATTACK}},
 };
+
+static const struct TrainerMonNoItemDefaultMoves sParty_ChibiKing[] = {
+    {.iv = 120, .lvl = 42, .species = SPECIES_CHIBI_MAN},
+    {.iv = 140, .lvl = 46, .species = SPECIES_SPOILED_CHIBI_KID},
+    {.iv = 160, .lvl = 50, .species = SPECIES_CHIBI_KING},
+};

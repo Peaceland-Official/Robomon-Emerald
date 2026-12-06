@@ -903,6 +903,17 @@ const struct Tileset gTileset_KrittyPalace =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_ChibiVerse =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_ChibiVerse,
+    .palettes = gTilesetPalettes_ChibiVerse,
+    .metatiles = gMetatiles_ChibiVerse,
+    .metatileAttributes = gMetatileAttributes_ChibiVerse,
+    .callback = InitTilesetAnim_ChibiVerse,
+};
+
 const struct Tileset gTileset_Skylands =
 {
     .isCompressed = TRUE,

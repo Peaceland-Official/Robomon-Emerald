@@ -146,6 +146,13 @@ gStdScripts_End::
 	.include "data/maps/Skylands_Palace/scripts.inc"
 	.include "data/maps/Skylands_Residence/scripts.inc"
 	.include "data/maps/Skylands_Plaza/scripts.inc"
+	.include "data/maps/RealmKeeper/scripts.inc"
+	.include "data/maps/RealmVoid/scripts.inc"
+	.include "data/maps/ChibiVerse/scripts.inc"
+	.include "data/maps/ChibiHome/scripts.inc"
+	.include "data/maps/ChibiSockHome/scripts.inc"
+	.include "data/maps/ChibiPalace/scripts.inc"
+
 	.include "data/maps/LittlerootTown/scripts.inc"
 	.include "data/maps/OldaleTown/scripts.inc"
 	.include "data/maps/DewfordTown/scripts.inc"

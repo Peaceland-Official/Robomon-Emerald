@@ -870,7 +870,8 @@
 #define TRAINER_KRITTY_SHADOW                861
 #define TRAINER_SKYLANDS_BOTHANIE 862
 #define TRAINER_SKYLANDS_LEO 863
-#define TRAINERS_COUNT                      864
+#define TRAINER_CHIBI_KING 864
+#define TRAINERS_COUNT                      865
 #define MAX_TRAINERS_COUNT                  864
 
 #endif  // GUARD_CONSTANTS_OPPONENTS_H

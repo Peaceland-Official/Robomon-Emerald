@@ -10342,4 +10342,13 @@ const struct Trainer gTrainers[] = {
         .trainerName = _("VETERAN"),
         .party = NO_ITEM_DEFAULT_MOVES(sParty_EttyPracticeVeteran),
     },
+    [TRAINER_CHIBI_KING] =
+    {
+        .trainerClass = TRAINER_CLASS_PKMN_TRAINER_1,
+        .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_MALE,
+        .trainerPic = TRAINER_PIC_CHIBI_KING,
+        .trainerName = _("CHIBI KING"),
+        .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_TRY_TO_FAINT,
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_ChibiKing),
+    },
 };

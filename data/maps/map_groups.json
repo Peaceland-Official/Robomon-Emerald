@@ -128,7 +128,13 @@
     "Skylands_Restored",
     "Skylands_Palace",
     "Skylands_Residence",
-    "Skylands_Plaza"
+    "Skylands_Plaza",
+    "RealmKeeper",
+    "RealmVoid",
+    "ChibiVerse",
+    "ChibiHome",
+    "ChibiSockHome",
+    "ChibiPalace"
   ],
   "gMapGroup_IndoorOldale": [
     "OldaleTown_House1",

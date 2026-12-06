@@ -571,6 +571,31 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
     if (sWildEncountersDisabled || FlagGet(FLAG_ROBOMON_CHEAT_NO_WILD))
         return FALSE;
 
+    if (gMapHeader.mapLayoutId == LAYOUT_CHIBI_VERSE)
+    {
+        s16 x, y;
+        u16 roll;
+        u16 species;
+        u8 level;
+        PlayerGetDestCoords(&x, &y);
+        x -= 7;
+        y -= 7;
+        if (gPlayerPartyCount == 0 || y < 10 || y > 13
+         || !((x >= 3 && x <= 7) || (x >= 16 && x <= 20)))
+            return FALSE;
+        if (Random() % 100 >= 16)
+            return FALSE;
+        level = 34 + Random() % 7;
+        if (!IsWildLevelAllowedByRepel(level))
+            return FALSE;
+        roll = Random() % 100;
+        species = roll < 18 ? SPECIES_SPOILED_CHIBI_KID
+            : x >= 16 ? SPECIES_CHIBI_MAN : SPECIES_CHIBI_KID;
+        CreateWildMon(species, level);
+        BattleSetup_StartWildBattle();
+        return TRUE;
+    }
+
     // Etty's paved paths host Civillian, without enabling grass encounters.
     if (gMapHeader.mapLayoutId == LAYOUT_ETTY)
     {

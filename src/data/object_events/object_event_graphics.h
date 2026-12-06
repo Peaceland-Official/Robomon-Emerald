@@ -393,3 +393,13 @@ const u32 gObjectEventPic_SkyBothanie[] = INCGFX_U32("graphics/object_events/pic
 const u32 gObjectEventPic_SkyLeo[] = INCGFX_U32("graphics/object_events/pics/people/sky_leo.png", ".4bpp", "-mwidth 4 -mheight 4");
 
 const u16 gObjectEventPal_Skylands[] = INCGFX_U16("graphics/pokemon/sprit/normal.pal", ".gbapal");
+
+const u16 gObjectEventPal_Chibi[] = INCGFX_U16("graphics/object_events/palettes/chibi.pal", ".gbapal");
+
+const u32 gObjectEventPic_ChibiKing[] = INCGFX_U32("graphics/object_events/pics/people/chibiking.png", ".4bpp", "-mwidth 4 -mheight 4");
+
+const u32 gObjectEventPic_RealmKeeper[] = INCGFX_U32("graphics/object_events/pics/people/realmkeeper.png", ".4bpp", "-mwidth 4 -mheight 4");
+
+const u32 gObjectEventPic_EttyMayor[] = INCGFX_U32("graphics/object_events/pics/people/ettymayor.png", ".4bpp", "-mwidth 4 -mheight 4");
+
+const u32 gObjectEventPic_ChibiResident[] = INCGFX_U32("graphics/object_events/pics/people/chibiresident.png", ".4bpp", "-mwidth 4 -mheight 4");

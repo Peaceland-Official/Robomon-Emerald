@@ -1,3 +1,4 @@
+#include "constants/layouts.h"
 #include "global.h"
 #include "graphics.h"
 #include "palette.h"
@@ -1185,4 +1186,31 @@ static void BlendAnimPalette_BattleDome_FloorLightsNoBlend(u16 timer)
         if (!--sSecondaryTilesetAnimCounterMax)
             sSecondaryTilesetAnimCallback = NULL;
     }
+}
+
+// The ChibiVerse tileset stores the portal's two tile rows 16 tiles apart.
+#define CHIBI_PORTAL_TILE (NUM_TILES_IN_PRIMARY + 36)
+static const u16 sChibiPortalIdle[] = INCGFX_U16("data/tilesets/secondary/chibi_verse/portal_idle.png", ".4bpp");
+static const u16 sChibiPortalPulse[] = INCGFX_U16("data/tilesets/secondary/chibi_verse/portal_pulse.png", ".4bpp");
+
+static void TilesetAnim_ChibiPortal(u16 timer)
+{
+    const u16 *frame;
+    if (timer != 0 && timer != 24)
+        return;
+
+    frame = timer == 0 ? sChibiPortalIdle : sChibiPortalPulse;
+    AppendTilesetAnimToBuffer(frame,
+        (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(CHIBI_PORTAL_TILE)), 2 * TILE_SIZE_4BPP);
+    AppendTilesetAnimToBuffer(frame + TILE_SIZE_4BPP,
+        (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(CHIBI_PORTAL_TILE + 16)), 2 * TILE_SIZE_4BPP);
+}
+
+void InitTilesetAnim_ChibiVerse(void)
+{
+    if (gMapHeader.mapLayoutId != LAYOUT_REALM_VOID)
+        return;
+
+    sSecondaryTilesetAnimCounterMax = 48;
+    sSecondaryTilesetAnimCallback = TilesetAnim_ChibiPortal;
 }
