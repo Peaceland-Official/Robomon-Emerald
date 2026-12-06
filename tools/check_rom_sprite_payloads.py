@@ -293,18 +293,18 @@ def main():
                 raise AssertionError(f"{label}: ROM payload differs from approved art")
             return actual
 
-        # Billy’s original rear head is gray, above his blue body.
-        billy_palette = struct.unpack("<16H", read_verified_rom_payload("Baby Billy normal palette"))
-        billy_back = unpack_gba_4bpp(read_verified_rom_payload("Baby Billy back"))
-        blue_pixels = sum(1 for index in billy_back if index and
-                          ((billy_palette[index] >> 10) & 31) > (billy_palette[index] & 31) + 3)
-        if blue_pixels == 0:
-            raise AssertionError("Baby Billy ROM back has lost all blue pixels")
-        head_colors = (billy_palette[index] for index in billy_back[25 * 64:41 * 64] if index)
-        gray_pixels = sum(1 for color in head_colors if color == (18 | 18 << 5 | 18 << 10))
-        if gray_pixels < 200:
-            raise AssertionError("Baby Billy ROM back has lost the gray head from the original artwork")
-        print(f"PASS Baby Billy compiled rear: {gray_pixels} gray head pixels and {blue_pixels} blue body pixels")
+        # Match the major rear materials to shades actually used in the front.
+        for name in ("Baby Billy", "Baby Bob", "Sapling"):
+            front = unpack_gba_4bpp(read_verified_rom_payload(f"{name} front"))
+            back = unpack_gba_4bpp(read_verified_rom_payload(f"{name} back"))
+            palette = struct.unpack("<16H", read_verified_rom_payload(f"{name} normal palette"))
+            front_shades = {palette[index] for index in front if index}
+            rear_materials = {palette[index] for index in set(back) - {0} if back.count(index) >= 100}
+            if len(rear_materials) < (1 if name == "Sapling" else 2):
+                raise AssertionError(f"{name}: a major rear material is missing")
+            if not rear_materials.issubset(front_shades):
+                raise AssertionError(f"{name}: rear materials use different shades from the front")
+            print(f"PASS {name} compiled rear material shades match the front")
         for name in ("Baby Bob", "Sapling"):
             palette = read_verified_rom_payload(f"{name} normal palette")
             for view in ("front", "back"):

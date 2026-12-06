@@ -213,6 +213,44 @@ def remove_detached_artifacts(sprite):
         sprite.putdata([p if i in main else 0 for i, p in enumerate(pixels)])
     return sprite
 
+def match_rear_materials(name, front, back):
+    # The approved rear drawings used different paint for the same materials.
+    # Use the front's indexed shades so both views also match with a shiny palette.
+    palette = front.getpalette()
+    front_pixels = list(front.getdata())
+    primary_slots = sorted(set(front_pixels) - {0}, key=front_pixels.count, reverse=True)
+
+    def dominant(matches):
+        return next(slot for slot in primary_slots if matches(*palette[slot * 3:slot * 3 + 3]))
+
+    def blue(r, g, b):
+        return b > r + 20 and g > r + 20
+
+    def gray(r, g, b):
+        return 75 < r < 175 and max(r, g, b) - min(r, g, b) < 30
+
+    def gold(r, g, b):
+        return r > 200 and g > 150 and b < 135
+
+    def green(r, g, b):
+        return g > r + 45 and g > b + 45
+
+    if name == "Baby_Billy":
+        materials = (gray, blue)
+    elif name == "Baby_Bob":
+        materials = (gold, blue)
+    else:
+        materials = (green,)
+
+    remap = list(range(256))
+    for matches in materials:
+        shade = dominant(matches)
+        for slot in range(1, 16):
+            if matches(*palette[slot * 3:slot * 3 + 3]):
+                remap[slot] = shade
+    back.putdata([remap[slot] for slot in back.getdata()])
+
+
 def install(name, species, icon_palette_index):
     # Use the original approved front drawings in the front slot, never the back.\n    # The alternative auto-pixelated
     # sources introduce unwanted facial details and noisy textures.
@@ -282,6 +320,8 @@ def install(name, species, icon_palette_index):
         if name in ("Baby_Bob", "Sapling"):
             remove_detached_artifacts(image)
             enforce_black_silhouette(image)
+        if filename == "back.png":
+            match_rear_materials(name, indexed[0], image)
         image.save(outdir / filename, transparency=0, bits=4)
         indexed.append(image)
     animated = Image.new("P", (64, 128), 0)

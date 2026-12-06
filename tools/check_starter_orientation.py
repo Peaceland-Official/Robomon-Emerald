@@ -47,18 +47,18 @@ for starter in STARTERS:
                 raise AssertionError(
                     f"{name} {slot} appears reversed: approved-view difference "
                     f"{intended:.1f}, wrong-view difference {reversed_view:.1f}")
-            # Being merely closer to the correct view is not sufficient:
-            # a heavily recoloured or distorted sprite could still pass.
-            # Successful approved-source comparisons on 2026-11-03 gave
-            # Bob 2.9/8.7 and Sapling 1.7/8.4 (front/back). Allow a small
-            # quantisation margin without permitting a redesign or the
-            # loss of approved facial details. Do not change Billy.
-            if name in ("Baby_Bob", "Sapling"):
-                limit = 5.0 if slot == "front.png" else 12.0
-                if intended > limit:
-                    raise AssertionError(
-                        f"{name} {slot}: approved art fidelity regressed "
-                        f"({intended:.1f} > {limit:.1f} mean RGB error)")
+            if slot == "back.png":
+                # Rear paint is matched to the front. Compare the original outline
+                # independently of pigment to catch silhouette changes.
+                expected_mask = expected.convert("RGBA").getchannel("A")
+                rear_mask = installed.convert("RGBA").getchannel("A")
+                differing = sum((a >= 128) != (b >= 128)
+                                for a, b in zip(expected_mask.getdata(), rear_mask.getdata()))
+                if differing > 80:
+                    raise AssertionError(f"{name}: rear silhouette differs by {differing} pixels")
+            elif name in ("Baby_Bob", "Sapling") and intended > 5.0:
+                raise AssertionError(
+                    f"{name} {slot}: approved face changed ({intended:.1f} mean RGB error)")
             # The user's Delta screenshots showed white pixels where the
             # black outer outline should be. White eyes and interior
             # highlights are allowed; white perimeter pixels are not.
