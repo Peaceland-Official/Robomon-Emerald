@@ -138,7 +138,12 @@
     "ChibiSockSouth",
     "ChibiBuildSouth",
     "ChibiSockEast",
-    "ChibiBuildEast"
+    "ChibiBuildEast",
+    "FoodRealm",
+    "FoodInvestigation",
+    "FoodMansion",
+    "FoodMarket",
+    "FoodCourt"
   ],
   "gMapGroup_IndoorOldale": [
     "OldaleTown_House1",

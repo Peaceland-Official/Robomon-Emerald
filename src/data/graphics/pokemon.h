@@ -341,3 +341,111 @@ const u8 gMonIcon_ChibiKingBuilding[] = INCGFX_U8("graphics/pokemon/chibiking_bu
 const u32 gMonFrontPic_IntroBilly[] = INCGFX_U32("graphics/intro_billy_anim.png", ".4bpp.lz");
 const u32 gMonStillFrontPic_IntroBilly[] = INCGFX_U32("graphics/intro_billy.png", ".4bpp.lz");
 const u32 gMonPalette_IntroBilly[] = INCGFX_U32("graphics/intro_billy.png", ".gbapal.lz");
+
+const u32 gMonFrontPic_Ritty[] = INCGFX_U32("graphics/pokemon/ritty/anim_front.png", ".4bpp.lz");
+
+const u32 gMonStillFrontPic_Ritty[] = INCGFX_U32("graphics/pokemon/ritty/front.png", ".4bpp.lz");
+
+const u32 gMonBackPic_Ritty[] = INCGFX_U32("graphics/pokemon/ritty/back.png", ".4bpp.lz");
+
+const u32 gMonPalette_Ritty[] = INCGFX_U32("graphics/pokemon/ritty/normal.pal", ".gbapal.lz");
+
+const u32 gMonShinyPalette_Ritty[] = INCGFX_U32("graphics/pokemon/ritty/shiny.pal", ".gbapal.lz");
+
+const u8 gMonIcon_Ritty[] = INCGFX_U8("graphics/pokemon/ritty/icon.png", ".4bpp");
+
+const u32 gMonFrontPic_DonutKid[] = INCGFX_U32("graphics/pokemon/donut_kid/anim_front.png", ".4bpp.lz");
+
+const u32 gMonStillFrontPic_DonutKid[] = INCGFX_U32("graphics/pokemon/donut_kid/front.png", ".4bpp.lz");
+
+const u32 gMonBackPic_DonutKid[] = INCGFX_U32("graphics/pokemon/donut_kid/back.png", ".4bpp.lz");
+
+const u32 gMonPalette_DonutKid[] = INCGFX_U32("graphics/pokemon/donut_kid/normal.pal", ".gbapal.lz");
+
+const u32 gMonShinyPalette_DonutKid[] = INCGFX_U32("graphics/pokemon/donut_kid/shiny.pal", ".gbapal.lz");
+
+const u8 gMonIcon_DonutKid[] = INCGFX_U8("graphics/pokemon/donut_kid/icon.png", ".4bpp");
+
+const u32 gMonFrontPic_DonutMan[] = INCGFX_U32("graphics/pokemon/donut_man/anim_front.png", ".4bpp.lz");
+
+const u32 gMonStillFrontPic_DonutMan[] = INCGFX_U32("graphics/pokemon/donut_man/front.png", ".4bpp.lz");
+
+const u32 gMonBackPic_DonutMan[] = INCGFX_U32("graphics/pokemon/donut_man/back.png", ".4bpp.lz");
+
+const u32 gMonPalette_DonutMan[] = INCGFX_U32("graphics/pokemon/donut_man/normal.pal", ".gbapal.lz");
+
+const u32 gMonShinyPalette_DonutMan[] = INCGFX_U32("graphics/pokemon/donut_man/shiny.pal", ".gbapal.lz");
+
+const u8 gMonIcon_DonutMan[] = INCGFX_U8("graphics/pokemon/donut_man/icon.png", ".4bpp");
+
+const u32 gMonFrontPic_DonutPolice[] = INCGFX_U32("graphics/pokemon/donut_police/anim_front.png", ".4bpp.lz");
+
+const u32 gMonStillFrontPic_DonutPolice[] = INCGFX_U32("graphics/pokemon/donut_police/front.png", ".4bpp.lz");
+
+const u32 gMonBackPic_DonutPolice[] = INCGFX_U32("graphics/pokemon/donut_police/back.png", ".4bpp.lz");
+
+const u32 gMonPalette_DonutPolice[] = INCGFX_U32("graphics/pokemon/donut_police/normal.pal", ".gbapal.lz");
+
+const u32 gMonShinyPalette_DonutPolice[] = INCGFX_U32("graphics/pokemon/donut_police/shiny.pal", ".gbapal.lz");
+
+const u8 gMonIcon_DonutPolice[] = INCGFX_U8("graphics/pokemon/donut_police/icon.png", ".4bpp");
+
+const u32 gMonFrontPic_PizzaStudent[] = INCGFX_U32("graphics/pokemon/pizza_student/anim_front.png", ".4bpp.lz");
+
+const u32 gMonStillFrontPic_PizzaStudent[] = INCGFX_U32("graphics/pokemon/pizza_student/front.png", ".4bpp.lz");
+
+const u32 gMonBackPic_PizzaStudent[] = INCGFX_U32("graphics/pokemon/pizza_student/back.png", ".4bpp.lz");
+
+const u32 gMonPalette_PizzaStudent[] = INCGFX_U32("graphics/pokemon/pizza_student/normal.pal", ".gbapal.lz");
+
+const u32 gMonShinyPalette_PizzaStudent[] = INCGFX_U32("graphics/pokemon/pizza_student/shiny.pal", ".gbapal.lz");
+
+const u8 gMonIcon_PizzaStudent[] = INCGFX_U8("graphics/pokemon/pizza_student/icon.png", ".4bpp");
+
+const u32 gMonFrontPic_PizzaJudge[] = INCGFX_U32("graphics/pokemon/pizza_judge/anim_front.png", ".4bpp.lz");
+
+const u32 gMonStillFrontPic_PizzaJudge[] = INCGFX_U32("graphics/pokemon/pizza_judge/front.png", ".4bpp.lz");
+
+const u32 gMonBackPic_PizzaJudge[] = INCGFX_U32("graphics/pokemon/pizza_judge/back.png", ".4bpp.lz");
+
+const u32 gMonPalette_PizzaJudge[] = INCGFX_U32("graphics/pokemon/pizza_judge/normal.pal", ".gbapal.lz");
+
+const u32 gMonShinyPalette_PizzaJudge[] = INCGFX_U32("graphics/pokemon/pizza_judge/shiny.pal", ".gbapal.lz");
+
+const u8 gMonIcon_PizzaJudge[] = INCGFX_U8("graphics/pokemon/pizza_judge/icon.png", ".4bpp");
+
+const u32 gMonFrontPic_CrimeSteak[] = INCGFX_U32("graphics/pokemon/crime_steak/anim_front.png", ".4bpp.lz");
+
+const u32 gMonStillFrontPic_CrimeSteak[] = INCGFX_U32("graphics/pokemon/crime_steak/front.png", ".4bpp.lz");
+
+const u32 gMonBackPic_CrimeSteak[] = INCGFX_U32("graphics/pokemon/crime_steak/back.png", ".4bpp.lz");
+
+const u32 gMonPalette_CrimeSteak[] = INCGFX_U32("graphics/pokemon/crime_steak/normal.pal", ".gbapal.lz");
+
+const u32 gMonShinyPalette_CrimeSteak[] = INCGFX_U32("graphics/pokemon/crime_steak/shiny.pal", ".gbapal.lz");
+
+const u8 gMonIcon_CrimeSteak[] = INCGFX_U8("graphics/pokemon/crime_steak/icon.png", ".4bpp");
+
+const u32 gMonFrontPic_CriminalSteak[] = INCGFX_U32("graphics/pokemon/criminal_steak/anim_front.png", ".4bpp.lz");
+
+const u32 gMonStillFrontPic_CriminalSteak[] = INCGFX_U32("graphics/pokemon/criminal_steak/front.png", ".4bpp.lz");
+
+const u32 gMonBackPic_CriminalSteak[] = INCGFX_U32("graphics/pokemon/criminal_steak/back.png", ".4bpp.lz");
+
+const u32 gMonPalette_CriminalSteak[] = INCGFX_U32("graphics/pokemon/criminal_steak/normal.pal", ".gbapal.lz");
+
+const u32 gMonShinyPalette_CriminalSteak[] = INCGFX_U32("graphics/pokemon/criminal_steak/shiny.pal", ".gbapal.lz");
+
+const u8 gMonIcon_CriminalSteak[] = INCGFX_U8("graphics/pokemon/criminal_steak/icon.png", ".4bpp");
+
+const u32 gMonFrontPic_Cosmicclaw[] = INCGFX_U32("graphics/pokemon/cosmicclaw/anim_front.png", ".4bpp.lz");
+
+const u32 gMonStillFrontPic_Cosmicclaw[] = INCGFX_U32("graphics/pokemon/cosmicclaw/front.png", ".4bpp.lz");
+
+const u32 gMonBackPic_Cosmicclaw[] = INCGFX_U32("graphics/pokemon/cosmicclaw/back.png", ".4bpp.lz");
+
+const u32 gMonPalette_Cosmicclaw[] = INCGFX_U32("graphics/pokemon/cosmicclaw/normal.pal", ".gbapal.lz");
+
+const u32 gMonShinyPalette_Cosmicclaw[] = INCGFX_U32("graphics/pokemon/cosmicclaw/shiny.pal", ".gbapal.lz");
+
+const u8 gMonIcon_Cosmicclaw[] = INCGFX_U8("graphics/pokemon/cosmicclaw/icon.png", ".4bpp");

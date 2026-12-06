@@ -75,14 +75,14 @@
 #define FLAG_CHIBI_SOCK_EAST_CAUGHT 0x3D
 #define FLAG_CHIBI_BUILD_SOUTH_CAUGHT 0x3E
 #define FLAG_CHIBI_SOCK_SOUTH_CAUGHT 0x3F
-#define FLAG_UNUSED_0x040    0x40 // Unused Flag
-#define FLAG_UNUSED_0x041    0x41 // Unused Flag
-#define FLAG_UNUSED_0x042    0x42 // Unused Flag
-#define FLAG_UNUSED_0x043    0x43 // Unused Flag
-#define FLAG_UNUSED_0x044    0x44 // Unused Flag
-#define FLAG_UNUSED_0x045    0x45 // Unused Flag
-#define FLAG_UNUSED_0x046    0x46 // Unused Flag
-#define FLAG_UNUSED_0x047    0x47 // Unused Flag
+#define FLAG_FOOD_EVIDENCE 0x40
+#define FLAG_FOOD_KEY_FOUND 0x41
+#define FLAG_FOOD_PASSAGE 0x42
+#define FLAG_FOOD_MARKET_EXPOSED 0x43
+#define FLAG_FOOD_CRIME_DEFEATED 0x44
+#define FLAG_FOOD_STONE_GIVEN 0x45
+#define FLAG_FOOD_STONE_SPENT 0x46
+#define FLAG_FOOD_TRAINER_WON 0x47
 #define FLAG_UNUSED_0x048    0x48 // Unused Flag
 #define FLAG_UNUSED_0x049    0x49 // Unused Flag
 #define FLAG_UNUSED_0x04A    0x4A // Unused Flag

@@ -1705,3 +1705,9 @@ const u16 gTilesetPalettes_Skylands[16][16] =
 {
     [6] = INCGFX_U16("data/tilesets/secondary/skylands/skylands.pal", ".gbapal"),
 };
+
+const u32 gTilesetTiles_FoodRealm[] = INCGFX_U32("data/tilesets/secondary/food_realm/tiles.png", ".4bpp.lz");
+const u16 gTilesetPalettes_FoodRealm[16][16] =
+{
+    [6] = INCGFX_U16("data/tilesets/secondary/food_realm/food.pal", ".gbapal"),
+};

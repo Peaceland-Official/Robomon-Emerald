@@ -12502,3 +12502,8 @@ static const struct TrainerMonNoItemDefaultMoves sParty_ChibiKing[] = {
     {.iv = 140, .lvl = 46, .species = SPECIES_SPOILED_CHIBI_KID},
     {.iv = 160, .lvl = 50, .species = SPECIES_CHIBI_KING},
 };
+
+static const struct TrainerMonNoItemDefaultMoves sParty_CrimeSteak[] =
+{
+    { .iv = 150, .lvl = 56, .species = SPECIES_CRIMINAL_STEAK },
+};

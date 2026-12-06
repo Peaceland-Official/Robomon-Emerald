@@ -233,3 +233,6 @@ const u16 gMetatileAttributes_KrittyPalace[] = INCBIN_U16("data/tilesets/seconda
 
 const u16 gMetatiles_Skylands[] = INCBIN_U16("data/tilesets/secondary/skylands/metatiles.bin");
 const u16 gMetatileAttributes_Skylands[] = INCBIN_U16("data/tilesets/secondary/skylands/metatile_attributes.bin");
+
+const u16 gMetatiles_FoodRealm[] = INCBIN_U16("data/tilesets/secondary/food_realm/metatiles.bin");
+const u16 gMetatileAttributes_FoodRealm[] = INCBIN_U16("data/tilesets/secondary/food_realm/metatile_attributes.bin");

@@ -923,3 +923,13 @@ const struct Tileset gTileset_Skylands =
     .metatiles = gMetatiles_Skylands,
     .metatileAttributes = gMetatileAttributes_Skylands,
 };
+
+const struct Tileset gTileset_FoodRealm =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_FoodRealm,
+    .palettes = gTilesetPalettes_FoodRealm,
+    .metatiles = gMetatiles_FoodRealm,
+    .metatileAttributes = gMetatileAttributes_FoodRealm,
+};

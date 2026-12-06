@@ -472,6 +472,7 @@ const union AnimCmd *const *const gTrainerFrontAnimsPtrTable[] =
     [TRAINER_PIC_EREE] = sAnims_Eree,
     [TRAINER_PIC_SKYLANDS_BOTHANIE] = sAnims_Gentleman,
     [TRAINER_PIC_CHIBI_KING] = sAnims_Gentleman,
+    [TRAINER_PIC_CRIME_STEAK] = sAnims_Gentleman,
     [TRAINER_PIC_SKYLANDS_LEO] = sAnims_Gentleman,
     [TRAINER_PIC_KRITTY_JULIET] = sAnims_Gentleman,
     [TRAINER_PIC_KRITTY_SHADOW] = sAnims_Gentleman,

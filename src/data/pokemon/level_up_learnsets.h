@@ -5847,3 +5847,14 @@ static const u16 sChibiBuildingLearnset[] =
     LEVEL_UP_MOVE(42, MOVE_METAL_SOUND),
     LEVEL_UP_END
 };
+
+static const u16 sFoodRealmLearnset[] =
+{
+    LEVEL_UP_MOVE(1, MOVE_TACKLE),
+    LEVEL_UP_MOVE(1, MOVE_LEER),
+    LEVEL_UP_MOVE(21, MOVE_BITE),
+    LEVEL_UP_MOVE(33, MOVE_SWIFT),
+    LEVEL_UP_MOVE(42, MOVE_SLASH),
+    LEVEL_UP_MOVE(50, MOVE_CRUNCH),
+    LEVEL_UP_END
+};

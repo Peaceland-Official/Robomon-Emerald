@@ -402,6 +402,8 @@ const u32 *const gItemIconTable[ITEMS_COUNT + 1][2] =
     [ITEM_MAGMA_EMBLEM] = {gItemIcon_MagmaEmblem, gItemIconPalette_MagmaEmblem},
     [ITEM_OLD_SEA_MAP] = {gItemIcon_OldSeaMap, gItemIconPalette_OldSeaMap},
     // Return to field arrow
+    [ITEM_MYSTERIOUS_KEY] = {gItemIcon_StorageKey, gItemIconPalette_OldKey},
+    [ITEM_COSMIC_STONE] = {gItemIcon_MoonStone, gItemIconPalette_MoonStone},
     [ITEM_VERY_IMPORTANT_LETTER] = {gItemIcon_Letter, gItemIconPalette_LavaCookieAndLetter},
     [ITEMS_COUNT] = {gItemIcon_ReturnToFieldArrow, gItemIconPalette_ReturnToFieldArrow},
 };

@@ -5535,6 +5535,9 @@ u16 GetEvolutionTargetSpecies(struct Pokemon *mon, u8 mode, u16 evolutionItem)
     else
         holdEffect = GetItemHoldEffect(heldItem);
 
+    if (evolutionItem == ITEM_COSMIC_STONE && FlagGet(FLAG_FOOD_STONE_SPENT))
+        return SPECIES_NONE;
+
     // Prevent evolution with Everstone, unless we're just viewing the party menu with an evolution item
     if (holdEffect == HOLD_EFFECT_PREVENT_EVOLVE && mode != EVO_MODE_ITEM_CHECK)
         return SPECIES_NONE;
@@ -5720,6 +5723,11 @@ bool8 IsRobomonSpecies(u16 species)
     // Preserve the numeric IDs used in existing party, PC and training data.
     return (species >= SPECIES_WATCHEREE && species <= SPECIES_CHIBI_KING)
         || (species >= SPECIES_CHIBIBUILD && species <= SPECIES_CHIBIKING_BUILDING)
+        || species == SPECIES_RITTY
+        || (species >= SPECIES_DONUT_KID && species <= SPECIES_PIZZA_STUDENT)
+        || (species >= SPECIES_PIZZA_JUDGE && species <= SPECIES_CRIMINAL_STEAK)
+        || species == SPECIES_TIGERCLAW
+        || species == SPECIES_COSMICCLAW
         || species == SPECIES_ARON
         || species == SPECIES_ZIGZAGOON
         || species == SPECIES_TREECKO;

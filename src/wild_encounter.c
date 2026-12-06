@@ -598,6 +598,41 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
         return TRUE;
     }
 
+    if (gMapHeader.mapLayoutId == LAYOUT_ETTY_ROUSE_1F
+     && FlagGet(FLAG_CHIBI_LIBERATED) && gPlayerPartyCount != 0)
+    {
+        u8 level = 43 + Random() % 5;
+        if (Random() % 100 < 10 && IsWildLevelAllowedByRepel(level))
+        {
+            CreateWildMon(SPECIES_RITTY, level);
+            BattleSetup_StartWildBattle();
+            return TRUE;
+        }
+    }
+
+    if (gMapHeader.mapLayoutId == LAYOUT_FOOD_REALM)
+    {
+        s16 x, y;
+        u16 tile;
+        u16 species;
+        u8 roll;
+        u8 level;
+
+        PlayerGetDestCoords(&x, &y);
+        tile = MapGridGetMetatileIdAt(x, y);
+        if (gPlayerPartyCount == 0 || (tile != 513 && tile != 514) || Random() % 100 >= 12)
+            return FALSE;
+        level = 46 + Random() % 7;
+        if (!IsWildLevelAllowedByRepel(level))
+            return FALSE;
+        roll = Random() % 100;
+        species = roll < 45 ? SPECIES_DONUT_KID
+            : roll < 75 ? SPECIES_DONUT_MAN : SPECIES_PIZZA_STUDENT;
+        CreateWildMon(species, level);
+        BattleSetup_StartWildBattle();
+        return TRUE;
+    }
+
     // Etty's paved paths host Civillian, without enabling grass encounters.
     if (gMapHeader.mapLayoutId == LAYOUT_ETTY)
     {

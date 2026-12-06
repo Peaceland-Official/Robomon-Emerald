@@ -4750,6 +4750,56 @@
       "secondary_tileset": "gTileset_ChibiVerse",
       "border_filepath": "data/layouts/ChibiPalace/border.bin",
       "blockdata_filepath": "data/layouts/ChibiPalace/map.bin"
+    },
+    {
+      "id": "LAYOUT_FOOD_REALM",
+      "name": "FoodRealm_Layout",
+      "width": 32,
+      "height": 26,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_FoodRealm",
+      "border_filepath": "data/layouts/FoodRealm/border.bin",
+      "blockdata_filepath": "data/layouts/FoodRealm/map.bin"
+    },
+    {
+      "id": "LAYOUT_FOOD_INVESTIGATION",
+      "name": "FoodInvestigation_Layout",
+      "width": 15,
+      "height": 11,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_FoodRealm",
+      "border_filepath": "data/layouts/FoodInvestigation/border.bin",
+      "blockdata_filepath": "data/layouts/FoodInvestigation/map.bin"
+    },
+    {
+      "id": "LAYOUT_FOOD_MANSION",
+      "name": "FoodMansion_Layout",
+      "width": 19,
+      "height": 15,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_FoodRealm",
+      "border_filepath": "data/layouts/FoodMansion/border.bin",
+      "blockdata_filepath": "data/layouts/FoodMansion/map.bin"
+    },
+    {
+      "id": "LAYOUT_FOOD_MARKET",
+      "name": "FoodMarket_Layout",
+      "width": 17,
+      "height": 15,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_FoodRealm",
+      "border_filepath": "data/layouts/FoodMarket/border.bin",
+      "blockdata_filepath": "data/layouts/FoodMarket/map.bin"
+    },
+    {
+      "id": "LAYOUT_FOOD_COURT",
+      "name": "FoodCourt_Layout",
+      "width": 19,
+      "height": 15,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_FoodRealm",
+      "border_filepath": "data/layouts/FoodCourt/border.bin",
+      "blockdata_filepath": "data/layouts/FoodCourt/map.bin"
     }
   ]
 }

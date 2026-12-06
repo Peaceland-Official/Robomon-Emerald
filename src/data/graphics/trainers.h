@@ -309,4 +309,6 @@ const u32 gTrainerFrontPic_SkyLeo[] = INCGFX_U32("graphics/trainers/front_pics/s
 const u32 gTrainerPalette_SkyLeo[] = INCGFX_U32("graphics/trainers/palettes/sky_leo.pal", ".gbapal.lz");
 
 const u32 gTrainerFrontPic_ChibiKing[] = INCGFX_U32("graphics/pokemon/chibi_king/front.png", ".4bpp.lz");
+const u32 gTrainerFrontPic_CrimeSteak[] = INCGFX_U32("graphics/pokemon/crime_steak/front.png", ".4bpp.lz");
 const u32 gTrainerPalette_ChibiKing[] = INCGFX_U32("graphics/pokemon/chibi_king/normal.pal", ".gbapal.lz");
+const u32 gTrainerPalette_CrimeSteak[] = INCGFX_U32("graphics/pokemon/crime_steak/normal.pal", ".gbapal.lz");

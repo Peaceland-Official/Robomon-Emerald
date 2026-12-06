@@ -5126,6 +5126,25 @@ static void Task_SacredAshDisplayHPRestored(u8 taskId)
 
 void ItemUseCB_EvolutionStone(u8 taskId, TaskFunc task)
 {
+    if (gSpecialVar_ItemId == ITEM_COSMIC_STONE)
+    {
+        struct Pokemon *mon = &gPlayerParty[gPartyMenu.slotId];
+        u16 target = GetEvolutionTargetSpecies(mon, EVO_MODE_ITEM_USE, ITEM_COSMIC_STONE);
+        if (target == SPECIES_COSMICCLAW && CheckBagHasItem(ITEM_COSMIC_STONE, 1))
+        {
+            gCB2_AfterEvolution = gPartyMenu.exitCallback;
+            BeginEvolutionScene(mon, target, TRUE, gPartyMenu.slotId);
+            FreePartyPointers();
+            return;
+        }
+        PlaySE(SE_SELECT);
+        gPartyMenuUseExitCallback = FALSE;
+        DisplayPartyMenuMessage(gText_WontHaveEffect, TRUE);
+        ScheduleBgCopyTilemapToVram(2);
+        gTasks[taskId].func = task;
+        return;
+    }
+
     PlaySE(SE_SELECT);
     gCB2_AfterEvolution = gPartyMenu.exitCallback;
     if (ExecuteTableBasedItemEffect_(gPartyMenu.slotId, gSpecialVar_ItemId, 0))

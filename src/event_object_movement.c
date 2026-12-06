@@ -475,6 +475,11 @@ const u8 gInitialMovementTypeFacingDirections[] = {
 #define OBJ_EVENT_PAL_TAG_YUNA                    0x1125
 #define OBJ_EVENT_PAL_TAG_EREE                    0x1126
 #define OBJ_EVENT_PAL_TAG_KRITTY_ROYALS 0x1128
+#define OBJ_EVENT_PAL_TAG_FOOD_PIZZA_JUDGE 0x112B
+#define OBJ_EVENT_PAL_TAG_FOOD_CRIME_STEAK 0x112C
+#define OBJ_EVENT_PAL_TAG_FOOD_DONUT_POLICE 0x112D
+#define OBJ_EVENT_PAL_TAG_FOOD_PIZZA_STUDENT 0x112E
+#define OBJ_EVENT_PAL_TAG_FOOD_DONUT_MAN 0x112F
 #define OBJ_EVENT_PAL_TAG_CHIBI 0x112A
 #define OBJ_EVENT_PAL_TAG_SKYLANDS 0x1129
 #define OBJ_EVENT_PAL_TAG_PROWER                  0x1127
@@ -527,6 +532,11 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Yuto,                  OBJ_EVENT_PAL_TAG_YUTO},
     {gObjectEventPal_Yuna,                  OBJ_EVENT_PAL_TAG_YUNA},
     {gObjectEventPal_Eree,                  OBJ_EVENT_PAL_TAG_EREE},
+    {gObjectEventPal_PizzaJudge, OBJ_EVENT_PAL_TAG_FOOD_PIZZA_JUDGE},
+    {gObjectEventPal_CrimeSteak, OBJ_EVENT_PAL_TAG_FOOD_CRIME_STEAK},
+    {gObjectEventPal_DonutPolice, OBJ_EVENT_PAL_TAG_FOOD_DONUT_POLICE},
+    {gObjectEventPal_PizzaStudent, OBJ_EVENT_PAL_TAG_FOOD_PIZZA_STUDENT},
+    {gObjectEventPal_DonutMan, OBJ_EVENT_PAL_TAG_FOOD_DONUT_MAN},
     {gObjectEventPal_Chibi, OBJ_EVENT_PAL_TAG_CHIBI},
     {gObjectEventPal_Skylands, OBJ_EVENT_PAL_TAG_SKYLANDS},
     {gObjectEventPal_KrittyRoyals,          OBJ_EVENT_PAL_TAG_KRITTY_ROYALS},
@@ -1944,6 +1954,19 @@ const struct ObjectEventGraphicsInfo *GetObjectEventGraphicsInfo(u8 graphicsId)
     case LAYOUT_REALM_KEEPER:
         if (graphicsId == OBJ_EVENT_GFX_REALM_KEEPER)
             return &sObjectEventGraphicsInfo_RealmKeeper;
+        break;
+    case LAYOUT_FOOD_REALM:
+    case LAYOUT_FOOD_COURT:
+        if (graphicsId == OBJ_EVENT_GFX_FOOD_PIZZA_JUDGE)
+            return &sObjectEventGraphicsInfo_PizzaJudge;
+        if (graphicsId == OBJ_EVENT_GFX_FOOD_CRIME_STEAK)
+            return &sObjectEventGraphicsInfo_CrimeSteak;
+        if (graphicsId == OBJ_EVENT_GFX_FOOD_DONUT_POLICE)
+            return &sObjectEventGraphicsInfo_DonutPolice;
+        if (graphicsId == OBJ_EVENT_GFX_FOOD_PIZZA_STUDENT)
+            return &sObjectEventGraphicsInfo_PizzaStudent;
+        if (graphicsId == OBJ_EVENT_GFX_FOOD_DONUT_MAN)
+            return &sObjectEventGraphicsInfo_DonutMan;
         break;
     case LAYOUT_CHIBI_VERSE:
     case LAYOUT_CHIBI_HOME:

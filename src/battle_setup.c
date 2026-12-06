@@ -985,6 +985,8 @@ static u16 TrainerIdToFlag(u16 trainerId)
 {
     if (trainerId == TRAINER_CHIBI_KING)
         return FLAG_CHIBI_TRAINER_WON;
+    if (trainerId == TRAINER_CRIME_STEAK)
+        return FLAG_FOOD_TRAINER_WON;
     return TRAINER_FLAGS_START + trainerId;
 }
 

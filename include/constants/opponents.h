@@ -871,7 +871,8 @@
 #define TRAINER_SKYLANDS_BOTHANIE 862
 #define TRAINER_SKYLANDS_LEO 863
 #define TRAINER_CHIBI_KING 864
-#define TRAINERS_COUNT                      865
+#define TRAINER_CRIME_STEAK 865
+#define TRAINERS_COUNT                      866
 #define MAX_TRAINERS_COUNT                  864
 
 #endif  // GUARD_CONSTANTS_OPPONENTS_H

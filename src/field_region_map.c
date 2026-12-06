@@ -235,6 +235,12 @@ static s8 GetCurrentWorldMapNode(void)
     case MAP_CHIBI_BUILD_SOUTH:
     case MAP_CHIBI_SOCK_SOUTH:
         return NODE_CHIBI_VERSE;
+    case MAP_FOOD_REALM:
+    case MAP_FOOD_INVESTIGATION:
+    case MAP_FOOD_MANSION:
+    case MAP_FOOD_MARKET:
+    case MAP_FOOD_COURT:
+        return NODE_FOOD_REALM;
     default:
         return -1;
     }

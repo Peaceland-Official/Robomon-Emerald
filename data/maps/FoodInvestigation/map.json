@@ -1,0 +1,37 @@
+{
+  "id": "MAP_FOOD_INVESTIGATION",
+  "name": "FoodInvestigation",
+  "layout": "LAYOUT_FOOD_INVESTIGATION",
+  "music": "MUS_DUMMY",
+  "region_map_section": "MAPSEC_SKYLANDS",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [],
+  "warp_events": [],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 7,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FoodRealm_ExitInvestigation"
+    },
+    {
+      "type": "sign",
+      "x": 7,
+      "y": 4,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "FoodRealm_Evidence"
+    }
+  ]
+}

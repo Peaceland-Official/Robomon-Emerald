@@ -12,6 +12,8 @@
 #include "link_rfu.h"
 #include "m4a.h"
 #include "main.h"
+#include "event_data.h"
+#include "item.h"
 #include "menu.h"
 #include "overworld.h"
 #include "palette.h"
@@ -733,6 +735,11 @@ static void Task_EvolutionScene(u8 taskId)
             BattlePutTextOnWindow(gStringVar4, B_WIN_MSG);
             PlayBGM(MUS_EVOLVED);
             gTasks[taskId].tState++;
+            if (gTasks[taskId].tPostEvoSpecies == SPECIES_COSMICCLAW)
+            {
+                RemoveBagItem(ITEM_COSMIC_STONE, 1);
+                FlagSet(FLAG_FOOD_STONE_SPENT);
+            }
             SetMonData(mon, MON_DATA_SPECIES, (void *)(&gTasks[taskId].tPostEvoSpecies));
             CalculateMonStats(mon);
             EvolutionRenameMon(mon, gTasks[taskId].tPreEvoSpecies, gTasks[taskId].tPostEvoSpecies);

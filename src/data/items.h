@@ -1,3 +1,6 @@
+static const u8 sMysteriousKeyDesc[] = _("Opens a hidden\npassage in the\nFood Realm.");
+static const u8 sCosmicStoneDesc[] = _("A unique stone that\nevolves Tigerclaw.");
+
 const struct Item gItems[] =
 {
     [ITEM_NONE] =
@@ -4330,6 +4333,26 @@ const struct Item gItems[] =
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
     },
 
+    [ITEM_MYSTERIOUS_KEY] =
+    {
+        .name = _("MYSTERY KEY"),
+        .itemId = ITEM_MYSTERIOUS_KEY,
+        .description = sMysteriousKeyDesc,
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_FIELD,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+    },
+    [ITEM_COSMIC_STONE] =
+    {
+        .name = _("COSMIC STONE"),
+        .itemId = ITEM_COSMIC_STONE,
+        .description = sCosmicStoneDesc,
+        .importance = 1,
+        .pocket = POCKET_ITEMS,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_EvolutionStone,
+    },
     [ITEM_VERY_IMPORTANT_LETTER] =
     {
         .name = _("VIP LETTER"),
