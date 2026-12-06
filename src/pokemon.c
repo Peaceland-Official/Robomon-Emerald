@@ -5724,6 +5724,8 @@ bool8 IsRobomonSpecies(u16 species)
     return (species >= SPECIES_WATCHEREE && species <= SPECIES_CHIBI_KING)
         || (species >= SPECIES_CHIBIBUILD && species <= SPECIES_CHIBIKING_BUILDING)
         || species == SPECIES_RITTY
+        || species == SPECIES_LILY
+        || species == SPECIES_MAD_SCIENTIST
         || (species >= SPECIES_DONUT_KID && species <= SPECIES_PIZZA_STUDENT)
         || (species >= SPECIES_PIZZA_JUDGE && species <= SPECIES_CRIMINAL_STEAK)
         || species == SPECIES_TIGERCLAW

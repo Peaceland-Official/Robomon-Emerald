@@ -2235,6 +2235,8 @@ static const u8 sText_Chapter69[] = _("CHIBIBUILD");
 static const u8 sText_Chapter70[] = _("CHIBISOCK");
 static const u8 sText_Chapter71[] = _("CHIBIKING BUILDING");
 static const u8 sText_Food72[] = _("Ritty");
+static const u8 sText_Food73[] = _("Lily");
+static const u8 sText_Food74[] = _("Riot / TMS");
 static const u8 sText_Food75[] = _("Donut Kid");
 static const u8 sText_Food76[] = _("Donut Man");
 static const u8 sText_Food77[] = _("Donut Police");
@@ -2242,6 +2244,7 @@ static const u8 sText_Food78[] = _("Pizza Student");
 static const u8 sText_Food79[] = _("Pizza Judge");
 static const u8 sText_Food80[] = _("Crime Steak");
 static const u8 sText_Food81[] = _("Criminal Steak");
+static const u8 sText_Food82[] = _("TigerClaw");
 static const u8 sText_Food83[] = _("CosmicClaw");
 // Chapter numbers are display metadata. Internal IDs and save flags stay stable.
 static const struct
@@ -2261,6 +2264,8 @@ static const struct
     {NATIONAL_DEX_COMBUSKEN, 70, FLAG_CHIBI_WELCOMED, sText_Chapter70, NULL},
     {NATIONAL_DEX_BLAZIKEN, 71, FLAG_CHIBI_WELCOMED, sText_Chapter71, NULL},
     {NATIONAL_DEX_POOCHYENA, 72, FLAG_CHIBI_LIBERATED, sText_Food72, NULL},
+    {NATIONAL_DEX_MIGHTYENA, 73, FLAG_CHIBI_LIBERATED, sText_Food73, NULL},
+    {NATIONAL_DEX_WURMPLE, 74, FLAG_CHIBI_LIBERATED, sText_Food74, NULL},
     {NATIONAL_DEX_SILCOON, 75, FLAG_FOOD_EVIDENCE, sText_Food75, NULL},
     {NATIONAL_DEX_BEAUTIFLY, 76, FLAG_FOOD_EVIDENCE, sText_Food76, NULL},
     {NATIONAL_DEX_CASCOON, 77, FLAG_FOOD_EVIDENCE, sText_Food77, NULL},
@@ -2268,6 +2273,7 @@ static const struct
     {NATIONAL_DEX_LOMBRE, 79, FLAG_FOOD_EVIDENCE, sText_Food79, NULL},
     {NATIONAL_DEX_LUDICOLO, 80, FLAG_FOOD_EVIDENCE, sText_Food80, NULL},
     {NATIONAL_DEX_SEEDOT, 81, FLAG_FOOD_EVIDENCE, sText_Food81, NULL},
+    {NATIONAL_DEX_NUZLEAF, 82, FLAG_FOOD_EVIDENCE, sText_Food82, NULL},
     {NATIONAL_DEX_SHIFTRY, 83, FLAG_FOOD_EVIDENCE, sText_Food83, NULL},
     {NATIONAL_DEX_OLD_UNOWN_T, 37, 0, sText_BabyCivillian, sText_BabyCivillianDesc},
     {NATIONAL_DEX_OLD_UNOWN_U, 39, 0, sText_BabyTricky, sText_BabyTrickyDesc},

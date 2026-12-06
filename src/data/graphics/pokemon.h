@@ -449,3 +449,39 @@ const u32 gMonPalette_Cosmicclaw[] = INCGFX_U32("graphics/pokemon/cosmicclaw/nor
 const u32 gMonShinyPalette_Cosmicclaw[] = INCGFX_U32("graphics/pokemon/cosmicclaw/shiny.pal", ".gbapal.lz");
 
 const u8 gMonIcon_Cosmicclaw[] = INCGFX_U8("graphics/pokemon/cosmicclaw/icon.png", ".4bpp");
+
+const u32 gMonFrontPic_Lily[] = INCGFX_U32("graphics/pokemon/lily/anim_front.png", ".4bpp.lz");
+
+const u32 gMonStillFrontPic_Lily[] = INCGFX_U32("graphics/pokemon/lily/front.png", ".4bpp.lz");
+
+const u32 gMonBackPic_Lily[] = INCGFX_U32("graphics/pokemon/lily/back.png", ".4bpp.lz");
+
+const u32 gMonPalette_Lily[] = INCGFX_U32("graphics/pokemon/lily/normal.pal", ".gbapal.lz");
+
+const u32 gMonShinyPalette_Lily[] = INCGFX_U32("graphics/pokemon/lily/shiny.pal", ".gbapal.lz");
+
+const u8 gMonIcon_Lily[] = INCGFX_U8("graphics/pokemon/lily/icon.png", ".4bpp");
+
+const u32 gMonFrontPic_MadScientist[] = INCGFX_U32("graphics/pokemon/mad_scientist/anim_front.png", ".4bpp.lz");
+
+const u32 gMonStillFrontPic_MadScientist[] = INCGFX_U32("graphics/pokemon/mad_scientist/front.png", ".4bpp.lz");
+
+const u32 gMonBackPic_MadScientist[] = INCGFX_U32("graphics/pokemon/mad_scientist/back.png", ".4bpp.lz");
+
+const u32 gMonPalette_MadScientist[] = INCGFX_U32("graphics/pokemon/mad_scientist/normal.pal", ".gbapal.lz");
+
+const u32 gMonShinyPalette_MadScientist[] = INCGFX_U32("graphics/pokemon/mad_scientist/shiny.pal", ".gbapal.lz");
+
+const u8 gMonIcon_MadScientist[] = INCGFX_U8("graphics/pokemon/mad_scientist/icon.png", ".4bpp");
+
+const u32 gMonFrontPic_TigerClaw[] = INCGFX_U32("graphics/pokemon/tigerclaw/anim_front.png", ".4bpp.lz");
+
+const u32 gMonStillFrontPic_TigerClaw[] = INCGFX_U32("graphics/pokemon/tigerclaw/front.png", ".4bpp.lz");
+
+const u32 gMonBackPic_TigerClaw[] = INCGFX_U32("graphics/pokemon/tigerclaw/back.png", ".4bpp.lz");
+
+const u32 gMonPalette_TigerClaw[] = INCGFX_U32("graphics/pokemon/tigerclaw/normal.pal", ".gbapal.lz");
+
+const u32 gMonShinyPalette_TigerClaw[] = INCGFX_U32("graphics/pokemon/tigerclaw/shiny.pal", ".gbapal.lz");
+
+const u8 gMonIcon_TigerClaw[] = INCGFX_U8("graphics/pokemon/tigerclaw/icon.png", ".4bpp");

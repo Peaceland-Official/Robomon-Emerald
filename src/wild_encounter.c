@@ -604,7 +604,10 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
         u8 level = 43 + Random() % 5;
         if (Random() % 100 < 10 && IsWildLevelAllowedByRepel(level))
         {
-            CreateWildMon(SPECIES_RITTY, level);
+            u16 roll = Random() % 100;
+            u16 species = roll < 60 ? SPECIES_RITTY
+                : roll < 85 ? SPECIES_LILY : SPECIES_MAD_SCIENTIST;
+            CreateWildMon(species, level);
             BattleSetup_StartWildBattle();
             return TRUE;
         }
@@ -626,8 +629,9 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
         if (!IsWildLevelAllowedByRepel(level))
             return FALSE;
         roll = Random() % 100;
-        species = roll < 45 ? SPECIES_DONUT_KID
-            : roll < 75 ? SPECIES_DONUT_MAN : SPECIES_PIZZA_STUDENT;
+        species = roll < 40 ? SPECIES_DONUT_KID
+            : roll < 65 ? SPECIES_DONUT_MAN
+            : roll < 85 ? SPECIES_PIZZA_STUDENT : SPECIES_TIGERCLAW;
         CreateWildMon(species, level);
         BattleSetup_StartWildBattle();
         return TRUE;
