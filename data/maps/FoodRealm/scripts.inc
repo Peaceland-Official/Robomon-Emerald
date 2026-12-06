@@ -12,8 +12,8 @@ FoodRealm_ChangeWall:
     return
 
 FoodRealm_Enter::
-    goto_if_unset FLAG_CHIBI_LIBERATED, RealmVoid_Locked
     lockall
+    goto_if_unset FLAG_CHIBI_LIBERATED, FoodRealm_PortalLocked
     setvar VAR_0x8004, 0
 FoodRealm_CheckRitty:
     specialvar VAR_RESULT, ScriptGetPartyMonSpecies
@@ -23,8 +23,12 @@ FoodRealm_CheckRitty:
     msgbox FoodRealm_NeedRitty, MSGBOX_DEFAULT
     goto FoodRealm_Release
 
+FoodRealm_PortalLocked:
+    msgbox FoodRealm_PortalLockedText, MSGBOX_DEFAULT
+    goto FoodRealm_Release
+
 FoodRealm_Offer:
-    msgbox RealmVoid_ChibiQuestion, MSGBOX_YESNO
+    msgbox FoodRealm_PortalQuestion, MSGBOX_YESNO
     goto_if_ne VAR_RESULT, YES, FoodRealm_Release
     warp MAP_FOOD_REALM, 16, 23
     waitstate
@@ -183,6 +187,11 @@ FoodRealm_Release:
     releaseall
     end
 
+FoodRealm_PortalLockedText:
+    .string "Food Realm portal.\n"
+    .string "Opens after you help the ChibiVerse.$"
+FoodRealm_PortalQuestion:
+    .string "Enter the Food Realm?$"
 FoodRealm_NeedRitty:
     .string "I’m pretty sure you need a specific\n"
     .string "cat ROBOMON to enter this realm.$"
