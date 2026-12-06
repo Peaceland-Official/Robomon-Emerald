@@ -7,6 +7,9 @@
 #include "money.h"
 #include "naming_screen.h"
 #include "list_menu.h"
+#include "field_screen_effect.h"
+#include "pokemon_storage_system.h"
+#include "pokedex.h"
 #include "palette.h"
 #include "task.h"
 #include "sound.h"
@@ -34,6 +37,7 @@ enum
     CHEAT_NOBATTLES,
     CHEAT_MAXGEAR,
     CHEAT_MAXPARTY,
+    CHEAT_TPANYWHERE,
 };
 
 static const u8 sCheatCodes[][12] =
@@ -48,6 +52,7 @@ static const u8 sCheatCodes[][12] =
     [CHEAT_NOBATTLES] = _("NOBATTLES"),
     [CHEAT_MAXGEAR] = _("MAXGEAR"),
     [CHEAT_MAXPARTY] = _("MAXPARTY"),
+    [CHEAT_TPANYWHERE] = _("TPANYWHERE"),
 };
 
 static const struct
@@ -234,7 +239,223 @@ static const struct ListMenuItem sSelectableCheats[] =
     {sCheatCodes[CHEAT_NOBATTLES], CHEAT_NOBATTLES},
     {sCheatCodes[CHEAT_MAXGEAR], CHEAT_MAXGEAR},
     {sCheatCodes[CHEAT_MAXPARTY], CHEAT_MAXPARTY},
+    {sCheatCodes[CHEAT_TPANYWHERE], CHEAT_TPANYWHERE},
 };
+
+
+static const u8 sTpEtty[] = _("ETTY");
+static const u8 sTpMining[] = _("MININGVILLE");
+static const u8 sTpKritty[] = _("KRITTY");
+static const u8 sTpSkylands[] = _("SKYLANDS");
+static const u8 sTpChibi[] = _("CHIBIVERSE");
+static const u8 sTpFood[] = _("FOOD REALM");
+static const u8 sTpVoid[] = _("VOID");
+static const u8 sTpNeedStarter[] = _("Choose your starter first!");
+static const u8 sTpFull[] = _("Make room in your ROBOMON Box.");
+static const u8 sTpItemsFull[] = _("Make room in your Bag first.");
+
+static const struct ListMenuItem sTpRealms[] =
+{
+    {sTpEtty, 0}, {sTpMining, 1}, {sTpKritty, 2},
+    {sTpSkylands, 3}, {sTpChibi, 4}, {sTpFood, 5}, {sTpVoid, 6},
+};
+
+static const struct { u16 species; u8 chapter; u8 level; } sTpRoster[] =
+{
+    {SPECIES_ARON, 0, 5}, {SPECIES_ZIGZAGOON, 0, 5}, {SPECIES_TREECKO, 0, 5},
+    {SPECIES_BILLY, 0, 16}, {SPECIES_WATCHEREE, 0, 18},
+    {SPECIES_CIVILLIAN, 0, 10}, {SPECIES_BABY_CIVILLIAN, 0, 5},
+    {SPECIES_BABY_TRICKY, 0, 5}, {SPECIES_TRICKY, 0, 10},
+    {SPECIES_THE_CONTROLLER, 0, 30},
+    {SPECIES_PROWER, 1, 30}, {SPECIES_BEAST_PROWER, 1, 40},
+    {SPECIES_JULIET, 2, 32}, {SPECIES_JULITHRA, 2, 40},
+    {SPECIES_CHANCELLOR, 2, 35}, {SPECIES_SHADOW, 2, 36},
+    {SPECIES_SPRIT, 3, 30}, {SPECIES_NOBLE_SPRIT, 3, 35}, {SPECIES_KING_SPRIT, 3, 40},
+    {SPECIES_LEO, 3, 36}, {SPECIES_LEON, 3, 38}, {SPECIES_LEGHOST, 3, 40},
+    {SPECIES_BOTHANIE, 3, 36}, {SPECIES_BOQUEEN, 3, 38}, {SPECIES_BOGHOST, 3, 40},
+    {SPECIES_CHIBI_KID, 4, 25}, {SPECIES_CHIBI_MAN, 4, 30},
+    {SPECIES_SPOILED_CHIBI_KID, 4, 35}, {SPECIES_CHIBI_KING, 4, 50},
+    {SPECIES_CHIBIBUILD, 4, 34}, {SPECIES_CHIBISOCK, 4, 38}, {SPECIES_CHIBIKING_BUILDING, 4, 42},
+    {SPECIES_RITTY, 4, 30}, {SPECIES_LILY, 4, 30}, {SPECIES_MAD_SCIENTIST, 4, 35},
+};
+
+static bool8 TpOwnsSpecies(u16 species)
+{
+    u8 i, b;
+    for (i = 0; i < PARTY_SIZE; i++)
+        if (GetMonData(&gPlayerParty[i], MON_DATA_SPECIES) == species)
+            return TRUE;
+    if (FlagGet(FLAG_KRITTY_TRAINING_OCCUPIED)
+        && GetMonData(&gSaveBlock1Ptr->trainingDeposit.mon, MON_DATA_SPECIES) == species)
+        return TRUE;
+    for (b = 0; b < TOTAL_BOXES_COUNT; b++)
+        for (i = 0; i < IN_BOX_COUNT; i++)
+            if (GetBoxMonDataAt(b, i, MON_DATA_SPECIES) == species)
+                return TRUE;
+    return FALSE;
+}
+
+static const u16 sTpEttyFlags[] = {
+    FLAG_ETTY_EREE_DEFEATED, FLAG_ETTY_EREE_FIRE_STONE_TAKEN,
+    FLAG_ETTY_EREE_REWARD_HIDDEN, FLAG_ETTY_EREE_GUARD_OIL_GIVEN,
+    FLAG_ETTY_CONTROLLER_RESOLVED, FLAG_ETTY_BOAT_REPAIRED,
+    FLAG_ROBOMON_WORLD_MAP_RECEIVED, FLAG_SYS_POKEMON_GET, FLAG_SYS_POKEDEX_GET
+};
+static const u16 sTpMiningFlags[] = {
+    FLAG_MININGVILLE_ARRIVED_BY_BOAT, FLAG_MININGVILLE_PEOPLE_FREED,
+    FLAG_MININGVILLE_GUARD_ESCORTED, FLAG_MININGVILLE_CAFETERIA_NOTE_READ,
+    FLAG_MININGVILLE_JUSWER_WARNED, FLAG_MININGVILLE_GUARDS_HANDLED,
+    FLAG_MININGVILLE_PROWER_CAUGHT, FLAG_MININGVILLE_PROWER_GREETED,
+    FLAG_MININGVILLE_JADEN_OIL_GIVEN, FLAG_MININGVILLE_JADEN_BOARDS_GIVEN,
+    FLAG_HIDE_MININGVILLE_JADEN, FLAG_HIDE_MININGVILLE_EXIT_GUARD,
+    FLAG_HIDE_MININGVILLE_DUNGEON_PROWER, FLAG_HIDE_MININGVILLE_DUNGEON_GUARDS,
+    FLAG_MININGVILLE_PRISONER_WEST_SPOKEN, FLAG_MININGVILLE_PRISONER_EAST_SPOKEN,
+    FLAG_MININGVILLE_PRISONER_LOWER_WEST_SPOKEN, FLAG_MININGVILLE_PRISONER_LOWER_EAST_SPOKEN
+};
+static const u16 sTpKrittyFlags[] = {
+    FLAG_KRITTY_ARRIVED, FLAG_KRITTY_BEDROOM_SCENE, FLAG_KRITTY_EARPIECE,
+    FLAG_KRITTY_BARREL, FLAG_KRITTY_PLATE, FLAG_KRITTY_DIARY,
+    FLAG_KRITTY_ESCAPED, FLAG_KRITTY_JULIET_BEATEN, FLAG_KRITTY_LIBERATED,
+    FLAG_KRITTY_SEARCH_SCENE, FLAG_HIDE_KRITTY_SEARCH_PARTY, FLAG_HIDE_KRITTY_HALL_JULIET
+};
+static const u16 sTpSkyFlags[] = {
+    FLAG_SKYLANDS_ARRIVED, FLAG_SKYLANDS_PALACE_BRIEFED, FLAG_SKYLANDS_LIBERATED,
+    FLAG_SKYLANDS_CONFRONTED, FLAG_SKYLANDS_REWARD_MONEY,
+    FLAG_SKYLANDS_REWARD_BOARDS, FLAG_SKYLANDS_REWARD_GEARS
+};
+static const u16 sTpChibiFlags[] = {
+    FLAG_CHIBI_WELCOMED, FLAG_CHIBI_LIBERATED, FLAG_CHIBI_MAYOR_MET,
+    FLAG_CHIBI_KING_CAUGHT, FLAG_CHIBI_DISC_GIVEN, FLAG_HIDE_CHIBI_JADEN,
+    FLAG_CHIBI_BUILD_CAUGHT, FLAG_CHIBI_SOCK_CAUGHT, FLAG_CHIBI_PALACE_CAUGHT,
+    FLAG_CHIBI_BUILD_EAST_CAUGHT, FLAG_CHIBI_SOCK_EAST_CAUGHT,
+    FLAG_CHIBI_BUILD_SOUTH_CAUGHT, FLAG_CHIBI_SOCK_SOUTH_CAUGHT
+};
+static void TpSetFlags(const u16 *flags, u16 count)
+{
+    u16 i;
+    for (i = 0; i < count; i++)
+        FlagSet(flags[i]);
+}
+
+static void TpApplyRealm(u8 realm)
+{
+    u16 i, needed = 0, freeSlots = PARTY_SIZE - CalculatePlayerPartyCount();
+    u8 b;
+    u8 chapter = realm == 6 ? 4 : realm;
+    u16 map = MAP_ETTY;
+    s8 x = 14, y = 9;
+    struct Pokemon mon;
+
+    if (!CalculatePlayerPartyCount())
+    {
+        ShowCheatResult(sTpNeedStarter);
+        return;
+    }
+
+    for (i = 0; i < ARRAY_COUNT(sTpRoster); i++)
+        if (sTpRoster[i].chapter < chapter && !TpOwnsSpecies(sTpRoster[i].species))
+            needed++;
+    for (b = 0; b < TOTAL_BOXES_COUNT; b++)
+        freeSlots += IN_BOX_COUNT - CountMonsInBox(b);
+    if (needed > freeSlots)
+    {
+        ShowCheatResult(sTpFull);
+        return;
+    }
+    if ((chapter > 0 && !CheckBagHasItem(ITEM_WORLD_MAP, 1) && !CheckBagHasSpace(ITEM_WORLD_MAP, 1))
+        || (chapter > 2 && !CheckBagHasItem(ITEM_VERY_IMPORTANT_LETTER, 1) && !CheckBagHasSpace(ITEM_VERY_IMPORTANT_LETTER, 1)))
+    {
+        ShowCheatResult(sTpItemsFull);
+        return;
+    }
+    if (chapter > 0 && !CheckBagHasItem(ITEM_WORLD_MAP, 1))
+        AddBagItem(ITEM_WORLD_MAP, 1);
+    if (chapter > 2 && !CheckBagHasItem(ITEM_VERY_IMPORTANT_LETTER, 1))
+        AddBagItem(ITEM_VERY_IMPORTANT_LETTER, 1);
+    for (i = 0; i < ARRAY_COUNT(sTpRoster); i++)
+    {
+        u16 species = sTpRoster[i].species;
+        if (sTpRoster[i].chapter >= chapter || TpOwnsSpecies(species))
+            continue;
+        CreateMon(&mon, species, sTpRoster[i].level, 32, FALSE, 0, OT_ID_PLAYER_ID, 0);
+        if (GiveMonToPlayer(&mon) == MON_CANT_GIVE)
+        {
+            ShowCheatResult(sTpFull);
+            return;
+        }
+        GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_SET_SEEN);
+        GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_SET_CAUGHT);
+    }
+    if (chapter > 0)
+        TpSetFlags(sTpEttyFlags, ARRAY_COUNT(sTpEttyFlags));
+    if (chapter > 1)
+        TpSetFlags(sTpMiningFlags, ARRAY_COUNT(sTpMiningFlags));
+    if (chapter > 2)
+    {
+        TpSetFlags(sTpKrittyFlags, ARRAY_COUNT(sTpKrittyFlags));
+        FlagSet(FLAG_SKYLANDS_LETTER_RECEIVED);
+        FlagSet(FLAG_HIDE_ROUSE_LETTER_MOM);
+    }
+    if (chapter > 3)
+        TpSetFlags(sTpSkyFlags, ARRAY_COUNT(sTpSkyFlags));
+    if (chapter > 4)
+        TpSetFlags(sTpChibiFlags, ARRAY_COUNT(sTpChibiFlags));
+    switch (realm)
+    {
+    case 1: map = MAP_MINING_VILLE_ARRIVAL; x = 16; y = 14; FlagSet(FLAG_MININGVILLE_ARRIVED_BY_BOAT); break;
+    case 2: map = MAP_KRITTY_DOCKS; x = 10; y = 14; break;
+    case 3:
+        if (FlagGet(FLAG_SKYLANDS_LIBERATED))
+        { map = MAP_SKYLANDS_RESTORED; x = 16; y = 19; }
+        else
+        { map = MAP_SKYLANDS_DESTROYED; x = 16; y = 21; }
+        FlagSet(FLAG_SKYLANDS_ARRIVED);
+        break;
+    case 4: map = MAP_CHIBI_VERSE; x = 12; y = 15; break;
+    case 5: map = MAP_FOOD_REALM; x = 16; y = 23; break;
+    case 6: map = MAP_REALM_VOID; x = 9; y = 11; break;
+    }
+    SetWarpDestination(MAP_GROUP(map), MAP_NUM(map), WARP_ID_NONE, x, y);
+    DoWarp();
+}
+
+static void Task_SelectTpRealm(u8 taskId)
+{
+    s32 choice = ListMenu_ProcessInput(gTasks[taskId].data[0]);
+    if (choice == LIST_NOTHING_CHOSEN)
+        return;
+    DestroyListMenuTask(gTasks[taskId].data[0], NULL, NULL);
+    ClearStdWindowAndFrame(gTasks[taskId].data[1], TRUE);
+    RemoveWindow(gTasks[taskId].data[1]);
+    DestroyTask(taskId);
+    if (choice >= 0 && choice < ARRAY_COUNT(sTpRealms))
+        TpApplyRealm(choice);
+    else
+        OpenRobomonCheatEntry();
+}
+
+static void OpenTpRealmMenu(void)
+{
+    struct WindowTemplate window = {0, 2, 1, 17, 18, 15, 0x139};
+    struct ListMenuTemplate list = {0};
+    u8 taskId = CreateTask(Task_SelectTpRealm, 80);
+    u8 windowId = AddWindow(&window);
+    DrawStdWindowFrame(windowId, FALSE);
+    list.items = sTpRealms;
+    list.totalItems = ARRAY_COUNT(sTpRealms);
+    list.maxShowed = ARRAY_COUNT(sTpRealms);
+    list.windowId = windowId;
+    list.item_X = 8;
+    list.cursor_X = 0;
+    list.upText_Y = 3;
+    list.cursorPal = TEXT_COLOR_DARK_GRAY;
+    list.fillValue = TEXT_COLOR_WHITE;
+    list.cursorShadowPal = TEXT_COLOR_LIGHT_GRAY;
+    list.fontId = FONT_NORMAL;
+    gTasks[taskId].data[0] = ListMenuInit(&list, 0, 0);
+    gTasks[taskId].data[1] = windowId;
+    CopyWindowToVram(windowId, COPYWIN_FULL);
+}
 
 static void Task_SelectRobomonCheat(u8 taskId)
 {
@@ -245,7 +466,17 @@ static void Task_SelectRobomonCheat(u8 taskId)
     ClearStdWindowAndFrame(gTasks[taskId].data[1], TRUE);
     RemoveWindow(gTasks[taskId].data[1]);
     DestroyTask(taskId);
-    if (choice >= 0 && choice < ARRAY_COUNT(sCheatCodes))
+    if (choice == CHEAT_TPANYWHERE)
+    {
+        if (CalculatePlayerPartyCount())
+            OpenTpRealmMenu();
+        else
+        {
+            CleanupOverworldWindowsAndTilemaps();
+            ShowCheatResult(sTpNeedStarter);
+        }
+    }
+    else if (choice >= 0 && choice < ARRAY_COUNT(sCheatCodes))
     {
         StringCopy(sCheatEntry, sCheatCodes[choice]);
         CleanupOverworldWindowsAndTilemaps();
