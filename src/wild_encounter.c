@@ -598,7 +598,8 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
         return TRUE;
     }
 
-    if (gMapHeader.mapLayoutId == LAYOUT_ETTY_ROUSE_1F
+    if ((gMapHeader.mapLayoutId == LAYOUT_ETTY_ROUSE_1F
+      || gMapHeader.mapLayoutId == LAYOUT_ETTY_ROUSE_2F)
      && FlagGet(FLAG_CHIBI_LIBERATED) && gPlayerPartyCount != 0)
     {
         u8 level = 43 + Random() % 5;
