@@ -160,45 +160,61 @@ Kritty_Dungeon_PlayerFlees:
     step_end
 
 Kritty_Dungeon_ShadowQuestions:
-    .string "King Prower IV.. my owner..\nthe one who gifted this\p"
-    .string "kingdom - this palace to me.\nIs gone. Because of you.\p"
+    .string "King Shadow VI: King Prower IV..\n"
+    .string "my owner.. the one who gifted\p"
+    .string "this kingdom - this palace to\n"
+    .string "me. Is gone. Because of you.\p"
     .string "WHY?!$"
 
 Kritty_Dungeon_AnswerOneText:
-    .string "Because he was evil… he\nimprisoned his own residents!$"
+    .string "{PLAYER}: Because he was evil…\n"
+    .string "he imprisoned his own residents!$"
 
 Kritty_Dungeon_AnswerTwoText:
-    .string "He was very mean to his own\npeople! And he enslaved them!$"
+    .string "{PLAYER}: He was very mean to\n"
+    .string "his own people! And he enslaved\p"
+    .string "them!$"
 
 Kritty_Dungeon_AnswerThreeText:
-    .string "He was a bad King! He\ndeserved to be rusted!$"
+    .string "{PLAYER}: He was a bad King! He\n"
+    .string "deserved to be rusted!$"
 
 Kritty_Dungeon_ReplyOne:
-    .string "AWWW! THATS SUCH A SHAME!\nLOOK WHO IS GETTING\p"
+    .string "King Shadow VI: AWWW! THATS SUCH\n"
+    .string "A SHAME! LOOK WHO IS GETTING\p"
     .string "IMPRISONED NOW? HUH?!$"
 
 Kritty_Dungeon_ReplyTwo:
-    .string "He did?… I-I don’t know what\nto say… THAT’S SUCH A SMART\p"
-    .string "IDEA! GUARDS! WHY DIDN’T I\nTHINK OF THAT?!! AHAHAHA!$"
+    .string "King Shadow VI: He did?… I-I\n"
+    .string "don’t know what to say… THAT’S\p"
+    .string "SUCH A SMART IDEA! GUARDS! WHY\n"
+    .string "DIDN’T I THINK OF THAT?!!\p"
+    .string "AHAHAHA!$"
 
 Kritty_Dungeon_ReplyThree:
-    .string "PAH!! WELL SO DO YOU!$"
+    .string "King Shadow VI: PAH!! WELL SO DO\n"
+    .string "YOU!$"
 
 Kritty_Dungeon_VisitJuliet:
-    .string "Guards, let’s leave this\nprisoner and go check on my\p"
-    .string "lovely daughter, Juliet!$"
+    .string "King Shadow VI: Guards, let’s\n"
+    .string "leave this prisoner and go check\p"
+    .string "on my lovely daughter, Juliet!$"
 
 Kritty_Dungeon_Vents:
-    .string "{PLAYER}! It’s me! Jaden! I’m\nin the vents so you won’t be\p"
+    .string "Jaden: {PLAYER}! It’s me! Jaden!\n"
+    .string "I’m in the vents so you won’t be\p"
     .string "able to see me!$"
 
 Kritty_Dungeon_Earpiece:
     .string "An earpiece drops from above.$"
 
 Kritty_Dungeon_JadenTask:
-    .string "(Through the earpiece) You’ll\nbe able to communicate with\p"
-    .string "me from here! I’ve got to go!\nIn the meantime, search your\p"
-    .string "cell for anything useful!\nI’ll be back soon!$"
+    .string "Jaden: (Through the earpiece)\n"
+    .string "You’ll be able to communicate\p"
+    .string "with me from here! I’ve got to\n"
+    .string "go! In the meantime, search your\p"
+    .string "cell for anything useful! I’ll\n"
+    .string "be back soon!$"
 
 Kritty_Dungeon_FoundNothing:
     .string "You found nothing.$"
@@ -261,16 +277,28 @@ Kritty_Dungeon_TellJaden:
     .string "You told Jaden what you\nfound.$"
 
 Kritty_Dungeon_JadenRest:
-    .string "Someone rusted here? That’s\nso sad! I’m coming back! I’ve\p"
-    .string "got a plan! In the meantime,\nget some rest!$"
+    .string "Jaden: Someone rusted here?\n"
+    .string "That’s so sad! I’m coming back!\p"
+    .string "I’ve got a plan! In the\n"
+    .string "meantime, get some rest!$"
 
 Kritty_Dungeon_JadenPlan:
-    .string "After so many deaths of\nprisoners, Kritty decided to\p"
-    .string "feed their prisoners. When\nthey come to give you food,\p"
-    .string "I’ll distract them and you\nrun, okay?$"
+    .string "Jaden: After so many deaths of\n"
+    .string "prisoners, Kritty decided to\p"
+    .string "feed their prisoners. When they\n"
+    .string "come to give you food, I’ll\p"
+    .string "distract them and you run, okay?$"
 
 Kritty_Dungeon_Ghost:
-    .string "I’m a ghost from The Rusty\nRealm oooooo$"
+    .string "Jaden: I’m a ghost from The\n"
+    .string "Rusty Realm oooooo$"
 
 Kritty_Dungeon_GuardsFleeText:
-    .string "AAAAH A GHOST! IT’S A GHOST!\nRUN!!!$"
+    .string "Guards: AAAAH A GHOST! IT’S A\n"
+    .string "GHOST! RUN!!!$"
+
+Kritty_ExitDungeon::
+    lockall
+    warp MAP_KRITTY_HALL, 4, 3
+    waitstate
+    end

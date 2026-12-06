@@ -76,7 +76,7 @@ Skylands_Won:
     fadescreen FADE_TO_BLACK
     special SkylandsDaysLater
     waitstate
-    goto Skylands_WarpPalace
+    end
 
 Skylands_LeavePlaza::
     lockall
@@ -99,77 +99,86 @@ Skylands_QueenApproach:
     step_end
 
 Skylands_BothanieArrival:
-    .string "AHAHAHA! Still refusing to\n"
-    .string "surrender your precious little\p"
-    .string "kingdom?$"
+    .string "Bothanie: AHAHAHA! Still\n"
+    .string "refusing to surrender your\p"
+    .string "precious little kingdom?$"
 
 Skylands_LeoArrival:
-    .string "Just hand it over already! You’re\n"
-    .string "only making things worse for\p"
-    .string "yourselves!$"
+    .string "Leo: Just hand it over already!\n"
+    .string "You’re only making things worse\p"
+    .string "for yourselves!$"
 
 Skylands_KingRefuse:
-    .string "We shall never surrender our\n"
-    .string "kingdom to the likes of you!$"
+    .string "King Sprit: We shall never\n"
+    .string "surrender our kingdom to the\p"
+    .string "likes of you!$"
 
 Skylands_BothanieTaunt:
-    .string "Oh, how unfortunate!$"
+    .string "Bothanie: Oh, how unfortunate!$"
 
 Skylands_BothanieSees:
-    .string "Huh? Who’s this little thing?$"
+    .string "Bothanie: Huh? Who’s this little\n"
+    .string "thing?$"
 
 Skylands_LeoSees:
-    .string "Seriously? You’ve brought a CHILD\n"
-    .string "to defend your kingdom?!$"
+    .string "Leo: Seriously? You’ve brought a\n"
+    .string "CHILD to defend your kingdom?!$"
 
 Skylands_BothanieLaugh:
-    .string "AHAHAHAHA! How pathetic!$"
+    .string "Bothanie: AHAHAHAHA! How\n"
+    .string "pathetic!$"
 
 Skylands_QueenWarning:
-    .string "You would be wise not to\n"
-    .string "underestimate {PLAYER}.$"
+    .string "Queen Sprit: You would be wise\n"
+    .string "not to underestimate {PLAYER}.$"
 
 Skylands_BothanieDoubt:
-    .string "Oh, really?$"
+    .string "Bothanie: Oh, really?$"
 
 Skylands_LeoChallenge:
-    .string "Come on, then! Let’s see what this\n"
-    .string "kid can do!$"
+    .string "Leo: Come on, then! Let’s see\n"
+    .string "what this kid can do!$"
 
 Skylands_BothanieChallenge:
-    .string "Prepare to face us BOTH!$"
+    .string "Bothanie: Prepare to face us\n"
+    .string "BOTH!$"
 
 Skylands_BothanieLoss:
-    .string "WHAT?! HOW DID WE LOSE TO A\n"
-    .string "CHILD?!$"
+    .string "Bothanie: WHAT?! HOW DID WE LOSE\n"
+    .string "TO A CHILD?!$"
 
 Skylands_LeoLoss:
-    .string "I TOLD YOU WE SHOULD’VE LEFT\n"
-    .string "EARLIER!$"
+    .string "Leo: I TOLD YOU WE SHOULD’VE\n"
+    .string "LEFT EARLIER!$"
 
 Skylands_BothanieSnaps:
-    .string "SHUT UP, LEO!$"
+    .string "Bothanie: SHUT UP, LEO!$"
 
 Skylands_LeoLeaves:
-    .string "COME ON! LET’S GET OUT OF HERE!$"
+    .string "Leo: COME ON! LET’S GET OUT OF\n"
+    .string "HERE!$"
 
 Skylands_BothanieLeaves:
-    .string "THIS ISN’T OVER, YOU LITTLE BRAT!$"
+    .string "Bothanie: THIS ISN’T OVER, YOU\n"
+    .string "LITTLE BRAT!$"
 
 Skylands_KingVictory:
-    .string "You have done it!$"
+    .string "King Sprit: You have done it!$"
 
 Skylands_QueenVictory:
-    .string "Our kingdom has been saved!$"
+    .string "Queen Sprit: Our kingdom has\n"
+    .string "been saved!$"
 
 Skylands_KingThanks:
-    .string "On behalf of every inhabitant of\n"
-    .string "the Skylands, we offer you our\p"
-    .string "sincerest gratitude.$"
+    .string "King Sprit: On behalf of every\n"
+    .string "inhabitant of the Skylands, we\p"
+    .string "offer you our sincerest\n"
+    .string "gratitude.$"
 
 Skylands_QueenRepairs:
-    .string "We shall begin restoring our\n"
-    .string "kingdom immediately.$"
+    .string "Queen Sprit: We shall begin\n"
+    .string "restoring our kingdom\p"
+    .string "immediately.$"
 
 Skylands_Retry:
     .string "Your team has been restored. Try\n"

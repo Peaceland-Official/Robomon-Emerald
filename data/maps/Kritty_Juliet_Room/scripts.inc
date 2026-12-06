@@ -37,20 +37,32 @@ Kritty_Juliet_Room_Hide:
     step_end
 
 Kritty_Juliet_Room_Darling:
-    .string "Darling! Would you like\nanything to eat?$"
+    .string "King Shadow VI: Darling! Would\n"
+    .string "you like anything to eat?$"
 
 Kritty_Juliet_Room_Donuts:
-    .string "Gimme donuts.$"
+    .string "Juliet: Gimme donuts.$"
 
 Kritty_Juliet_Room_Order:
-    .string "YOU HEARD HER! GET HER\nDONUTS!$"
+    .string "King Shadow VI: YOU HEARD HER!\n"
+    .string "GET HER DONUTS!$"
 
 Kritty_Juliet_Room_Game:
-    .string "DADDY SHUT UP! I’M TRYNA BEAT\nMA GAME!$"
+    .string "Juliet: DADDY SHUT UP! I’M TRYNA\n"
+    .string "BEAT MA GAME!$"
 
 Kritty_Juliet_Room_Sorry:
-    .string "I’m so sorry, my princess!\nYou play your game in peace!$"
+    .string "King Shadow VI: I’m so sorry, my\n"
+    .string "princess! You play your game in\p"
+    .string "peace!$"
 
 Kritty_Juliet_Room_RollsEyes:
-    .string "(Rolls eyes) Yeah, yeah,\nwhatever daddy, hurry wit ma\p"
+    .string "Juliet: (Rolls eyes) Yeah, yeah,\n"
+    .string "whatever daddy, hurry wit ma\p"
     .string "donuts, already!$"
+
+Kritty_ExitBedroom::
+    lockall
+    warp MAP_KRITTY_HALL, 10, 3
+    waitstate
+    end

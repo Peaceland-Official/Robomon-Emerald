@@ -10,13 +10,15 @@ Skylands_Return::
     waitstate
     end
 Skylands_ReturnPrompt:
-    .string "Shall I take you back to the\nEtty dock?$"
+    .string "Sprit: Shall I take you back to\n"
+    .string "the Etty dock?$"
 
 Skylands_Citizen::
     msgbox Skylands_CitizenText, MSGBOX_NPC
     end
 Skylands_CitizenText:
-    .string "It is good to fly outside again.$"
+    .string "Sprit: It is good to fly outside\n"
+    .string "again.$"
 
 Skylands_WarpRestored::
     warp MAP_SKYLANDS_RESTORED, 16, 19
@@ -38,9 +40,11 @@ Skylands_GuardPeaceful:
     msgbox Skylands_GuardRestored, MSGBOX_NPC
     end
 Skylands_GuardAlert:
-    .string "Please stay on the sound paths.$"
+    .string "Noble Sprit: Please stay on the\n"
+    .string "sound paths.$"
 Skylands_GuardRestored:
-    .string "The streets are safe again.$"
+    .string "Noble Sprit: The streets are\n"
+    .string "safe again.$"
 
 Skylands_SetEttySprits::
     setflag FLAG_HIDE_ETTY_SKY_MESSENGER
@@ -74,6 +78,7 @@ Skylands_DepartDock::
     waitstate
     goto Skylands_WarpRestored
 Skylands_Coming:
-    .string "Thank you for coming.$"
+    .string "Sprit: Thank you for coming.$"
 Skylands_Revisit:
-    .string "Would you like to return to the\nSkylands?$"
+    .string "Sprit: Would you like to return\n"
+    .string "to the Skylands?$"

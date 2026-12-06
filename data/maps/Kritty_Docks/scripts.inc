@@ -85,22 +85,35 @@ Kritty_End:
     end
 
 Kritty_Docks_Whisper:
-    .string "(Whispers) This is that kid\nwho rusted King Prower, Your\p"
+    .string "Guard: (Whispers) This is that\n"
+    .string "kid who rusted King Prower, Your\p"
     .string "Majesty!$"
 
 Kritty_Docks_ShadowWhisper:
-    .string "(Whispers) Seriously?! What’s\na loser like {STR_VAR_1}\p"
-    .string "doing here?!$"
+    .string "King Shadow VI: (Whispers)\n"
+    .string "Seriously?! What’s a loser like\p"
+    .string "{STR_VAR_1} doing here?!$"
 
 Kritty_Docks_ShadowOrders:
-    .string "(Clears throat) Welcome!\nGuest of honour! Honour of\p"
-    .string "killing my owner?! AND YOU\nTHINK YOU CAN JUST WALTZ IN\p"
-    .string "HERE?!!!! YOU SHALL BE\nPUNISHED! GUARDS! Throw this…\p"
-    .string "THING into the DUNGEONS,\nIMMEDIATELY, whilst I decide\p"
-    .string "{STR_VAR_2} punishment!!!$"
+    .string "King Shadow VI: (Clears throat)\n"
+    .string "Welcome! Guest of honour! Honour\p"
+    .string "of killing my owner?! AND YOU\n"
+    .string "THINK YOU CAN JUST WALTZ IN\p"
+    .string "HERE?!!!! YOU SHALL BE PUNISHED!\n"
+    .string "GUARDS! Throw this… THING into\p"
+    .string "the DUNGEONS, IMMEDIATELY,\n"
+    .string "whilst I decide {STR_VAR_2}\p"
+    .string "punishment!!!$"
 
 Kritty_Docks_Guards:
-    .string "Yes, Your Highness!$"
+    .string "Guards: Yes, Your Highness!$"
 
 Kritty_Docks_Return:
-    .string "Ready to go back to\nMiningVille?$"
+    .string "Boatman: Ready to go back to\n"
+    .string "MiningVille?$"
+
+Kritty_EnterCastle::
+    lockall
+    warp MAP_KRITTY_HALL, 10, 12
+    waitstate
+    end

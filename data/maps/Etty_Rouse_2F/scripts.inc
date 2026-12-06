@@ -56,9 +56,11 @@ Rouse_LetterMomDepart:
     step_end
 
 Rouse_LetterRikuText:
-    .string "Hey! Son, someone gave you a\nletter!$"
+    .string "Mom: Hey! Son, someone gave you\n"
+    .string "a letter!$"
 Rouse_LetterMeiText:
-    .string "Hey! Sweetie, someone gave you\na letter!$"
+    .string "Mom: Hey! Sweetie, someone gave\n"
+    .string "you a letter!$"
 Rouse_LetterReceivedText:
     .string "MOM gave you a Very Important\nLetter!$"
 Rouse_LetterBagFullText:

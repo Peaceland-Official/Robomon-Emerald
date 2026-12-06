@@ -4348,6 +4348,14 @@ static const struct WindowTemplate sSkylandsDaysWindow =
 
 static const u8 sSkylandsDaysLaterText[] = _("Several Days Later…");
 
+static void SkylandsLoadRestoredPalace(void)
+{
+    SetWarpDestination(MAP_GROUP(MAP_SKYLANDS_PALACE), MAP_NUM(MAP_SKYLANDS_PALACE), -1, 8, 11);
+    WarpIntoMap();
+    gFieldCallback = FieldCB_DefaultWarpExit;
+    SetMainCallback2(CB2_LoadMap);
+}
+
 static void Task_SkylandsDaysLater(u8 taskId)
 {
     u8 window = gTasks[taskId].data[1];
@@ -4365,7 +4373,7 @@ static void Task_SkylandsDaysLater(u8 taskId)
         ScheduleBgCopyTilemapToVram(0);
     }
     DestroyTask(taskId);
-    ScriptContext_Enable();
+    SkylandsLoadRestoredPalace();
 }
 
 void SkylandsDaysLater(void)
@@ -4375,7 +4383,7 @@ void SkylandsDaysLater(void)
     u8 window;
     if (task == TASK_NONE)
     {
-        ScriptContext_Enable();
+        SkylandsLoadRestoredPalace();
         return;
     }
     window = AddWindow(&sSkylandsDaysWindow);

@@ -56,7 +56,8 @@ Skylands_AskEscort::
     goto Skylands_WarpPalace
 
 Skylands_EscortInstruction:
-    .string "This way to the royal palace.$"
+    .string "Sprit: This way to the royal\n"
+    .string "palace.$"
 
 Skylands_EnterPalace::
     lockall

@@ -52,29 +52,41 @@ Kritty_Training_Station_NoMoney:
     goto Kritty_Release
 
 Kritty_Training_Station_Offer:
-    .string "Choose a training package for\n"
-    .string "one ROBOMON.$"
+    .string "Attendant: Choose a training\n"
+    .string "package for one ROBOMON.$"
 
 Kritty_Training_Station_KeepOneText:
-    .string "Keep at least one other ROBOMON\n"
-    .string "in your party to train here.$"
+    .string "Attendant: Keep at least one\n"
+    .string "other ROBOMON in your party to\p"
+    .string "train here.$"
 
 Kritty_Training_Station_Confirm:
-    .string "Pay for the training package?$"
+    .string "Attendant: Pay for the training\n"
+    .string "package?$"
 
 Kritty_Training_Station_IneligibleText:
-    .string "Choose a ROBOMON below Lv100.$"
+    .string "Attendant: Choose a ROBOMON\n"
+    .string "below Lv100.$"
 
 Kritty_Training_Station_NoMoneyText:
-    .string "You don’t have enough money.$"
+    .string "Attendant: You don’t have enough\n"
+    .string "money.$"
 
 Kritty_Training_Station_Done:
-    .string "Your ROBOMON finished training!$"
+    .string "Attendant: Your ROBOMON finished\n"
+    .string "training!$"
 
 Kritty_Training_Station_Deposited:
-    .string "We’ll look after your ROBOMON.\n"
-    .string "Talk to me when you’re back!$"
+    .string "Attendant: We’ll look after your\n"
+    .string "ROBOMON. Talk to me when you’re\p"
+    .string "back!$"
 
 Kritty_Training_Station_FullText:
-    .string "Make room in your party to\n"
-    .string "collect your ROBOMON.$"
+    .string "Attendant: Make room in your\n"
+    .string "party to collect your ROBOMON.$"
+
+Kritty_ExitTraining::
+    lockall
+    warp MAP_KRITTY_HALL, 16, 3
+    waitstate
+    end

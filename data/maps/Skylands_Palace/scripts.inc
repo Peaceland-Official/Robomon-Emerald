@@ -96,79 +96,84 @@ Skylands_GiftsFull:
     goto Skylands_RepeatTravel
 
 Skylands_KingOrders:
-    .string "Guard the remaining residences! We\n"
-    .string "cannot permit any further\p"
-    .string "destruction!$"
+    .string "King Sprit: Guard the remaining\n"
+    .string "residences! We cannot permit any\p"
+    .string "further destruction!$"
 
 Skylands_QueenOrders:
-    .string "Ensure that every citizen remains\n"
-    .string "within the safety of their home!$"
+    .string "Queen Sprit: Ensure that every\n"
+    .string "citizen remains within the\p"
+    .string "safety of their home!$"
 
 Skylands_EscortAnnounces:
-    .string "Your Majesties, {PLAYER} has\n"
-    .string "arrived.$"
+    .string "Sprit: Your Majesties, {PLAYER}\n"
+    .string "has arrived.$"
 
 Skylands_KingGreeting:
-    .string "Ah! You have answered our request.\n"
-    .string "We are immensely grateful for your\p"
+    .string "King Sprit: Ah! You have\n"
+    .string "answered our request. We are\p"
+    .string "immensely grateful for your\n"
     .string "arrival.$"
 
 Skylands_QueenGreeting:
-    .string "Please forgive the dreadful state\n"
-    .string "of our kingdom. Bothanie and Leo\p"
-    .string "have caused devastation beyond\n"
-    .string "anything we could have\p"
-    .string "anticipated.$"
+    .string "Queen Sprit: Please forgive the\n"
+    .string "dreadful state of our kingdom.\p"
+    .string "Bothanie and Leo have caused\n"
+    .string "devastation beyond anything we\p"
+    .string "could have anticipated.$"
 
 Skylands_KingCrisis:
-    .string "They seek control over the\n"
-    .string "Skylands. We have refused to\p"
-    .string "surrender our kingdom to them, and\n"
-    .string "they have responded with\p"
-    .string "destruction.$"
+    .string "King Sprit: They seek control\n"
+    .string "over the Skylands. We have\p"
+    .string "refused to surrender our kingdom\n"
+    .string "to them, and they have responded\p"
+    .string "with destruction.$"
 
 Skylands_QueenDefence:
-    .string "Our Noble Sprits are doing\n"
-    .string "everything within their power to\p"
-    .string "protect our citizens.$"
+    .string "Queen Sprit: Our Noble Sprits\n"
+    .string "are doing everything within\p"
+    .string "their power to protect our\n"
+    .string "citizens.$"
 
 Skylands_KingFear:
-    .string "However, I fear that our defences\n"
-    .string "shall not withstand another\p"
-    .string "assault.$"
+    .string "King Sprit: However, I fear that\n"
+    .string "our defences shall not withstand\p"
+    .string "another assault.$"
 
 Skylands_QueenRequest:
-    .string "{PLAYER}, we humbly ask that you\n"
-    .string "assist us in defending our\p"
-    .string "kingdom.$"
+    .string "Queen Sprit: {PLAYER}, we humbly\n"
+    .string "ask that you assist us in\p"
+    .string "defending our kingdom.$"
 
 Skylands_NobleAlert:
-    .string "YOUR MAJESTIES! THEY HAVE\n"
-    .string "RETURNED!$"
+    .string "Noble Sprit: YOUR MAJESTIES!\n"
+    .string "THEY HAVE RETURNED!$"
 
 Skylands_KingAlarm:
-    .string "What?!$"
+    .string "King Sprit: What?!$"
 
 Skylands_NobleReport:
-    .string "Bothanie and Leo! They are\n"
-    .string "approaching the royal palace!$"
+    .string "Noble Sprit: Bothanie and Leo!\n"
+    .string "They are approaching the royal\p"
+    .string "palace!$"
 
 Skylands_QueenPrepare:
-    .string "All guards, prepare yourselves\n"
-    .string "immediately!$"
+    .string "Queen Sprit: All guards, prepare\n"
+    .string "yourselves immediately!$"
 
 Skylands_RestoredKing:
-    .string "Thanks to your remarkable efforts,\n"
-    .string "our kingdom has finally been\p"
-    .string "restored.$"
+    .string "King Sprit: Thanks to your\n"
+    .string "remarkable efforts, our kingdom\p"
+    .string "has finally been restored.$"
 
 Skylands_RestoredQueen:
-    .string "Our citizens may once again live\n"
-    .string "without fear.$"
+    .string "Queen Sprit: Our citizens may\n"
+    .string "once again live without fear.$"
 
 Skylands_KingGifts:
-    .string "Please accept these gifts as a\n"
-    .string "token of our gratitude.$"
+    .string "King Sprit: Please accept these\n"
+    .string "gifts as a token of our\p"
+    .string "gratitude.$"
 
 Skylands_MoneyReward:
     .string "You received 35,000 in prize\n"
@@ -181,11 +186,12 @@ Skylands_GearsReward:
     .string "You received 5 Gears!$"
 
 Skylands_BagFull:
-    .string "We shall keep your remaining gifts\n"
-    .string "until you have space.$"
+    .string "Queen Sprit: We shall keep your\n"
+    .string "remaining gifts until you have\p"
+    .string "space.$"
 
 Skylands_QueenTravel:
-    .string "Should you wish to return, speak\n"
-    .string "to the Sprit stationed next to the\p"
-    .string "noble soul who brought you to\n"
-    .string "MiningVille.$"
+    .string "Queen Sprit: Should you wish to\n"
+    .string "return, speak to the Sprit\p"
+    .string "stationed next to the noble soul\n"
+    .string "who brought you to MiningVille.$"

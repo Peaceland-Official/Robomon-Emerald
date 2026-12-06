@@ -193,9 +193,17 @@ MiningVille_Castle_BoatManHero::
     faceplayer
     msgbox MiningVille_Castle_BoatManHeroText, MSGBOX_DEFAULT
     goto_if_unset FLAG_MININGVILLE_PEOPLE_FREED, MiningVille_Castle_BoatManDone
-    msgbox MiningVille_Castle_KrittyOffer, MSGBOX_YESNO
-    goto_if_ne VAR_RESULT, YES, MiningVille_Castle_BoatManDone
+    msgbox MiningVille_Castle_KrittyOffer, MSGBOX_DEFAULT
+    closemessage
+    multichoice 17, 3, MULTI_MININGVILLE_BOAT, FALSE
+    goto_if_eq VAR_RESULT, 0, MiningVille_Castle_BoatToEtty
+    goto_if_ne VAR_RESULT, 1, MiningVille_Castle_BoatManDone
     warp MAP_KRITTY_DOCKS, 10, 14
+    waitstate
+    end
+
+MiningVille_Castle_BoatToEtty:
+    warp MAP_ETTY, 88, 22
     waitstate
     end
 
@@ -204,10 +212,10 @@ MiningVille_Castle_BoatManDone:
     end
 
 MiningVille_Castle_KrittyOffer:
-    .string "Ready to sail to Kritty?$"
+    .string "Boatman: Where shall we sail?$"
 
 MiningVille_Castle_BoatManHeroText:
-    .string "YOU’RE SUCH A HERO!$"
+    .string "Boatman: YOU’RE SUCH A HERO!$"
 
 MiningVille_Castle_JadenOffer:
     .string "Jaden: You saved the people!\p"

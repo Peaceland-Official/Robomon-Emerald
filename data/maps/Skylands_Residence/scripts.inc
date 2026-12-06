@@ -16,4 +16,5 @@ Skylands_Resident::
     msgbox Skylands_Hiding, MSGBOX_NPC
     end
 Skylands_Hiding:
-    .string "The guards told us to stay inside.$"
+    .string "Sprit: The guards told us to\n"
+    .string "stay inside.$"
