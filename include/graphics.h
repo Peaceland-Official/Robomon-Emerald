@@ -2478,4 +2478,8 @@ extern const u8 gMonIcon_Julithra[];
 extern const u8 gMonIcon_Chancellor[];
 extern const u8 gMonIcon_Shadow[];
 
+extern const u32 gMonFrontPic_IntroBilly[];
+extern const u32 gMonStillFrontPic_IntroBilly[];
+extern const u32 gMonPalette_IntroBilly[];
+
 #endif //GUARD_GRAPHICS_H

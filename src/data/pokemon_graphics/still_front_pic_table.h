@@ -298,7 +298,7 @@ const struct CompressedSpriteSheet gMonStillFrontPicTable[] =
     SPECIES_SPRITE(BEAUTIFLY,     gMonStillFrontPic_CircledQuestionMark),
     SPECIES_SPRITE(CASCOON,       gMonStillFrontPic_CircledQuestionMark),
     SPECIES_SPRITE(DUSTOX,        gMonStillFrontPic_CircledQuestionMark),
-    SPECIES_SPRITE(LOTAD,         gMonStillFrontPic_CircledQuestionMark),
+    SPECIES_SPRITE(INTRO_BILLY,    gMonStillFrontPic_IntroBilly),
     SPECIES_SPRITE(LOMBRE,        gMonStillFrontPic_CircledQuestionMark),
     SPECIES_SPRITE(LUDICOLO,      gMonStillFrontPic_CircledQuestionMark),
     SPECIES_SPRITE(SEEDOT,        gMonStillFrontPic_CircledQuestionMark),

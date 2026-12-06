@@ -330,6 +330,8 @@
 #define SPECIES_CASCOON 293
 #define SPECIES_DUSTOX 294
 #define SPECIES_LOTAD 295
+// Retired species slot reserved for Wem’s opening demonstration.
+#define SPECIES_INTRO_BILLY SPECIES_LOTAD
 #define SPECIES_LOMBRE 296
 #define SPECIES_LUDICOLO 297
 #define SPECIES_SEEDOT 298

@@ -337,3 +337,7 @@ const u32 gMonPalette_ChibiKingBuilding[] = INCGFX_U32("graphics/pokemon/chibiki
 const u32 gMonShinyPalette_ChibiKingBuilding[] = INCGFX_U32("graphics/pokemon/chibiking_building/shiny.pal", ".gbapal.lz");
 
 const u8 gMonIcon_ChibiKingBuilding[] = INCGFX_U8("graphics/pokemon/chibiking_building/icon.png", ".4bpp");
+
+const u32 gMonFrontPic_IntroBilly[] = INCGFX_U32("graphics/intro_billy_anim.png", ".4bpp.lz");
+const u32 gMonStillFrontPic_IntroBilly[] = INCGFX_U32("graphics/intro_billy.png", ".4bpp.lz");
+const u32 gMonPalette_IntroBilly[] = INCGFX_U32("graphics/intro_billy.png", ".gbapal.lz");
