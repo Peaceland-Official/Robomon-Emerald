@@ -740,6 +740,24 @@ static void Task_EvolutionScene(u8 taskId)
                 RemoveBagItem(ITEM_COSMIC_STONE, 1);
                 FlagSet(FLAG_FOOD_STONE_SPENT);
             }
+            if (gTasks[taskId].tPreEvoSpecies == SPECIES_BILLY
+             && gTasks[taskId].tPostEvoSpecies == SPECIES_TIGERCLAW)
+            {
+                const u32 *oldCurve = gExperienceTables[gSpeciesInfo[SPECIES_BILLY].growthRate];
+                const u32 *newCurve = gExperienceTables[gSpeciesInfo[SPECIES_TIGERCLAW].growthRate];
+                u32 level = GetMonData(mon, MON_DATA_LEVEL);
+                u32 newExp = newCurve[level];
+
+                // Keep the attained level and its progress across the two growth curves.
+                if (level < MAX_LEVEL)
+                {
+                    u32 progress = GetMonData(mon, MON_DATA_EXP) - oldCurve[level];
+                    u32 oldSpan = oldCurve[level + 1] - oldCurve[level];
+                    u32 newSpan = newCurve[level + 1] - newCurve[level];
+                    newExp += progress * newSpan / oldSpan;
+                }
+                SetMonData(mon, MON_DATA_EXP, &newExp);
+            }
             SetMonData(mon, MON_DATA_SPECIES, (void *)(&gTasks[taskId].tPostEvoSpecies));
             CalculateMonStats(mon);
             EvolutionRenameMon(mon, gTasks[taskId].tPreEvoSpecies, gTasks[taskId].tPostEvoSpecies);
