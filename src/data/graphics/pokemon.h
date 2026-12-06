@@ -232,3 +232,17 @@ const u32 gMonPalette_KingSprit[] = INCGFX_U32("graphics/pokemon/king_sprit/norm
 const u32 gMonShinyPalette_KingSprit[] = INCGFX_U32("graphics/pokemon/king_sprit/shiny.pal", ".gbapal.lz");
 
 const u8 gMonIcon_KingSprit[] = INCGFX_U8("graphics/pokemon/king_sprit/icon.png", ".4bpp");
+
+const u32 gMonFrontPic_BabyCivillian[] = INCGFX_U32("graphics/pokemon/baby_civillian/anim_front.png", ".4bpp.lz");
+const u32 gMonStillFrontPic_BabyCivillian[] = INCGFX_U32("graphics/pokemon/baby_civillian/front.png", ".4bpp.lz");
+const u32 gMonBackPic_BabyCivillian[] = INCGFX_U32("graphics/pokemon/baby_civillian/back.png", ".4bpp.lz");
+const u32 gMonPalette_BabyCivillian[] = INCGFX_U32("graphics/pokemon/baby_civillian/normal.pal", ".gbapal.lz");
+const u32 gMonShinyPalette_BabyCivillian[] = INCGFX_U32("graphics/pokemon/baby_civillian/shiny.pal", ".gbapal.lz");
+const u8 gMonIcon_BabyCivillian[] = INCGFX_U8("graphics/pokemon/baby_civillian/icon.png", ".4bpp");
+
+const u32 gMonFrontPic_BabyTricky[] = INCGFX_U32("graphics/pokemon/baby_tricky/anim_front.png", ".4bpp.lz");
+const u32 gMonStillFrontPic_BabyTricky[] = INCGFX_U32("graphics/pokemon/baby_tricky/front.png", ".4bpp.lz");
+const u32 gMonBackPic_BabyTricky[] = INCGFX_U32("graphics/pokemon/baby_tricky/back.png", ".4bpp.lz");
+const u32 gMonPalette_BabyTricky[] = INCGFX_U32("graphics/pokemon/baby_tricky/normal.pal", ".gbapal.lz");
+const u32 gMonShinyPalette_BabyTricky[] = INCGFX_U32("graphics/pokemon/baby_tricky/shiny.pal", ".gbapal.lz");
+const u8 gMonIcon_BabyTricky[] = INCGFX_U8("graphics/pokemon/baby_tricky/icon.png", ".4bpp");

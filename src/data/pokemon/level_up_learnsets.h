@@ -5801,3 +5801,12 @@ static const u16 sKingSpritLevelUpLearnset[] =
     LEVEL_UP_MOVE(50, MOVE_IRON_DEFENSE),
     LEVEL_UP_END
 };
+
+static const u16 sNurseryLevelUpLearnset[] =
+{
+    LEVEL_UP_MOVE(1, MOVE_TACKLE),
+    LEVEL_UP_MOVE(1, MOVE_GROWL),
+    LEVEL_UP_MOVE(5, MOVE_DEFENSE_CURL),
+    LEVEL_UP_MOVE(9, MOVE_QUICK_ATTACK),
+    LEVEL_UP_END
+};

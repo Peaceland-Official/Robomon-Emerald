@@ -2218,6 +2218,11 @@ static const u8 sText_SkylandsDesc6[] = _("Flies on cyan wings.");
 static const u8 sText_SkylandsDesc7[] = _("Defends Skylands.");
 static const u8 sText_SkylandsDesc8[] = _("Rules Skylands.");
 
+static const u8 sText_BabyCivillian[] = _("BABY CIVILLIAN");
+static const u8 sText_BabyTricky[] = _("BABY TRICKY");
+static const u8 sText_BabyCivillianDesc[] = _("Wrapped up snugly.");
+static const u8 sText_BabyTrickyDesc[] = _("Wears a tiny cap.");
+
 // Chapter numbers are display metadata. Internal IDs and save flags stay stable.
 static const struct
 {
@@ -2228,6 +2233,8 @@ static const struct
     const u8 *description;
 } sChapterRecords[] =
 {
+    {NATIONAL_DEX_OLD_UNOWN_T, 37, 0, sText_BabyCivillian, sText_BabyCivillianDesc},
+    {NATIONAL_DEX_OLD_UNOWN_U, 39, 0, sText_BabyTricky, sText_BabyTrickyDesc},
     {NATIONAL_DEX_OLD_UNOWN_G, 54, FLAG_KRITTY_ARRIVED, sText_KrittyJULIET, NULL},
     {NATIONAL_DEX_OLD_UNOWN_H, 55, FLAG_KRITTY_ARRIVED, sText_KrittyJULITHRA, NULL},
     {NATIONAL_DEX_OLD_UNOWN_I, 56, FLAG_KRITTY_ARRIVED, sText_KrittyCHANCELLOR, NULL},
@@ -2252,6 +2259,14 @@ static s8 GetChapterRecordIndex(u16 dexId)
     return -1;
 }
 
+static bool8 IsChapterRecordVisible(u8 record)
+{
+    if (sChapterRecords[record].unlockFlag != 0)
+        return FlagGet(sChapterRecords[record].unlockFlag);
+
+    return GetSetPokedexFlag(sChapterRecords[record].dexId, FLAG_GET_SEEN);
+}
+
 static void AddChapterRecords(void)
 {
     u8 i;
@@ -2261,12 +2276,12 @@ static void AddChapterRecords(void)
     for (read = 0; read < sPokedexView->pokemonListCount; read++)
     {
         s8 record = GetChapterRecordIndex(list[read].dexNum);
-        if (record < 0 || !FlagGet(sChapterRecords[record].unlockFlag))
+        if (record < 0 || !IsChapterRecordVisible(record))
             list[kept++] = list[read];
     }
 
     for (i = 0; i < ARRAY_COUNT(sChapterRecords); i++)
-        if (FlagGet(sChapterRecords[i].unlockFlag))
+        if (IsChapterRecordVisible(i))
             added++;
 
     kept = min(kept, NATIONAL_DEX_COUNT - added);
@@ -2274,7 +2289,7 @@ static void AddChapterRecords(void)
     added = 0;
     for (i = 0; i < ARRAY_COUNT(sChapterRecords); i++)
     {
-        if (!FlagGet(sChapterRecords[i].unlockFlag))
+        if (!IsChapterRecordVisible(i))
             continue;
         list[added].dexNum = sChapterRecords[i].dexId;
         list[added].seen = TRUE;

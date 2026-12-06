@@ -7954,9 +7954,45 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .bodyColor = BODY_COLOR_YELLOW,
     },
 
-    [SPECIES_OLD_UNOWN_T] = OLD_UNOWN_SPECIES_INFO,
+    [SPECIES_BABY_CIVILLIAN] =
+    {
+        .baseHP = 36,
+        .baseAttack = 32,
+        .baseDefense = 34,
+        .baseSpAttack = 25,
+        .baseSpDefense = 30,
+        .baseSpeed = 30,
+        .types = { TYPE_NORMAL, TYPE_NORMAL },
+        .catchRate = 230,
+        .expYield = 50,
+        .genderRatio = MON_GENDERLESS,
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = { EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED },
+        .abilities = { ABILITY_NONE, ABILITY_NONE },
+        .bodyColor = BODY_COLOR_RED,
+    },
 
-    [SPECIES_OLD_UNOWN_U] = OLD_UNOWN_SPECIES_INFO,
+    [SPECIES_BABY_TRICKY] =
+    {
+        .baseHP = 34,
+        .baseAttack = 28,
+        .baseDefense = 30,
+        .baseSpAttack = 35,
+        .baseSpDefense = 28,
+        .baseSpeed = 36,
+        .types = { TYPE_NORMAL, TYPE_NORMAL },
+        .catchRate = 230,
+        .expYield = 50,
+        .genderRatio = MON_GENDERLESS,
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = { EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED },
+        .abilities = { ABILITY_NONE, ABILITY_NONE },
+        .bodyColor = BODY_COLOR_YELLOW,
+    },
 
     [SPECIES_OLD_UNOWN_V] = OLD_UNOWN_SPECIES_INFO,
 
