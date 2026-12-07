@@ -1,6 +1,59 @@
 FoodRealm_MapScripts::
     map_script MAP_SCRIPT_ON_LOAD, FoodRealm_OnLoad
+    map_script MAP_SCRIPT_ON_FRAME_TABLE, FoodRealm_IntroOnFrame
     .byte 0
+
+FoodRealm_IntroOnFrame:
+    map_script_2 VAR_TEMP_2, 0, FoodRealm_CheckWelcome
+    .2byte 0
+
+FoodRealm_CheckWelcome:
+    setvar VAR_TEMP_2, 1
+    goto_if_set FLAG_FOOD_JUDGE_WELCOMED, FoodRealm_EndWelcome
+    getplayerxy VAR_0x8004, VAR_0x8005
+    goto_if_ne VAR_0x8004, 16, FoodRealm_EndWelcome
+    goto_if_ne VAR_0x8005, 23, FoodRealm_EndWelcome
+    lockall
+    applymovement OBJ_EVENT_ID_PLAYER, FoodRealm_FaceJudge
+    applymovement 3, FoodRealm_JudgeApproach
+    waitmovement 3
+    goto FoodRealm_WelcomeDialogue
+
+FoodRealm_EndWelcome:
+    end
+
+FoodRealm_WelcomeJudge::
+    lockall
+    faceplayer
+FoodRealm_WelcomeDialogue:
+    goto_if_set FLAG_FOOD_MARKET_EXPOSED, FoodRealm_WelcomeDone
+    msgbox FoodRealm_Missing, MSGBOX_DEFAULT
+FoodRealm_WelcomeDone:
+    closemessage
+    applymovement 3, FoodRealm_JudgeLeaves
+    waitmovement 3
+    setflag FLAG_FOOD_JUDGE_WELCOMED
+    removeobject 3
+    goto FoodRealm_Release
+
+FoodRealm_FaceJudge:
+    face_up
+    step_end
+
+FoodRealm_JudgeApproach:
+    walk_down
+    walk_down
+    walk_down
+    step_end
+
+FoodRealm_JudgeLeaves:
+    walk_up
+    walk_up
+    walk_up
+    walk_up
+    walk_up
+    walk_up
+    step_end
 
 FoodRealm_OnLoad:
     call_if_set FLAG_FOOD_PASSAGE, FoodRealm_ChangeWall

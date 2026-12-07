@@ -83,7 +83,7 @@
 #define FLAG_FOOD_STONE_GIVEN 0x45
 #define FLAG_FOOD_STONE_SPENT 0x46
 #define FLAG_FOOD_TRAINER_WON 0x47
-#define FLAG_UNUSED_0x048    0x48 // Unused Flag
+#define FLAG_FOOD_JUDGE_WELCOMED 0x48
 #define FLAG_UNUSED_0x049    0x49 // Unused Flag
 #define FLAG_UNUSED_0x04A    0x4A // Unused Flag
 #define FLAG_UNUSED_0x04B    0x4B // Unused Flag

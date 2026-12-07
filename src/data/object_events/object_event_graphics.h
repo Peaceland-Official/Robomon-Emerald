@@ -405,16 +405,16 @@ const u32 gObjectEventPic_EttyMayor[] = INCGFX_U32("graphics/object_events/pics/
 const u32 gObjectEventPic_ChibiResident[] = INCGFX_U32("graphics/object_events/pics/people/chibiresident.png", ".4bpp", "-mwidth 4 -mheight 4");
 
 const u16 gObjectEventPal_PizzaJudge[] = INCGFX_U16("graphics/pokemon/pizza_judge/normal.pal", ".gbapal");
-const u32 gObjectEventPic_PizzaJudge[] = INCGFX_U32("graphics/object_events/pics/people/pizza_judge.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_PizzaJudge[] = INCGFX_U32("graphics/object_events/pics/people/pizza_judge.png", ".4bpp", "-mwidth 8 -mheight 8");
 
 const u16 gObjectEventPal_CrimeSteak[] = INCGFX_U16("graphics/pokemon/crime_steak/normal.pal", ".gbapal");
-const u32 gObjectEventPic_CrimeSteak[] = INCGFX_U32("graphics/object_events/pics/people/crime_steak.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_CrimeSteak[] = INCGFX_U32("graphics/object_events/pics/people/crime_steak.png", ".4bpp", "-mwidth 8 -mheight 8");
 
 const u16 gObjectEventPal_DonutPolice[] = INCGFX_U16("graphics/pokemon/donut_police/normal.pal", ".gbapal");
-const u32 gObjectEventPic_DonutPolice[] = INCGFX_U32("graphics/object_events/pics/people/donut_police.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_DonutPolice[] = INCGFX_U32("graphics/object_events/pics/people/donut_police.png", ".4bpp", "-mwidth 8 -mheight 8");
 
 const u16 gObjectEventPal_PizzaStudent[] = INCGFX_U16("graphics/pokemon/pizza_student/normal.pal", ".gbapal");
-const u32 gObjectEventPic_PizzaStudent[] = INCGFX_U32("graphics/object_events/pics/people/pizza_student.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_PizzaStudent[] = INCGFX_U32("graphics/object_events/pics/people/pizza_student.png", ".4bpp", "-mwidth 8 -mheight 8");
 
 const u16 gObjectEventPal_DonutMan[] = INCGFX_U16("graphics/pokemon/donut_man/normal.pal", ".gbapal");
-const u32 gObjectEventPic_DonutMan[] = INCGFX_U32("graphics/object_events/pics/people/donut_man.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_DonutMan[] = INCGFX_U32("graphics/object_events/pics/people/donut_man.png", ".4bpp", "-mwidth 8 -mheight 8");
