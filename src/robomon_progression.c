@@ -250,6 +250,13 @@ static const u8 sTpSkylands[] = _("SKYLANDS");
 static const u8 sTpChibi[] = _("CHIBIVERSE");
 static const u8 sTpFood[] = _("FOOD REALM");
 static const u8 sTpVoid[] = _("VOID");
+static const u8 sTpSkyPart1[] = _("Part 1 - Bothanie & Leo");
+static const u8 sTpSkyPart2[] = _("Part 2 - Evil Princess");
+static const u8 sTpSkyCancel[] = _("Cancel");
+static const struct ListMenuItem sTpSkyParts[] =
+{
+    {sTpSkyPart1, 0}, {sTpSkyPart2, 1}, {sTpSkyCancel, 2},
+};
 static const u8 sTpNeedStarter[] = _("Choose your starter first!");
 static const u8 sTpFull[] = _("Make room in your ROBOMON Box.");
 static const u8 sTpItemsFull[] = _("Make room in your Bag first.");
@@ -380,7 +387,7 @@ static void TpApplyRealm(u8 realm)
 {
     u16 i, needed = 0, freeSlots = PARTY_SIZE - CalculatePlayerPartyCount();
     u8 b;
-    u8 chapter = realm == 6 ? 4 : realm;
+    u8 chapter = (realm == 6 || realm == 7) ? 4 : realm;
     u16 map = MAP_ETTY;
     s8 x = 14, y = 9;
     struct Pokemon mon;
@@ -440,19 +447,20 @@ static void TpApplyRealm(u8 realm)
     case 1: map = MAP_MINING_VILLE_ARRIVAL; x = 16; y = 14; FlagSet(FLAG_MININGVILLE_ARRIVED_BY_BOAT); break;
     case 2: map = MAP_KRITTY_DOCKS; x = 10; y = 14; break;
     case 3:
-        if (FlagGet(FLAG_SKYLANDS_LIBERATED))
-        { map = MAP_SKYLANDS_RESTORED; x = 16; y = 19; }
-        else
-        { map = MAP_SKYLANDS_DESTROYED; x = 16; y = 21; }
+        map = MAP_SKYLANDS_DESTROYED; x = 16; y = 21;
         FlagSet(FLAG_SKYLANDS_ARRIVED);
         break;
     case 4: map = MAP_CHIBI_VERSE; x = 12; y = 15; break;
     case 5: map = MAP_FOOD_REALM; x = 16; y = 23; break;
     case 6: map = MAP_REALM_VOID; x = 9; y = 11; break;
+    case 7: map = MAP_SKYLANDS_RESTORED; x = 16; y = 19; break;
     }
     SetWarpDestination(MAP_GROUP(map), MAP_NUM(map), WARP_ID_NONE, x, y);
     DoWarp();
 }
+
+static void OpenTpRealmMenu(void);
+static void OpenTpSkyMenu(void);
 
 static void Task_SelectTpRealm(u8 taskId)
 {
@@ -472,7 +480,9 @@ static void Task_SelectTpRealm(u8 taskId)
     ClearStdWindowAndFrame(gTasks[taskId].data[1], TRUE);
     RemoveWindow(gTasks[taskId].data[1]);
     DestroyTask(taskId);
-    if (choice >= 0 && choice < ARRAY_COUNT(sTpRealms))
+    if (choice == 3)
+        OpenTpSkyMenu();
+    else if (choice >= 0 && choice < ARRAY_COUNT(sTpRealms))
         TpApplyRealm(choice);
     else
         OpenRobomonCheatEntry();
@@ -486,6 +496,55 @@ static void OpenTpRealmMenu(void)
     u8 windowId = AddWindow(&window);
     DrawStdWindowFrame(windowId, FALSE);
     list.items = sTpRealms;
+    list.totalItems = ARRAY_COUNT(sTpRealms);
+    list.maxShowed = ARRAY_COUNT(sTpRealms);
+    list.windowId = windowId;
+    list.item_X = 8;
+    list.cursor_X = 0;
+    list.upText_Y = 3;
+    list.cursorPal = TEXT_COLOR_DARK_GRAY;
+    list.fillValue = TEXT_COLOR_WHITE;
+    list.cursorShadowPal = TEXT_COLOR_LIGHT_GRAY;
+    list.fontId = FONT_NORMAL;
+    gTasks[taskId].data[0] = ListMenuInit(&list, 0, 0);
+    gTasks[taskId].data[1] = windowId;
+    CopyWindowToVram(windowId, COPYWIN_FULL);
+}
+
+static void Task_SelectTpSkyPart(u8 taskId)
+{
+    s32 choice;
+    // Do not reuse the button press that opened this menu in the same frame.
+    if (!gTasks[taskId].data[2])
+    {
+        if (JOY_HELD(A_BUTTON | B_BUTTON))
+            return;
+        gTasks[taskId].data[2] = TRUE;
+        return;
+    }
+    choice = ListMenu_ProcessInput(gTasks[taskId].data[0]);
+    if (choice == LIST_NOTHING_CHOSEN)
+        return;
+    DestroyListMenuTask(gTasks[taskId].data[0], NULL, NULL);
+    ClearStdWindowAndFrame(gTasks[taskId].data[1], TRUE);
+    RemoveWindow(gTasks[taskId].data[1]);
+    DestroyTask(taskId);
+    if (choice == 0)
+        TpApplyRealm(3);
+    else if (choice == 1)
+        TpApplyRealm(7);
+    else
+        OpenTpRealmMenu();
+}
+
+static void OpenTpSkyMenu(void)
+{
+    struct WindowTemplate window = {0, 1, 1, 28, 8, 15, 0x139};
+    struct ListMenuTemplate list = {0};
+    u8 taskId = CreateTask(Task_SelectTpSkyPart, 80);
+    u8 windowId = AddWindow(&window);
+    DrawStdWindowFrame(windowId, FALSE);
+    list.items = sTpSkyParts;
     list.totalItems = ARRAY_COUNT(sTpRealms);
     list.maxShowed = ARRAY_COUNT(sTpRealms);
     list.windowId = windowId;
