@@ -327,7 +327,7 @@ const struct Item gItems[] =
     {
         .name = _("DE-RUSTER"),
         .itemId = ITEM_REVIVE,
-        .price = 1500,
+        .price = 500,
         .description = sReviveDesc,
         .pocket = POCKET_ITEMS,
         .type = ITEM_USE_PARTY_MENU,
@@ -1167,7 +1167,7 @@ const struct Item gItems[] =
     {
         .name = _("LIGHT STONE"),
         .itemId = ITEM_SUN_STONE,
-        .price = 2100,
+        .price = 3000,
         .description = sSunStoneDesc,
         .pocket = POCKET_ITEMS,
         .type = ITEM_USE_PARTY_MENU,
@@ -1178,7 +1178,7 @@ const struct Item gItems[] =
     {
         .name = _("DARK STONE"),
         .itemId = ITEM_MOON_STONE,
-        .price = 0,
+        .price = 3000,
         .description = sMoonStoneDesc,
         .pocket = POCKET_ITEMS,
         .type = ITEM_USE_PARTY_MENU,
@@ -1189,7 +1189,7 @@ const struct Item gItems[] =
     {
         .name = _("FIRE STONE"),
         .itemId = ITEM_FIRE_STONE,
-        .price = 2100,
+        .price = 3000,
         .description = sFireStoneDesc,
         .pocket = POCKET_ITEMS,
         .type = ITEM_USE_PARTY_MENU,
@@ -1200,7 +1200,7 @@ const struct Item gItems[] =
     {
         .name = _("LIGHTNING ST."),
         .itemId = ITEM_THUNDER_STONE,
-        .price = 2100,
+        .price = 3000,
         .description = sThunderStoneDesc,
         .pocket = POCKET_ITEMS,
         .type = ITEM_USE_PARTY_MENU,
@@ -1211,7 +1211,7 @@ const struct Item gItems[] =
     {
         .name = _("WATER STONE"),
         .itemId = ITEM_WATER_STONE,
-        .price = 2100,
+        .price = 3000,
         .description = sWaterStoneDesc,
         .pocket = POCKET_ITEMS,
         .type = ITEM_USE_PARTY_MENU,
@@ -4348,6 +4348,7 @@ const struct Item gItems[] =
     {
         .name = _("RUSTED STONE"),
         .itemId = ITEM_RUSTED_STONE,
+        .price = 3000,
         .description = sRustedStoneDesc,
         .pocket = POCKET_ITEMS,
         .type = ITEM_USE_PARTY_MENU,
