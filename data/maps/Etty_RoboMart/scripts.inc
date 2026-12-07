@@ -21,11 +21,21 @@ Etty_RoboMart_DiscStock:
     .2byte ITEM_POKE_BALL
     .2byte ITEM_POTION
     .2byte ITEM_ANTIDOTE
+	.2byte ITEM_SUN_STONE
+	.2byte ITEM_MOON_STONE
+	.2byte ITEM_FIRE_STONE
+	.2byte ITEM_THUNDER_STONE
+	.2byte ITEM_WATER_STONE
     pokemartlistend
 Etty_RoboMart_Stock:
 	.2byte ITEM_POKE_BALL
 	.2byte ITEM_POTION
 	.2byte ITEM_ANTIDOTE
+	.2byte ITEM_SUN_STONE
+	.2byte ITEM_MOON_STONE
+	.2byte ITEM_FIRE_STONE
+	.2byte ITEM_THUNDER_STONE
+	.2byte ITEM_WATER_STONE
 	pokemartlistend
 
 @ Interacting with RoboMart's display shelves, not the clerk's stock menu.
