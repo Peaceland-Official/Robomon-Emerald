@@ -3945,6 +3945,8 @@ static void CreatePartyMonIconSpriteParameterized(u16 species, u32 pid, struct P
     {
         menuBox->monSpriteId = CreateMonIcon(species, SpriteCB_MonIcon, menuBox->spriteCoords[0], menuBox->spriteCoords[1], 4, pid, handleDeoxys);
         gSprites[menuBox->monSpriteId].oam.priority = priority;
+        // ROBOMON: hide legacy creature icons while retaining party sprite bookkeeping.
+        gSprites[menuBox->monSpriteId].invisible = TRUE;
     }
 }
 
