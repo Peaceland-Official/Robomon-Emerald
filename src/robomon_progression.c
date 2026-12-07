@@ -250,6 +250,7 @@ static const u8 sTpSkylands[] = _("SKYLANDS");
 static const u8 sTpChibi[] = _("CHIBIVERSE");
 static const u8 sTpFood[] = _("FOOD REALM");
 static const u8 sTpVoid[] = _("VOID");
+static const u8 sTpUnderworld[] = _("UNDERWORLD");
 static const u8 sTpSkyPart1[] = _("Part 1 - Bothanie & Leo");
 static const u8 sTpSkyPart2[] = _("Part 2 - Evil Princess");
 static const u8 sTpSkyCancel[] = _("Cancel");
@@ -265,6 +266,7 @@ static const struct ListMenuItem sTpRealms[] =
 {
     {sTpEtty, 0}, {sTpMining, 1}, {sTpKritty, 2},
     {sTpSkylands, 3}, {sTpChibi, 4}, {sTpFood, 5}, {sTpVoid, 6},
+    {sTpUnderworld, 8},
 };
 
 // Only story encounters and progression-required ROBOMON are granted.
@@ -387,7 +389,7 @@ static void TpApplyRealm(u8 realm)
 {
     u16 i, needed = 0, freeSlots = PARTY_SIZE - CalculatePlayerPartyCount();
     u8 b;
-    u8 chapter = (realm == 6 || realm == 7) ? 4 : realm;
+    u8 chapter = (realm == 6 || realm == 7 || realm == 8) ? 4 : realm;
     u16 map = MAP_ETTY;
     s8 x = 14, y = 9;
     struct Pokemon mon;
@@ -453,7 +455,11 @@ static void TpApplyRealm(u8 realm)
     case 4: map = MAP_CHIBI_VERSE; x = 12; y = 15; break;
     case 5: map = MAP_FOOD_REALM; x = 16; y = 23; break;
     case 6: map = MAP_REALM_VOID; x = 9; y = 11; break;
-    case 7: map = MAP_SKYLANDS_RESTORED; x = 16; y = 19; break;
+    case 7:
+        // The False Princess opening requires the Food Realm victory.
+        FlagSet(FLAG_FOOD_CRIME_DEFEATED);
+        map = MAP_SKYLANDS_RESTORED; x = 16; y = 19; break;
+    case 8: map = MAP_UNDERWORLD; x = 22; y = 31; break;
     }
     SetWarpDestination(MAP_GROUP(map), MAP_NUM(map), WARP_ID_NONE, x, y);
     DoWarp();
@@ -482,7 +488,7 @@ static void Task_SelectTpRealm(u8 taskId)
     DestroyTask(taskId);
     if (choice == 3)
         OpenTpSkyMenu();
-    else if (choice >= 0 && choice < ARRAY_COUNT(sTpRealms))
+    else if ((choice >= 0 && choice <= 6) || choice == 8)
         TpApplyRealm(choice);
     else
         OpenRobomonCheatEntry();
@@ -545,8 +551,8 @@ static void OpenTpSkyMenu(void)
     u8 windowId = AddWindow(&window);
     DrawStdWindowFrame(windowId, FALSE);
     list.items = sTpSkyParts;
-    list.totalItems = ARRAY_COUNT(sTpRealms);
-    list.maxShowed = ARRAY_COUNT(sTpRealms);
+    list.totalItems = ARRAY_COUNT(sTpSkyParts);
+    list.maxShowed = ARRAY_COUNT(sTpSkyParts);
     list.windowId = windowId;
     list.item_X = 8;
     list.cursor_X = 0;
