@@ -263,14 +263,9 @@ static const struct ListMenuItem sTpRealms[] =
 // Only story encounters and progression-required ROBOMON are granted.
 static const struct { u16 species; u8 chapter; u8 level; } sTpRoster[] =
 {
-    {SPECIES_WATCHEREE, 0, 18},
     {SPECIES_CIVILLIAN, 0, 10},
     {SPECIES_THE_CONTROLLER, 0, 30},
     {SPECIES_PROWER, 1, 30},
-    {SPECIES_JULIET, 2, 32},
-    {SPECIES_CHANCELLOR, 2, 35},
-    {SPECIES_SHADOW, 2, 36},
-    {SPECIES_NOBLE_SPRIT, 3, 35},
     {SPECIES_CHIBIBUILD, 4, 34},
     {SPECIES_CHIBISOCK, 4, 38},
     {SPECIES_CHIBIKING_BUILDING, 4, 42},
@@ -336,6 +331,51 @@ static void TpSetFlags(const u16 *flags, u16 count)
         FlagSet(flags[i]);
 }
 
+static bool8 TpGrantItem(u16 item, u16 count, u16 flag)
+{
+    if (FlagGet(flag))
+        return TRUE;
+    if (!AddBagItem(item, count))
+        return FALSE;
+    FlagSet(flag);
+    return TRUE;
+}
+
+static bool8 TpGrantStoryItems(u8 chapter)
+{
+    if (chapter > 0)
+    {
+        if (!CheckBagHasItem(ITEM_WORLD_MAP, 1) && !AddBagItem(ITEM_WORLD_MAP, 1))
+            return FALSE;
+        if (!TpGrantItem(ITEM_POTION, 1, FLAG_ETTY_EREE_GUARD_OIL_GIVEN)
+         || !TpGrantItem(ITEM_FIRE_STONE, 1, FLAG_ETTY_EREE_FIRE_STONE_TAKEN))
+            return FALSE;
+    }
+    if (chapter > 1)
+    {
+        if (!TpGrantItem(ITEM_POTION, 2, FLAG_MININGVILLE_JADEN_OIL_GIVEN)
+         || !TpGrantItem(ITEM_POKE_BALL, 40, FLAG_MININGVILLE_JADEN_BOARDS_GIVEN))
+            return FALSE;
+    }
+    if (chapter > 2 && !CheckBagHasItem(ITEM_VERY_IMPORTANT_LETTER, 1)
+     && !AddBagItem(ITEM_VERY_IMPORTANT_LETTER, 1))
+        return FALSE;
+    if (chapter > 3)
+    {
+        if (!TpGrantItem(ITEM_POKE_BALL, 20, FLAG_SKYLANDS_REWARD_BOARDS)
+         || !TpGrantItem(ITEM_RARE_CANDY, 5, FLAG_SKYLANDS_REWARD_GEARS))
+            return FALSE;
+        if (!FlagGet(FLAG_SKYLANDS_REWARD_MONEY))
+        {
+            AddMoney(&gSaveBlock1Ptr->money, 35000);
+            FlagSet(FLAG_SKYLANDS_REWARD_MONEY);
+        }
+    }
+    if (chapter > 4 && !TpGrantItem(ITEM_ULTRA_BALL, 1, FLAG_CHIBI_DISC_GIVEN))
+        return FALSE;
+    return TRUE;
+}
+
 static void TpApplyRealm(u8 realm)
 {
     u16 i, needed = 0, freeSlots = PARTY_SIZE - CalculatePlayerPartyCount();
@@ -361,16 +401,12 @@ static void TpApplyRealm(u8 realm)
         ShowCheatResult(sTpFull);
         return;
     }
-    if ((chapter > 0 && !CheckBagHasItem(ITEM_WORLD_MAP, 1) && !CheckBagHasSpace(ITEM_WORLD_MAP, 1))
-        || (chapter > 2 && !CheckBagHasItem(ITEM_VERY_IMPORTANT_LETTER, 1) && !CheckBagHasSpace(ITEM_VERY_IMPORTANT_LETTER, 1)))
+    // Match the actual story rewards, and record each only after delivery.
+    if (!TpGrantStoryItems(chapter))
     {
         ShowCheatResult(sTpItemsFull);
         return;
     }
-    if (chapter > 0 && !CheckBagHasItem(ITEM_WORLD_MAP, 1))
-        AddBagItem(ITEM_WORLD_MAP, 1);
-    if (chapter > 2 && !CheckBagHasItem(ITEM_VERY_IMPORTANT_LETTER, 1))
-        AddBagItem(ITEM_VERY_IMPORTANT_LETTER, 1);
     for (i = 0; i < ARRAY_COUNT(sTpRoster); i++)
     {
         u16 species = sTpRoster[i].species;
