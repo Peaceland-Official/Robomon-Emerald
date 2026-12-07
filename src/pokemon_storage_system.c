@@ -1581,6 +1581,11 @@ static void Task_PCMainMenu(u8 taskId)
             ScriptContext_Enable();
             RemoveWindow(task->tWindowId);
             DestroyTask(taskId);
+            if (sPortableRobomonBox)
+            {
+                sPortableRobomonBox = FALSE;
+                ClearDialogWindowAndFrame(0, TRUE);
+            }
             break;
         default:
             if (task->tInput == OPTION_WITHDRAW && CountPartyMons() == PARTY_SIZE)
@@ -1694,9 +1699,9 @@ static void CB2_ExitPokeStorage(void)
 {
     if (sPortableRobomonBox)
     {
-        sPortableRobomonBox = FALSE;
-        gFieldCallback = NULL;
-        CB2_ReturnToFieldWithOpenMenu();
+        sPreviousBoxOption = GetCurrentBoxOption();
+        gFieldCallback = FieldTask_ReturnToPcMenu;
+        SetMainCallback2(CB2_ReturnToField);
         return;
     }
     sPreviousBoxOption = GetCurrentBoxOption();
@@ -2007,7 +2012,9 @@ static void CB2_PokeStorage(void)
 void OpenPortableRobomonBox(void)
 {
     sPortableRobomonBox = TRUE;
-    EnterPokeStorage(OPTION_MOVE_MONS);
+    sPreviousBoxOption = OPTION_DEPOSIT;
+    gFieldCallback = FieldTask_ReturnToPcMenu;
+    SetMainCallback2(CB2_ReturnToField);
 }
 
 static void EnterPokeStorage(u8 boxOption)
