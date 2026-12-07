@@ -418,3 +418,12 @@ const u32 gObjectEventPic_PizzaStudent[] = INCGFX_U32("graphics/object_events/pi
 
 const u16 gObjectEventPal_DonutMan[] = INCGFX_U16("graphics/pokemon/donut_man/normal.pal", ".gbapal");
 const u32 gObjectEventPic_DonutMan[] = INCGFX_U32("graphics/object_events/pics/people/donut_man.png", ".4bpp", "-mwidth 8 -mheight 8");
+
+const u32 gObjectEventPic_RouseLily[] = INCGFX_U32("graphics/object_events/pics/people/rouse_lily.png", ".4bpp");
+const u16 gObjectEventPal_RouseLily[] = INCGFX_U16("graphics/pokemon/lily/normal.pal", ".gbapal");
+
+const u32 gObjectEventPic_RouseRiot[] = INCGFX_U32("graphics/object_events/pics/people/rouse_riot.png", ".4bpp");
+const u16 gObjectEventPal_RouseRiot[] = INCGFX_U16("graphics/pokemon/mad_scientist/normal.pal", ".gbapal");
+
+const u32 gObjectEventPic_RouseRitty[] = INCGFX_U32("graphics/object_events/pics/people/rouse_ritty.png", ".4bpp");
+const u16 gObjectEventPal_RouseRitty[] = INCGFX_U16("graphics/pokemon/ritty/normal_official.pal", ".gbapal");

@@ -2473,3 +2473,15 @@ static const struct SpriteFrameImage sPicTable_DonutMan[] = {
     overworld_frame(gObjectEventPic_DonutMan, 8, 8, 7),
     overworld_frame(gObjectEventPic_DonutMan, 8, 8, 8),
 };
+
+static const struct SpriteFrameImage sPicTable_RouseLily[] = {
+    overworld_frame(gObjectEventPic_RouseLily, 4, 4, 0),
+};
+
+static const struct SpriteFrameImage sPicTable_RouseRiot[] = {
+    overworld_frame(gObjectEventPic_RouseRiot, 4, 4, 0),
+};
+
+static const struct SpriteFrameImage sPicTable_RouseRitty[] = {
+    overworld_frame(gObjectEventPic_RouseRitty, 4, 4, 0),
+};

@@ -483,6 +483,9 @@ const u8 gInitialMovementTypeFacingDirections[] = {
 #define OBJ_EVENT_PAL_TAG_CHIBI 0x112A
 #define OBJ_EVENT_PAL_TAG_SKYLANDS 0x1129
 #define OBJ_EVENT_PAL_TAG_PROWER                  0x1127
+#define OBJ_EVENT_PAL_TAG_ROUSE_LILY 0x1130
+#define OBJ_EVENT_PAL_TAG_ROUSE_RIOT 0x1131
+#define OBJ_EVENT_PAL_TAG_ROUSE_RITTY 0x1132
 #define OBJ_EVENT_PAL_TAG_NONE                    0x11FF
 
 #include "data/object_events/object_event_graphics_info_pointers.h"
@@ -540,6 +543,9 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Chibi, OBJ_EVENT_PAL_TAG_CHIBI},
     {gObjectEventPal_Skylands, OBJ_EVENT_PAL_TAG_SKYLANDS},
     {gObjectEventPal_KrittyRoyals,          OBJ_EVENT_PAL_TAG_KRITTY_ROYALS},
+    {gObjectEventPal_RouseLily, OBJ_EVENT_PAL_TAG_ROUSE_LILY},
+    {gObjectEventPal_RouseRiot, OBJ_EVENT_PAL_TAG_ROUSE_RIOT},
+    {gObjectEventPal_RouseRitty, OBJ_EVENT_PAL_TAG_ROUSE_RITTY},
     {gObjectEventPal_Prower,                OBJ_EVENT_PAL_TAG_PROWER},
 #ifdef BUGFIX
     {NULL,                                  OBJ_EVENT_PAL_TAG_NONE},
@@ -1955,6 +1961,14 @@ const struct ObjectEventGraphicsInfo *GetObjectEventGraphicsInfo(u8 graphicsId)
         if (graphicsId == OBJ_EVENT_GFX_REALM_KEEPER)
             return &sObjectEventGraphicsInfo_RealmKeeper;
         break;
+    case LAYOUT_ETTY_ROUSE_1F:
+        if (graphicsId == OBJ_EVENT_GFX_ROUSE_LILY)
+            return &sObjectEventGraphicsInfo_RouseLily;
+        if (graphicsId == OBJ_EVENT_GFX_ROUSE_RIOT)
+            return &sObjectEventGraphicsInfo_RouseRiot;
+        if (graphicsId == OBJ_EVENT_GFX_ROUSE_RITTY)
+            return &sObjectEventGraphicsInfo_RouseRitty;
+        break;
     case LAYOUT_FOOD_REALM:
     case LAYOUT_FOOD_COURT:
         if (graphicsId == OBJ_EVENT_GFX_FOOD_PIZZA_JUDGE)
@@ -2618,6 +2632,11 @@ void InitObjectEventPalettes(u8 reflectionType)
     // Food Realm actors use fixed NPC slots with different occupants on each map.
     switch (gMapHeader.mapLayoutId)
     {
+    case LAYOUT_ETTY_ROUSE_1F:
+        PatchObjectPalette(OBJ_EVENT_PAL_TAG_ROUSE_LILY, PALSLOT_NPC_1);
+        PatchObjectPalette(OBJ_EVENT_PAL_TAG_ROUSE_RIOT, PALSLOT_NPC_2);
+        PatchObjectPalette(OBJ_EVENT_PAL_TAG_ROUSE_RITTY, PALSLOT_NPC_3);
+        break;
     case LAYOUT_FOOD_REALM:
         PatchObjectPalette(OBJ_EVENT_PAL_TAG_FOOD_PIZZA_JUDGE, PALSLOT_NPC_1);
         PatchObjectPalette(OBJ_EVENT_PAL_TAG_FOOD_PIZZA_STUDENT, PALSLOT_NPC_2);

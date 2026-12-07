@@ -4,7 +4,29 @@ Etty_Rouse_1F_MapScripts::
 
 Rouse_ResetExitTrigger::
 	setvar VAR_TEMP_0, 0
+	goto_if_unset FLAG_CHIBI_LIBERATED, Rouse_HideEncounters
+	call_if_set FLAG_UNUSED_0x8E3, Rouse_HideLily
+	call_if_set FLAG_UNUSED_0x8E5, Rouse_HideRiot
+	call_if_set FLAG_UNUSED_0x8E6, Rouse_HideRitty
 	end
+
+Rouse_HideEncounters:
+	call Rouse_HideLily
+	call Rouse_HideRiot
+	call Rouse_HideRitty
+	end
+
+Rouse_HideLily:
+	setflag FLAG_TEMP_1
+	return
+
+Rouse_HideRiot:
+	setflag FLAG_TEMP_2
+	return
+
+Rouse_HideRitty:
+	setflag FLAG_TEMP_3
+	return
 
 @ Return to the outdoor tile in front of the Rouse.
 Rouse_Exit::
@@ -16,8 +38,10 @@ Rouse_Exit::
     end
 
 Rouse_LivingRoom::
-	goto_if_unset FLAG_CHIBI_LIBERATED, Rouse_Lily_Normal
-	goto_if_set FLAG_UNUSED_0x8E3, Rouse_Lily_Normal
+	msgbox Rouse_LivingRoom_Text, MSGBOX_SIGN
+	end
+
+Rouse_Lily::
 	lockall
 	getpartysize
 	goto_if_eq VAR_RESULT, 0, Rouse_Lily_Release
@@ -29,11 +53,10 @@ Rouse_LivingRoom::
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, Rouse_Lily_Release
 	setflag FLAG_UNUSED_0x8E3
+	call Rouse_HideLily
+	removeobject LOCALID_ROUSE_LILY
 Rouse_Lily_Release:
 	releaseall
-	end
-Rouse_Lily_Normal:
-	msgbox Rouse_LivingRoom_Text, MSGBOX_SIGN
 	end
 
 Rouse_Dining::
@@ -41,8 +64,10 @@ Rouse_Dining::
 	end
 
 Rouse_Kitchen::
-	goto_if_unset FLAG_CHIBI_LIBERATED, Rouse_Ritty_Normal
-	goto_if_set FLAG_UNUSED_0x8E6, Rouse_Ritty_Normal
+	msgbox Rouse_Kitchen_Text, MSGBOX_SIGN
+	end
+
+Rouse_Ritty::
 	lockall
 	getpartysize
 	goto_if_eq VAR_RESULT, 0, Rouse_Ritty_Release
@@ -54,16 +79,17 @@ Rouse_Kitchen::
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, Rouse_Ritty_Release
 	setflag FLAG_UNUSED_0x8E6
+	call Rouse_HideRitty
+	removeobject LOCALID_ROUSE_RITTY
 Rouse_Ritty_Release:
 	releaseall
 	end
-Rouse_Ritty_Normal:
-	msgbox Rouse_Kitchen_Text, MSGBOX_SIGN
-	end
 
 Rouse_Painting::
-	goto_if_unset FLAG_CHIBI_LIBERATED, Rouse_Riot_Normal
-	goto_if_set FLAG_UNUSED_0x8E5, Rouse_Riot_Normal
+	msgbox Rouse_Painting_Text, MSGBOX_SIGN
+	end
+
+Rouse_Riot::
 	lockall
 	getpartysize
 	goto_if_eq VAR_RESULT, 0, Rouse_Riot_Release
@@ -75,11 +101,10 @@ Rouse_Painting::
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, Rouse_Riot_Release
 	setflag FLAG_UNUSED_0x8E5
+	call Rouse_HideRiot
+	removeobject LOCALID_ROUSE_RIOT
 Rouse_Riot_Release:
 	releaseall
-	end
-Rouse_Riot_Normal:
-	msgbox Rouse_Painting_Text, MSGBOX_SIGN
 	end
 
 Rouse_LivingRoom_Text:
