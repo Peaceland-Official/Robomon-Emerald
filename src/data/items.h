@@ -1,3 +1,4 @@
+static const u8 sRustedStoneDesc[] = _("A stone with\npatches of rust.");
 static const u8 sMysteriousKeyDesc[] = _("Opens a hidden\npassage in the\nFood Realm.");
 static const u8 sCosmicStoneDesc[] = _("A unique stone that\nevolves Tigerclaw.");
 
@@ -1164,7 +1165,7 @@ const struct Item gItems[] =
 
     [ITEM_SUN_STONE] =
     {
-        .name = _("SUN STONE"),
+        .name = _("LIGHT STONE"),
         .itemId = ITEM_SUN_STONE,
         .price = 2100,
         .description = sSunStoneDesc,
@@ -1175,7 +1176,7 @@ const struct Item gItems[] =
 
     [ITEM_MOON_STONE] =
     {
-        .name = _("MOON STONE"),
+        .name = _("DARK STONE"),
         .itemId = ITEM_MOON_STONE,
         .price = 0,
         .description = sMoonStoneDesc,
@@ -1197,7 +1198,7 @@ const struct Item gItems[] =
 
     [ITEM_THUNDER_STONE] =
     {
-        .name = _("THUNDERSTONE"),
+        .name = _("LIGHTNING ST."),
         .itemId = ITEM_THUNDER_STONE,
         .price = 2100,
         .description = sThunderStoneDesc,
@@ -4342,6 +4343,15 @@ const struct Item gItems[] =
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_FIELD,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+    },
+    [ITEM_RUSTED_STONE] =
+    {
+        .name = _("RUSTED STONE"),
+        .itemId = ITEM_RUSTED_STONE,
+        .description = sRustedStoneDesc,
+        .pocket = POCKET_ITEMS,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_EvolutionStone,
     },
     [ITEM_COSMIC_STONE] =
     {

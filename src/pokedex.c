@@ -2193,7 +2193,9 @@ static const u8 sText_KrittySpDef[] = _("Sp. Def ");
 static const u8 sText_KrittyEvolvesinto[] = _("Evolves into ");
 static const u8 sText_KrittyatLv[] = _(" at Lv. ");
 static const u8 sText_KrittyFighting[] = _("FIGHTING");
-static const u8 sText_TigerClawEvolution[] = _("CosmicClaw via Cosmic Stone");
+static const u8 sText_TigerClawEvolution[] = _("Fire / Lightning / Water / Cosmic Stone");
+static const u8 sText_RittyEvolution[] = _("Evolves with a Light or Dark Stone.");
+static const u8 sText_EreeEvolution[] = _("Lv36 to WatchEree, or use a Fire Stone.");
 static const u8 sText_KrittyFinalform[] = _("Final form");
 static const u8 sText_KrittyBBack[] = _("B: Back");
 static const u8 sText_KrittyPrincess[] = _("Princess of Kritty.");
@@ -2248,6 +2250,16 @@ static const u8 sText_Food80[] = _("Crime Steak");
 static const u8 sText_Food81[] = _("Criminal Steak");
 static const u8 sText_Food82[] = _("TigerClaw");
 static const u8 sText_Billy[] = _("Billy");
+static const u8 sText_Watcheree[] = _("WatchEree");
+static const u8 sText_DexBOB[] = _("Bob");
+static const u8 sText_DexBORILLA[] = _("Borilla");
+static const u8 sText_DexEREE[] = _("Eree");
+static const u8 sText_DexFIRE_EREE[] = _("Fire Eree");
+static const u8 sText_DexFIRECLAW[] = _("FireClaw");
+static const u8 sText_DexLIGHTNINGCLAW[] = _("LightningClaw");
+static const u8 sText_DexWATERCLAW[] = _("WaterClaw");
+static const u8 sText_DexRIARK[] = _("Riark");
+static const u8 sText_DexRIGHT[] = _("Right");
 static const u8 sText_Food83[] = _("CosmicClaw");
 // Chapter numbers are display metadata. Internal IDs and save flags stay stable.
 static const struct
@@ -2278,6 +2290,16 @@ static const struct
     {NATIONAL_DEX_SEEDOT, 81, FLAG_FOOD_EVIDENCE, sText_Food81, NULL},
     {NATIONAL_DEX_NUZLEAF, 82, 0, sText_Food82, NULL},
     {NATIONAL_DEX_NINCADA, 84, 0, sText_Billy, NULL},
+    {NATIONAL_DEX_OLD_UNOWN_B, NATIONAL_DEX_OLD_UNOWN_B, 0, sText_Watcheree, NULL},
+    {NATIONAL_DEX_BOB, NATIONAL_DEX_BOB, 0, sText_DexBOB, NULL},
+    {NATIONAL_DEX_BORILLA, NATIONAL_DEX_BORILLA, 0, sText_DexBORILLA, NULL},
+    {NATIONAL_DEX_EREE, NATIONAL_DEX_EREE, 0, sText_DexEREE, NULL},
+    {NATIONAL_DEX_FIRE_EREE, NATIONAL_DEX_FIRE_EREE, 0, sText_DexFIRE_EREE, NULL},
+    {NATIONAL_DEX_FIRECLAW, NATIONAL_DEX_FIRECLAW, 0, sText_DexFIRECLAW, NULL},
+    {NATIONAL_DEX_LIGHTNINGCLAW, NATIONAL_DEX_LIGHTNINGCLAW, 0, sText_DexLIGHTNINGCLAW, NULL},
+    {NATIONAL_DEX_WATERCLAW, NATIONAL_DEX_WATERCLAW, 0, sText_DexWATERCLAW, NULL},
+    {NATIONAL_DEX_RIARK, NATIONAL_DEX_RIARK, 0, sText_DexRIARK, NULL},
+    {NATIONAL_DEX_RIGHT, NATIONAL_DEX_RIGHT, 0, sText_DexRIGHT, NULL},
     {NATIONAL_DEX_SHIFTRY, 83, FLAG_FOOD_EVIDENCE, sText_Food83, NULL},
     {NATIONAL_DEX_OLD_UNOWN_T, 37, 0, sText_BabyCivillian, sText_BabyCivillianDesc},
     {NATIONAL_DEX_OLD_UNOWN_U, 39, 0, sText_BabyTricky, sText_BabyTrickyDesc},
@@ -2413,7 +2435,7 @@ static void CreatePokedexList(u8 dexMode, u8 order)
         }
         break;
     case ORDER_ALPHABETICAL:
-        for (i = 0; i < NUM_SPECIES - 1; i++)
+        for (i = 0; i < ARRAY_COUNT(gPokedexOrder_Alphabetical); i++)
         {
             temp_dexNum = gPokedexOrder_Alphabetical[i];
 
@@ -4337,7 +4359,13 @@ static void PrintChapterRecord(u16 dexId, u8 record)
     PrintKrittyStat(sText_KrittySpeed, info->baseSpeed, 128, 105);
     PrintKrittyStat(sText_KrittySpAtk, info->baseSpAttack, 24, 118);
     PrintKrittyStat(sText_KrittySpDef, info->baseSpDefense, 128, 118);
-    if (evolution->method == EVO_LEVEL)
+    if (species == SPECIES_TIGERCLAW)
+        PrintInfoScreenText(sText_TigerClawEvolution, 15, 135);
+    else if (species == SPECIES_RITTY)
+        PrintInfoScreenText(sText_RittyEvolution, 15, 135);
+    else if (species == SPECIES_EREE)
+        PrintInfoScreenText(sText_EreeEvolution, 15, 135);
+    else if (evolution->method == EVO_LEVEL)
     {
         s8 target = GetChapterRecordIndex(SpeciesToNationalPokedexNum(evolution->targetSpecies));
         end = StringCopy(text, sText_KrittyEvolvesinto);
@@ -4346,8 +4374,6 @@ static void PrintChapterRecord(u16 dexId, u8 record)
         ConvertIntToDecimalStringN(end, evolution->param, STR_CONV_MODE_LEFT_ALIGN, 3);
         PrintInfoScreenText(text, 15, 135);
     }
-    else if (evolution->method == EVO_ITEM && evolution->param == ITEM_COSMIC_STONE)
-        PrintInfoScreenText(sText_TigerClawEvolution, 15, 135);
     else
         PrintInfoScreenText(sText_KrittyFinalform, 15, 135);
     PrintInfoScreenText(sText_KrittyBBack, 16, 1);
@@ -4529,7 +4555,23 @@ s8 GetSetPokedexFlag(u16 nationalDexNo, u8 caseID)
     u8 mask;
     s8 retVal;
 
-    if (nationalDexNo == 0 || nationalDexNo > NATIONAL_DEX_COUNT)
+    if (nationalDexNo >= NATIONAL_DEX_BOB && nationalDexNo <= NATIONAL_DEX_RIGHT)
+    {
+        // The original Pokédex bitfields keep their saved size.
+        u16 offset = nationalDexNo - NATIONAL_DEX_BOB;
+        u16 seen = FLAG_STARTER_DEX_SEEN_START + offset;
+        u16 caught = FLAG_STARTER_DEX_CAUGHT_START + offset;
+        switch (caseID)
+        {
+        case FLAG_GET_SEEN: return FlagGet(seen);
+        case FLAG_GET_CAUGHT: return FlagGet(caught);
+        case FLAG_SET_SEEN: FlagSet(seen); break;
+        case FLAG_SET_CAUGHT: FlagSet(seen); FlagSet(caught); break;
+        }
+        return 0;
+    }
+
+    if (nationalDexNo == 0 || (nationalDexNo > NATIONAL_DEX_COUNT && nationalDexNo != NATIONAL_DEX_OLD_UNOWN_B))
         return 0;
 
     nationalDexNo--;

@@ -383,6 +383,15 @@ static const u16 sSpeciesToHoennPokedexNum[NUM_SPECIES - 1] =
     SPECIES_TO_HOENN(OLD_UNOWN_X),
     SPECIES_TO_HOENN(OLD_UNOWN_Y),
     SPECIES_TO_HOENN(OLD_UNOWN_Z),
+    SPECIES_TO_HOENN(BOB),
+    SPECIES_TO_HOENN(BORILLA),
+    SPECIES_TO_HOENN(EREE),
+    SPECIES_TO_HOENN(FIRE_EREE),
+    SPECIES_TO_HOENN(FIRECLAW),
+    SPECIES_TO_HOENN(LIGHTNINGCLAW),
+    SPECIES_TO_HOENN(WATERCLAW),
+    SPECIES_TO_HOENN(RIARK),
+    SPECIES_TO_HOENN(RIGHT),
     SPECIES_TO_HOENN(TREECKO),
     SPECIES_TO_HOENN(GROVYLE),
     SPECIES_TO_HOENN(SCEPTILE),
@@ -799,6 +808,15 @@ static const u16 sSpeciesToNationalPokedexNum[NUM_SPECIES - 1] =
     SPECIES_TO_NATIONAL(OLD_UNOWN_X),
     SPECIES_TO_NATIONAL(OLD_UNOWN_Y),
     SPECIES_TO_NATIONAL(OLD_UNOWN_Z),
+    SPECIES_TO_NATIONAL(BOB),
+    SPECIES_TO_NATIONAL(BORILLA),
+    SPECIES_TO_NATIONAL(EREE),
+    SPECIES_TO_NATIONAL(FIRE_EREE),
+    SPECIES_TO_NATIONAL(FIRECLAW),
+    SPECIES_TO_NATIONAL(LIGHTNINGCLAW),
+    SPECIES_TO_NATIONAL(WATERCLAW),
+    SPECIES_TO_NATIONAL(RIARK),
+    SPECIES_TO_NATIONAL(RIGHT),
     SPECIES_TO_NATIONAL(TREECKO),
     SPECIES_TO_NATIONAL(GROVYLE),
     SPECIES_TO_NATIONAL(SCEPTILE),
@@ -1350,6 +1368,15 @@ static const u16 sHoennToNationalOrder[NUM_SPECIES - 1] =
     HOENN_TO_NATIONAL(OLD_UNOWN_X),
     HOENN_TO_NATIONAL(OLD_UNOWN_Y),
     HOENN_TO_NATIONAL(OLD_UNOWN_Z),
+    HOENN_TO_NATIONAL(BOB),
+    HOENN_TO_NATIONAL(BORILLA),
+    HOENN_TO_NATIONAL(EREE),
+    HOENN_TO_NATIONAL(FIRE_EREE),
+    HOENN_TO_NATIONAL(FIRECLAW),
+    HOENN_TO_NATIONAL(LIGHTNINGCLAW),
+    HOENN_TO_NATIONAL(WATERCLAW),
+    HOENN_TO_NATIONAL(RIARK),
+    HOENN_TO_NATIONAL(RIGHT),
 };
 
 const struct SpindaSpot gSpindaSpotGraphics[] =
@@ -4633,6 +4660,10 @@ bool8 IsPokemonStorageFull(void)
 const u8 *GetSpeciesDisplayName(u16 species)
 {
     static const u8 sBeastPrower[] = _("BEAST PROWER");
+    static const u8 sLightningClaw[] = _("LIGHTNINGCLAW");
+
+    if (species == SPECIES_LIGHTNINGCLAW)
+        return sLightningClaw;
 
     if (species == SPECIES_BEAST_PROWER)
         return sBeastPrower;
@@ -4641,7 +4672,8 @@ const u8 *GetSpeciesDisplayName(u16 species)
 
 const u8 *GetMonDisplayName(u16 species, const u8 *nickname)
 {
-    if (species == SPECIES_BEAST_PROWER && StringCompare(nickname, gSpeciesNames[species]) == 0)
+    if ((species == SPECIES_BEAST_PROWER || species == SPECIES_LIGHTNINGCLAW)
+     && StringCompare(nickname, gSpeciesNames[species]) == 0)
         return GetSpeciesDisplayName(species);
     return nickname;
 }
@@ -5733,7 +5765,16 @@ bool8 IsRobomonSpecies(u16 species)
         || species == SPECIES_BILLY
         || species == SPECIES_ARON
         || species == SPECIES_ZIGZAGOON
-        || species == SPECIES_TREECKO;
+        || species == SPECIES_TREECKO
+        || species == SPECIES_BOB
+        || species == SPECIES_BORILLA
+        || species == SPECIES_EREE
+        || species == SPECIES_FIRE_EREE
+        || species == SPECIES_FIRECLAW
+        || species == SPECIES_LIGHTNINGCLAW
+        || species == SPECIES_WATERCLAW
+        || species == SPECIES_RIARK
+        || species == SPECIES_RIGHT;
 }
 
 u16 SpeciesToCryId(u16 species)
@@ -5743,6 +5784,9 @@ u16 SpeciesToCryId(u16 species)
 
     if (species < SPECIES_TREECKO - 1)
         return SPECIES_UNOWN - 1;
+
+    if (species >= SPECIES_BOB && species <= SPECIES_RIGHT)
+        return gSpeciesIdToCryId[SPECIES_TIGERCLAW - (SPECIES_TREECKO - 1)];
 
     return gSpeciesIdToCryId[species - (SPECIES_TREECKO - 1)];
 }
@@ -6773,6 +6817,34 @@ bool8 IsMonShiny(struct Pokemon *mon)
     u32 otId = GetMonData(mon, MON_DATA_OT_ID, 0);
     u32 personality = GetMonData(mon, MON_DATA_PERSONALITY, 0);
     return IsShinyOtIdPersonality(otId, personality);
+}
+
+// Art IDs are used only for graphics. The saved species and personality stay unchanged.
+u16 GetRobomonArtSpecies(u16 species, bool8 shiny)
+{
+    if (!shiny)
+        return species;
+
+    switch (species)
+    {
+    case SPECIES_ARON: return ROBOMON_ART_ARON;
+    case SPECIES_BILLY: return ROBOMON_ART_BILLY;
+    case SPECIES_TIGERCLAW: return ROBOMON_ART_TIGERCLAW;
+    case SPECIES_FIRECLAW: return ROBOMON_ART_FIRECLAW;
+    case SPECIES_LIGHTNINGCLAW: return ROBOMON_ART_LIGHTNINGCLAW;
+    case SPECIES_WATERCLAW: return ROBOMON_ART_WATERCLAW;
+    case SPECIES_ZIGZAGOON: return ROBOMON_ART_ZIGZAGOON;
+    case SPECIES_BOB: return ROBOMON_ART_BOB;
+    case SPECIES_BORILLA: return ROBOMON_ART_BORILLA;
+    case SPECIES_TREECKO: return ROBOMON_ART_TREECKO;
+    case SPECIES_EREE: return ROBOMON_ART_EREE_EVOLUTION;
+    case SPECIES_WATCHEREE: return ROBOMON_ART_WATCHEREE_OFFICIAL;
+    case SPECIES_FIRE_EREE: return ROBOMON_ART_FIRE_EREE;
+    case SPECIES_RITTY: return ROBOMON_ART_RITTY;
+    case SPECIES_RIARK: return ROBOMON_ART_RIARK;
+    case SPECIES_RIGHT: return ROBOMON_ART_RIGHT;
+    default: return species;
+    }
 }
 
 bool8 IsShinyOtIdPersonality(u32 otId, u32 personality)

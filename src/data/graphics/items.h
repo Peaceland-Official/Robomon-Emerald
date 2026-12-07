@@ -182,20 +182,20 @@ const u32 gItemIconPalette_Repel[] = INCGFX_U32("graphics/items/icon_palettes/re
 
 // Evolution stones
 
-const u32 gItemIcon_SunStone[] = INCGFX_U32("graphics/items/icons/sun_stone.png", ".4bpp.lz");
-const u32 gItemIconPalette_SunStone[] = INCGFX_U32("graphics/items/icon_palettes/sun_stone.pal", ".gbapal.lz");
+const u32 gItemIcon_SunStone[] = INCGFX_U32("graphics/items/icons/sun_stone_official.png", ".4bpp.lz");
+const u32 gItemIconPalette_SunStone[] = INCGFX_U32("graphics/items/icon_palettes/sun_stone_official.pal", ".gbapal.lz");
 
 const u32 gItemIcon_MoonStone[] = INCGFX_U32("graphics/items/icons/moon_stone.png", ".4bpp.lz");
 const u32 gItemIconPalette_MoonStone[] = INCGFX_U32("graphics/items/icon_palettes/moon_stone.pal", ".gbapal.lz");
 
-const u32 gItemIcon_FireStone[] = INCGFX_U32("graphics/items/icons/fire_stone.png", ".4bpp.lz");
-const u32 gItemIconPalette_FireStone[] = INCGFX_U32("graphics/items/icon_palettes/fire_stone.pal", ".gbapal.lz");
+const u32 gItemIcon_FireStone[] = INCGFX_U32("graphics/items/icons/fire_stone_official.png", ".4bpp.lz");
+const u32 gItemIconPalette_FireStone[] = INCGFX_U32("graphics/items/icon_palettes/fire_stone_official.pal", ".gbapal.lz");
 
-const u32 gItemIcon_ThunderStone[] = INCGFX_U32("graphics/items/icons/thunder_stone.png", ".4bpp.lz");
-const u32 gItemIconPalette_ThunderStone[] = INCGFX_U32("graphics/items/icon_palettes/thunder_stone.pal", ".gbapal.lz");
+const u32 gItemIcon_ThunderStone[] = INCGFX_U32("graphics/items/icons/thunder_stone_official.png", ".4bpp.lz");
+const u32 gItemIconPalette_ThunderStone[] = INCGFX_U32("graphics/items/icon_palettes/thunder_stone_official.pal", ".gbapal.lz");
 
-const u32 gItemIcon_WaterStone[] = INCGFX_U32("graphics/items/icons/water_stone.png", ".4bpp.lz");
-const u32 gItemIconPalette_WaterStone[] = INCGFX_U32("graphics/items/icon_palettes/water_stone.pal", ".gbapal.lz");
+const u32 gItemIcon_WaterStone[] = INCGFX_U32("graphics/items/icons/water_stone_official.png", ".4bpp.lz");
+const u32 gItemIconPalette_WaterStone[] = INCGFX_U32("graphics/items/icon_palettes/water_stone_official.pal", ".gbapal.lz");
 
 const u32 gItemIcon_LeafStone[] = INCGFX_U32("graphics/items/icons/leaf_stone.png", ".4bpp.lz");
 const u32 gItemIconPalette_LeafStone[] = INCGFX_U32("graphics/items/icon_palettes/leaf_stone.pal", ".gbapal.lz");
@@ -752,3 +752,9 @@ const u32 gItemIcon_NormalOil[] = INCGFX_U32("graphics/robomon/item_icons/normal
 const u32 gItemIconPalette_NormalOil[] = INCGFX_U32("graphics/robomon/item_icons/normal_oil.pal", ".gbapal.lz");
 const u32 gItemIcon_Roboboard[] = INCGFX_U32("graphics/robomon/item_icons/roboboard.png", ".4bpp.lz");
 const u32 gItemIconPalette_Roboboard[] = INCGFX_U32("graphics/robomon/item_icons/roboboard.pal", ".gbapal.lz");
+
+const u32 gItemIcon_RustedStone[] = INCGFX_U32("graphics/items/icons/rusted_stone_official.png", ".4bpp.lz");
+const u32 gItemIconPalette_RustedStone[] = INCGFX_U32("graphics/items/icon_palettes/rusted_stone_official.pal", ".gbapal.lz");
+
+const u32 gItemIcon_DarkStone[] = INCGFX_U32("graphics/items/icons/moon_stone_official.png", ".4bpp.lz");
+const u32 gItemIconPalette_DarkStone[] = INCGFX_U32("graphics/items/icon_palettes/moon_stone_official.pal", ".gbapal.lz");

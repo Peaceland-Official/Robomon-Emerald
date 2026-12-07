@@ -11823,5 +11823,95 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .safariZoneFleeRate = 0,
         .bodyColor = BODY_COLOR_BLUE,
         .noFlip = FALSE,
-    }
+    },
+    [SPECIES_BOB] =
+    {
+        .baseHP = 63, .baseAttack = 65, .baseDefense = 58,
+        .baseSpeed = 54, .baseSpAttack = 47, .baseSpDefense = 56,
+        .types = {TYPE_NORMAL, TYPE_NORMAL},
+        .catchRate = 45, .expYield = 120,
+        .genderRatio = MON_GENDERLESS, .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP, .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = {EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED},
+    },
+    [SPECIES_BORILLA] =
+    {
+        .baseHP = 91, .baseAttack = 103, .baseDefense = 81,
+        .baseSpeed = 61, .baseSpAttack = 55, .baseSpDefense = 72,
+        .types = {TYPE_NORMAL, TYPE_FIGHTING},
+        .catchRate = 45, .expYield = 120,
+        .genderRatio = MON_GENDERLESS, .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP, .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = {EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED},
+    },
+    [SPECIES_EREE] =
+    {
+        .baseHP = 64, .baseAttack = 59, .baseDefense = 68,
+        .baseSpeed = 52, .baseSpAttack = 73, .baseSpDefense = 68,
+        .types = {TYPE_GRASS, TYPE_GRASS},
+        .catchRate = 45, .expYield = 120,
+        .genderRatio = MON_GENDERLESS, .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP, .growthRate = GROWTH_MEDIUM_SLOW,
+        .eggGroups = {EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED},
+    },
+    [SPECIES_FIRE_EREE] =
+    {
+        .baseHP = 75, .baseAttack = 72, .baseDefense = 77,
+        .baseSpeed = 65, .baseSpAttack = 105, .baseSpDefense = 76,
+        .types = {TYPE_GRASS, TYPE_FIRE},
+        .catchRate = 45, .expYield = 120,
+        .genderRatio = MON_GENDERLESS, .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP, .growthRate = GROWTH_MEDIUM_SLOW,
+        .eggGroups = {EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED},
+    },
+    [SPECIES_FIRECLAW] =
+    {
+        .baseHP = 84, .baseAttack = 105, .baseDefense = 75,
+        .baseSpeed = 84, .baseSpAttack = 97, .baseSpDefense = 75,
+        .types = {TYPE_FIGHTING, TYPE_FIRE},
+        .catchRate = 45, .expYield = 120,
+        .genderRatio = MON_GENDERLESS, .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP, .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = {EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED},
+    },
+    [SPECIES_LIGHTNINGCLAW] =
+    {
+        .baseHP = 77, .baseAttack = 98, .baseDefense = 71,
+        .baseSpeed = 110, .baseSpAttack = 90, .baseSpDefense = 74,
+        .types = {TYPE_FIGHTING, TYPE_ELECTRIC},
+        .catchRate = 45, .expYield = 120,
+        .genderRatio = MON_GENDERLESS, .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP, .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = {EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED},
+    },
+    [SPECIES_WATERCLAW] =
+    {
+        .baseHP = 92, .baseAttack = 91, .baseDefense = 88,
+        .baseSpeed = 74, .baseSpAttack = 86, .baseSpDefense = 86,
+        .types = {TYPE_FIGHTING, TYPE_WATER},
+        .catchRate = 45, .expYield = 120,
+        .genderRatio = MON_GENDERLESS, .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP, .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = {EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED},
+    },
+    [SPECIES_RIARK] =
+    {
+        .baseHP = 77, .baseAttack = 95, .baseDefense = 69,
+        .baseSpeed = 92, .baseSpAttack = 62, .baseSpDefense = 71,
+        .types = {TYPE_DARK, TYPE_DARK},
+        .catchRate = 45, .expYield = 120,
+        .genderRatio = MON_GENDERLESS, .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP, .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = {EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED},
+    },
+    [SPECIES_RIGHT] =
+    {
+        .baseHP = 81, .baseAttack = 71, .baseDefense = 78,
+        .baseSpeed = 87, .baseSpAttack = 83, .baseSpDefense = 76,
+        .types = {TYPE_LIGHT, TYPE_LIGHT},
+        .catchRate = 45, .expYield = 120,
+        .genderRatio = MON_GENDERLESS, .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP, .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = {EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED},
+    },
 };

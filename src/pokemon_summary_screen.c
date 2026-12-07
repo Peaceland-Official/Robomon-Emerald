@@ -3922,6 +3922,14 @@ static u8 LoadMonGfxAndSprite(struct Pokemon *mon, s16 *state)
     default:
         return CreateMonSprite(mon);
     case 0:
+        if (TryLoadShinyRobomonPic(summary->species2,
+                gMonSpritesGfxPtr != NULL ? gMonSpritesGfxPtr->sprites.ptr[B_POSITION_OPPONENT_LEFT]
+                    : MonSpritesGfxManager_GetSpritePtr(MON_SPR_GFX_MANAGER_A, B_POSITION_OPPONENT_LEFT),
+                TRUE, IsShinyOtIdPersonality(summary->OTID, summary->pid)))
+        {
+            (*state)++;
+            return 0xFF;
+        }
         if (gMain.inBattle)
         {
             if (ShouldIgnoreDeoxysForm(3, sMonSummaryScreen->curMonIndex))

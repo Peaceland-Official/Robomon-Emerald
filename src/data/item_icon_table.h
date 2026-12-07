@@ -105,7 +105,7 @@ const u32 *const gItemIconTable[ITEMS_COUNT + 1][2] =
     [ITEM_05C] = {gItemIcon_QuestionMark, gItemIconPalette_QuestionMark},
     // Evolution stones
     [ITEM_SUN_STONE] = {gItemIcon_SunStone, gItemIconPalette_SunStone},
-    [ITEM_MOON_STONE] = {gItemIcon_MoonStone, gItemIconPalette_MoonStone},
+    [ITEM_DARK_STONE] = {gItemIcon_DarkStone, gItemIconPalette_DarkStone},
     [ITEM_FIRE_STONE] = {gItemIcon_FireStone, gItemIconPalette_FireStone},
     [ITEM_THUNDER_STONE] = {gItemIcon_ThunderStone, gItemIconPalette_ThunderStone},
     [ITEM_WATER_STONE] = {gItemIcon_WaterStone, gItemIconPalette_WaterStone},
@@ -403,6 +403,7 @@ const u32 *const gItemIconTable[ITEMS_COUNT + 1][2] =
     [ITEM_OLD_SEA_MAP] = {gItemIcon_OldSeaMap, gItemIconPalette_OldSeaMap},
     // Return to field arrow
     [ITEM_MYSTERIOUS_KEY] = {gItemIcon_StorageKey, gItemIconPalette_OldKey},
+    [ITEM_RUSTED_STONE] = {gItemIcon_RustedStone, gItemIconPalette_RustedStone},
     [ITEM_COSMIC_STONE] = {gItemIcon_MoonStone, gItemIconPalette_MoonStone},
     [ITEM_VERY_IMPORTANT_LETTER] = {gItemIcon_Letter, gItemIconPalette_LavaCookieAndLetter},
     [ITEMS_COUNT] = {gItemIcon_ReturnToFieldArrow, gItemIconPalette_ReturnToFieldArrow},

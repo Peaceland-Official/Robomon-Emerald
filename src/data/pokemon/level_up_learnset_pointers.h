@@ -412,4 +412,13 @@ const u16 *const gLevelUpLearnsets[NUM_SPECIES] =
     [SPECIES_JIRACHI] = sJirachiLevelUpLearnset,
     [SPECIES_DEOXYS] = sDeoxysLevelUpLearnset,
     [SPECIES_CHIMECHO] = sChimechoLevelUpLearnset,
+    [SPECIES_BOB] = sLinooneLevelUpLearnset,
+    [SPECIES_BORILLA] = sVigorothLevelUpLearnset,
+    [SPECIES_EREE] = sGrovyleLevelUpLearnset,
+    [SPECIES_FIRE_EREE] = sSceptileLevelUpLearnset,
+    [SPECIES_FIRECLAW] = sBlazikenLevelUpLearnset,
+    [SPECIES_LIGHTNINGCLAW] = sManectricLevelUpLearnset,
+    [SPECIES_WATERCLAW] = sSwampertLevelUpLearnset,
+    [SPECIES_RIARK] = sMightyenaLevelUpLearnset,
+    [SPECIES_RIGHT] = sMightyenaLevelUpLearnset,
 };

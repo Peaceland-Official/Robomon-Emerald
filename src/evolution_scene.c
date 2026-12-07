@@ -266,7 +266,8 @@ static void StartEvolutionScene(struct Pokemon *mon, u16 postEvoSpecies, bool8 c
     currSpecies = GetMonData(mon, MON_DATA_SPECIES);
     trainerId = GetMonData(mon, MON_DATA_OT_ID);
     personality = GetMonData(mon, MON_DATA_PERSONALITY);
-    DecompressPicFromTable_2(&gMonFrontPicTable[currSpecies],
+    if (!TryLoadShinyRobomonPic(currSpecies, gMonSpritesGfxPtr->sprites.ptr[B_POSITION_OPPONENT_LEFT], TRUE, IsShinyOtIdPersonality(trainerId, personality)))
+        DecompressPicFromTable_2(&gMonFrontPicTable[currSpecies],
                              gMonSpritesGfxPtr->sprites.ptr[B_POSITION_OPPONENT_LEFT],
                              currSpecies);
     pokePal = GetMonSpritePalStructFromOtIdPersonality(currSpecies, trainerId, personality);
@@ -281,7 +282,8 @@ static void StartEvolutionScene(struct Pokemon *mon, u16 postEvoSpecies, bool8 c
     gSprites[id].invisible = TRUE;
 
     // postEvo sprite
-    DecompressPicFromTable_2(&gMonFrontPicTable[postEvoSpecies],
+    if (!TryLoadShinyRobomonPic(postEvoSpecies, gMonSpritesGfxPtr->sprites.ptr[B_POSITION_OPPONENT_RIGHT], TRUE, IsShinyOtIdPersonality(trainerId, personality)))
+        DecompressPicFromTable_2(&gMonFrontPicTable[postEvoSpecies],
                              gMonSpritesGfxPtr->sprites.ptr[B_POSITION_OPPONENT_RIGHT],
                              postEvoSpecies);
     pokePal = GetMonSpritePalStructFromOtIdPersonality(postEvoSpecies, trainerId, personality);

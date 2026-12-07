@@ -256,7 +256,7 @@ const struct MonCoords gMonBackPicCoords[] =
     [SPECIES_LUGIA]       = { .size = MON_COORDS_SIZE(64, 64), .y_offset =  1 },
     [SPECIES_HO_OH]       = { .size = MON_COORDS_SIZE(64, 64), .y_offset =  1 },
     [SPECIES_CELEBI]      = { .size = MON_COORDS_SIZE(48, 48), .y_offset =  8 },
-    [SPECIES_OLD_UNOWN_B] = { .size = MON_COORDS_SIZE(64, 64), .y_offset =  0 },
+    [SPECIES_OLD_UNOWN_B] = { .size = MON_COORDS_SIZE(64, 64), .y_offset = 0 },
     [SPECIES_OLD_UNOWN_C] = { .size = MON_COORDS_SIZE(64, 64), .y_offset =  0 },
     [SPECIES_OLD_UNOWN_D] = { .size = MON_COORDS_SIZE(64, 64), .y_offset =  2 },
     [SPECIES_PROWER] = { .size = MON_COORDS_SIZE(64, 64), .y_offset = 0 },
@@ -444,5 +444,14 @@ const struct MonCoords gMonBackPicCoords[] =
     [SPECIES_UNOWN_Z]     = { .size = MON_COORDS_SIZE(32, 48), .y_offset = 10 },
     [SPECIES_UNOWN_EMARK] = { .size = MON_COORDS_SIZE(24, 56), .y_offset =  6 },
     [SPECIES_UNOWN_QMARK] = { .size = MON_COORDS_SIZE(32, 56), .y_offset =  6 },
+    [SPECIES_BOB]     = { .size = MON_COORDS_SIZE(64, 64), .y_offset = 0 },
+    [SPECIES_BORILLA]    = { .size = MON_COORDS_SIZE(64, 64), .y_offset = 0 },
+    [SPECIES_EREE]     = { .size = MON_COORDS_SIZE(64, 64), .y_offset = 0 },
+    [SPECIES_FIRE_EREE]    = { .size = MON_COORDS_SIZE(64, 64), .y_offset = 0 },
+    [SPECIES_FIRECLAW]     = { .size = MON_COORDS_SIZE(64, 64), .y_offset = 0 },
+    [SPECIES_LIGHTNINGCLAW]    = { .size = MON_COORDS_SIZE(64, 64), .y_offset = 0 },
+    [SPECIES_WATERCLAW]     = { .size = MON_COORDS_SIZE(64, 64), .y_offset = 0 },
+    [SPECIES_RIARK]     = { .size = MON_COORDS_SIZE(64, 64), .y_offset = 0 },
+    [SPECIES_RIGHT]   = { .size = MON_COORDS_SIZE(64, 64), .y_offset = 0 },
 };
 

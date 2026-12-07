@@ -5695,4 +5695,13 @@ const union AnimCmd *const *const gMonFrontAnimsPtrTable[] =
     [SPECIES_UNOWN_EMARK] = sAnims_UnownEMark,
     [SPECIES_UNOWN_QMARK] = sAnims_UnownQMark,
 
+    [SPECIES_BOB] = sAnims_None,
+    [SPECIES_BORILLA] = sAnims_None,
+    [SPECIES_EREE] = sAnims_None,
+    [SPECIES_FIRE_EREE] = sAnims_None,
+    [SPECIES_FIRECLAW] = sAnims_None,
+    [SPECIES_LIGHTNINGCLAW] = sAnims_None,
+    [SPECIES_WATERCLAW] = sAnims_None,
+    [SPECIES_RIARK] = sAnims_None,
+    [SPECIES_RIGHT] = sAnims_None,
 };

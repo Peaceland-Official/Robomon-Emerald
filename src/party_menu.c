@@ -45,6 +45,7 @@
 #include "robomon_move_menu.h"
 #include "player_pc.h"
 #include "pokemon.h"
+#include "pokemon_icon.h"
 #include "pokemon_jump.h"
 #include "pokemon_storage_system.h"
 #include "pokemon_summary_screen.h"
@@ -206,6 +207,7 @@ struct PartyMenuBox
     const struct PartyMenuBoxInfoRects *infoRects;
     const u8 *spriteCoords;
     u8 windowId;
+    u8 monSpriteId;
     u8 itemSpriteId;
     u8 statusSpriteId;
 };
@@ -609,6 +611,7 @@ static bool8 ShowPartyMenu(void)
         gMain.state++;
         break;
     case 12:
+        LoadMonIconPalettes();
         gMain.state++;
         break;
     case 13:
@@ -794,6 +797,7 @@ static void InitPartyMenuBoxes(u8 layout)
         sPartyMenuBoxes[i].infoRects = &sPartyBoxInfoRects[PARTY_BOX_RIGHT_COLUMN];
         sPartyMenuBoxes[i].spriteCoords = sPartyMenuSpriteCoords[layout][i];
         sPartyMenuBoxes[i].windowId = i;
+        sPartyMenuBoxes[i].monSpriteId = SPRITE_NONE;
         sPartyMenuBoxes[i].itemSpriteId = SPRITE_NONE;
         sPartyMenuBoxes[i].statusSpriteId = SPRITE_NONE;
     }
@@ -1063,7 +1067,13 @@ static void CreatePartyMonSprites(u8 slot)
     }
     else if (GetMonData(&gPlayerParty[slot], MON_DATA_SPECIES) != SPECIES_NONE)
     {
-        CreatePartyMonHeldItemSprite(&gPlayerParty[slot], &sPartyMenuBoxes[slot]);
+        struct Pokemon *mon = &gPlayerParty[slot];
+        const u8 *coords = sPartyMenuBoxes[slot].spriteCoords;
+        u32 personality = GetMonData(mon, MON_DATA_PERSONALITY);
+        u16 species = GetMonData(mon, MON_DATA_SPECIES_OR_EGG);
+        species = GetRobomonArtSpecies(species, IsShinyOtIdPersonality(GetMonData(mon, MON_DATA_OT_ID), personality));
+        sPartyMenuBoxes[slot].monSpriteId = CreateMonIcon(species, SpriteCB_MonIcon, coords[0], coords[1], 1, personality, TRUE);
+        CreatePartyMonHeldItemSprite(mon, &sPartyMenuBoxes[slot]);
         CreatePartyMonStatusSprite(&gPlayerParty[slot], &sPartyMenuBoxes[slot]);
     }
 }
@@ -2953,6 +2963,8 @@ static void MovePartyMenuBoxSprites(struct PartyMenuBox *menuBox, s16 offset)
 {
     // A missing sprite (or exhausted OBJ slots) must not be indexed while
     // sliding party boxes. Empty slots intentionally use SPRITE_NONE.
+    if (menuBox->monSpriteId < MAX_SPRITES)
+        gSprites[menuBox->monSpriteId].x2 += offset * 8;
     if (menuBox->itemSpriteId < MAX_SPRITES)
         gSprites[menuBox->itemSpriteId].x2 += offset * 8;
     if (menuBox->statusSpriteId < MAX_SPRITES)
@@ -3082,6 +3094,7 @@ static void SwitchPartyMon(void)
     monBuffer = *mon1;
     *mon1 = *mon2;
     *mon2 = monBuffer;
+    SwitchMenuBoxSprites(&menuBoxes[0]->monSpriteId, &menuBoxes[1]->monSpriteId);
     SwitchMenuBoxSprites(&menuBoxes[0]->itemSpriteId, &menuBoxes[1]->itemSpriteId);
     SwitchMenuBoxSprites(&menuBoxes[0]->statusSpriteId, &menuBoxes[1]->statusSpriteId);
 }
@@ -6077,6 +6090,7 @@ static void SlideMultiPartyMenuBoxSpritesOneStep(u8 taskId)
     {
         if (gMultiPartnerParty[i - MULTI_PARTY_SIZE].species != SPECIES_NONE)
         {
+            MoveMultiPartyMenuBoxSprite(sPartyMenuBoxes[i].monSpriteId, tXPos - 8);
             MoveMultiPartyMenuBoxSprite(sPartyMenuBoxes[i].itemSpriteId, tXPos - 8);
             MoveMultiPartyMenuBoxSprite(sPartyMenuBoxes[i].statusSpriteId, tXPos - 8);
         }

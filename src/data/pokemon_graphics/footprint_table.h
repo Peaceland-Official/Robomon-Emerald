@@ -413,4 +413,13 @@ const u8 *const gMonFootprintTable[] =
     [SPECIES_DEOXYS] = gMonFootprint_QuestionMark,
     [SPECIES_CHIMECHO] = gMonFootprint_QuestionMark,
     [SPECIES_EGG] = gMonFootprint_Bulbasaur,
+    [SPECIES_BOB] = gMonFootprint_QuestionMark,
+    [SPECIES_BORILLA] = gMonFootprint_QuestionMark,
+    [SPECIES_EREE] = gMonFootprint_QuestionMark,
+    [SPECIES_FIRE_EREE] = gMonFootprint_QuestionMark,
+    [SPECIES_FIRECLAW] = gMonFootprint_QuestionMark,
+    [SPECIES_LIGHTNINGCLAW] = gMonFootprint_QuestionMark,
+    [SPECIES_WATERCLAW] = gMonFootprint_QuestionMark,
+    [SPECIES_RIARK] = gMonFootprint_QuestionMark,
+    [SPECIES_RIGHT] = gMonFootprint_QuestionMark,
 };

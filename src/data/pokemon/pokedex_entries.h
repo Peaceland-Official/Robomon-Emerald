@@ -1,4 +1,15 @@
-const struct PokedexEntry gPokedexEntries[NATIONAL_DEX_COUNT + 1] =
+static const u8 sStarterEvolutionDescription0[] = _("Its raised branches sway in the wind.");
+static const u8 sStarterEvolutionDescription1[] = _("Its charred trunk shelters\nflames that burn in both branches.");
+static const u8 sStarterEvolutionDescription2[] = _("Bob bounces on its hoop feet\nand waves at passing friends.");
+static const u8 sStarterEvolutionDescription3[] = _("Its broad claws let it move heavy\nobjects with surprising care.");
+static const u8 sStarterEvolutionDescription4[] = _("Its crown flares up as it readies\na strike with its fiery claws.");
+static const u8 sStarterEvolutionDescription5[] = _("Its lightning-shaped hands channel\nelectricity to its claws.");
+static const u8 sStarterEvolutionDescription6[] = _("Its soft outline ripples like water\nwhen it moves.");
+static const u8 sStarterEvolutionDescription7[] = _("It keeps a low stance as its long\nbody curls around corners.");
+static const u8 sStarterEvolutionDescription8[] = _("Its curling tail and closed-eye smile\nare easy to recognize.");
+static const u8 sStarterEvolutionDescription9[] = _("It hides a toothy grin beneath\nits broad leafy crown.");
+
+const struct PokedexEntry gPokedexEntries[NATIONAL_DEX_RIGHT + 1] =
 {
     [NATIONAL_DEX_NONE ... NATIONAL_DEX_COUNT] =
     {
@@ -48,4 +59,74 @@ const struct PokedexEntry gPokedexEntries[NATIONAL_DEX_COUNT + 1] =
         .trainerOffset = 0,
     },
 
+    [NATIONAL_DEX_EREE] =
+    {
+        .categoryName = _("BRANCH"),
+        .description = sStarterEvolutionDescription0,
+        .pokemonScale = 256,
+        .trainerScale = 256,
+    },
+    [NATIONAL_DEX_FIRE_EREE] =
+    {
+        .categoryName = _("EMBER TREE"),
+        .description = sStarterEvolutionDescription1,
+        .pokemonScale = 256,
+        .trainerScale = 256,
+    },
+    [NATIONAL_DEX_BOB] =
+    {
+        .categoryName = _("HOOP"),
+        .description = sStarterEvolutionDescription2,
+        .pokemonScale = 256,
+        .trainerScale = 256,
+    },
+    [NATIONAL_DEX_BORILLA] =
+    {
+        .categoryName = _("HEAVY CLAW"),
+        .description = sStarterEvolutionDescription3,
+        .pokemonScale = 256,
+        .trainerScale = 256,
+    },
+    [NATIONAL_DEX_FIRECLAW] =
+    {
+        .categoryName = _("FIRE CLAW"),
+        .description = sStarterEvolutionDescription4,
+        .pokemonScale = 256,
+        .trainerScale = 256,
+    },
+    [NATIONAL_DEX_LIGHTNINGCLAW] =
+    {
+        .categoryName = _("BOLT CLAW"),
+        .description = sStarterEvolutionDescription5,
+        .pokemonScale = 256,
+        .trainerScale = 256,
+    },
+    [NATIONAL_DEX_WATERCLAW] =
+    {
+        .categoryName = _("WAVE CLAW"),
+        .description = sStarterEvolutionDescription6,
+        .pokemonScale = 256,
+        .trainerScale = 256,
+    },
+    [NATIONAL_DEX_RIARK] =
+    {
+        .categoryName = _("CAT"),
+        .description = sStarterEvolutionDescription7,
+        .pokemonScale = 256,
+        .trainerScale = 256,
+    },
+    [NATIONAL_DEX_RIGHT] =
+    {
+        .categoryName = _("CAT"),
+        .description = sStarterEvolutionDescription8,
+        .pokemonScale = 256,
+        .trainerScale = 256,
+    },
+    [NATIONAL_DEX_OLD_UNOWN_B] =
+    {
+        .categoryName = _("TREE"),
+        .description = sStarterEvolutionDescription9,
+        .pokemonScale = 256,
+        .trainerScale = 256,
+    },
 };

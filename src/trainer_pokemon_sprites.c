@@ -57,11 +57,13 @@ bool16 ResetAllPicSprites(void)
     return FALSE;
 }
 
-static bool16 DecompressPic(u16 picId, u32 personality, bool8 isFrontPic, u8 *dest, bool8 isTrainer, bool8 ignoreDeoxys)
+static bool16 DecompressPic(u16 picId, u32 personality, bool8 isFrontPic, u8 *dest, bool8 isTrainer, bool8 ignoreDeoxys, bool8 shiny)
 {
     if (!isTrainer)
     {
         u16 species = picId;
+        if (TryLoadShinyRobomonPic(species, dest, isFrontPic, shiny))
+            return FALSE;
         if (isFrontPic)
         {
             if (!ignoreDeoxys)
@@ -102,7 +104,7 @@ static bool16 DecompressPic(u16 picId, u32 personality, bool8 isFrontPic, u8 *de
 
 static bool16 DecompressPic_HandleDeoxys(u16 species, u32 personality, bool8 isFrontPic, u8 *dest, bool8 isTrainer)
 {
-    return DecompressPic(species, personality, isFrontPic, dest, isTrainer, FALSE);
+    return DecompressPic(species, personality, isFrontPic, dest, isTrainer, FALSE, FALSE);
 }
 
 static void LoadPicPaletteByTagOrSlot(u16 species, u32 otId, u32 personality, u8 paletteSlot, u16 paletteTag, bool8 isTrainer)
@@ -177,7 +179,7 @@ static u16 CreatePicSprite(u16 species, u32 otId, u32 personality, bool8 isFront
         Free(framePics);
         return 0xFFFF;
     }
-    if (DecompressPic(species, personality, isFrontPic, framePics, isTrainer, ignoreDeoxys))
+    if (DecompressPic(species, personality, isFrontPic, framePics, isTrainer, ignoreDeoxys, IsShinyOtIdPersonality(otId, personality)))
     {
         // debug trap?
         return 0xFFFF;
@@ -246,7 +248,7 @@ u16 CreateMonPicSprite_Affine(u16 species, u32 otId, u32 personality, u8 flags, 
         Free(framePics);
         return 0xFFFF;
     }
-    if (DecompressPic(species, personality, flags, framePics, FALSE, FALSE))
+    if (DecompressPic(species, personality, flags, framePics, FALSE, FALSE, IsShinyOtIdPersonality(otId, personality)))
     {
         // debug trap?
         return 0xFFFF;

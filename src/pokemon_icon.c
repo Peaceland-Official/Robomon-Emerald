@@ -282,7 +282,7 @@ const u8 *const gMonIconTable[] =
     [SPECIES_LUGIA] = gMonIcon_QuestionMark,
     [SPECIES_HO_OH] = gMonIcon_QuestionMark,
     [SPECIES_CELEBI] = gMonIcon_QuestionMark,
-    [SPECIES_OLD_UNOWN_B] = gMonIcon_WatchEree,
+    [SPECIES_OLD_UNOWN_B] = gMonIcon_StarterWatchereeOfficialNormal,
     [SPECIES_OLD_UNOWN_C] = gMonIcon_TheController,
     [SPECIES_OLD_UNOWN_D] = gMonIcon_Civillian,
     [SPECIES_PROWER] = gMonIcon_Prower,
@@ -309,17 +309,20 @@ const u8 *const gMonIconTable[] =
     [SPECIES_CHIBI_KING] = gMonIcon_ChibiKing,
     [SPECIES_TREECKO] = gMonIcon_Treecko,
     [SPECIES_GROVYLE] = gMonIcon_QuestionMark,
+    [SPECIES_EREE] = gMonIcon_StarterEreeEvolutionNormal,
     [SPECIES_SCEPTILE] = gMonIcon_QuestionMark,
+    [SPECIES_FIRE_EREE] = gMonIcon_StarterFireEreeNormal,
     [SPECIES_CHIBIBUILD] = gMonIcon_ChibiBuild,
     [SPECIES_CHIBISOCK] = gMonIcon_ChibiSock,
     [SPECIES_CHIBIKING_BUILDING] = gMonIcon_ChibiKingBuilding,
     [SPECIES_MUDKIP] = gMonIcon_QuestionMark,
     [SPECIES_MARSHTOMP] = gMonIcon_QuestionMark,
     [SPECIES_SWAMPERT] = gMonIcon_QuestionMark,
-    [SPECIES_RITTY] = gMonIcon_Ritty,
+    [SPECIES_RITTY] = gMonIcon_StarterRittyNormal,
     [SPECIES_LILY] = gMonIcon_Lily,
     [SPECIES_ZIGZAGOON] = gMonIcon_Zigzagoon,
     [SPECIES_LINOONE] = gMonIcon_QuestionMark,
+    [SPECIES_BOB] = gMonIcon_StarterBobNormal,
     [SPECIES_MAD_SCIENTIST] = gMonIcon_MadScientist,
     [SPECIES_DONUT_KID] = gMonIcon_DonutKid,
     [SPECIES_DONUT_MAN] = gMonIcon_DonutMan,
@@ -329,14 +332,19 @@ const u8 *const gMonIconTable[] =
     [SPECIES_PIZZA_JUDGE] = gMonIcon_PizzaJudge,
     [SPECIES_CRIME_STEAK] = gMonIcon_CrimeSteak,
     [SPECIES_CRIMINAL_STEAK] = gMonIcon_CriminalSteak,
-    [SPECIES_TIGERCLAW] = gMonIcon_TigerClaw,
+    [SPECIES_TIGERCLAW] = gMonIcon_StarterTigerclawNormal,
     [SPECIES_COSMICCLAW] = gMonIcon_Cosmicclaw,
     [SPECIES_BILLY] = gMonIcon_Billy,
     [SPECIES_NINJASK] = gMonIcon_QuestionMark,
+    [SPECIES_FIRECLAW] = gMonIcon_StarterFireclawNormal,
     [SPECIES_SHEDINJA] = gMonIcon_QuestionMark,
+    [SPECIES_LIGHTNINGCLAW] = gMonIcon_StarterLightningclawNormal,
     [SPECIES_TAILLOW] = gMonIcon_QuestionMark,
+    [SPECIES_WATERCLAW] = gMonIcon_StarterWaterclawNormal,
     [SPECIES_SWELLOW] = gMonIcon_QuestionMark,
+    [SPECIES_RIARK] = gMonIcon_StarterRiarkNormal,
     [SPECIES_SHROOMISH] = gMonIcon_QuestionMark,
+    [SPECIES_RIGHT] = gMonIcon_StarterRightNormal,
     [SPECIES_BRELOOM] = gMonIcon_QuestionMark,
     [SPECIES_SPINDA] = gMonIcon_QuestionMark,
     [SPECIES_WINGULL] = gMonIcon_QuestionMark,
@@ -396,6 +404,7 @@ const u8 *const gMonIconTable[] =
     [SPECIES_ROSELIA] = gMonIcon_QuestionMark,
     [SPECIES_SLAKOTH] = gMonIcon_QuestionMark,
     [SPECIES_VIGOROTH] = gMonIcon_QuestionMark,
+    [SPECIES_BORILLA] = gMonIcon_StarterBorillaNormal,
     [SPECIES_SLAKING] = gMonIcon_QuestionMark,
     [SPECIES_GULPIN] = gMonIcon_QuestionMark,
     [SPECIES_SWALOT] = gMonIcon_QuestionMark,
@@ -470,6 +479,22 @@ const u8 *const gMonIconTable[] =
     [SPECIES_UNOWN_Z] = gMonIcon_QuestionMark,
     [SPECIES_UNOWN_EMARK] = gMonIcon_QuestionMark,
     [SPECIES_UNOWN_QMARK] = gMonIcon_QuestionMark,
+    [ROBOMON_ART_ARON] = gMonIcon_StarterAronShiny,
+    [ROBOMON_ART_BILLY] = gMonIcon_StarterBillyShiny,
+    [ROBOMON_ART_TIGERCLAW] = gMonIcon_StarterTigerclawShiny,
+    [ROBOMON_ART_FIRECLAW] = gMonIcon_StarterFireclawShiny,
+    [ROBOMON_ART_LIGHTNINGCLAW] = gMonIcon_StarterLightningclawShiny,
+    [ROBOMON_ART_WATERCLAW] = gMonIcon_StarterWaterclawShiny,
+    [ROBOMON_ART_ZIGZAGOON] = gMonIcon_StarterZigzagoonShiny,
+    [ROBOMON_ART_BOB] = gMonIcon_StarterBobShiny,
+    [ROBOMON_ART_BORILLA] = gMonIcon_StarterBorillaShiny,
+    [ROBOMON_ART_TREECKO] = gMonIcon_StarterTreeckoShiny,
+    [ROBOMON_ART_EREE_EVOLUTION] = gMonIcon_StarterEreeEvolutionShiny,
+    [ROBOMON_ART_WATCHEREE_OFFICIAL] = gMonIcon_StarterWatchereeOfficialShiny,
+    [ROBOMON_ART_FIRE_EREE] = gMonIcon_StarterFireEreeShiny,
+    [ROBOMON_ART_RITTY] = gMonIcon_StarterRittyShiny,
+    [ROBOMON_ART_RIARK] = gMonIcon_StarterRiarkShiny,
+    [ROBOMON_ART_RIGHT] = gMonIcon_StarterRightShiny,
 };
 
 const u8 gMonIconPaletteIndices[] =
@@ -485,7 +510,7 @@ const u8 gMonIconPaletteIndices[] =
     [SPECIES_CHIBIBUILD] = 3,
     [SPECIES_CHIBISOCK] = 3,
     [SPECIES_CHIBIKING_BUILDING] = 3,
-    [SPECIES_RITTY] = 3,
+    [SPECIES_RITTY] = 2,
     [SPECIES_DONUT_KID] = 3,
     [SPECIES_DONUT_MAN] = 3,
     [SPECIES_DONUT_POLICE] = 3,
@@ -496,7 +521,7 @@ const u8 gMonIconPaletteIndices[] =
     [SPECIES_COSMICCLAW] = 3,
     [SPECIES_LILY] = 3,
     [SPECIES_MAD_SCIENTIST] = 3,
-    [SPECIES_TIGERCLAW] = 3,
+    [SPECIES_TIGERCLAW] = 0,
     [SPECIES_BILLY] = 3,
     [SPECIES_TRICKY] = 3,
     [SPECIES_BABY_TRICKY] = 3,
@@ -521,6 +546,31 @@ const u8 gMonIconPaletteIndices[] =
     [SPECIES_ARON] = 2,
     [SPECIES_EGG] = 1,
     [SPECIES_UNOWN_QMARK] = 0,
+    [ROBOMON_ART_ARON] = 0,
+    [ROBOMON_ART_BILLY] = 0,
+    [ROBOMON_ART_TIGERCLAW] = 0,
+    [SPECIES_FIRECLAW] = 1,
+    [ROBOMON_ART_FIRECLAW] = 0,
+    [SPECIES_LIGHTNINGCLAW] = 0,
+    [ROBOMON_ART_LIGHTNINGCLAW] = 0,
+    [SPECIES_WATERCLAW] = 0,
+    [ROBOMON_ART_WATERCLAW] = 0,
+    [ROBOMON_ART_ZIGZAGOON] = 2,
+    [SPECIES_BOB] = 0,
+    [ROBOMON_ART_BOB] = 1,
+    [SPECIES_BORILLA] = 0,
+    [ROBOMON_ART_BORILLA] = 1,
+    [ROBOMON_ART_TREECKO] = 1,
+    [SPECIES_EREE] = 1,
+    [ROBOMON_ART_EREE_EVOLUTION] = 0,
+    [ROBOMON_ART_WATCHEREE_OFFICIAL] = 0,
+    [SPECIES_FIRE_EREE] = 3,
+    [ROBOMON_ART_FIRE_EREE] = 0,
+    [ROBOMON_ART_RITTY] = 0,
+    [SPECIES_RIARK] = 1,
+    [ROBOMON_ART_RIARK] = 0,
+    [SPECIES_RIGHT] = 1,
+    [ROBOMON_ART_RIGHT] = 0,
 };
 
 const struct SpritePalette gMonIconPaletteTable[] =
@@ -637,7 +687,7 @@ static const u16 sSpriteImageSizes[3][4] =
 u8 CreateMonIcon(u16 species, void (*callback)(struct Sprite *), s16 x, s16 y, u8 subpriority, u32 personality, bool32 handleDeoxys)
 {
     u8 spriteId;
-    u16 iconSpecies = species > NUM_SPECIES ? INVALID_ICON_SPECIES : species;
+    u16 iconSpecies = GetIconSpecies(species, personality);
     struct MonIconSpriteTemplate iconTemplate =
     {
         .oam = &sMonIconOamData,
@@ -694,7 +744,7 @@ u16 GetIconSpecies(u16 species, u32 personality)
     }
     else
     {
-        if (species > NUM_SPECIES)
+        if (species > NUM_SPECIES && (species >= ARRAY_COUNT(gMonIconTable) || gMonIconTable[species] == NULL))
             result = INVALID_ICON_SPECIES;
         else
             result = species;
@@ -725,7 +775,7 @@ u16 GetIconSpeciesNoPersonality(u16 species)
     }
     else
     {
-        if (species > NUM_SPECIES)
+        if (species > NUM_SPECIES && (species >= ARRAY_COUNT(gMonIconTable) || gMonIconTable[species] == NULL))
             species = INVALID_ICON_SPECIES;
         return GetIconSpecies(species, 0);
     }

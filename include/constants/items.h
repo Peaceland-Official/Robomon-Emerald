@@ -413,9 +413,14 @@ enum {
 
     ITEM_MYSTERIOUS_KEY,
     ITEM_COSMIC_STONE,
+    ITEM_RUSTED_STONE,
 
     ITEMS_COUNT
 };
+
+#define ITEM_LIGHT_STONE ITEM_SUN_STONE
+#define ITEM_DARK_STONE ITEM_MOON_STONE
+#define ITEM_LIGHTNING_STONE ITEM_THUNDER_STONE
 
 // A special item id associated with "Cancel"/"Exit" etc. in a list of items or decorations
 // Its icon is defined at ITEMS_COUNT as the "return to field" arrow

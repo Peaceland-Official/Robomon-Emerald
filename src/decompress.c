@@ -82,6 +82,16 @@ void HandleLoadSpecialPokePic(const struct CompressedSpriteSheet *src, void *des
     LoadSpecialPokePic_2(src, dest, species, personality, isFrontPic);
 }
 
+bool8 TryLoadShinyRobomonPic(u16 species, void *dest, bool8 front, bool8 shiny)
+{
+    u16 artSpecies = GetRobomonArtSpecies(species, shiny);
+    if (artSpecies == species)
+        return FALSE;
+
+    LZ77UnCompWram(front ? gMonFrontPicTable[artSpecies].data : gMonBackPicTable[artSpecies].data, dest);
+    return TRUE;
+}
+
 void LoadSpecialPokePic(const struct CompressedSpriteSheet *src, void *dest, s32 species, u32 personality, bool8 isFrontPic)
 {
     if (species == SPECIES_UNOWN)
