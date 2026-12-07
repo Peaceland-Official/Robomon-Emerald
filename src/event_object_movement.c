@@ -2615,6 +2615,21 @@ void InitObjectEventPalettes(u8 reflectionType)
     {
         PatchObjectPaletteRange(sObjectPaletteTagSets[sCurrentReflectionType], PALSLOT_PLAYER, PALSLOT_NPC_4_REFLECTION + 1);
     }
+    // Food Realm actors use fixed NPC slots with different occupants on each map.
+    switch (gMapHeader.mapLayoutId)
+    {
+    case LAYOUT_FOOD_REALM:
+        PatchObjectPalette(OBJ_EVENT_PAL_TAG_FOOD_PIZZA_JUDGE, PALSLOT_NPC_1);
+        PatchObjectPalette(OBJ_EVENT_PAL_TAG_FOOD_PIZZA_STUDENT, PALSLOT_NPC_2);
+        PatchObjectPalette(OBJ_EVENT_PAL_TAG_FOOD_DONUT_MAN, PALSLOT_NPC_3);
+        break;
+    case LAYOUT_FOOD_COURT:
+        PatchObjectPalette(OBJ_EVENT_PAL_TAG_FOOD_PIZZA_JUDGE, PALSLOT_NPC_1);
+        PatchObjectPalette(OBJ_EVENT_PAL_TAG_FOOD_CRIME_STEAK, PALSLOT_NPC_2);
+        PatchObjectPalette(OBJ_EVENT_PAL_TAG_FOOD_DONUT_POLICE, PALSLOT_NPC_3);
+        break;
+    }
+
 }
 
 u16 GetObjectPaletteTag(u8 palSlot)
