@@ -449,4 +449,6 @@ const struct CompressedSpritePalette gMonPaletteTable[] =
     SPECIES_PAL(WATERCLAW, gMonPalette_StarterWaterclawNormal),
     SPECIES_PAL(RIARK, gMonPalette_StarterRiarkNormal),
     SPECIES_PAL(RIGHT, gMonPalette_StarterRightNormal),
+    SPECIES_PAL(EVIL_PRINCESS, gMonPalette_EvilPrincessNormal),
+    SPECIES_PAL(EVIL_QUEEN, gMonPalette_EvilQueenNormal),
 };

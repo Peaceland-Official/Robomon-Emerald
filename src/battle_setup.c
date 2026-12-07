@@ -486,6 +486,15 @@ void StartWallyTutorialBattle(void)
     CreateBattleStartTask(B_TRANSITION_SLICE, 0);
 }
 
+bool8 IsFalsePrincessBattle(void)
+{
+    const struct WarpData *location = &gSaveBlock1Ptr->location;
+
+    return location->mapGroup == MAP_GROUP(MAP_FALSE_PRINCESS_THRONE)
+        && (location->mapNum == MAP_NUM(MAP_FALSE_PRINCESS_THRONE)
+         || location->mapNum == MAP_NUM(MAP_FALSE_PRINCESS_CORRIDOR));
+}
+
 void BattleSetup_StartScriptedWildBattle(void)
 {
     LockPlayerFieldControls();
@@ -622,7 +631,7 @@ static void CB2_EndScriptedWildBattle(void)
 
     if (IsPlayerDefeated(gBattleOutcome) == TRUE)
     {
-        if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
+        if (IsFalsePrincessBattle() || CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
             SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
         else
             SetMainCallback2(CB2_WhiteOut);

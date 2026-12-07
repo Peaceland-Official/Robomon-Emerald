@@ -1,3 +1,4 @@
+static const u8 sPalaceAccessCardDesc[] = _("Opens the side\nentrance to the\nSkylands palace.");
 static const u8 sRustedStoneDesc[] = _("A stone with\npatches of rust.");
 static const u8 sMysteriousKeyDesc[] = _("Opens a hidden\npassage in the\nFood Realm.");
 static const u8 sCosmicStoneDesc[] = _("A unique stone that\nevolves Tigerclaw.");
@@ -4339,6 +4340,16 @@ const struct Item gItems[] =
         .name = _("MYSTERY KEY"),
         .itemId = ITEM_MYSTERIOUS_KEY,
         .description = sMysteriousKeyDesc,
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_FIELD,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+    },
+    [ITEM_PALACE_ACCESS_CARD] =
+    {
+        .name = _("PALACE CARD"),
+        .itemId = ITEM_PALACE_ACCESS_CARD,
+        .description = sPalaceAccessCardDesc,
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_FIELD,

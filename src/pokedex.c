@@ -2251,6 +2251,8 @@ static const u8 sText_Food81[] = _("Criminal Steak");
 static const u8 sText_Food82[] = _("TigerClaw");
 static const u8 sText_Billy[] = _("Billy");
 static const u8 sText_Watcheree[] = _("WatchEree");
+static const u8 sText_EvilPrincess[] = _("Evil Princess");
+static const u8 sText_EvilQueen[] = _("Evil Queen");
 static const u8 sText_DexBOB[] = _("Bob");
 static const u8 sText_DexBORILLA[] = _("Borilla");
 static const u8 sText_DexEREE[] = _("Eree");
@@ -2290,6 +2292,8 @@ static const struct
     {NATIONAL_DEX_SEEDOT, 81, FLAG_FOOD_EVIDENCE, sText_Food81, NULL},
     {NATIONAL_DEX_NUZLEAF, 82, 0, sText_Food82, NULL},
     {NATIONAL_DEX_NINCADA, 84, 0, sText_Billy, NULL},
+    {NATIONAL_DEX_EVIL_PRINCESS, 52, 0, sText_EvilPrincess, NULL},
+    {NATIONAL_DEX_EVIL_QUEEN, 53, 0, sText_EvilQueen, NULL},
     {NATIONAL_DEX_OLD_UNOWN_B, NATIONAL_DEX_OLD_UNOWN_B, 0, sText_Watcheree, NULL},
     {NATIONAL_DEX_BOB, NATIONAL_DEX_BOB, 0, sText_DexBOB, NULL},
     {NATIONAL_DEX_BORILLA, NATIONAL_DEX_BORILLA, 0, sText_DexBORILLA, NULL},
@@ -4555,6 +4559,20 @@ s8 GetSetPokedexFlag(u16 nationalDexNo, u8 caseID)
     u8 mask;
     s8 retVal;
 
+    if (nationalDexNo == NATIONAL_DEX_EVIL_PRINCESS || nationalDexNo == NATIONAL_DEX_EVIL_QUEEN)
+    {
+        u16 seen = nationalDexNo == NATIONAL_DEX_EVIL_PRINCESS ? FLAG_FALSE_PRINCESS_SEEN : FLAG_FALSE_QUEEN_SEEN;
+        u16 caught = nationalDexNo == NATIONAL_DEX_EVIL_PRINCESS ? FLAG_FALSE_PRINCESS_CAUGHT : FLAG_FALSE_QUEEN_CAUGHT;
+        switch (caseID)
+        {
+        case FLAG_GET_SEEN: return FlagGet(seen);
+        case FLAG_GET_CAUGHT: return FlagGet(caught);
+        case FLAG_SET_SEEN: FlagSet(seen); break;
+        case FLAG_SET_CAUGHT: FlagSet(seen); FlagSet(caught); break;
+        }
+        return 0;
+    }
+
     if (nationalDexNo >= NATIONAL_DEX_BOB && nationalDexNo <= NATIONAL_DEX_RIGHT)
     {
         // The original Pokédex bitfields keep their saved size.
@@ -4630,7 +4648,7 @@ static u16 CountStarterEvolutionRecords(u8 caseID)
     u16 dexNum;
     u16 count = GetSetPokedexFlag(NATIONAL_DEX_OLD_UNOWN_B, caseID);
 
-    for (dexNum = NATIONAL_DEX_BOB; dexNum <= NATIONAL_DEX_RIGHT; dexNum++)
+    for (dexNum = NATIONAL_DEX_BOB; dexNum <= NATIONAL_DEX_EVIL_QUEEN; dexNum++)
         count += GetSetPokedexFlag(dexNum, caseID);
     return count;
 }

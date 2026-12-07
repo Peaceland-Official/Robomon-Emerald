@@ -574,6 +574,22 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
     if (sWildEncountersDisabled || FlagGet(FLAG_ROBOMON_CHEAT_NO_WILD))
         return FALSE;
 
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_TIME_RIFT)
+     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_TIME_RIFT))
+    {
+        static const u16 riftSpecies[] = {
+            SPECIES_EVIL_PRINCESS, SPECIES_TIGERCLAW, SPECIES_RITTY, SPECIES_LILY, SPECIES_MAD_SCIENTIST,
+        };
+        u8 level = 53 + Random() % 7;
+        if (!FlagGet(FLAG_FALSE_DONE) || gPlayerPartyCount == 0 || Random() % 100 >= 12
+         || !IsWildLevelAllowedByRepel(level))
+            return FALSE;
+
+        CreateWildMon(riftSpecies[Random() % ARRAY_COUNT(riftSpecies)], level);
+        BattleSetup_StartWildBattle();
+        return TRUE;
+    }
+
     if (gMapHeader.mapLayoutId == LAYOUT_CHIBI_VERSE)
     {
         s16 x, y;

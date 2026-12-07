@@ -421,4 +421,6 @@ const u8 gSpeciesNames[][POKEMON_NAME_LENGTH + 1] = {
     [SPECIES_WATERCLAW] = _("WATERCLAW"),
     [SPECIES_RIARK] = _("RIARK"),
     [SPECIES_RIGHT] = _("RIGHT"),
+    [SPECIES_EVIL_PRINCESS] = _("EVIL PRNCS"),
+    [SPECIES_EVIL_QUEEN] = _("EVIL QUEEN"),
 };

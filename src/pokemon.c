@@ -392,6 +392,8 @@ static const u16 sSpeciesToHoennPokedexNum[NUM_SPECIES - 1] =
     SPECIES_TO_HOENN(WATERCLAW),
     SPECIES_TO_HOENN(RIARK),
     SPECIES_TO_HOENN(RIGHT),
+    SPECIES_TO_HOENN(EVIL_PRINCESS),
+    SPECIES_TO_HOENN(EVIL_QUEEN),
     SPECIES_TO_HOENN(TREECKO),
     SPECIES_TO_HOENN(GROVYLE),
     SPECIES_TO_HOENN(SCEPTILE),
@@ -817,6 +819,8 @@ static const u16 sSpeciesToNationalPokedexNum[NUM_SPECIES - 1] =
     SPECIES_TO_NATIONAL(WATERCLAW),
     SPECIES_TO_NATIONAL(RIARK),
     SPECIES_TO_NATIONAL(RIGHT),
+    SPECIES_TO_NATIONAL(EVIL_PRINCESS),
+    SPECIES_TO_NATIONAL(EVIL_QUEEN),
     SPECIES_TO_NATIONAL(TREECKO),
     SPECIES_TO_NATIONAL(GROVYLE),
     SPECIES_TO_NATIONAL(SCEPTILE),
@@ -1377,6 +1381,8 @@ static const u16 sHoennToNationalOrder[NUM_SPECIES - 1] =
     HOENN_TO_NATIONAL(WATERCLAW),
     HOENN_TO_NATIONAL(RIARK),
     HOENN_TO_NATIONAL(RIGHT),
+    HOENN_TO_NATIONAL(EVIL_PRINCESS),
+    HOENN_TO_NATIONAL(EVIL_QUEEN),
 };
 
 const struct SpindaSpot gSpindaSpotGraphics[] =
@@ -4661,6 +4667,10 @@ const u8 *GetSpeciesDisplayName(u16 species)
 {
     static const u8 sBeastPrower[] = _("BEAST PROWER");
     static const u8 sLightningClaw[] = _("LIGHTNINGCLAW");
+    static const u8 sEvilPrincess[] = _("EVIL PRINCESS");
+
+    if (species == SPECIES_EVIL_PRINCESS)
+        return sEvilPrincess;
 
     if (species == SPECIES_LIGHTNINGCLAW)
         return sLightningClaw;
@@ -4672,7 +4682,7 @@ const u8 *GetSpeciesDisplayName(u16 species)
 
 const u8 *GetMonDisplayName(u16 species, const u8 *nickname)
 {
-    if ((species == SPECIES_BEAST_PROWER || species == SPECIES_LIGHTNINGCLAW)
+    if ((species == SPECIES_BEAST_PROWER || species == SPECIES_LIGHTNINGCLAW || species == SPECIES_EVIL_PRINCESS)
      && StringCompare(nickname, gSpeciesNames[species]) == 0)
         return GetSpeciesDisplayName(species);
     return nickname;
@@ -5774,7 +5784,9 @@ bool8 IsRobomonSpecies(u16 species)
         || species == SPECIES_LIGHTNINGCLAW
         || species == SPECIES_WATERCLAW
         || species == SPECIES_RIARK
-        || species == SPECIES_RIGHT;
+        || species == SPECIES_RIGHT
+        || species == SPECIES_EVIL_PRINCESS
+        || species == SPECIES_EVIL_QUEEN;
 }
 
 u16 SpeciesToCryId(u16 species)
@@ -5785,7 +5797,7 @@ u16 SpeciesToCryId(u16 species)
     if (species < SPECIES_TREECKO - 1)
         return SPECIES_UNOWN - 1;
 
-    if (species >= SPECIES_BOB && species <= SPECIES_RIGHT)
+    if (species >= SPECIES_BOB && species <= SPECIES_EVIL_QUEEN)
         return gSpeciesIdToCryId[SPECIES_TIGERCLAW - (SPECIES_TREECKO - 1)];
 
     return gSpeciesIdToCryId[species - (SPECIES_TREECKO - 1)];
@@ -6843,6 +6855,8 @@ u16 GetRobomonArtSpecies(u16 species, bool8 shiny)
     case SPECIES_RITTY: return ROBOMON_ART_RITTY;
     case SPECIES_RIARK: return ROBOMON_ART_RIARK;
     case SPECIES_RIGHT: return ROBOMON_ART_RIGHT;
+    case SPECIES_EVIL_PRINCESS: return ROBOMON_ART_EVIL_PRINCESS;
+    case SPECIES_EVIL_QUEEN: return ROBOMON_ART_EVIL_QUEEN;
     case SPECIES_COSMICCLAW: return ROBOMON_ART_COSMICCLAW;
     default: return species;
     }

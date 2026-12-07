@@ -422,4 +422,6 @@ const u8 *const gMonFootprintTable[] =
     [SPECIES_WATERCLAW] = gMonFootprint_QuestionMark,
     [SPECIES_RIARK] = gMonFootprint_QuestionMark,
     [SPECIES_RIGHT] = gMonFootprint_QuestionMark,
+    [SPECIES_EVIL_PRINCESS] = gMonFootprint_QuestionMark,
+    [SPECIES_EVIL_QUEEN] = gMonFootprint_QuestionMark,
 };

@@ -143,7 +143,11 @@
     "FoodInvestigation",
     "FoodMansion",
     "FoodMarket",
-    "FoodCourt"
+    "FoodCourt",
+    "FalsePrincessCorridor",
+    "FalsePrincessDungeon",
+    "FalsePrincessThrone",
+    "TimeRift"
   ],
   "gMapGroup_IndoorOldale": [
     "OldaleTown_House1",

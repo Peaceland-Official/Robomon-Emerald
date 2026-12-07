@@ -9,7 +9,7 @@ static const u8 sStarterEvolutionDescription7[] = _("It keeps a low stance as it
 static const u8 sStarterEvolutionDescription8[] = _("Its curling tail and closed-eye smile\nare easy to recognize.");
 static const u8 sStarterEvolutionDescription9[] = _("It hides a toothy grin beneath\nits broad leafy crown.");
 
-const struct PokedexEntry gPokedexEntries[NATIONAL_DEX_RIGHT + 1] =
+const struct PokedexEntry gPokedexEntries[NATIONAL_DEX_EVIL_QUEEN + 1] =
 {
     [NATIONAL_DEX_NONE ... NATIONAL_DEX_COUNT] =
     {
@@ -128,5 +128,15 @@ const struct PokedexEntry gPokedexEntries[NATIONAL_DEX_RIGHT + 1] =
         .description = sStarterEvolutionDescription9,
         .pokemonScale = 256,
         .trainerScale = 256,
+    },
+    [NATIONAL_DEX_EVIL_PRINCESS] =
+    {
+        .categoryName = _("ROBOT"), .description = gDummyPokedexText,
+        .pokemonScale = 256, .trainerScale = 256,
+    },
+    [NATIONAL_DEX_EVIL_QUEEN] =
+    {
+        .categoryName = _("ROBOT"), .description = gDummyPokedexText,
+        .pokemonScale = 256, .trainerScale = 256,
     },
 };

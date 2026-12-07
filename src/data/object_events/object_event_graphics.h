@@ -427,3 +427,10 @@ const u16 gObjectEventPal_RouseRiot[] = INCGFX_U16("graphics/pokemon/mad_scienti
 
 const u32 gObjectEventPic_RouseRitty[] = INCGFX_U32("graphics/object_events/pics/people/rouse_ritty.png", ".4bpp");
 const u16 gObjectEventPal_RouseRitty[] = INCGFX_U16("graphics/pokemon/ritty/normal_official.pal", ".gbapal");
+
+const u32 gObjectEventPic_EvilPrincess[] = INCGFX_U32("graphics/object_events/pics/people/evil_princess_normal.png", ".4bpp");
+const u16 gObjectEventPal_EvilPrincess[] = INCGFX_U16("graphics/pokemon/evil_princess/normal.pal", ".gbapal");
+const u32 gObjectEventPic_EvilQueen[] = INCGFX_U32("graphics/object_events/pics/people/evil_queen_normal.png", ".4bpp");
+const u16 gObjectEventPal_EvilQueen[] = INCGFX_U16("graphics/pokemon/evil_queen/normal.pal", ".gbapal");
+const u32 gObjectEventPic_FalseTerminal[] = INCGFX_U32("graphics/object_events/pics/people/false_princess_terminal.png", ".4bpp");
+const u16 gObjectEventPal_FalseTerminal[] = INCGFX_U16("graphics/object_events/palettes/false_princess_terminal.pal", ".gbapal");

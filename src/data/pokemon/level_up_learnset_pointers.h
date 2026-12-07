@@ -421,4 +421,6 @@ const u16 *const gLevelUpLearnsets[NUM_SPECIES] =
     [SPECIES_WATERCLAW] = sSwampertLevelUpLearnset,
     [SPECIES_RIARK] = sMightyenaLevelUpLearnset,
     [SPECIES_RIGHT] = sMightyenaLevelUpLearnset,
+    [SPECIES_EVIL_PRINCESS] = sEvilPrincessLearnset,
+    [SPECIES_EVIL_QUEEN] = sEvilQueenLearnset,
 };

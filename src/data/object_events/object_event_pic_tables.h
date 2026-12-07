@@ -2485,3 +2485,13 @@ static const struct SpriteFrameImage sPicTable_RouseRiot[] = {
 static const struct SpriteFrameImage sPicTable_RouseRitty[] = {
     overworld_frame(gObjectEventPic_RouseRitty, 4, 4, 0),
 };
+
+static const struct SpriteFrameImage sPicTable_EvilPrincess[] = {
+    overworld_frame(gObjectEventPic_EvilPrincess, 4, 4, 0),
+};
+static const struct SpriteFrameImage sPicTable_EvilQueen[] = {
+    overworld_frame(gObjectEventPic_EvilQueen, 4, 4, 0),
+};
+static const struct SpriteFrameImage sPicTable_FalseTerminal[] = {
+    overworld_frame(gObjectEventPic_FalseTerminal, 2, 2, 0),
+};

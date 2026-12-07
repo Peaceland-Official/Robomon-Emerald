@@ -707,23 +707,23 @@
 #define FLAG_HIDE_KRITTY_ELDER 0x294
 #define FLAG_STARTER_DEX_SEEN_START  0x295 // 0x295-0x29D reserved for starter evolution sightings
 #define FLAG_STARTER_DEX_CAUGHT_START  0x29E // 0x29E-0x2A6 reserved for starter evolution ownership
-#define FLAG_UNUSED_0x2A7  0x2A7 // Unused Flag
-#define FLAG_UNUSED_0x2A8  0x2A8 // Unused Flag
-#define FLAG_UNUSED_0x2A9  0x2A9 // Unused Flag
-#define FLAG_UNUSED_0x2AA  0x2AA // Unused Flag
-#define FLAG_UNUSED_0x2AB  0x2AB // Unused Flag
-#define FLAG_UNUSED_0x2AC  0x2AC // Unused Flag
-#define FLAG_UNUSED_0x2AD  0x2AD // Unused Flag
-#define FLAG_UNUSED_0x2AE  0x2AE // Unused Flag
-#define FLAG_UNUSED_0x2AF  0x2AF // Unused Flag
-#define FLAG_UNUSED_0x2B0  0x2B0 // Unused Flag
-#define FLAG_UNUSED_0x2B1  0x2B1 // Unused Flag
-#define FLAG_UNUSED_0x2B2  0x2B2 // Unused Flag
-#define FLAG_UNUSED_0x2B3  0x2B3 // Unused Flag
-#define FLAG_UNUSED_0x2B4  0x2B4 // Unused Flag
-#define FLAG_UNUSED_0x2B5  0x2B5 // Unused Flag
-#define FLAG_UNUSED_0x2B6  0x2B6 // Unused Flag
-#define FLAG_UNUSED_0x2B7  0x2B7 // Unused Flag
+#define FLAG_FALSE_BRIEFED 0x2A7
+#define FLAG_FALSE_CARD 0x2A8
+#define FLAG_FALSE_GUARD_A 0x2A9
+#define FLAG_FALSE_GUARD_B 0x2AA
+#define FLAG_FALSE_TERMINAL_A 0x2AB
+#define FLAG_FALSE_TERMINAL_B 0x2AC
+#define FLAG_FALSE_TERMINAL_C 0x2AD
+#define FLAG_FALSE_RESCUED 0x2AE
+#define FLAG_FALSE_UPGRADED 0x2AF
+#define FLAG_FALSE_DONE 0x2B0
+#define FLAG_FALSE_REWARD_MONEY 0x2B1
+#define FLAG_FALSE_REWARD_BOARD 0x2B2
+#define FLAG_FALSE_REWARD_GEARS 0x2B3
+#define FLAG_FALSE_PRINCESS_SEEN 0x2B4
+#define FLAG_FALSE_PRINCESS_CAUGHT 0x2B5
+#define FLAG_FALSE_QUEEN_SEEN 0x2B6
+#define FLAG_FALSE_QUEEN_CAUGHT 0x2B7
 #define FLAG_UNUSED_0x2B8  0x2B8 // Unused Flag
 #define FLAG_UNUSED_0x2B9  0x2B9 // Unused Flag
 #define FLAG_UNUSED_0x2BA  0x2BA // Unused Flag

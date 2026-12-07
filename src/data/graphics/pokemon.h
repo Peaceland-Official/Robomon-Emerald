@@ -610,3 +610,19 @@ const u32 gMonBackPic_StarterRightShiny[] = INCGFX_U32("graphics/pokemon/right/s
 const u32 gMonPalette_StarterRightShiny[] = INCGFX_U32("graphics/pokemon/right/shiny_official.pal", ".gbapal.lz");
 const u8 gMonIcon_StarterRightShiny[] = INCGFX_U8("graphics/pokemon/right/shiny_icon.png", ".4bpp");
 const u8 gMonIcon_CosmicClawShiny[] = INCGFX_U8("graphics/pokemon/cosmicclaw/shiny_icon.png", ".4bpp");
+
+const u32 gMonFrontPic_EvilPrincessNormal[] = INCGFX_U32("graphics/pokemon/evil_princess/normal_front.png", ".4bpp.lz");
+const u32 gMonBackPic_EvilPrincessNormal[] = INCGFX_U32("graphics/pokemon/evil_princess/normal_back.png", ".4bpp.lz");
+const u32 gMonPalette_EvilPrincessNormal[] = INCGFX_U32("graphics/pokemon/evil_princess/normal.pal", ".gbapal.lz");
+const u32 gMonFrontPic_EvilPrincessShiny[] = INCGFX_U32("graphics/pokemon/evil_princess/shiny_front.png", ".4bpp.lz");
+const u32 gMonBackPic_EvilPrincessShiny[] = INCGFX_U32("graphics/pokemon/evil_princess/shiny_back.png", ".4bpp.lz");
+const u32 gMonPalette_EvilPrincessShiny[] = INCGFX_U32("graphics/pokemon/evil_princess/shiny.pal", ".gbapal.lz");
+const u32 gMonFrontPic_EvilQueenNormal[] = INCGFX_U32("graphics/pokemon/evil_queen/normal_front.png", ".4bpp.lz");
+const u32 gMonBackPic_EvilQueenNormal[] = INCGFX_U32("graphics/pokemon/evil_queen/normal_back.png", ".4bpp.lz");
+const u32 gMonPalette_EvilQueenNormal[] = INCGFX_U32("graphics/pokemon/evil_queen/normal.pal", ".gbapal.lz");
+const u32 gMonFrontPic_EvilQueenShiny[] = INCGFX_U32("graphics/pokemon/evil_queen/shiny_front.png", ".4bpp.lz");
+const u32 gMonBackPic_EvilQueenShiny[] = INCGFX_U32("graphics/pokemon/evil_queen/shiny_back.png", ".4bpp.lz");
+const u32 gMonPalette_EvilQueenShiny[] = INCGFX_U32("graphics/pokemon/evil_queen/shiny.pal", ".gbapal.lz");const u8 gMonIcon_EvilPrincessNormal[] = INCGFX_U8("graphics/pokemon/evil_princess/normal_icon.png", ".4bpp");
+const u8 gMonIcon_EvilPrincessShiny[] = INCGFX_U8("graphics/pokemon/evil_princess/shiny_icon.png", ".4bpp");
+const u8 gMonIcon_EvilQueenNormal[] = INCGFX_U8("graphics/pokemon/evil_queen/normal_icon.png", ".4bpp");
+const u8 gMonIcon_EvilQueenShiny[] = INCGFX_U8("graphics/pokemon/evil_queen/shiny_icon.png", ".4bpp");

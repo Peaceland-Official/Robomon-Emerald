@@ -1,6 +1,7 @@
 #include "global.h"
 #include "item_use.h"
 #include "battle.h"
+#include "battle_setup.h"
 #include "battle_pyramid.h"
 #include "battle_pyramid_bag.h"
 #include "berry.h"
@@ -952,6 +953,14 @@ void ItemUseOutOfBattle_EvolutionStone(u8 taskId)
 
 void ItemUseInBattle_PokeBall(u8 taskId)
 {
+    static const u8 sPalaceCaptureBlocked[] = _("The palace robots cannot\nbe captured in this battle.");
+
+    if (IsFalsePrincessBattle())
+    {
+        DisplayItemMessage(taskId, FONT_NORMAL, sPalaceCaptureBlocked, CloseItemMessage);
+        return;
+    }
+
     if (IsPlayerPartyAndPokemonStorageFull() == FALSE) // have room for mon?
     {
         RemoveBagItem(gSpecialVar_ItemId, 1);

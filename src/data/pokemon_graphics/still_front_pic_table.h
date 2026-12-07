@@ -452,4 +452,6 @@ const struct CompressedSpriteSheet gMonStillFrontPicTable[] =
     SPECIES_SPRITE(WATERCLAW,       gMonFrontPic_StarterWaterclawNormal),
     SPECIES_SPRITE(RIARK,       gMonFrontPic_StarterRiarkNormal),
     SPECIES_SPRITE(RIGHT,     gMonFrontPic_StarterRightNormal),
+    SPECIES_SPRITE(EVIL_PRINCESS, gMonFrontPic_EvilPrincessNormal),
+    SPECIES_SPRITE(EVIL_QUEEN, gMonFrontPic_EvilQueenNormal),
 };

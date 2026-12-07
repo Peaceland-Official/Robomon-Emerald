@@ -486,6 +486,9 @@ const u8 gInitialMovementTypeFacingDirections[] = {
 #define OBJ_EVENT_PAL_TAG_ROUSE_LILY 0x1130
 #define OBJ_EVENT_PAL_TAG_ROUSE_RIOT 0x1131
 #define OBJ_EVENT_PAL_TAG_ROUSE_RITTY 0x1132
+#define OBJ_EVENT_PAL_TAG_EVIL_PRINCESS 0x1133
+#define OBJ_EVENT_PAL_TAG_EVIL_QUEEN 0x1134
+#define OBJ_EVENT_PAL_TAG_FALSE_TERMINAL 0x1135
 #define OBJ_EVENT_PAL_TAG_NONE                    0x11FF
 
 #include "data/object_events/object_event_graphics_info_pointers.h"
@@ -546,6 +549,9 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_RouseLily, OBJ_EVENT_PAL_TAG_ROUSE_LILY},
     {gObjectEventPal_RouseRiot, OBJ_EVENT_PAL_TAG_ROUSE_RIOT},
     {gObjectEventPal_RouseRitty, OBJ_EVENT_PAL_TAG_ROUSE_RITTY},
+    {gObjectEventPal_EvilPrincess, OBJ_EVENT_PAL_TAG_EVIL_PRINCESS},
+    {gObjectEventPal_EvilQueen, OBJ_EVENT_PAL_TAG_EVIL_QUEEN},
+    {gObjectEventPal_FalseTerminal, OBJ_EVENT_PAL_TAG_FALSE_TERMINAL},
     {gObjectEventPal_Prower,                OBJ_EVENT_PAL_TAG_PROWER},
 #ifdef BUGFIX
     {NULL,                                  OBJ_EVENT_PAL_TAG_NONE},
@@ -1951,6 +1957,21 @@ const struct ObjectEventGraphicsInfo *GetObjectEventGraphicsInfo(u8 graphicsId)
     if (graphicsId >= OBJ_EVENT_GFX_VARS)
         graphicsId = VarGetObjectEventGraphicsId(graphicsId - OBJ_EVENT_GFX_VARS);
 
+    if (graphicsId == OBJ_EVENT_GFX_FALSE_TERMINAL
+     && (gMapHeader.mapLayoutId == LAYOUT_SKYLANDS_RESTORED
+      || (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_FALSE_PRINCESS_CORRIDOR)
+       && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_FALSE_PRINCESS_CORRIDOR))))
+        return &sObjectEventGraphicsInfo_FalseTerminal;
+
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_FALSE_PRINCESS_THRONE)
+     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_FALSE_PRINCESS_THRONE))
+    {
+        if (graphicsId == OBJ_EVENT_GFX_EVIL_PRINCESS)
+            return &sObjectEventGraphicsInfo_EvilPrincess;
+        if (graphicsId == OBJ_EVENT_GFX_EVIL_QUEEN)
+            return &sObjectEventGraphicsInfo_EvilQueen;
+    }
+
     switch (gMapHeader.mapLayoutId)
     {
     case LAYOUT_ETTY:
@@ -2629,7 +2650,18 @@ void InitObjectEventPalettes(u8 reflectionType)
     {
         PatchObjectPaletteRange(sObjectPaletteTagSets[sCurrentReflectionType], PALSLOT_PLAYER, PALSLOT_NPC_4_REFLECTION + 1);
     }
-    // Food Realm actors use fixed NPC slots with different occupants on each map.
+    // These maps reserve fixed NPC palette slots for their custom actors.
+    if (gMapHeader.mapLayoutId == LAYOUT_SKYLANDS_RESTORED
+     || (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_FALSE_PRINCESS_CORRIDOR)
+      && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_FALSE_PRINCESS_CORRIDOR)))
+        PatchObjectPalette(OBJ_EVENT_PAL_TAG_FALSE_TERMINAL, PALSLOT_NPC_3);
+
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_FALSE_PRINCESS_THRONE)
+     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_FALSE_PRINCESS_THRONE))
+    {
+        PatchObjectPalette(OBJ_EVENT_PAL_TAG_EVIL_PRINCESS, PALSLOT_NPC_1);
+        PatchObjectPalette(OBJ_EVENT_PAL_TAG_EVIL_QUEEN, PALSLOT_NPC_2);
+    }
     switch (gMapHeader.mapLayoutId)
     {
     case LAYOUT_ETTY_ROUSE_1F:

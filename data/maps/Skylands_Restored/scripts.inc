@@ -1,4 +1,6 @@
 Skylands_Restored_MapScripts::
+    map_script MAP_SCRIPT_ON_TRANSITION, FalsePrincess_PrepareTown
+    map_script MAP_SCRIPT_ON_FRAME_TABLE, FalsePrincess_TownOnFrame
     .byte 0
 
 Skylands_Return::

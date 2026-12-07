@@ -1,5 +1,6 @@
 #include "global.h"
 #include "battle.h"
+#include "battle_setup.h"
 #include "battle_gfx_sfx_util.h"
 #include "berry.h"
 #include "data.h"
@@ -146,7 +147,9 @@ void CreateScriptedWildMon(u16 species, u8 level, u16 item)
     const u8 origin = ROBOMON_ORIGIN_SCRIPTED;
 
     ZeroEnemyPartyMons();
-    if ((species >= SPECIES_CHIBIBUILD && species <= SPECIES_CHIBIKING_BUILDING)
+    if (IsFalsePrincessBattle())
+        CreateMon(&gEnemyParty[0], species, level, USE_RANDOM_IVS, FALSE, 0, OT_ID_RANDOM_NO_SHINY, 0);
+    else if ((species >= SPECIES_CHIBIBUILD && species <= SPECIES_CHIBIKING_BUILDING)
      || (species == SPECIES_CHIBI_KING && FlagGet(FLAG_ROBOMON_CHEAT_SHINY)))
     {
         u32 owner = GetPlayerIDAsU32();

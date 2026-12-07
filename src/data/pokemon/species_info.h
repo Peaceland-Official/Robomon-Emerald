@@ -11914,4 +11914,24 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .friendship = STANDARD_FRIENDSHIP, .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = {EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED},
     },
+    [SPECIES_EVIL_PRINCESS] =
+    {
+        .baseHP = 74, .baseAttack = 78, .baseDefense = 75,
+        .baseSpeed = 86, .baseSpAttack = 103, .baseSpDefense = 80,
+        .types = {TYPE_DARK, TYPE_ELECTRIC},
+        .catchRate = 45, .expYield = 155,
+        .genderRatio = MON_GENDERLESS, .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP, .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = {EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED},
+    },
+    [SPECIES_EVIL_QUEEN] =
+    {
+        .baseHP = 90, .baseAttack = 91, .baseDefense = 89,
+        .baseSpeed = 93, .baseSpAttack = 119, .baseSpDefense = 96,
+        .types = {TYPE_DARK, TYPE_ELECTRIC},
+        .catchRate = 45, .expYield = 155,
+        .genderRatio = MON_GENDERLESS, .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP, .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = {EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED},
+    },
 };
