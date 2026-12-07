@@ -29,6 +29,7 @@
 #include "party_menu.h"
 #include "pokedex.h"
 #include "pokemon.h"
+#include "pokemon_storage_system.h"
 #include "pokenav.h"
 #include "safari_zone.h"
 #include "save.h"
@@ -66,6 +67,7 @@ enum
     MENU_ACTION_RETIRE_FRONTIER,
     MENU_ACTION_PYRAMID_BAG,
     MENU_ACTION_CHEAT_CODES,
+    MENU_ACTION_ROBOMON_BOX,
 };
 
 // Save status
@@ -184,6 +186,8 @@ static const struct WindowTemplate sWindowTemplate_PyramidPeak = {
 
 static bool8 StartMenuCheatCodesCallback(void);
 static const u8 sText_MenuCheatCodes[] = _("CHEAT CODES");
+static bool8 StartMenuRobomonBoxCallback(void);
+static const u8 sText_MenuRobomonBox[] = _("ROBOMON BOX");
 
 static const struct MenuAction sStartMenuItems[] =
 {
@@ -201,6 +205,7 @@ static const struct MenuAction sStartMenuItems[] =
     [MENU_ACTION_RETIRE_FRONTIER] = {gText_MenuRetire,  {.u8_void = StartMenuBattlePyramidRetireCallback}},
     [MENU_ACTION_PYRAMID_BAG]     = {gText_MenuBag,     {.u8_void = StartMenuBattlePyramidBagCallback}},
     [MENU_ACTION_CHEAT_CODES]    = {sText_MenuCheatCodes, {.u8_void = StartMenuCheatCodesCallback}},
+    [MENU_ACTION_ROBOMON_BOX]    = {sText_MenuRobomonBox, {.u8_void = StartMenuRobomonBoxCallback}},
 };
 
 static const struct BgTemplate sBgTemplates_LinkBattleSave[] =
@@ -329,6 +334,8 @@ static void BuildNormalStartMenu(void)
     if (FlagGet(FLAG_SYS_POKEMON_GET) || CalculatePlayerPartyCount() != 0)
     {
         AddStartMenuAction(MENU_ACTION_POKEMON);
+        if (CalculatePlayerPartyCount() != 0)
+            AddStartMenuAction(MENU_ACTION_ROBOMON_BOX);
     }
 
     AddStartMenuAction(MENU_ACTION_BAG);
@@ -457,6 +464,8 @@ static void RemoveExtraStartMenuWindows(void)
 
 static u8 GetStartMenuRowHeight(void)
 {
+    if (sNumStartMenuActions >= 10)
+        return 13;
     return sNumStartMenuActions == 9 ? 15 : 16;
 }
 
@@ -630,6 +639,7 @@ static bool8 HandleStartMenuInput(void)
         gMenuCallback = sStartMenuItems[sCurrentStartMenuActions[sStartMenuCursorPos]].func.u8_void;
 
         if (gMenuCallback != StartMenuSaveCallback
+            && gMenuCallback != StartMenuCheatCodesCallback
             && gMenuCallback != StartMenuExitCallback
             && gMenuCallback != StartMenuSafariZoneRetireCallback
             && gMenuCallback != StartMenuBattlePyramidRetireCallback)
@@ -655,8 +665,21 @@ static bool8 StartMenuCheatCodesCallback(void)
     if (gPaletteFade.active)
         return FALSE;
 
-    CleanupOverworldWindowsAndTilemaps();
+    ClearStdWindowAndFrame(GetStartMenuWindowId(), TRUE);
+    RemoveStartMenuWindow();
     OpenRobomonCheatEntry();
+    return TRUE;
+}
+
+static bool8 StartMenuRobomonBoxCallback(void)
+{
+    if (gPaletteFade.active)
+        return FALSE;
+
+    PlayRainStoppingSoundEffect();
+    CleanupOverworldWindowsAndTilemaps();
+    // Enter storage on the next main-loop iteration, after the start-menu task exits.
+    SetMainCallback2(OpenPortableRobomonBox);
     return TRUE;
 }
 

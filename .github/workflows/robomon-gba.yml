@@ -1,7 +1,7 @@
 name: ROBOMON GBA
 on:
   push:
-    branches: [fix/robomon-title-audio-wem-background]
+    branches: [fix/robomon-title-audio-wem-background, fix/portable-robomon-box, fix/food-realm-box-integration]
   workflow_dispatch:
 permissions:
   contents: read

@@ -490,7 +490,7 @@ u8 GetPlayerTextSpeedDelay(void)
 u8 AddStartMenuWindow(u8 numActions)
 {
     if (sStartMenuWindowId == WINDOW_NONE)
-        sStartMenuWindowId = AddWindowParameterized(0, 20, 1, 9, min(18, (numActions * 2) + 2), 15, 0x139);
+        sStartMenuWindowId = AddWindowParameterized(0, 18, 1, 11, min(18, (numActions * 2) + 2), 15, 0x139);
     return sStartMenuWindowId;
 }
 

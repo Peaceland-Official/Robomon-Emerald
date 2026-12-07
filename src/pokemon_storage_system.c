@@ -560,6 +560,7 @@ struct PokemonStorageSystemData
 static u32 sItemIconGfxBuffer[98];
 
 EWRAM_DATA static u8 sPreviousBoxOption = 0;
+EWRAM_DATA static bool8 sPortableRobomonBox = FALSE;
 EWRAM_DATA static struct ChooseBoxMenu *sChooseBoxMenu = NULL;
 EWRAM_DATA static struct PokemonStorageSystemData *sStorage = NULL;
 EWRAM_DATA static bool8 sInPartyMenu = 0;
@@ -1650,6 +1651,7 @@ static void Task_PCMainMenu(u8 taskId)
 void ShowPokemonStorageSystemPC(void)
 {
     u8 taskId = CreateTask(Task_PCMainMenu, 80);
+    sPortableRobomonBox = FALSE;
     gTasks[taskId].tState = 0;
     gTasks[taskId].tSelectedOption = 0;
     LockPlayerFieldControls();
@@ -1690,6 +1692,13 @@ static void CreateMainMenu(u8 whichMenu, s16 *windowIdPtr)
 
 static void CB2_ExitPokeStorage(void)
 {
+    if (sPortableRobomonBox)
+    {
+        sPortableRobomonBox = FALSE;
+        gFieldCallback = NULL;
+        CB2_ReturnToFieldWithOpenMenu();
+        return;
+    }
     sPreviousBoxOption = GetCurrentBoxOption();
     gFieldCallback = FieldTask_ReturnToPcMenu;
     SetMainCallback2(CB2_ReturnToField);
@@ -1993,6 +2002,12 @@ static void CB2_PokeStorage(void)
     UpdateCloseBoxButtonFlash();
     AnimateSprites();
     BuildOamBuffer();
+}
+
+void OpenPortableRobomonBox(void)
+{
+    sPortableRobomonBox = TRUE;
+    EnterPokeStorage(OPTION_MOVE_MONS);
 }
 
 static void EnterPokeStorage(u8 boxOption)
