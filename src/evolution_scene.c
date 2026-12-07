@@ -162,8 +162,11 @@ static void CB2_BeginEvolutionScene(void)
 #define tBits               data[3]
 #define tEvoWasStopped      data[9]
 #define tPartyId            data[10]
+#define tEvolutionItem      data[11]
 
 #define TASK_BIT_CAN_STOP       (1 << 0)
+
+static void StartEvolutionScene(struct Pokemon *mon, u16 postEvoSpecies, bool8 canStopEvo, u8 partyId, u16 item);
 
 static void Task_BeginEvolutionScene(u8 taskId)
 {
@@ -180,6 +183,7 @@ static void Task_BeginEvolutionScene(u8 taskId)
             u16 postEvoSpecies;
             bool8 canStopEvo;
             u8 partyId;
+            u16 item = gTasks[taskId].tEvolutionItem;
 
             mon = &gPlayerParty[gTasks[taskId].tPartyId];
             postEvoSpecies = gTasks[taskId].tPostEvoSpecies;
@@ -187,23 +191,29 @@ static void Task_BeginEvolutionScene(u8 taskId)
             partyId = gTasks[taskId].tPartyId;
 
             DestroyTask(taskId);
-            EvolutionScene(mon, postEvoSpecies, canStopEvo, partyId);
+            StartEvolutionScene(mon, postEvoSpecies, canStopEvo, partyId, item);
         }
         break;
     }
 }
 
-void BeginEvolutionScene(struct Pokemon *mon, u16 postEvoSpecies, bool8 canStopEvo, u8 partyId)
+void BeginEvolutionScene(struct Pokemon *mon, u16 postEvoSpecies, bool8 canStopEvo, u8 partyId, u16 item)
 {
     u8 taskId = CreateTask(Task_BeginEvolutionScene, 0);
     gTasks[taskId].tState = 0;
     gTasks[taskId].tPostEvoSpecies = postEvoSpecies;
     gTasks[taskId].tCanStop = canStopEvo;
     gTasks[taskId].tPartyId = partyId;
+    gTasks[taskId].tEvolutionItem = item;
     SetMainCallback2(CB2_BeginEvolutionScene);
 }
 
 void EvolutionScene(struct Pokemon *mon, u16 postEvoSpecies, bool8 canStopEvo, u8 partyId)
+{
+    StartEvolutionScene(mon, postEvoSpecies, canStopEvo, partyId, ITEM_NONE);
+}
+
+static void StartEvolutionScene(struct Pokemon *mon, u16 postEvoSpecies, bool8 canStopEvo, u8 partyId, u16 item)
 {
     u8 name[POKEMON_NAME_BUFFER_SIZE];
     u16 currSpecies;
@@ -293,6 +303,7 @@ void EvolutionScene(struct Pokemon *mon, u16 postEvoSpecies, bool8 canStopEvo, u
     gTasks[id].tCanStop = canStopEvo;
     gTasks[id].tEvoWasStopped = FALSE;
     gTasks[id].tPartyId = partyId;
+    gTasks[id].tEvolutionItem = item;
 
     memcpy(&sEvoStructPtr->savedPalette, &gPlttBufferUnfaded[BG_PLTT_ID(2)], sizeof(sEvoStructPtr->savedPalette));
 
@@ -649,15 +660,12 @@ static void Task_EvolutionScene(u8 taskId)
     case EVOSTATE_INTRO_SOUND:
         if (EvoScene_IsMonAnimFinished(sEvoStructPtr->preEvoSpriteId))
         {
-            PlaySE(MUS_EVOLUTION_INTRO);
             gTasks[taskId].tState++;
         }
         break;
     case EVOSTATE_START_MUSIC:
         if (!IsSEPlaying())
         {
-            // Start music, fade background to black
-            PlayNewMapMusic(MUS_EVOLUTION);
             gTasks[taskId].tState++;
             BeginNormalPaletteFade(0x1C, 4, 0, 0x10, RGB_BLACK);
         }
@@ -733,13 +741,11 @@ static void Task_EvolutionScene(u8 taskId)
         {
             StringExpandPlaceholders(gStringVar4, gText_CongratsPkmnEvolved);
             BattlePutTextOnWindow(gStringVar4, B_WIN_MSG);
-            PlayBGM(MUS_EVOLVED);
             gTasks[taskId].tState++;
-            if (gTasks[taskId].tPostEvoSpecies == SPECIES_COSMICCLAW)
-            {
-                RemoveBagItem(ITEM_COSMIC_STONE, 1);
+            if (gTasks[taskId].tEvolutionItem != ITEM_NONE)
+                RemoveBagItem(gTasks[taskId].tEvolutionItem, 1);
+            if (gTasks[taskId].tEvolutionItem == ITEM_COSMIC_STONE)
                 FlagSet(FLAG_FOOD_STONE_SPENT);
-            }
             if (gTasks[taskId].tPreEvoSpecies == SPECIES_BILLY
              && gTasks[taskId].tPostEvoSpecies == SPECIES_TIGERCLAW)
             {
@@ -864,15 +870,12 @@ static void Task_TradeEvolutionScene(u8 taskId)
     case T_EVOSTATE_INTRO_SOUND:
         if (IsCryFinished())
         {
-            m4aSongNumStop(MUS_EVOLUTION);
-            PlaySE(MUS_EVOLUTION_INTRO);
             gTasks[taskId].tState++;
         }
         break;
     case T_EVOSTATE_START_MUSIC:
         if (!IsSEPlaying())
         {
-            PlayBGM(MUS_EVOLUTION);
             gTasks[taskId].tState++;
             BeginNormalPaletteFade(0x1C, 4, 0, 0x10, RGB_BLACK);
         }
@@ -943,7 +946,6 @@ static void Task_TradeEvolutionScene(u8 taskId)
         {
             StringExpandPlaceholders(gStringVar4, gText_CongratsPkmnEvolved);
             DrawTextOnTradeWindow(0, gStringVar4, 1);
-            PlayFanfare(MUS_EVOLVED);
             gTasks[taskId].tState++;
             SetMonData(mon, MON_DATA_SPECIES, (&gTasks[taskId].tPostEvoSpecies));
             CalculateMonStats(mon);
@@ -956,7 +958,6 @@ static void Task_TradeEvolutionScene(u8 taskId)
     case T_EVOSTATE_FINISH:
         if (!IsTextPrinterActive(0) && IsFanfareTaskInactive())
         {
-            PlayBGM(MUS_EVOLUTION);
             DrawTextOnTradeWindow(0, gText_CommunicationStandby5, 1);
             gTasks[taskId].tState = T_EVOSTATE_END;
         }

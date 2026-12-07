@@ -1622,12 +1622,17 @@ void PrintMenuActionTextsInUpperLeftCorner(u8 windowId, u8 itemCount, const stru
 
 void CreateYesNoMenu(const struct WindowTemplate *window, u16 baseTileNum, u8 paletteNum, u8 initialCursorPos)
 {
+    CreateYesNoMenuWithText(window, baseTileNum, paletteNum, initialCursorPos, gText_YesNo);
+}
+
+void CreateYesNoMenuWithText(const struct WindowTemplate *window, u16 baseTileNum, u8 paletteNum, u8 initialCursorPos, const u8 *text)
+{
     struct TextPrinterTemplate printer;
 
     sYesNoWindowId = AddWindow(window);
     DrawStdFrameWithCustomTileAndPalette(sYesNoWindowId, TRUE, baseTileNum, paletteNum);
 
-    printer.currentChar = gText_YesNo;
+    printer.currentChar = text;
     printer.windowId = sYesNoWindowId;
     printer.fontId = FONT_NORMAL;
     printer.x = 8;

@@ -976,9 +976,11 @@ static bool8 DisplayPartyPokemonDataForMoveTutorOrEvolutionItem(u8 slot)
             DisplayPartyPokemonDataToTeachMove(slot, item, 0);
             break;
         case ITEM_IS_EVOLUTION_STONE:
-            if (!GetMonData(currentPokemon, MON_DATA_IS_EGG) && GetEvolutionTargetSpecies(currentPokemon, EVO_MODE_ITEM_CHECK, item) != SPECIES_NONE)
-                return FALSE;
-            DisplayPartyPokemonDescriptionData(slot, PARTYBOX_DESC_NO_USE);
+            if (!GetMonData(currentPokemon, MON_DATA_IS_EGG)
+             && GetEvolutionTargetSpecies(currentPokemon, EVO_MODE_ITEM_USE, item) != SPECIES_NONE)
+                DisplayPartyPokemonDescriptionData(slot, PARTYBOX_DESC_ABLE);
+            else
+                DisplayPartyPokemonDescriptionData(slot, PARTYBOX_DESC_NOT_ABLE);
             break;
         }
     }
@@ -5017,7 +5019,7 @@ static void PartyMenuTryEvolution(u8 taskId)
     {
         FreePartyPointers();
         gCB2_AfterEvolution = gPartyMenu.exitCallback;
-        BeginEvolutionScene(mon, targetSpecies, TRUE, gPartyMenu.slotId);
+        BeginEvolutionScene(mon, targetSpecies, TRUE, gPartyMenu.slotId, ITEM_NONE);
         DestroyTask(taskId);
     }
     else
@@ -5126,18 +5128,13 @@ static void Task_SacredAshDisplayHPRestored(u8 taskId)
 
 void ItemUseCB_EvolutionStone(u8 taskId, TaskFunc task)
 {
-    if (gSpecialVar_ItemId == ITEM_COSMIC_STONE)
+    u16 item = gSpecialVar_ItemId;
+    struct Pokemon *mon = &gPlayerParty[gPartyMenu.slotId];
+    u16 target = GetEvolutionTargetSpecies(mon, EVO_MODE_ITEM_USE, item);
+
+    PlaySE(SE_SELECT);
+    if (target == SPECIES_NONE || GetMonData(mon, MON_DATA_IS_EGG) || !CheckBagHasItem(item, 1))
     {
-        struct Pokemon *mon = &gPlayerParty[gPartyMenu.slotId];
-        u16 target = GetEvolutionTargetSpecies(mon, EVO_MODE_ITEM_USE, ITEM_COSMIC_STONE);
-        if (target == SPECIES_COSMICCLAW && CheckBagHasItem(ITEM_COSMIC_STONE, 1))
-        {
-            gCB2_AfterEvolution = gPartyMenu.exitCallback;
-            BeginEvolutionScene(mon, target, TRUE, gPartyMenu.slotId);
-            FreePartyPointers();
-            return;
-        }
-        PlaySE(SE_SELECT);
         gPartyMenuUseExitCallback = FALSE;
         DisplayPartyMenuMessage(gText_WontHaveEffect, TRUE);
         ScheduleBgCopyTilemapToVram(2);
@@ -5145,20 +5142,9 @@ void ItemUseCB_EvolutionStone(u8 taskId, TaskFunc task)
         return;
     }
 
-    PlaySE(SE_SELECT);
     gCB2_AfterEvolution = gPartyMenu.exitCallback;
-    if (ExecuteTableBasedItemEffect_(gPartyMenu.slotId, gSpecialVar_ItemId, 0))
-    {
-        gPartyMenuUseExitCallback = FALSE;
-        DisplayPartyMenuMessage(gText_WontHaveEffect, TRUE);
-        ScheduleBgCopyTilemapToVram(2);
-        gTasks[taskId].func = task;
-    }
-    else
-    {
-        RemoveBagItem(gSpecialVar_ItemId, 1);
-        FreePartyPointers();
-    }
+    BeginEvolutionScene(mon, target, TRUE, gPartyMenu.slotId, item);
+    FreePartyPointers();
 }
 
 u8 GetItemEffectType(u16 item)

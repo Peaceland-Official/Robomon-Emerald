@@ -909,10 +909,45 @@ void ItemUseOutOfBattle_EscapeRope(u8 taskId)
     }
 }
 
-void ItemUseOutOfBattle_EvolutionStone(u8 taskId)
+static const u8 sCosmicStoneWarning[] = _(
+    "There is only one Cosmic Stone in\n"
+    "existence. Once used, it cannot be\p"
+    "obtained again. Are you sure you wish\n"
+    "to use it?");
+static const u8 sCosmicStoneChoices[] = _("Yes!\nWait, no.");
+
+static void UseEvolutionStone(u8 taskId)
 {
     gItemUseCB = ItemUseCB_EvolutionStone;
     SetUpItemUseCallback(taskId);
+}
+
+static void ConfirmCosmicStone(u8 taskId)
+{
+    static const struct WindowTemplate window = {
+        .bg = 1,
+        .tilemapLeft = 19,
+        .tilemapTop = 9,
+        .width = 9,
+        .height = 4,
+        .paletteNum = 15,
+        .baseBlock = 0x21D,
+    };
+    static const struct YesNoFuncTable callbacks = {
+        .yesFunc = UseEvolutionStone,
+        .noFunc = CloseItemMessage,
+    };
+
+    CreateYesNoMenuWithText(&window, 1, 14, 1, sCosmicStoneChoices);
+    DoYesNoFuncWithChoice(taskId, &callbacks);
+}
+
+void ItemUseOutOfBattle_EvolutionStone(u8 taskId)
+{
+    if (gSpecialVar_ItemId == ITEM_COSMIC_STONE)
+        DisplayItemMessage(taskId, FONT_NORMAL, sCosmicStoneWarning, ConfirmCosmicStone);
+    else
+        UseEvolutionStone(taskId);
 }
 
 void ItemUseInBattle_PokeBall(u8 taskId)
