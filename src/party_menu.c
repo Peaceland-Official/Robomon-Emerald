@@ -1068,11 +1068,8 @@ static void CreatePartyMonSprites(u8 slot)
     else if (GetMonData(&gPlayerParty[slot], MON_DATA_SPECIES) != SPECIES_NONE)
     {
         struct Pokemon *mon = &gPlayerParty[slot];
-        const u8 *coords = sPartyMenuBoxes[slot].spriteCoords;
-        u32 personality = GetMonData(mon, MON_DATA_PERSONALITY);
-        u16 species = GetMonData(mon, MON_DATA_SPECIES_OR_EGG);
-        species = GetRobomonArtSpecies(species, IsShinyOtIdPersonality(GetMonData(mon, MON_DATA_OT_ID), personality));
-        sPartyMenuBoxes[slot].monSpriteId = CreateMonIcon(species, SpriteCB_MonIcon, coords[0], coords[1], 1, personality, TRUE);
+        // ROBOMON party screen intentionally has no creature icons.
+        sPartyMenuBoxes[slot].monSpriteId = SPRITE_NONE;
         CreatePartyMonHeldItemSprite(mon, &sPartyMenuBoxes[slot]);
         CreatePartyMonStatusSprite(&gPlayerParty[slot], &sPartyMenuBoxes[slot]);
     }
