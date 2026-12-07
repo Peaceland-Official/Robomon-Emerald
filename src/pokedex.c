@@ -4625,9 +4625,19 @@ s8 GetSetPokedexFlag(u16 nationalDexNo, u8 caseID)
     return retVal;
 }
 
+static u16 CountStarterEvolutionRecords(u8 caseID)
+{
+    u16 dexNum;
+    u16 count = GetSetPokedexFlag(NATIONAL_DEX_OLD_UNOWN_B, caseID);
+
+    for (dexNum = NATIONAL_DEX_BOB; dexNum <= NATIONAL_DEX_RIGHT; dexNum++)
+        count += GetSetPokedexFlag(dexNum, caseID);
+    return count;
+}
+
 u16 GetNationalPokedexCount(u8 caseID)
 {
-    u16 count = 0;
+    u16 count = CountStarterEvolutionRecords(caseID);
     u16 i;
 
     for (i = 0; i < NATIONAL_DEX_COUNT; i++)
@@ -4649,7 +4659,7 @@ u16 GetNationalPokedexCount(u8 caseID)
 
 u16 GetHoennPokedexCount(u8 caseID)
 {
-    u16 count = 0;
+    u16 count = CountStarterEvolutionRecords(caseID);
     u16 i;
 
     for (i = 0; i < HOENN_DEX_COUNT; i++)
