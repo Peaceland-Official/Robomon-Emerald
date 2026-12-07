@@ -156,13 +156,15 @@ FoodRealm_WrongMon:
 
 FoodRealm_FindKey::
     lockall
-    goto_if_set FLAG_FOOD_KEY_FOUND, FoodRealm_Release
+    goto_if_set FLAG_FOOD_KEY_FOUND, FoodRealm_KeyLocation
     goto_if_unset FLAG_FOOD_EVIDENCE, FoodRealm_Plant
     additem ITEM_MYSTERIOUS_KEY, 1
     goto_if_eq VAR_RESULT, FALSE, FoodRealm_BagFull
     setflag FLAG_FOOD_KEY_FOUND
     playse SE_SELECT
     msgbox FoodRealm_GotKey, MSGBOX_DEFAULT
+FoodRealm_KeyLocation:
+    msgbox FoodRealm_KeyLocationText, MSGBOX_DEFAULT
     goto FoodRealm_Release
 FoodRealm_Plant:
     msgbox FoodRealm_PlantText, MSGBOX_DEFAULT
@@ -171,8 +173,10 @@ FoodRealm_Plant:
 FoodRealm_Wall::
     lockall
     goto_if_set FLAG_FOOD_PASSAGE, FoodRealm_EnterMarket
+    goto_if_set FLAG_FOOD_KEY_FOUND, FoodRealm_PromptUseKey
     checkitem ITEM_MYSTERIOUS_KEY, 1
     goto_if_eq VAR_RESULT, FALSE, FoodRealm_NoKey
+FoodRealm_PromptUseKey:
     msgbox FoodRealm_UseKey, MSGBOX_YESNO
     goto_if_ne VAR_RESULT, YES, FoodRealm_Release
     setflag FLAG_FOOD_PASSAGE
@@ -271,6 +275,9 @@ FoodRealm_PlantText:
     .string "A well-kept plant in a gold pot.$"
 FoodRealm_GotKey:
     .string "You found the Mysterious Key!$"
+FoodRealm_KeyLocationText:
+    .string "The key has a tag: “Cracked wall,\n"
+    .string "southwest of the courthouse.”$"
 FoodRealm_NeedKey:
     .string "A key is needed for this.$"
 FoodRealm_UseKey:
