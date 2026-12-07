@@ -421,7 +421,16 @@ static void TpApplyRealm(u8 realm)
 
 static void Task_SelectTpRealm(u8 taskId)
 {
-    s32 choice = ListMenu_ProcessInput(gTasks[taskId].data[0]);
+    s32 choice;
+    // Do not reuse the button press that opened this menu in the same frame.
+    if (!gTasks[taskId].data[2])
+    {
+        if (JOY_HELD(A_BUTTON | B_BUTTON))
+            return;
+        gTasks[taskId].data[2] = TRUE;
+        return;
+    }
+    choice = ListMenu_ProcessInput(gTasks[taskId].data[0]);
     if (choice == LIST_NOTHING_CHOSEN)
         return;
     DestroyListMenuTask(gTasks[taskId].data[0], NULL, NULL);
@@ -459,7 +468,16 @@ static void OpenTpRealmMenu(void)
 
 static void Task_SelectRobomonCheat(u8 taskId)
 {
-    s32 choice = ListMenu_ProcessInput(gTasks[taskId].data[0]);
+    s32 choice;
+    // Do not reuse the button press that opened this menu in the same frame.
+    if (!gTasks[taskId].data[2])
+    {
+        if (JOY_HELD(A_BUTTON | B_BUTTON))
+            return;
+        gTasks[taskId].data[2] = TRUE;
+        return;
+    }
+    choice = ListMenu_ProcessInput(gTasks[taskId].data[0]);
     if (choice == LIST_NOTHING_CHOSEN)
         return;
     DestroyListMenuTask(gTasks[taskId].data[0], NULL, NULL);
