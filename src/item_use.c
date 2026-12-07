@@ -45,6 +45,7 @@ void FieldInitRegionMap(MainCallback callback);
 #include "constants/event_objects.h"
 #include "constants/item_effects.h"
 #include "constants/items.h"
+#include "constants/layouts.h"
 #include "constants/songs.h"
 
 static void SetUpItemUseCallback(u8);
@@ -951,7 +952,7 @@ void ItemUseOutOfBattle_EvolutionStone(u8 taskId)
         UseEvolutionStone(taskId);
 }
 
-static void Task_ClosePalaceCaptureMessage(u8 taskId)
+static void Task_CloseStoryCaptureMessage(u8 taskId)
 {
     if (JOY_NEW(A_BUTTON | B_BUTTON))
     {
@@ -964,9 +965,13 @@ void ItemUseInBattle_PokeBall(u8 taskId)
 {
     static const u8 sPalaceCaptureBlocked[] = _("The palace robots cannot\nbe captured in this battle.");
 
+    static const u8 sUnderworldCaptureBlocked[] = _("This ROBOMON cannot be\ncaptured in this battle.");
+
     if (IsUncatchableStoryBattle())
     {
-        DisplayItemMessage(taskId, FONT_NORMAL, sPalaceCaptureBlocked, Task_ClosePalaceCaptureMessage);
+        const u8 *message = gMapHeader.mapLayoutId == LAYOUT_UNDERWORLD_CASTLE
+            ? sUnderworldCaptureBlocked : sPalaceCaptureBlocked;
+        DisplayItemMessage(taskId, FONT_NORMAL, message, Task_CloseStoryCaptureMessage);
         return;
     }
 
