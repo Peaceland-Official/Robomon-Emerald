@@ -5130,6 +5130,59 @@ static const struct StorageMonIcon *GetStorageMonIcon(u16 species)
     return NULL;
 }
 
+// Draw a compact isometric microchip using the existing species icon palette.
+// Storage movement remains handled by the engine.
+static void BuildStorageChip(u8 *out, const u8 *source, u8 paletteIndex)
+{
+    u16 counts[16] = {0};
+    const u16 *pal = gMonIconPaletteTable[paletteIndex].data;
+    u8 dark = 1, light = 1, color = 1, mid = 1;
+    u16 i, x, y;
+    u16 best = 0;
+    for (i = 0; i < 512; i++)
+    {
+        counts[source[i] & 15]++;
+        counts[source[i] >> 4]++;
+    }
+    for (i = 1; i < 16; i++)
+    {
+        u16 v = pal[i], d = pal[dark], l = pal[light];
+        u16 lum = (v & 31) + ((v >> 5) & 31) + ((v >> 10) & 31);
+        u16 dl = (d & 31) + ((d >> 5) & 31) + ((d >> 10) & 31);
+        u16 ll = (l & 31) + ((l >> 5) & 31) + ((l >> 10) & 31);
+        if (lum < dl) dark = i;
+        if (lum > ll) light = i;
+        if (lum > 15 && counts[i] > best) { best = counts[i]; color = i; }
+    }
+    mid = color;
+    for (i = 1; i < 16; i++)
+    {
+        u16 v = pal[i];
+        u16 lum = (v & 31) + ((v >> 5) & 31) + ((v >> 10) & 31);
+        if (lum >= 25 && lum <= 45) { mid = i; break; }
+    }
+    for (i = 0; i < 512; i++) out[i] = 0;
+    for (y = 0; y < 32; y++)
+    {
+        for (x = 0; x < 32; x++)
+        {
+            s16 u = x - 4, v = y - 12 + (x - 4) / 3;
+            u8 p = 0;
+            u16 off;
+            if (u >= 0 && u < 23 && v >= 0 && v < 14)
+            {
+                if (v == 0 || u == 0 || u == 22 || v == 13) p = dark;
+                else if (v < 9) p = (v == 1 || u == 1) ? light : color;
+                else p = mid;
+            }
+            if (u >= 3 && u <= 20 && u % 5 <= 1 && v >= 12 && v <= 17)
+                p = (v == 17) ? dark : light;
+            off = ((y / 8) * 4 + x / 8) * 32 + (y % 8) * 4 + (x % 8) / 2;
+            out[off] |= p << ((x & 1) * 4);
+        }
+    }
+}
+
 static u16 TryLoadMonIconTiles(u16 species)
 {
     u16 i, offset;
@@ -5162,7 +5215,9 @@ static u16 TryLoadMonIconTiles(u16 species)
     offset = 16 * i;
     const struct StorageMonIcon *icon = GetStorageMonIcon(species);
     const u8 *tiles = icon != NULL ? icon->tiles : GetMonIconTiles(species, TRUE);
-    CpuCopy32(tiles, (void *)(OBJ_VRAM0) + offset * TILE_SIZE_4BPP, 0x200);
+    u32 chip[128];
+    BuildStorageChip((u8 *)chip, tiles, icon != NULL ? icon->paletteIndex : gMonIconPaletteIndices[species]);
+    CpuCopy32(chip, (void *)(OBJ_VRAM0) + offset * TILE_SIZE_4BPP, 0x200);
 
     return offset;
 }
@@ -8487,8 +8542,13 @@ static void MultiMove_SetIconToBg(u8 x, u8 y)
 
     if (species != SPECIES_NONE)
     {
-        const u8 *iconGfx = GetMonIconPtr(species, personality, 1);
-        u8 index = GetValidMonIconPalIndex(species) + 8;
+        u16 iconSpecies = GetIconSpecies(species, personality);
+        const struct StorageMonIcon *icon = GetStorageMonIcon(iconSpecies);
+        u8 paletteIndex = icon != NULL ? icon->paletteIndex : GetValidMonIconPalIndex(iconSpecies);
+        u32 chip[128];
+        const u8 *iconGfx = (const u8 *)chip;
+        u8 index = paletteIndex + 8;
+        BuildStorageChip((u8 *)chip, icon != NULL ? icon->tiles : GetMonIconTiles(iconSpecies, TRUE), paletteIndex);
 
         BlitBitmapRectToWindow4BitTo8Bit(sStorage->multiMoveWindowId,
                                          iconGfx,
