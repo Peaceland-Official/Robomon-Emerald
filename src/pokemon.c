@@ -6843,6 +6843,7 @@ u16 GetRobomonArtSpecies(u16 species, bool8 shiny)
     case SPECIES_RITTY: return ROBOMON_ART_RITTY;
     case SPECIES_RIARK: return ROBOMON_ART_RIARK;
     case SPECIES_RIGHT: return ROBOMON_ART_RIGHT;
+    case SPECIES_COSMICCLAW: return ROBOMON_ART_COSMICCLAW;
     default: return species;
     }
 }

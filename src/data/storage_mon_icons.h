@@ -63,6 +63,8 @@ static const u8 sStorageIcon_StarterRiarkNormal[] = INCGFX_U8("graphics/pokemon/
 static const u8 sStorageIcon_StarterRiarkShiny[] = INCGFX_U8("graphics/pokemon/riark/shiny_storage_icon.png", ".4bpp");
 static const u8 sStorageIcon_StarterRightNormal[] = INCGFX_U8("graphics/pokemon/right/normal_storage_icon.png", ".4bpp");
 static const u8 sStorageIcon_StarterRightShiny[] = INCGFX_U8("graphics/pokemon/right/shiny_storage_icon.png", ".4bpp");
+static const u8 sStorageIcon_CosmicClawShiny[] = INCGFX_U8("graphics/pokemon/cosmicclaw/shiny_storage_icon.png", ".4bpp");
+
 static const struct StorageMonIcon sStorageMonIcons[] =
 {
     [SPECIES_BABY_CIVILLIAN] = {sStorageIcon_BabyCivillian, 3},
@@ -123,4 +125,5 @@ static const struct StorageMonIcon sStorageMonIcons[] =
     [ROBOMON_ART_RIARK] = {sStorageIcon_StarterRiarkShiny, 0},
     [SPECIES_RIGHT] = {sStorageIcon_StarterRightNormal, 1},
     [ROBOMON_ART_RIGHT] = {sStorageIcon_StarterRightShiny, 0},
+    [ROBOMON_ART_COSMICCLAW] = {sStorageIcon_CosmicClawShiny, 3},
 };

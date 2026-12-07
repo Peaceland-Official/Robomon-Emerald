@@ -465,4 +465,5 @@ const struct CompressedSpriteSheet gMonBackPicTable[] =
     SPECIES_SPRITE(WATERCLAW, gMonBackPic_StarterWaterclawNormal),
     SPECIES_SPRITE(RIARK, gMonBackPic_StarterRiarkNormal),
     SPECIES_SPRITE(RIGHT, gMonBackPic_StarterRightNormal),
+    [ROBOMON_ART_COSMICCLAW] = {gMonBackPic_Cosmicclaw, 2048, ROBOMON_ART_COSMICCLAW},
 };

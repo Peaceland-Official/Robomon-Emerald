@@ -2678,4 +2678,5 @@ extern const u32 gItemIcon_RustedStone[];
 extern const u32 gItemIconPalette_RustedStone[];
 extern const u32 gItemIcon_DarkStone[];
 extern const u32 gItemIconPalette_DarkStone[];
+extern const u8 gMonIcon_CosmicClawShiny[];
 #endif //GUARD_GRAPHICS_H

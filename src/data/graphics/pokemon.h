@@ -609,3 +609,4 @@ const u32 gMonFrontPic_StarterRightShiny[] = INCGFX_U32("graphics/pokemon/right/
 const u32 gMonBackPic_StarterRightShiny[] = INCGFX_U32("graphics/pokemon/right/shiny_official_back.png", ".4bpp.lz");
 const u32 gMonPalette_StarterRightShiny[] = INCGFX_U32("graphics/pokemon/right/shiny_official.pal", ".gbapal.lz");
 const u8 gMonIcon_StarterRightShiny[] = INCGFX_U8("graphics/pokemon/right/shiny_icon.png", ".4bpp");
+const u8 gMonIcon_CosmicClawShiny[] = INCGFX_U8("graphics/pokemon/cosmicclaw/shiny_icon.png", ".4bpp");
