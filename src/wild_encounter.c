@@ -598,22 +598,6 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
         return TRUE;
     }
 
-    if ((gMapHeader.mapLayoutId == LAYOUT_ETTY_ROUSE_1F
-      || gMapHeader.mapLayoutId == LAYOUT_ETTY_ROUSE_2F)
-     && FlagGet(FLAG_CHIBI_LIBERATED) && gPlayerPartyCount != 0)
-    {
-        u8 level = 43 + Random() % 5;
-        if (Random() % 100 < 10 && IsWildLevelAllowedByRepel(level))
-        {
-            u16 roll = Random() % 100;
-            u16 species = roll < 60 ? SPECIES_RITTY
-                : roll < 85 ? SPECIES_LILY : SPECIES_MAD_SCIENTIST;
-            CreateWildMon(species, level);
-            BattleSetup_StartWildBattle();
-            return TRUE;
-        }
-    }
-
     if (gMapHeader.mapLayoutId == LAYOUT_FOOD_REALM)
     {
         s16 x, y;
