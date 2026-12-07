@@ -5102,6 +5102,15 @@ static void SpriteCB_HeldMon(struct Sprite *sprite)
     sprite->y = sStorage->cursorSprite->y + sStorage->cursorSprite->y2 + 4;
 }
 
+#include "data/storage_mon_icons.h"
+
+static const struct StorageMonIcon *GetStorageMonIcon(u16 species)
+{
+    if (species < ARRAY_COUNT(sStorageMonIcons) && sStorageMonIcons[species].tiles != NULL)
+        return &sStorageMonIcons[species];
+    return NULL;
+}
+
 static u16 TryLoadMonIconTiles(u16 species)
 {
     u16 i, offset;
@@ -5132,7 +5141,9 @@ static u16 TryLoadMonIconTiles(u16 species)
     sStorage->iconSpeciesList[i] = species;
     sStorage->numIconsPerSpecies[i]++;
     offset = 16 * i;
-    CpuCopy32(GetMonIconTiles(species, TRUE), (void *)(OBJ_VRAM0) + offset * TILE_SIZE_4BPP, 0x200);
+    const struct StorageMonIcon *icon = GetStorageMonIcon(species);
+    const u8 *tiles = icon != NULL ? icon->tiles : GetMonIconTiles(species, TRUE);
+    CpuCopy32(tiles, (void *)(OBJ_VRAM0) + offset * TILE_SIZE_4BPP, 0x200);
 
     return offset;
 }
@@ -5159,7 +5170,8 @@ static struct Sprite *CreateMonIconSprite(u16 species, u32 personality, s16 x, s
     struct SpriteTemplate template = sSpriteTemplate_MonIcon;
 
     species = GetIconSpecies(species, personality);
-    template.paletteTag = PALTAG_MON_ICON_0 + gMonIconPaletteIndices[species];
+    const struct StorageMonIcon *icon = GetStorageMonIcon(species);
+    template.paletteTag = PALTAG_MON_ICON_0 + (icon != NULL ? icon->paletteIndex : gMonIconPaletteIndices[species]);
     tileNum = TryLoadMonIconTiles(species);
     if (tileNum == 0xFFFF)
         return NULL;
