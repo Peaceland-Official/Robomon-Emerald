@@ -591,8 +591,8 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
         if (!IsWildLevelAllowedByRepel(level))
             return FALSE;
         roll = Random() % 100;
-        species = roll < 18 ? SPECIES_SPOILED_CHIBI_KID
-            : residential ? SPECIES_CHIBI_MAN : SPECIES_CHIBI_KID;
+        species = roll < 20 ? SPECIES_CHIBI_KID
+            : roll < 90 ? SPECIES_CHIBI_MAN : SPECIES_SPOILED_CHIBI_KID;
         CreateWildMon(species, level);
         BattleSetup_StartWildBattle();
         return TRUE;
@@ -630,9 +630,31 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
         if (!IsWildLevelAllowedByRepel(level))
             return FALSE;
         roll = Random() % 100;
-        species = roll < 45 ? SPECIES_DONUT_KID
-            : roll < 75 ? SPECIES_DONUT_MAN : SPECIES_PIZZA_STUDENT;
+        species = tile == 513
+            ? (roll < 80 ? SPECIES_DONUT_KID : SPECIES_PIZZA_STUDENT)
+            : (roll < 20 ? SPECIES_DONUT_MAN : SPECIES_DONUT_POLICE);
         CreateWildMon(species, level);
+        BattleSetup_StartWildBattle();
+        return TRUE;
+    }
+
+    if (gMapHeader.mapLayoutId == LAYOUT_FOOD_MARKET)
+    {
+        u8 level = 46 + Random() % 7;
+        if (gPlayerPartyCount == 0 || Random() % 100 >= 12 || !IsWildLevelAllowedByRepel(level))
+            return FALSE;
+        CreateWildMon(SPECIES_CRIMINAL_STEAK, level);
+        BattleSetup_StartWildBattle();
+        return TRUE;
+    }
+
+    if (gMapHeader.mapLayoutId == LAYOUT_SKYLANDS_RESTORED)
+    {
+        u8 level = 34 + Random() % 7;
+        if (gPlayerPartyCount == 0 || !MetatileBehavior_IsTallGrass(curMetatileBehavior)
+         || Random() % 100 >= 12 || !IsWildLevelAllowedByRepel(level))
+            return FALSE;
+        CreateWildMon(Random() % 100 < 70 ? SPECIES_SPRIT : SPECIES_NOBLE_SPRIT, level);
         BattleSetup_StartWildBattle();
         return TRUE;
     }
