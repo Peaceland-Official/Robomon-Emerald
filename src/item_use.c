@@ -951,13 +951,22 @@ void ItemUseOutOfBattle_EvolutionStone(u8 taskId)
         UseEvolutionStone(taskId);
 }
 
+static void Task_ClosePalaceCaptureMessage(u8 taskId)
+{
+    if (JOY_NEW(A_BUTTON | B_BUTTON))
+    {
+        PlaySE(SE_SELECT);
+        CloseItemMessage(taskId);
+    }
+}
+
 void ItemUseInBattle_PokeBall(u8 taskId)
 {
     static const u8 sPalaceCaptureBlocked[] = _("The palace robots cannot\nbe captured in this battle.");
 
     if (IsFalsePrincessBattle())
     {
-        DisplayItemMessage(taskId, FONT_NORMAL, sPalaceCaptureBlocked, CloseItemMessage);
+        DisplayItemMessage(taskId, FONT_NORMAL, sPalaceCaptureBlocked, Task_ClosePalaceCaptureMessage);
         return;
     }
 

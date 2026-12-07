@@ -1976,7 +1976,7 @@ static void UpdateNickInHealthbox(u8 healthboxSpriteId, struct Pokemon *mon)
     StringGet_Nickname(nickname);
     gender = GetMonGender(mon);
     species = GetMonData(mon, MON_DATA_SPECIES);
-    if (GetMonDisplayName(species, nickname) != nickname)
+    if (species == SPECIES_BEAST_PROWER && GetMonDisplayName(species, nickname) != nickname)
         ptr = StringAppend(gDisplayedStringBattle, sCompactBeastPrower);
     else
         ptr = StringAppend(gDisplayedStringBattle, nickname);
