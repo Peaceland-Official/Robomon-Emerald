@@ -455,4 +455,9 @@ const struct MonCoords gMonFrontPicCoords[] =
     [SPECIES_RIGHT]   = { .size = MON_COORDS_SIZE(64, 64), .y_offset = 0 },
     [SPECIES_EVIL_PRINCESS] = { .size = MON_COORDS_SIZE(64, 64), .y_offset = 0 },
     [SPECIES_EVIL_QUEEN] = { .size = MON_COORDS_SIZE(64, 64), .y_offset = 0 },
+    [SPECIES_BONE_GUARD] = { .size = MON_COORDS_SIZE(64, 64), .y_offset = 0 },
+    [SPECIES_BONE_WARDEN] = { .size = MON_COORDS_SIZE(64, 64), .y_offset = 0 },
+    [SPECIES_BONE_KING] = { .size = MON_COORDS_SIZE(64, 64), .y_offset = 0 },
+    [SPECIES_UNDERSNAKE] = { .size = MON_COORDS_SIZE(64, 64), .y_offset = 0 },
+    [SPECIES_UNDERQUEEN] = { .size = MON_COORDS_SIZE(64, 64), .y_offset = 0 },
 };

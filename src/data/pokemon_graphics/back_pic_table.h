@@ -470,4 +470,9 @@ const struct CompressedSpriteSheet gMonBackPicTable[] =
     [ROBOMON_ART_EVIL_PRINCESS] = {gMonBackPic_EvilPrincessShiny, 2048, ROBOMON_ART_EVIL_PRINCESS},
     SPECIES_SPRITE(EVIL_QUEEN, gMonBackPic_EvilQueenNormal),
     [ROBOMON_ART_EVIL_QUEEN] = {gMonBackPic_EvilQueenShiny, 2048, ROBOMON_ART_EVIL_QUEEN},
+    SPECIES_SPRITE(BONE_GUARD, gMonBackPic_BoneGuard),
+    SPECIES_SPRITE(BONE_WARDEN, gMonBackPic_BoneWarden),
+    SPECIES_SPRITE(BONE_KING, gMonBackPic_BoneKing),
+    SPECIES_SPRITE(UNDERSNAKE, gMonBackPic_Undersnake),
+    SPECIES_SPRITE(UNDERQUEEN, gMonBackPic_Underqueen),
 };

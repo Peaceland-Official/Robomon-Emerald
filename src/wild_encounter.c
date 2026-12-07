@@ -614,6 +614,39 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
         return TRUE;
     }
 
+    if (gMapHeader.mapLayoutId == LAYOUT_UNDERWORLD
+     || gMapHeader.mapLayoutId == LAYOUT_UNDERWORLD_PRISON)
+    {
+        u16 species;
+        u8 level;
+
+        if (gPlayerPartyCount == 0 || !MetatileBehavior_IsTallGrass(curMetatileBehavior)
+         || Random() % 100 >= 12)
+            return FALSE;
+
+        if (gMapHeader.mapLayoutId == LAYOUT_UNDERWORLD)
+        {
+            species = SPECIES_UNDERSNAKE;
+            level = 30 + Random() % 10;
+        }
+        else if (Random() % 100 < 70)
+        {
+            species = SPECIES_BONE_GUARD;
+            level = 25 + Random() % 6;
+        }
+        else
+        {
+            species = SPECIES_BONE_WARDEN;
+            level = 35 + Random() % 11;
+        }
+        if (!IsWildLevelAllowedByRepel(level))
+            return FALSE;
+
+        CreateWildMon(species, level);
+        BattleSetup_StartWildBattle();
+        return TRUE;
+    }
+
     if (gMapHeader.mapLayoutId == LAYOUT_FOOD_REALM)
     {
         s16 x, y;

@@ -964,7 +964,7 @@ void ItemUseInBattle_PokeBall(u8 taskId)
 {
     static const u8 sPalaceCaptureBlocked[] = _("The palace robots cannot\nbe captured in this battle.");
 
-    if (IsFalsePrincessBattle())
+    if (IsUncatchableStoryBattle())
     {
         DisplayItemMessage(taskId, FONT_NORMAL, sPalaceCaptureBlocked, Task_ClosePalaceCaptureMessage);
         return;

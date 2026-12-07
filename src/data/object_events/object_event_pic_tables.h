@@ -2495,3 +2495,19 @@ static const struct SpriteFrameImage sPicTable_EvilQueen[] = {
 static const struct SpriteFrameImage sPicTable_FalseTerminal[] = {
     overworld_frame(gObjectEventPic_FalseTerminal, 2, 2, 0),
 };
+
+static const struct SpriteFrameImage sPicTable_BoneGuard[] = {
+    overworld_frame(gObjectEventPic_BoneGuard, 4, 4, 0),
+};
+static const struct SpriteFrameImage sPicTable_BoneWarden[] = {
+    overworld_frame(gObjectEventPic_BoneWarden, 4, 4, 0),
+};
+static const struct SpriteFrameImage sPicTable_BoneKing[] = {
+    overworld_frame(gObjectEventPic_BoneKing, 4, 4, 0),
+};
+static const struct SpriteFrameImage sPicTable_Undersnake[] = {
+    overworld_frame(gObjectEventPic_Undersnake, 4, 4, 0),
+};
+static const struct SpriteFrameImage sPicTable_Underqueen[] = {
+    overworld_frame(gObjectEventPic_Underqueen, 4, 4, 0),
+};

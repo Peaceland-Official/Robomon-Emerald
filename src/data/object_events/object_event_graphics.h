@@ -434,3 +434,14 @@ const u32 gObjectEventPic_EvilQueen[] = INCGFX_U32("graphics/object_events/pics/
 const u16 gObjectEventPal_EvilQueen[] = INCGFX_U16("graphics/pokemon/evil_queen/normal.pal", ".gbapal");
 const u32 gObjectEventPic_FalseTerminal[] = INCGFX_U32("graphics/object_events/pics/people/false_princess_terminal.png", ".4bpp");
 const u16 gObjectEventPal_FalseTerminal[] = INCGFX_U16("graphics/object_events/palettes/false_princess_terminal.pal", ".gbapal");
+
+const u32 gObjectEventPic_BoneGuard[] = INCGFX_U32("graphics/object_events/pics/people/bone_guard_normal.png", ".4bpp");
+const u16 gObjectEventPal_BoneGuard[] = INCGFX_U16("graphics/pokemon/bone_guard/normal.pal", ".gbapal");
+const u32 gObjectEventPic_BoneWarden[] = INCGFX_U32("graphics/object_events/pics/people/bone_warden_normal.png", ".4bpp");
+const u16 gObjectEventPal_BoneWarden[] = INCGFX_U16("graphics/pokemon/bone_warden/normal.pal", ".gbapal");
+const u32 gObjectEventPic_BoneKing[] = INCGFX_U32("graphics/object_events/pics/people/bone_king_normal.png", ".4bpp");
+const u16 gObjectEventPal_BoneKing[] = INCGFX_U16("graphics/pokemon/bone_king/normal.pal", ".gbapal");
+const u32 gObjectEventPic_Undersnake[] = INCGFX_U32("graphics/object_events/pics/people/undersnake_normal.png", ".4bpp");
+const u16 gObjectEventPal_Undersnake[] = INCGFX_U16("graphics/pokemon/undersnake/normal.pal", ".gbapal");
+const u32 gObjectEventPic_Underqueen[] = INCGFX_U32("graphics/object_events/pics/people/underqueen_normal.png", ".4bpp");
+const u16 gObjectEventPal_Underqueen[] = INCGFX_U16("graphics/pokemon/underqueen/normal.pal", ".gbapal");

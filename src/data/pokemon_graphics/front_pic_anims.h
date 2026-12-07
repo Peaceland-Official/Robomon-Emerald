@@ -5706,4 +5706,9 @@ const union AnimCmd *const *const gMonFrontAnimsPtrTable[] =
     [SPECIES_RIGHT] = sAnims_None,
     [SPECIES_EVIL_PRINCESS] = sAnims_None,
     [SPECIES_EVIL_QUEEN] = sAnims_None,
+    [SPECIES_BONE_GUARD] = sAnims_None,
+    [SPECIES_BONE_WARDEN] = sAnims_None,
+    [SPECIES_BONE_KING] = sAnims_None,
+    [SPECIES_UNDERSNAKE] = sAnims_None,
+    [SPECIES_UNDERQUEEN] = sAnims_None,
 };

@@ -500,6 +500,11 @@ const u8 *const gMonIconTable[] =
     [SPECIES_EVIL_QUEEN] = gMonIcon_EvilQueenNormal,
     [ROBOMON_ART_EVIL_PRINCESS] = gMonIcon_EvilPrincessShiny,
     [ROBOMON_ART_EVIL_QUEEN] = gMonIcon_EvilQueenShiny,
+    [SPECIES_BONE_GUARD] = gMonIcon_BoneGuard,
+    [SPECIES_BONE_WARDEN] = gMonIcon_BoneWarden,
+    [SPECIES_BONE_KING] = gMonIcon_BoneKing,
+    [SPECIES_UNDERSNAKE] = gMonIcon_Undersnake,
+    [SPECIES_UNDERQUEEN] = gMonIcon_Underqueen,
 };
 
 const u8 gMonIconPaletteIndices[] =
@@ -581,6 +586,11 @@ const u8 gMonIconPaletteIndices[] =
     [ROBOMON_ART_EVIL_PRINCESS] = 3,
     [SPECIES_EVIL_QUEEN] = 2,
     [ROBOMON_ART_EVIL_QUEEN] = 3,
+    [SPECIES_BONE_GUARD] = 2,
+    [SPECIES_BONE_WARDEN] = 0,
+    [SPECIES_BONE_KING] = 0,
+    [SPECIES_UNDERSNAKE] = 3,
+    [SPECIES_UNDERQUEEN] = 3,
 };
 
 const struct SpritePalette gMonIconPaletteTable[] =

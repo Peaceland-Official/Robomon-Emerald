@@ -1697,6 +1697,7 @@ const u16 gTilesetPalettes_ChibiVerse[16][16] =
     [7] = INCGFX_U16("data/tilesets/secondary/chibi_verse/facade7.pal", ".gbapal"),
     [8] = INCGFX_U16("data/tilesets/secondary/chibi_verse/facade8.pal", ".gbapal"),
     [9] = INCGFX_U16("data/tilesets/secondary/chibi_verse/facade9.pal", ".gbapal"),
+    [10] = INCGFX_U16("data/tilesets/secondary/chibi_verse/underworld_portal.pal", ".gbapal"),
     [6] = INCGFX_U16("data/tilesets/secondary/chibi_verse/town.pal", ".gbapal"),
 };
 
@@ -1710,4 +1711,10 @@ const u32 gTilesetTiles_FoodRealm[] = INCGFX_U32("data/tilesets/secondary/food_r
 const u16 gTilesetPalettes_FoodRealm[16][16] =
 {
     [6] = INCGFX_U16("data/tilesets/secondary/food_realm/food.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_Underworld[] = INCGFX_U32("data/tilesets/secondary/underworld/tiles.png", ".4bpp.lz");
+const u16 gTilesetPalettes_Underworld[16][16] =
+{
+    [6] = INCGFX_U16("data/tilesets/secondary/underworld/rock.pal", ".gbapal"),
 };

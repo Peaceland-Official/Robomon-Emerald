@@ -147,7 +147,10 @@
     "FalsePrincessCorridor",
     "FalsePrincessDungeon",
     "FalsePrincessThrone",
-    "TimeRift"
+    "TimeRift",
+    "Underworld",
+    "UnderworldPrison",
+    "UnderworldCastle"
   ],
   "gMapGroup_IndoorOldale": [
     "OldaleTown_House1",

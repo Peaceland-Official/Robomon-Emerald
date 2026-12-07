@@ -4800,6 +4800,36 @@
       "secondary_tileset": "gTileset_FoodRealm",
       "border_filepath": "data/layouts/FoodCourt/border.bin",
       "blockdata_filepath": "data/layouts/FoodCourt/map.bin"
+    },
+    {
+      "id": "LAYOUT_UNDERWORLD",
+      "name": "Underworld_Layout",
+      "width": 44,
+      "height": 34,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_Underworld",
+      "border_filepath": "data/layouts/Underworld/border.bin",
+      "blockdata_filepath": "data/layouts/Underworld/map.bin"
+    },
+    {
+      "id": "LAYOUT_UNDERWORLD_PRISON",
+      "name": "UnderworldPrison_Layout",
+      "width": 24,
+      "height": 19,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_Underworld",
+      "border_filepath": "data/layouts/UnderworldPrison/border.bin",
+      "blockdata_filepath": "data/layouts/UnderworldPrison/map.bin"
+    },
+    {
+      "id": "LAYOUT_UNDERWORLD_CASTLE",
+      "name": "UnderworldCastle_Layout",
+      "width": 25,
+      "height": 20,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_Underworld",
+      "border_filepath": "data/layouts/UnderworldCastle/border.bin",
+      "blockdata_filepath": "data/layouts/UnderworldCastle/map.bin"
     }
   ]
 }

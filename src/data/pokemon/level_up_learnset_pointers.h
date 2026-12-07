@@ -423,4 +423,9 @@ const u16 *const gLevelUpLearnsets[NUM_SPECIES] =
     [SPECIES_RIGHT] = sMightyenaLevelUpLearnset,
     [SPECIES_EVIL_PRINCESS] = sEvilPrincessLearnset,
     [SPECIES_EVIL_QUEEN] = sEvilQueenLearnset,
+    [SPECIES_BONE_GUARD] = sBoneGuardLearnset,
+    [SPECIES_BONE_WARDEN] = sBoneWardenLearnset,
+    [SPECIES_BONE_KING] = sBoneKingLearnset,
+    [SPECIES_UNDERSNAKE] = sUndersnakeLearnset,
+    [SPECIES_UNDERQUEEN] = sUnderqueenLearnset,
 };

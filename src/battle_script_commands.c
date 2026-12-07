@@ -9929,7 +9929,7 @@ static void Cmd_handleballthrow(void)
     gActiveBattler = gBattlerAttacker;
     gBattlerTarget = BATTLE_OPPOSITE(gBattlerAttacker);
 
-    if ((gBattleTypeFlags & BATTLE_TYPE_TRAINER) || IsFalsePrincessBattle())
+    if ((gBattleTypeFlags & BATTLE_TYPE_TRAINER) || IsUncatchableStoryBattle())
     {
         BtlController_EmitBallThrowAnim(B_COMM_TO_CONTROLLER, BALL_TRAINER_BLOCK);
         MarkBattlerForControllerExec(gActiveBattler);

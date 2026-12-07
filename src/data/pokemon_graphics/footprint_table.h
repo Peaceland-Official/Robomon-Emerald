@@ -424,4 +424,9 @@ const u8 *const gMonFootprintTable[] =
     [SPECIES_RIGHT] = gMonFootprint_QuestionMark,
     [SPECIES_EVIL_PRINCESS] = gMonFootprint_QuestionMark,
     [SPECIES_EVIL_QUEEN] = gMonFootprint_QuestionMark,
+    [SPECIES_BONE_GUARD] = gMonFootprint_QuestionMark,
+    [SPECIES_BONE_WARDEN] = gMonFootprint_QuestionMark,
+    [SPECIES_BONE_KING] = gMonFootprint_QuestionMark,
+    [SPECIES_UNDERSNAKE] = gMonFootprint_QuestionMark,
+    [SPECIES_UNDERQUEEN] = gMonFootprint_QuestionMark,
 };

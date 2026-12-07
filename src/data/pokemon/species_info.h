@@ -11934,4 +11934,59 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .friendship = STANDARD_FRIENDSHIP, .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = {EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED},
     },
+    [SPECIES_BONE_GUARD] =
+    {
+        .baseHP = 55, .baseAttack = 63, .baseDefense = 80,
+        .baseSpeed = 40, .baseSpAttack = 35, .baseSpDefense = 50,
+        .types = {TYPE_STEEL, TYPE_STEEL},
+        .catchRate = 120, .expYield = 95,
+        .genderRatio = MON_GENDERLESS, .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP, .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = {EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED},
+        .abilities = {ABILITY_STURDY, ABILITY_NONE},
+    },
+    [SPECIES_BONE_WARDEN] =
+    {
+        .baseHP = 72, .baseAttack = 91, .baseDefense = 112,
+        .baseSpeed = 55, .baseSpAttack = 46, .baseSpDefense = 69,
+        .types = {TYPE_STEEL, TYPE_FIGHTING},
+        .catchRate = 65, .expYield = 160,
+        .genderRatio = MON_GENDERLESS, .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP, .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = {EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED},
+        .abilities = {ABILITY_STURDY, ABILITY_NONE},
+    },
+    [SPECIES_BONE_KING] =
+    {
+        .baseHP = 89, .baseAttack = 110, .baseDefense = 123,
+        .baseSpeed = 65, .baseSpAttack = 63, .baseSpDefense = 85,
+        .types = {TYPE_STEEL, TYPE_DARK},
+        .catchRate = 0, .expYield = 205,
+        .genderRatio = MON_GENDERLESS, .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP, .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = {EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED},
+        .abilities = {ABILITY_PRESSURE, ABILITY_NONE},
+    },
+    [SPECIES_UNDERSNAKE] =
+    {
+        .baseHP = 65, .baseAttack = 65, .baseDefense = 53,
+        .baseSpeed = 83, .baseSpAttack = 68, .baseSpDefense = 59,
+        .types = {TYPE_POISON, TYPE_POISON},
+        .catchRate = 105, .expYield = 95,
+        .genderRatio = MON_GENDERLESS, .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP, .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = {EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED},
+        .abilities = {ABILITY_SHED_SKIN, ABILITY_NONE},
+    },
+    [SPECIES_UNDERQUEEN] =
+    {
+        .baseHP = 88, .baseAttack = 91, .baseDefense = 74,
+        .baseSpeed = 103, .baseSpAttack = 92, .baseSpDefense = 82,
+        .types = {TYPE_POISON, TYPE_DARK},
+        .catchRate = 0, .expYield = 205,
+        .genderRatio = MON_GENDERLESS, .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP, .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = {EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED},
+        .abilities = {ABILITY_SHED_SKIN, ABILITY_NONE},
+    },
 };

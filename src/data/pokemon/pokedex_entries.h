@@ -9,7 +9,17 @@ static const u8 sStarterEvolutionDescription7[] = _("It keeps a low stance as it
 static const u8 sStarterEvolutionDescription8[] = _("Its curling tail and closed-eye smile\nare easy to recognize.");
 static const u8 sStarterEvolutionDescription9[] = _("It hides a toothy grin beneath\nits broad leafy crown.");
 
-const struct PokedexEntry gPokedexEntries[NATIONAL_DEX_EVIL_QUEEN + 1] =
+static const u8 sDexText_BoneGuard[] = _("Patrols the prison.\nPadded arms absorb hits.");
+
+static const u8 sDexText_BoneWarden[] = _("Its shield takes hits.\nIts blade clears rubble.");
+
+static const u8 sDexText_BoneKing[] = _("Its crown receives\nthe prison alarms.");
+
+static const u8 sDexText_Undersnake[] = _("Senses rocky paths\nwith its bone arms.");
+
+static const u8 sDexText_Underqueen[] = _("Guides residents home\nin dark tunnels.");
+
+const struct PokedexEntry gPokedexEntries[NATIONAL_DEX_UNDERQUEEN + 1] =
 {
     [NATIONAL_DEX_NONE ... NATIONAL_DEX_COUNT] =
     {
@@ -137,6 +147,31 @@ const struct PokedexEntry gPokedexEntries[NATIONAL_DEX_EVIL_QUEEN + 1] =
     [NATIONAL_DEX_EVIL_QUEEN] =
     {
         .categoryName = _("ROBOT"), .description = gDummyPokedexText,
+        .pokemonScale = 256, .trainerScale = 256,
+    },
+    [NATIONAL_DEX_BONE_GUARD] =
+    {
+        .categoryName = _("ROBOT"), .description = sDexText_BoneGuard,
+        .pokemonScale = 256, .trainerScale = 256,
+    },
+    [NATIONAL_DEX_BONE_WARDEN] =
+    {
+        .categoryName = _("ROBOT"), .description = sDexText_BoneWarden,
+        .pokemonScale = 256, .trainerScale = 256,
+    },
+    [NATIONAL_DEX_BONE_KING] =
+    {
+        .categoryName = _("ROBOT"), .description = sDexText_BoneKing,
+        .pokemonScale = 256, .trainerScale = 256,
+    },
+    [NATIONAL_DEX_UNDERSNAKE] =
+    {
+        .categoryName = _("ROBOT"), .description = sDexText_Undersnake,
+        .pokemonScale = 256, .trainerScale = 256,
+    },
+    [NATIONAL_DEX_UNDERQUEEN] =
+    {
+        .categoryName = _("ROBOT"), .description = sDexText_Underqueen,
         .pokemonScale = 256, .trainerScale = 256,
     },
 };

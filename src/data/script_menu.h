@@ -841,8 +841,17 @@ struct MultichoiceListStruct
     u8 count;
 };
 
+static const u8 sText_UnderworldChoiceKing[] = _("Bone King!");
+static const u8 sText_UnderworldChoiceQueen[] = _("Underqueen!");
+static const struct MenuAction MultichoiceList_UnderworldCrown[] =
+{
+    {sText_UnderworldChoiceKing},
+    {sText_UnderworldChoiceQueen},
+};
+
 static const struct MultichoiceListStruct sMultichoiceLists[] =
 {
+    [MULTI_UNDERWORLD_CROWN] = MULTICHOICE(MultichoiceList_UnderworldCrown),
     [MULTI_BRINEY_ON_DEWFORD]          = MULTICHOICE(MultichoiceList_BrineyOnDewford),
     [MULTI_PC]                         = MULTICHOICE(MultichoiceList_Exit),
     [MULTI_ENTERINFO]                  = MULTICHOICE(MultichoiceList_EnterInfo),

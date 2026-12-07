@@ -489,6 +489,11 @@ const u8 gInitialMovementTypeFacingDirections[] = {
 #define OBJ_EVENT_PAL_TAG_EVIL_PRINCESS 0x1133
 #define OBJ_EVENT_PAL_TAG_EVIL_QUEEN 0x1134
 #define OBJ_EVENT_PAL_TAG_FALSE_TERMINAL 0x1135
+#define OBJ_EVENT_PAL_TAG_BONE_GUARD 0x1136
+#define OBJ_EVENT_PAL_TAG_BONE_WARDEN 0x1137
+#define OBJ_EVENT_PAL_TAG_BONE_KING 0x1138
+#define OBJ_EVENT_PAL_TAG_UNDERSNAKE 0x1139
+#define OBJ_EVENT_PAL_TAG_UNDERQUEEN 0x113A
 #define OBJ_EVENT_PAL_TAG_NONE                    0x11FF
 
 #include "data/object_events/object_event_graphics_info_pointers.h"
@@ -552,6 +557,11 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_EvilPrincess, OBJ_EVENT_PAL_TAG_EVIL_PRINCESS},
     {gObjectEventPal_EvilQueen, OBJ_EVENT_PAL_TAG_EVIL_QUEEN},
     {gObjectEventPal_FalseTerminal, OBJ_EVENT_PAL_TAG_FALSE_TERMINAL},
+    {gObjectEventPal_BoneGuard, OBJ_EVENT_PAL_TAG_BONE_GUARD},
+    {gObjectEventPal_BoneWarden, OBJ_EVENT_PAL_TAG_BONE_WARDEN},
+    {gObjectEventPal_BoneKing, OBJ_EVENT_PAL_TAG_BONE_KING},
+    {gObjectEventPal_Undersnake, OBJ_EVENT_PAL_TAG_UNDERSNAKE},
+    {gObjectEventPal_Underqueen, OBJ_EVENT_PAL_TAG_UNDERQUEEN},
     {gObjectEventPal_Prower,                OBJ_EVENT_PAL_TAG_PROWER},
 #ifdef BUGFIX
     {NULL,                                  OBJ_EVENT_PAL_TAG_NONE},
@@ -1963,6 +1973,20 @@ const struct ObjectEventGraphicsInfo *GetObjectEventGraphicsInfo(u8 graphicsId)
        && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_FALSE_PRINCESS_CORRIDOR))))
         return &sObjectEventGraphicsInfo_FalseTerminal;
 
+    if (gMapHeader.mapLayoutId == LAYOUT_UNDERWORLD
+     || gMapHeader.mapLayoutId == LAYOUT_UNDERWORLD_PRISON
+     || gMapHeader.mapLayoutId == LAYOUT_UNDERWORLD_CASTLE)
+    {
+        switch (graphicsId)
+        {
+        case OBJ_EVENT_GFX_BONE_GUARD: return &sObjectEventGraphicsInfo_BoneGuard;
+        case OBJ_EVENT_GFX_BONE_WARDEN: return &sObjectEventGraphicsInfo_BoneWarden;
+        case OBJ_EVENT_GFX_BONE_KING: return &sObjectEventGraphicsInfo_BoneKing;
+        case OBJ_EVENT_GFX_UNDERSNAKE: return &sObjectEventGraphicsInfo_Undersnake;
+        case OBJ_EVENT_GFX_UNDERQUEEN: return &sObjectEventGraphicsInfo_Underqueen;
+        }
+    }
+
     if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_FALSE_PRINCESS_THRONE)
      && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_FALSE_PRINCESS_THRONE))
     {
@@ -2662,6 +2686,23 @@ void InitObjectEventPalettes(u8 reflectionType)
         PatchObjectPalette(OBJ_EVENT_PAL_TAG_EVIL_PRINCESS, PALSLOT_NPC_1);
         PatchObjectPalette(OBJ_EVENT_PAL_TAG_EVIL_QUEEN, PALSLOT_NPC_2);
     }
+    switch (gMapHeader.mapLayoutId)
+    {
+    case LAYOUT_UNDERWORLD:
+    case LAYOUT_UNDERWORLD_PRISON:
+    case LAYOUT_UNDERWORLD_CASTLE:
+        PatchObjectPalette(OBJ_EVENT_PAL_TAG_BONE_GUARD, PALSLOT_NPC_1);
+        PatchObjectPalette(OBJ_EVENT_PAL_TAG_UNDERSNAKE, PALSLOT_NPC_2);
+        if (gMapHeader.mapLayoutId == LAYOUT_UNDERWORLD_PRISON)
+            PatchObjectPalette(OBJ_EVENT_PAL_TAG_BONE_WARDEN, PALSLOT_NPC_3);
+        if (gMapHeader.mapLayoutId == LAYOUT_UNDERWORLD_CASTLE)
+        {
+            PatchObjectPalette(OBJ_EVENT_PAL_TAG_BONE_KING, PALSLOT_NPC_3);
+            PatchObjectPalette(OBJ_EVENT_PAL_TAG_UNDERQUEEN, PALSLOT_NPC_4);
+        }
+        break;
+    }
+
     switch (gMapHeader.mapLayoutId)
     {
     case LAYOUT_ETTY_ROUSE_1F:

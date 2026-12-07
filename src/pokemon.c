@@ -394,6 +394,11 @@ static const u16 sSpeciesToHoennPokedexNum[NUM_SPECIES - 1] =
     SPECIES_TO_HOENN(RIGHT),
     SPECIES_TO_HOENN(EVIL_PRINCESS),
     SPECIES_TO_HOENN(EVIL_QUEEN),
+    SPECIES_TO_HOENN(BONE_GUARD),
+    SPECIES_TO_HOENN(BONE_WARDEN),
+    SPECIES_TO_HOENN(BONE_KING),
+    SPECIES_TO_HOENN(UNDERSNAKE),
+    SPECIES_TO_HOENN(UNDERQUEEN),
     SPECIES_TO_HOENN(TREECKO),
     SPECIES_TO_HOENN(GROVYLE),
     SPECIES_TO_HOENN(SCEPTILE),
@@ -821,6 +826,11 @@ static const u16 sSpeciesToNationalPokedexNum[NUM_SPECIES - 1] =
     SPECIES_TO_NATIONAL(RIGHT),
     SPECIES_TO_NATIONAL(EVIL_PRINCESS),
     SPECIES_TO_NATIONAL(EVIL_QUEEN),
+    SPECIES_TO_NATIONAL(BONE_GUARD),
+    SPECIES_TO_NATIONAL(BONE_WARDEN),
+    SPECIES_TO_NATIONAL(BONE_KING),
+    SPECIES_TO_NATIONAL(UNDERSNAKE),
+    SPECIES_TO_NATIONAL(UNDERQUEEN),
     SPECIES_TO_NATIONAL(TREECKO),
     SPECIES_TO_NATIONAL(GROVYLE),
     SPECIES_TO_NATIONAL(SCEPTILE),
@@ -1383,6 +1393,11 @@ static const u16 sHoennToNationalOrder[NUM_SPECIES - 1] =
     HOENN_TO_NATIONAL(RIGHT),
     HOENN_TO_NATIONAL(EVIL_PRINCESS),
     HOENN_TO_NATIONAL(EVIL_QUEEN),
+    HOENN_TO_NATIONAL(BONE_GUARD),
+    HOENN_TO_NATIONAL(BONE_WARDEN),
+    HOENN_TO_NATIONAL(BONE_KING),
+    HOENN_TO_NATIONAL(UNDERSNAKE),
+    HOENN_TO_NATIONAL(UNDERQUEEN),
 };
 
 const struct SpindaSpot gSpindaSpotGraphics[] =
@@ -4669,6 +4684,10 @@ const u8 *GetSpeciesDisplayName(u16 species)
     static const u8 sLightningClaw[] = _("LIGHTNINGCLAW");
     static const u8 sEvilPrincess[] = _("EVIL PRINCESS");
 
+    static const u8 sBoneWarden[] = _("BONE WARDEN");
+
+    if (species == SPECIES_BONE_WARDEN)
+        return sBoneWarden;
     if (species == SPECIES_EVIL_PRINCESS)
         return sEvilPrincess;
 
@@ -4682,7 +4701,7 @@ const u8 *GetSpeciesDisplayName(u16 species)
 
 const u8 *GetMonDisplayName(u16 species, const u8 *nickname)
 {
-    if ((species == SPECIES_BEAST_PROWER || species == SPECIES_LIGHTNINGCLAW || species == SPECIES_EVIL_PRINCESS)
+    if ((species == SPECIES_BEAST_PROWER || species == SPECIES_LIGHTNINGCLAW || species == SPECIES_EVIL_PRINCESS || species == SPECIES_BONE_WARDEN)
      && StringCompare(nickname, gSpeciesNames[species]) == 0)
         return GetSpeciesDisplayName(species);
     return nickname;
@@ -5785,8 +5804,7 @@ bool8 IsRobomonSpecies(u16 species)
         || species == SPECIES_WATERCLAW
         || species == SPECIES_RIARK
         || species == SPECIES_RIGHT
-        || species == SPECIES_EVIL_PRINCESS
-        || species == SPECIES_EVIL_QUEEN;
+        || (species >= SPECIES_EVIL_PRINCESS && species <= SPECIES_UNDERQUEEN);
 }
 
 u16 SpeciesToCryId(u16 species)
@@ -5797,7 +5815,7 @@ u16 SpeciesToCryId(u16 species)
     if (species < SPECIES_TREECKO - 1)
         return SPECIES_UNOWN - 1;
 
-    if (species >= SPECIES_BOB && species <= SPECIES_EVIL_QUEEN)
+    if (species >= SPECIES_BOB && species <= SPECIES_UNDERQUEEN)
         return gSpeciesIdToCryId[SPECIES_TIGERCLAW - (SPECIES_TREECKO - 1)];
 
     return gSpeciesIdToCryId[species - (SPECIES_TREECKO - 1)];

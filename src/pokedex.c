@@ -2250,6 +2250,11 @@ static const u8 sText_Food80[] = _("Crime Steak");
 static const u8 sText_Food81[] = _("Criminal Steak");
 static const u8 sText_Food82[] = _("TigerClaw");
 static const u8 sText_Billy[] = _("Billy");
+static const u8 sText_BoneGuard[] = _("Bone Guard");
+static const u8 sText_BoneWarden[] = _("Bone Warden");
+static const u8 sText_BoneKing[] = _("Bone King");
+static const u8 sText_Undersnake[] = _("Undersnake");
+static const u8 sText_Underqueen[] = _("Underqueen");
 static const u8 sText_Watcheree[] = _("WatchEree");
 static const u8 sText_EvilPrincess[] = _("Evil Princess");
 static const u8 sText_EvilQueen[] = _("Evil Queen");
@@ -2294,6 +2299,11 @@ static const struct
     {NATIONAL_DEX_NINCADA, 84, 0, sText_Billy, NULL},
     {NATIONAL_DEX_EVIL_PRINCESS, 52, 0, sText_EvilPrincess, NULL},
     {NATIONAL_DEX_EVIL_QUEEN, 53, 0, sText_EvilQueen, NULL},
+    {NATIONAL_DEX_BONE_GUARD, 85, 0, sText_BoneGuard, sDexText_BoneGuard},
+    {NATIONAL_DEX_BONE_WARDEN, 86, 0, sText_BoneWarden, sDexText_BoneWarden},
+    {NATIONAL_DEX_BONE_KING, 87, 0, sText_BoneKing, sDexText_BoneKing},
+    {NATIONAL_DEX_UNDERSNAKE, 88, 0, sText_Undersnake, sDexText_Undersnake},
+    {NATIONAL_DEX_UNDERQUEEN, 89, 0, sText_Underqueen, sDexText_Underqueen},
     {NATIONAL_DEX_OLD_UNOWN_B, NATIONAL_DEX_OLD_UNOWN_B, 0, sText_Watcheree, NULL},
     {NATIONAL_DEX_BOB, NATIONAL_DEX_BOB, 0, sText_DexBOB, NULL},
     {NATIONAL_DEX_BORILLA, NATIONAL_DEX_BORILLA, 0, sText_DexBORILLA, NULL},
@@ -4559,6 +4569,33 @@ s8 GetSetPokedexFlag(u16 nationalDexNo, u8 caseID)
     u8 mask;
     s8 retVal;
 
+    if (nationalDexNo >= NATIONAL_DEX_BONE_GUARD && nationalDexNo <= NATIONAL_DEX_UNDERQUEEN)
+    {
+        static const u16 seenFlags[] = {
+            FLAG_UNDERWORLD_DEX_SEEN_BONE_GUARD,
+            FLAG_UNDERWORLD_DEX_SEEN_BONE_WARDEN,
+            FLAG_UNDERWORLD_DEX_SEEN_BONE_KING,
+            FLAG_UNDERWORLD_DEX_SEEN_UNDERSNAKE,
+            FLAG_UNDERWORLD_DEX_SEEN_UNDERQUEEN,
+        };
+        static const u16 caughtFlags[] = {
+            FLAG_UNDERWORLD_DEX_CAUGHT_BONE_GUARD,
+            FLAG_UNDERWORLD_DEX_CAUGHT_BONE_WARDEN,
+            FLAG_UNDERWORLD_DEX_CAUGHT_BONE_KING,
+            FLAG_UNDERWORLD_DEX_CAUGHT_UNDERSNAKE,
+            FLAG_UNDERWORLD_DEX_CAUGHT_UNDERQUEEN,
+        };
+        u16 index = nationalDexNo - NATIONAL_DEX_BONE_GUARD;
+        switch (caseID)
+        {
+        case FLAG_GET_SEEN: return FlagGet(seenFlags[index]);
+        case FLAG_GET_CAUGHT: return FlagGet(caughtFlags[index]);
+        case FLAG_SET_SEEN: FlagSet(seenFlags[index]); break;
+        case FLAG_SET_CAUGHT: FlagSet(seenFlags[index]); FlagSet(caughtFlags[index]); break;
+        }
+        return 0;
+    }
+
     if (nationalDexNo == NATIONAL_DEX_EVIL_PRINCESS || nationalDexNo == NATIONAL_DEX_EVIL_QUEEN)
     {
         u16 seen = nationalDexNo == NATIONAL_DEX_EVIL_PRINCESS ? FLAG_FALSE_PRINCESS_SEEN : FLAG_FALSE_QUEEN_SEEN;
@@ -4648,7 +4685,7 @@ static u16 CountStarterEvolutionRecords(u8 caseID)
     u16 dexNum;
     u16 count = GetSetPokedexFlag(NATIONAL_DEX_OLD_UNOWN_B, caseID);
 
-    for (dexNum = NATIONAL_DEX_BOB; dexNum <= NATIONAL_DEX_EVIL_QUEEN; dexNum++)
+    for (dexNum = NATIONAL_DEX_BOB; dexNum <= NATIONAL_DEX_UNDERQUEEN; dexNum++)
         count += GetSetPokedexFlag(dexNum, caseID);
     return count;
 }
