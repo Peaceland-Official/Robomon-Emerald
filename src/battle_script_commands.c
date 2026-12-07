@@ -10112,21 +10112,23 @@ static void Cmd_trysetcaughtmondexflags(void)
     u16 species = GetMonData(&gEnemyParty[0], MON_DATA_SPECIES, NULL);
     u32 personality = GetMonData(&gEnemyParty[0], MON_DATA_PERSONALITY, NULL);
 
-    // Custom ROBOMON in legacy Unown slots do not have stock dex pages.
-    // Continue to normal capture and naming for those species.
-    if (SpeciesToNationalPokedexNum(species) > NATIONAL_DEX_COUNT)
+    u16 dexNum = SpeciesToNationalPokedexNum(species);
+
+    // Extra Robodex records use separate flags and skip the stock registration page.
+    if (dexNum > NATIONAL_DEX_COUNT)
     {
+        HandleSetPokedexFlag(dexNum, FLAG_SET_CAUGHT, personality);
         gBattlescriptCurrInstr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
         return;
     }
 
-    if (GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_GET_CAUGHT))
+    if (GetSetPokedexFlag(dexNum, FLAG_GET_CAUGHT))
     {
         gBattlescriptCurrInstr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
     }
     else
     {
-        HandleSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_SET_CAUGHT, personality);
+        HandleSetPokedexFlag(dexNum, FLAG_SET_CAUGHT, personality);
         gBattlescriptCurrInstr += 5;
     }
 }
