@@ -409,15 +409,6 @@ static void TpApplyRealm(u8 realm)
         ShowCheatResult(sTpNeedStarter);
         return;
     }
-    if (realm == 9)
-    {
-        // This shortcut begins at the normal arrival point without advancing story flags.
-        SetWarpDestination(MAP_GROUP(MAP_RUSTY_REALM), MAP_NUM(MAP_RUSTY_REALM),
-                           WARP_ID_NONE, RUSTY_ARRIVAL_X, RUSTY_ARRIVAL_Y);
-        DoWarp();
-        return;
-    }
-
     for (i = 0; i < ARRAY_COUNT(sTpRoster); i++)
         if (sTpRoster[i].chapter < chapter && TpNeedsStoryMon(sTpRoster[i].species))
             needed++;
@@ -428,8 +419,8 @@ static void TpApplyRealm(u8 realm)
         ShowCheatResult(sTpFull);
         return;
     }
-    // Match the actual story rewards, and record each only after delivery.
-    if (!TpGrantStoryItems(chapter))
+    // Rusty Realm grants the missing roster but does not advance quests or grant items.
+    if (realm != 9 && !TpGrantStoryItems(chapter))
     {
         ShowCheatResult(sTpItemsFull);
         return;
@@ -451,6 +442,15 @@ static void TpApplyRealm(u8 realm)
         GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_SET_SEEN);
         GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_SET_CAUGHT);
     }
+    if (realm == 9)
+    {
+        // Warp only after delivering the missing ROBOMON; leave story flags alone.
+        SetWarpDestination(MAP_GROUP(MAP_RUSTY_REALM), MAP_NUM(MAP_RUSTY_REALM),
+                           WARP_ID_NONE, RUSTY_ARRIVAL_X, RUSTY_ARRIVAL_Y);
+        DoWarp();
+        return;
+    }
+
     if (chapter > 0)
         TpSetFlags(sTpEttyFlags, ARRAY_COUNT(sTpEttyFlags));
     if (chapter > 1)
