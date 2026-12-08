@@ -15,6 +15,7 @@
 #include "trainer_hill.h"
 #include "tv.h"
 #include "constants/rgb.h"
+#include "constants/layouts.h"
 #include "constants/metatile_behaviors.h"
 
 struct ConnectionFlags
@@ -72,7 +73,10 @@ void InitMapFromSavedGame(void)
     InitMapLayoutData(&gMapHeader);
     InitSecretBaseAppearance(FALSE);
     SetOccupiedSecretBaseEntranceMetatiles(gMapHeader.events);
-    LoadSavedMapView();
+    // The Void has no persistent tile edits; its portal gates are redrawn on load.
+    // Keep the saved position, but discard old graphics from prior Void layouts.
+    if (gMapHeader.mapLayoutId != LAYOUT_REALM_VOID_HUB)
+        LoadSavedMapView();
     RunOnLoadMapScript();
     UpdateTVScreensOnMap(gBackupMapLayout.width, gBackupMapLayout.height);
 }

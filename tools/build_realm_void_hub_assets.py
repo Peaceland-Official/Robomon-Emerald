@@ -5,10 +5,10 @@ Run from the repository root with Pillow. Optionally pass a PNG path to
 preview the complete map. Check printed positions/tile IDs against
 include/constants/realm_void.h if changing the layout or portal placement.
 """
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
 from pathlib import Path
 from collections import deque
-import json, struct, math, sys
+import json, struct, sys
 W,H=45,27
 base=Path('data/tilesets/secondary/realm_void_hub'); base.mkdir(parents=True,exist_ok=True)
 mapping=Path('data/layouts/RealmVoidHub'); mapping.mkdir(parents=True,exist_ok=True)
@@ -23,12 +23,12 @@ rooms={
 exit=(21,25); spawn=(21,24); rift=(24,22)
 common=['#000000','#080a18','#222941','#2c344f','#343e5c','#495472','#667598','#a9b7d1']
 special={
- 6:['#333352','#665c88','#c9b7ed','#808cc4','#453e6c','#9ba8e4','#d8deff','#f5f6ff'],
- 7:['#76320f','#a8521b','#db853b','#b0adc0','#d4d0d7','#6c6a81','#8f4a1f','#f0a45b'],
- 8:['#102b17','#1e4427','#4d7953','#b3b1c4','#d3d1db','#5e5b73','#31663c','#79a480'],
- 9:['#56321d','#84522c','#bf8b56','#efaa70','#ffd0a0','#84af54','#f3c64d','#66371e'],
- 10:['#5b809d','#accfe7','#e2f5ff','#459944','#7fc16b','#2c552c','#3170a8','#77a9d1'],
- 11:['#2f124f','#51237a','#9a61c2','#542088','#7439a7','#d03c41','#922534','#ebcce9'],
+ 6:['#8ac0d7','#636da9','#f3e7bd','#f0ebf2','#b8dc8c','#899f70','#f3e7bd','#f0ebf2'],
+ 7:['#ae591e','#79370f','#dc8b48','#f0ae74','#8f4a1f','#f0a45b','#efba82','#f0ebf2'],
+ 8:['#214928','#142e19','#365f3b','#6c9b71','#31663c','#79a480','#82ac84','#d3e1d5'],
+ 9:['#84522c','#56321d','#b27849','#e6ba8f','#90643d','#b88558','#dfaf80','#f5e2ce'],
+ 10:['#d3edff','#a7c9e5','#c7e5fa','#f2faff','#9cc0dc','#afd7f2','#dcedff','#ffffff'],
+ 11:['#51237a','#2f124f','#7847a0','#b995d6','#7439a7','#9a61c2','#c19ce1','#ebd6ff'],
  12:['#654728','#af7740','#f6cf9d','#eeb276','#b87b47','#377744','#519955','#204a35'],
 }
 def rgb(s): return tuple(bytes.fromhex(s[1:]))
@@ -76,94 +76,41 @@ for y in range(22,26):
  for x in range(18,27):walk.add((x,y))
 px.rounded_rectangle((18*16,22*16,27*16-1,26*16-1),radius=10,fill=3,outline=6,width=2)
 px.rounded_rectangle((18*16+5,22*16+5,27*16-6,26*16-6),radius=7,outline=5,width=1)
-font=ImageFont.load_default()
-def centered(text,xc,y,ink=7):
- b=px.textbbox((0,0),text,font=font);px.text((xc-(b[2]-b[0])//2-b[0],y-b[1]),text,font=font,fill=ink)
-def art(key,cx,cy):
- def poly(points,in_,width=2):
-  ps=[(x+cx,y+cy) for x,y in points]
-  px.polygon(ps,fill=in_);px.line(ps+[ps[0]],fill=2,width=width,joint='curve')
- def box(rect,in_,rad=2,w=2):
-  x,y,X,Y=rect;px.rounded_rectangle((cx+x,cy+y,cx+X,cy+Y),radius=rad,fill=in_,outline=2,width=w)
- def circle(rect,in_,w=2):
-  x,y,X,Y=rect;px.ellipse((cx+x,cy+y,cx+X,cy+Y),fill=in_,outline=2,width=w)
- if key=='RUSTY':
-  points=[]
-  for k in range(8):
-   a=2*math.pi*k/8
-   for dr,off in [(16,-.31),(22,-.18),(22,.18),(16,.31)]:
-    points.append((round(dr*math.cos(a+off)),round(dr*math.sin(a+off))))
-  poly(points,11)
-  poly([points[i] for i in (23,24,25,26,27,28,29,30,31,0,1,2,3,4,5,6)]+[(4,12),(6,-12),(11,-14)],9,1)
-  circle((-8,-8,8,8),3);px.arc((cx-5,cy-5,cx+5,cy+5),180,290,fill=6,width=1)
- elif key=='UNDERWORLD':
-  circle((-23,-19,23,14),11)
-  box((-13,5,13,21),11,3)
-  px.line([(cx-7,cy+16),(cx-7,cy+21)],fill=2,width=2);px.line([(cx+1,cy+17),(cx+1,cy+21)],fill=2,width=2);px.line([(cx+8,cy+16),(cx+8,cy+21)],fill=2,width=2)
-  poly([(-17,-7),(-5,-1),(-7,6),(-16,3)],9)
-  poly([(17,-7),(5,-1),(7,6),(16,3)],9)
-  poly([(0,4),(-3,10),(4,10)],2,1)
- elif key=='FOOD':
-  box((-23,6,23,19),11,6)
-  box((-24,0,24,12),15,4)
-  poly([(-12,5),(1,13),(13,7)],14,1)
-  poly([(-25,3),(-19,-4),(20,-4),(25,3),(19,7),(14,4),(9,8),(2,4),(-5,8),(-9,5),(-17,7)],13,2)
-  px.pieslice((cx-22,cy-22,cx+22,cy+12),180,360,fill=11,outline=2,width=2)
-  px.line((cx-21,cy-4,cx+21,cy-4),fill=2,width=2)
-  for x,y in [(-9,-13),(0,-15),(8,-11),(15,-8)]:px.line((cx+x,cy+y,cx+x+2,cy+y-1),fill=12,width=1)
- elif key=='CHIBI':
-  box((-10,4,11,22),14,4)
-  box((-23,-20,22,10),11,6)
-  px.arc((cx-20,cy-17,cx+18,cy+7),200,330,fill=12,width=1)
-  box((-14,-13,-5,-3),2,1)
-  box((6,-13,14,-3),2,1)
-  px.arc((cx-5,cy-5,cx+6,cy+6),5,175,fill=2,width=2)
- elif key=='CORRUPTED':
-  circle((-22,-22,22,22),11)
-  px.arc((cx-19,cy-19,cx+19,cy+19),195,295,fill=12,width=2)
-  poly([(-15,-11),(-4,-3),(-8,1),(-15,-1)],13)
-  poly([(15,-11),(4,-3),(8,1),(15,-1)],13)
-  poly([(-12,5),(-6,9),(0,10),(6,9),(12,5),(9,13),(3,17),(-4,17),(-10,13)],15)
- else:
-  box((-24,6,24,19),11,6)
-  circle((-23,-12,-6,6),13)
-  px.line((cx-20,cy-10,cx-7,cy+4),fill=11,width=1)
-  px.line((cx-21,cy+3,cx-9,cy-9),fill=11,width=1)
-  box((5,-20,13,13),14,4)
-  box((11,-11,22,1),14,4)
-  box((-2,-16,8,-4),14,4)
-  for x,y in [(8,-15),(8,-1),(15,-6),(8,6)]:px.point((cx+x,cy+y),fill=15)
 portal_names={}
 for k,((x1,y1,x2,y2),(qx,qy),bank,label) in rooms.items():
  X,Y=x1*16,y1*16;X2,Y2=(x2+1)*16-1,(y2+1)*16-1
  px.rounded_rectangle((X,Y,X2,Y2),radius=12,fill=2)
  px.rounded_rectangle((X+3,Y+3,X2-3,Y2-3),radius=9,outline=6,fill=3,width=2)
- px.rounded_rectangle((X+7,Y+6,X2-7,Y+52),radius=8,outline=5,fill=4,width=1)
- c=qx*16+8
- art(k,c,Y+29)
- centered(label,c,Y+54)
- # Palette stays consistent within each station. Pastels only accent the portals.
  for y in range(y1,y2+1):
   for x in range(x1,x2+1):
    palmap[y][x]=bank;walk.add((x,y))
  portal_names[k]=((qx,qy),bank)
-centered('REALM KEEPER',21*16+8,22*16+12)
-centered('RIFT',24*16+8,23*16+5)
 portal_names['RETURN']=(exit,6)
 portal_names['RIFT']=(rift,6)
-# Canonical inset pedestal under each ring, including the unopened sand station.
-def portal_frame(pulse=False,closed=False):
- tile=Image.new('P',(16,16),3);d=ImageDraw.Draw(tile)
- d.rectangle((0,0,15,15),fill=3)
- d.ellipse((0,0,15,15),fill=2,outline=5,width=1)
- d.ellipse((1,1,14,14),outline=8 if not closed else 5,width=1)
- d.ellipse((3,3,12,12),outline=(10 if pulse else 9) if not closed else 4,width=1)
- d.ellipse((5,5,10,10),outline=9 if pulse else 8,width=1) if not closed else d.line((6,8,9,8),fill=5)
- if not closed:
-  for x,y in ([(4,2),(13,5),(10,13),(2,10)] if pulse else [(10,2),(13,10),(5,13),(2,5)]):d.point((x,y),fill=10)
- return tile
+
+# Use the original Void ring pixels, not new artwork based on the sketch.
+# Keep the original alternating Chibi/Rift frames and recolour by destination.
+original=Path('data/tilesets/secondary/chibi_verse')
+def original_frame(name,indices):
+ src=Image.open(original/name)
+ return Image.frombytes('P',(16,16),bytes(indices[p] for p in src.tobytes()))
+def portal_frame(pulse=False,closed=False,key=None):
+ if closed:return Image.new('P',(16,16),3)
+ if key in ('RUSTY','RETURN'):
+  atlas=Image.open(original/'tiles.png')
+  metatile=608 if key=='RUSTY' else 524
+  buf=(original/'metatiles.bin').read_bytes()
+  rings=struct.unpack_from('<4H',buf,(metatile-512)*16)
+  src=Image.new('P',(16,16))
+  for j,w in enumerate(rings):
+   tile=(w&1023)-512
+   x,y=tile%16*8,tile//16*8
+   src.paste(atlas.crop((x,y,x+8,y+8)),(j%2*8,j//2*8))
+  indices={1:3,7:9,8:8,11:11} if key=='RUSTY' else {1:3,6:12,13:13,15:15}
+  return Image.frombytes('P',(16,16),bytes(indices[p] for p in src.tobytes()))
+ return original_frame('portal_pulse.png' if pulse else 'portal_idle.png',{1:3,11:10,12:8,13:9,15:11})
 for k,((x,y),bank) in portal_names.items():
- im.paste(portal_frame(closed=k in ('RUSTY','CORRUPTED','SAND','RIFT')),(x*16,y*16))
+ im.paste(portal_frame(closed=k in ('RUSTY','CORRUPTED','SAND','RIFT'),key=k),(x*16,y*16))
  walk.discard((x,y))
 # The first four adjacent (row-major) tiles are a reserved animation slot.
 def quads(pic):return [pic.crop((x,y,x+8,y+8)).tobytes() for x,y in [(0,0),(8,0),(0,8),(8,8)]]
@@ -191,10 +138,10 @@ for y in range(H):
  for x in range(W):
   pic=im.crop((x*16,y*16,x*16+16,y*16+16))
   # Always-on portal tiles still use animation slot.
-  active=any((x,y)==pos and key in ('FOOD','CHIBI','UNDERWORLD','RETURN') for key,(pos,_) in portal_names.items())
+  active=any((x,y)==pos and key in ('CHIBI',) for key,(pos,_) in portal_names.items())
   m=metatile(quads(pic),palmap[y][x],animated=active)
   blocks.append(m|(3<<12)|(0 if (x,y) in walk else 3<<10))
-active={key:metatile(quads(portal_frame()),bank,animated=True) for key,(pos,bank) in portal_names.items() if key in ('RUSTY','CORRUPTED','RIFT')}
+active={key:metatile(quads(portal_frame(key=key)),bank,animated=key=='RIFT') for key,(pos,bank) in portal_names.items() if key in ('RUSTY','CORRUPTED','RIFT')}
 assert len(tiles)<=512,(len(tiles),len(mts))
 assert len(mts)<=512,(len(tiles),len(mts))
 atlas=Image.new('P',(128,256));atlas.putpalette([v for s in pals[6] for v in s]+[0]*(768-48))
@@ -218,7 +165,7 @@ assert seen==walk, sorted(walk-seen)[:20]
 for (x,y),_ in portal_names.values():assert any(p in walk for p in ((x,y+1),(x,y-1),(x+1,y),(x-1,y))),(x,y)
 # Preview includes all three conditional portals, for visual review before compilation.
 for k,((x,y),_) in portal_names.items():
- if k in active:im.paste(portal_frame(),(x*16,y*16))
+ if k in active:im.paste(portal_frame(key=k),(x*16,y*16))
 view=Image.new('RGB',im.size)
 for y in range(H):
  for x in range(W):

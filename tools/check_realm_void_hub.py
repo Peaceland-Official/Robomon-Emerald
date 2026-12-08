@@ -56,13 +56,30 @@ for name,bank in zip(list(positions)[:6],range(7,13)):
     tile = (blocks[y*w+x] & 1023) - 512
     assert tile >= 0 and all((word>>12) == bank for word in tilebank[tile*8:tile*8+4])
     assert (x,y+1) in walk
-colors = [tuple(map(int, read(f'data/tilesets/secondary/realm_void_hub/{i:02}.pal').splitlines()[12].split())) for i in range(7,12)]
+colors = [tuple(map(int, read(f'data/tilesets/secondary/realm_void_hub/{i:02}.pal').splitlines()[11].split())) for i in range(7,12)]
 rust, green, brown, blue, purple = colors
 assert rust[0] > rust[1] > rust[2] and rust[0] > brown[0]
 assert green[1] > green[0] and max(green) < 80
 assert brown[0] > brown[1] > brown[2]
 assert blue[2] > blue[1] > blue[0] >= 165
 assert purple[2] > purple[0] > purple[1] and max(purple) < 130
+# The five portals use the original ring silhouette. Placement and colour
+# may change independently without substituting drawings from the sketch.
+native = Image.open(root / 'data/tilesets/secondary/chibi_verse/portal_idle.png')
+original_ring = bytes(pixel != 1 for pixel in native.tobytes())
+for name in list(positions)[:5]:
+    x, y = positions[name]
+    tile = (blocks[y*w+x] & 1023)
+    if name in ('RustyRealm_Enter', 'CorruptedRealm_Enter'):
+        key = 'RUSTY' if name.startswith('Rusty') else 'CORRUPTED'
+        tile = int(re.search(rf'VOID_METATILE_{key}_ACTIVE (\d+)', read('include/constants/realm_void.h'))[1])
+    ring = Image.new('P', (16, 16))
+    for i, word in enumerate(tilebank[(tile-512)*8:(tile-512)*8+4]):
+        k = (word & 1023) - 512
+        xx, yy = k % 16 * 8, k // 16 * 8
+        ring.paste(atlas.crop((xx, yy, xx+8, yy+8)), (i%2*8, i//2*8))
+    assert bytes(pixel != 3 for pixel in ring.tobytes()) == original_ring, name
+assert 'if (gMapHeader.mapLayoutId != LAYOUT_REALM_VOID_HUB)\n        LoadSavedMapView();' in read('src/fieldmap.c')
 assert 'FlagSet(FLAG_CORRUPTED_TP_ACCESS)' in read('src/robomon_progression.c')
 assert 'migrateVoid = gMapHeader.mapLayoutId == LAYOUT_REALM_VOID_HUB' in read('src/overworld.c')
 assert re.search(r'RealmVoid_SandReserved::\s+msgbox RealmVoid_SandReservedText, MSGBOX_SIGN\s+closemessage\s+end', read('data/maps/RealmVoid/scripts.inc'))

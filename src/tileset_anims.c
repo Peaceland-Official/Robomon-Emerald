@@ -1215,8 +1215,7 @@ void InitTilesetAnim_ChibiVerse(void)
     sSecondaryTilesetAnimCallback = TilesetAnim_ChibiPortal;
 }
 
-// Every Void hub portal uses the same four ring tiles, with station-specific
-// palette banks. Inactive pedestals use static tiles and do not pulse.
+// The Chibi Verse and Time Rift rings retain their original pulse animation.
 static const u16 sVoidHubPortalIdle[] = INCGFX_U16("data/tilesets/secondary/realm_void_hub/portal_idle.png", ".4bpp", "-mwidth 2 -mheight 2");
 static const u16 sVoidHubPortalPulse[] = INCGFX_U16("data/tilesets/secondary/realm_void_hub/portal_pulse.png", ".4bpp", "-mwidth 2 -mheight 2");
 
