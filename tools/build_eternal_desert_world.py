@@ -5,12 +5,13 @@ from random import Random
 import math
 import struct
 from PIL import Image, ImageDraw
+from robomon_portal_art import draw_portal
 
 root = Path(__file__).resolve().parents[1]
 out = root / 'data/tilesets/secondary/eternal_desert'
 out.mkdir(exist_ok=True)
 palettes = [
-    ('000000','eec481','f4d399','ddb273','cc9760','b67c49','8e603d','523a34','fff0ab','f9df63','edb331','d08f27','9d641f','f5d8aa','d9a56b','a87036'),
+    ('000000','eec481','f4d399','ddb273','cc9760','b67c49','8e603d','523a34','fff0ab','f9df63','edb331','d08f27','9d641f','f5d8aa','ffeb00','e3d969'),
     ('000000','eec481','f4d399','ddb273','cc9760','b67c49','8e603d','523a34','b7ac63','80a653','618440','436840','31513b','a7c96c','e8a064','fff0ab'),
     ('000000','96a66b','abb479','859b60','627853','7c8860','535e49','343c32','d8ccab','b5a581','a08e72','786e59','594e44','eee3be','988267','d2bf93'),
 ]
@@ -48,9 +49,11 @@ def tile(bytes_):
 
 transparent=tile(bytes(64))
 
-def block(pic,bank=sand_bank,attr=0):
-    quads=[pic.crop((x,y,x+8,y+8)).tobytes() for x,y in [(0,0),(8,0),(0,8),(8,8)]]
-    metas.extend([tile(q)|(bank<<12) for q in quads]+[transparent]*4)
+def block(pic,bank=sand_bank,attr=0,overlay=None):
+    def layer(img,palette):
+        quads=[img.crop((x,y,x+8,y+8)).tobytes() for x,y in [(0,0),(8,0),(0,8),(8,8)]]
+        return [tile(q)|(palette<<12) for q in quads]
+    metas.extend(layer(pic,bank)+(layer(*overlay) if overlay else [transparent]*4))
     attributes.append(attr)
     return 511+len(attributes)
 
@@ -145,6 +148,11 @@ for k in range(3):
 p=paving(2);d=ImageDraw.Draw(p);d.line((0,13,7,4,15,13),fill=12,width=3);d.line((0,14,7,5,15,14),fill=8)
 arrow=block(p,gate_bank)
 
+# Use the same upright, four-mark artwork as the other realm portals.
+# Keep the sand bank so both links use the same yellow body and gold marks.
+desert_portal=block(draw_portal(ground(),14,15),sand_bank)
+gate_portal=block(paving(2),gate_bank,overlay=(draw_portal(Image.new('P',(16,16)),14,15),sand_bank))
+
 encode=lambda values:struct.pack('<'+'H'*len(values),*values)
 def save_map(name,rows,border):
     p=root/'data/layouts'/name;p.mkdir(exist_ok=True)
@@ -168,10 +176,10 @@ for y in range(height):
         row.append(mk(base,solid))
     desert.append(row)
 desert[13][40]=mk(swirl,True)
-# The seam is x=39..41 in the desert, matching x=14..16 at the gate.
+desert[49][40]=mk(desert_portal,True)
 # Rocks along the rest of the lip signal where the walkable trail ends.
 for x in range(width):
-    desert[-1][x]=mk(rock if x not in (39,40,41) else variants[x%8],x not in (39,40,41))
+    desert[-1][x]=mk(rock,True)
 save_map('EternalDesert',desert,[mk(q) for q in variants[:4]])
 
 # North Gate: a single-tile passage blocks the approach until the guard moves.
@@ -189,7 +197,8 @@ for x in (14,15,16):
     gate[10][x]=mk(arch[x-14],x!=15)
 for y in range(12,21):
     for x in (0,width-1):gate[y][x]=mk(wall,True)
-gate[4][15]=mk(arrow)
+gate[4][15]=mk(gate_portal,True)
+gate[5][15]=mk(road[0])
 # The entry road is grass and native paving on the Etty side of the seam.
 # Use primary General tree pairs for a readable outside boundary, rather
 # than leaving an invisible wall or rendering desert tiles in Petalburg.
@@ -197,10 +206,14 @@ for y in range(14,21):
     for x in range(width):
         gate[y][x]=0x3201 if x in range(13,18) else 0x3001
 for x in range(width):
-    if x!=15:
+    if x==14:
+        # x15 cuts the tree pair in half at the Etty footpath.
+        gate[19][x]=0x3001
+        gate[20][x]=0x3c01
+    elif x!=15:
         gate[19][x]=0x05D4+x%2
         gate[20][x]=0x05E4+x%2
-    gate[0][x]=mk(rock if x not in (14,15,16) else variants[(x+25)%8], x not in (14,15,16))
+    gate[0][x]=mk(wall,True)
 # The A-facing guard and arch remain at (15,10); an unbroken wooden wall
 # across rows 8..10 leaves no alternate route around them.
 save_map('EttyNorthGate',gate,[mk(wall,True)]*4)

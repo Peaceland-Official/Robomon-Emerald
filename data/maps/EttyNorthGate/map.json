@@ -17,11 +17,6 @@
       "map": "MAP_ETTY",
       "offset": -11,
       "direction": "down"
-    },
-    {
-      "map": "MAP_ETERNAL_DESERT",
-      "offset": -25,
-      "direction": "up"
     }
   ],
   "object_events": [
@@ -42,5 +37,14 @@
   ],
   "warp_events": [],
   "coord_events": [],
-  "bg_events": []
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 15,
+      "y": 4,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "EttyNorthGate_YellowPortal"
+    }
+  ]
 }

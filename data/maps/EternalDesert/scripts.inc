@@ -13,6 +13,12 @@ EternalDesert_LoadDone:
     end
 
 
+EternalDesert_ReturnToNorthGate::
+    lockall
+    warp MAP_ETTY_NORTH_GATE, 15, 5
+    waitstate
+    end
+
 EternalDesert_Approach::
     goto_if_set FLAG_ETERNAL_SANDS_APPEARED, EternalDesert_EndApproach
     goto_if_unset FLAG_DESERT_DEX_CAUGHT_SAGE_REALM, EternalDesert_EndApproach

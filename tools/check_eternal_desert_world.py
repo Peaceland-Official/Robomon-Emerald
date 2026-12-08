@@ -46,17 +46,17 @@ def connection(events, target, offset, direction):
     assert {'map':target, 'offset':offset, 'direction':direction} in events['connections']
 connection(etty, 'MAP_ETTY_NORTH_GATE', 11, 'up')
 connection(gate_events, 'MAP_ETTY', -11, 'down')
-connection(gate_events, 'MAP_ETERNAL_DESERT', -25, 'up')
-connection(desert_events, 'MAP_ETTY_NORTH_GATE', 25, 'down')
+assert gate_events['connections']==[{'map':'MAP_ETTY','offset':-11,'direction':'down'}]
+assert desert_events['connections'] is None
 assert not etty['coord_events'] and not gate_events['coord_events']
 assert not gate_events['warp_events'] and not desert_events['warp_events']
-assert not any('Portal' in ev['script'] for ev in gate_events['bg_events']+desert_events['bg_events'])
+assert [(ev['x'],ev['y']) for ev in gate_events['bg_events'] if ev['script']=='EttyNorthGate_YellowPortal']==[(15,4)]
+assert [(ev['x'],ev['y']) for ev in desert_events['bg_events'] if ev['script']=='EternalDesert_ReturnToNorthGate']==[(40,49)]
+assert gate[15,4]&0xc00 and desert[40,49]&0xc00
+assert (40,48) in tiles
 assert [(x,y) for (x,y),t in gate.items() if y==20 and not t&0xc00]==[(15,20)]
-assert [(x,y) for (x,y),t in gate.items() if y==0 and not t&0xc00]==[(14,0),(15,0),(16,0)]
-assert [(x,y) for (x,y),t in desert.items() if y==51 and not t&0xc00]==[(39,51),(40,51),(41,51)]
-assert (15,0) not in reach(gate,(15,20),{guard})
-assert (15,0) in reach(gate,(15,20),{(16,8)})
-assert all((x,51) in tiles for x in (39,40,41))
+assert not [(x,y) for (x,y),t in gate.items() if y==0 and not t&0xc00]
+assert not [(x,y) for (x,y),t in desert.items() if y==51 and not t&0xc00]
 # Reusing Etty's exact metatile ids here keeps connected edges intact. Only
 # these copied secondary ids can be present on the Etty-facing side.
 assert {(t&0x3ff) for (x,y),t in gate.items() if y>=14 and t&0x3ff>=512}=={0x201}
@@ -76,8 +76,10 @@ for name in ('Etty','EttyNorthGate','EternalDesert'):
     assert layout_data[name+'_Layout']['secondary_tileset']=='gTileset_EternalDesert'
 scripts=text('data/maps/EternalDesert/scripts.inc')
 assert f'.equ ETERNAL_DESERT_SWIRL, {desert[(40,13)]&0x3ff}' in scripts
-assert not any('warp MAP_' in text(p) for p in (
-    'data/maps/EttyNorthGate/scripts.inc','data/maps/EternalDesert/scripts.inc'))
+gate_script=text('data/maps/EttyNorthGate/scripts.inc')
+assert 'goto_if_unset FLAG_ETERNAL_GATE_OPEN, EttyNorthGate_PortalLocked' in gate_script
+assert 'warp MAP_ETERNAL_DESERT, 40, 48' in gate_script
+assert 'warp MAP_ETTY_NORTH_GATE, 15, 5' in scripts
 assert 'EternalDesertMomEnteredFromEtty' in text('data/maps/Etty_PlayerHouse_1F/scripts.inc')
 assert 'dowildbattle' in text('data/maps/EternalDesert/scripts.inc')
-print('PASS: reciprocal walks Etty ↔ Gate ↔ Desert; guard cannot be bypassed; no portal; boss accessible; sand encounters present.')
+print('PASS: walk Etty ↔ Gate; guarded yellow portal Gate ↔ Desert; boss accessible; sand encounters present.')
