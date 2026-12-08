@@ -1748,4 +1748,6 @@ const u16 gTilesetPalettes_EternalDesert[16][16] =
     [6] = INCGFX_U16("data/tilesets/secondary/eternal_desert/06.pal", ".gbapal"),
     [7] = INCGFX_U16("data/tilesets/secondary/eternal_desert/07.pal", ".gbapal"),
     [8] = INCGFX_U16("data/tilesets/secondary/eternal_desert/08.pal", ".gbapal"),
+    [9] = INCGFX_U16("data/tilesets/secondary/eternal_desert/09.pal", ".gbapal"),
+    [10] = INCGFX_U16("data/tilesets/secondary/eternal_desert/10.pal", ".gbapal"),
 };

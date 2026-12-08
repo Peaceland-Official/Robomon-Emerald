@@ -1215,7 +1215,7 @@ void InitTilesetAnim_ChibiVerse(void)
     sSecondaryTilesetAnimCallback = TilesetAnim_ChibiPortal;
 }
 
-// The Chibi Verse and Time Rift rings retain their original pulse animation.
+// The Chibi Verse and Time Rift portal highlights pulse.
 static const u16 sVoidHubPortalIdle[] = INCGFX_U16("data/tilesets/secondary/realm_void_hub/portal_idle.png", ".4bpp", "-mwidth 2 -mheight 2");
 static const u16 sVoidHubPortalPulse[] = INCGFX_U16("data/tilesets/secondary/realm_void_hub/portal_pulse.png", ".4bpp", "-mwidth 2 -mheight 2");
 

@@ -6,6 +6,7 @@ preview the complete map. Check printed positions/tile IDs against
 include/constants/realm_void.h if changing the layout or portal placement.
 """
 from PIL import Image
+from robomon_portal_art import draw_portal
 from pathlib import Path
 from collections import deque
 import json, struct, sys
@@ -24,12 +25,12 @@ exit=(21,25); spawn=(21,24); rift=(24,22)
 # Index 0 is transparent; index 3 is opaque black.
 common=['#000000']*8
 special={
- 6:['#8ac0d7','#636da9','#f3e7bd','#f0ebf2','#b8dc8c','#899f70','#f3e7bd','#f0ebf2'],
- 7:['#ae591e','#79370f','#dc8b48','#f0ae74','#8f4a1f','#f0a45b','#efba82','#f0ebf2'],
- 8:['#214928','#142e19','#365f3b','#6c9b71','#31663c','#79a480','#82ac84','#d3e1d5'],
- 9:['#84522c','#56321d','#b27849','#e6ba8f','#90643d','#b88558','#dfaf80','#f5e2ce'],
- 10:['#d3edff','#a7c9e5','#c7e5fa','#f2faff','#9cc0dc','#afd7f2','#dcedff','#ffffff'],
- 11:['#51237a','#2f124f','#7847a0','#b995d6','#7439a7','#9a61c2','#c19ce1','#ebd6ff'],
+ 6:['#4d7ba9','#80aecf','#a2cef1','#f0ebf2','#80a95b','#b5d486','#f3e7bd','#f0ebf2'],
+ 7:['#ae591e','#c27b4c','#db935d','#f0ae74','#8f4a1f','#f0a45b','#efba82','#f0ebf2'],
+ 8:['#073522','#386452','#54836c','#6c9b71','#31663c','#79a480','#82ac84','#d3e1d5'],
+ 9:['#5b2a14','#7c5e4a','#977560','#e6ba8f','#90643d','#b88558','#dfaf80','#f5e2ce'],
+ 10:['#a6def1','#cdf0fb','#e5f8ff','#f2faff','#9cc0dc','#afd7f2','#dcedff','#ffffff'],
+ 11:['#432063','#71508d','#865ba2','#b995d6','#7439a7','#9a61c2','#c19ce1','#ebd6ff'],
  12:['#654728','#af7740','#f6cf9d','#eeb276','#b87b47','#377744','#519955','#204a35'],
 }
 def rgb(s): return tuple(bytes.fromhex(s[1:]))
@@ -45,27 +46,11 @@ portal_names={**rooms,'RETURN':(exit,6),'RIFT':(rift,6)}
 for (x,y),bank in portal_names.values():
  palmap[y][x]=bank
 
-# Use the original Void ring pixels, not new artwork based on the sketch.
-# Keep the original alternating Chibi/Rift frames and recolour by destination.
-original=Path('data/tilesets/secondary/chibi_verse')
-def original_frame(name,indices):
- src=Image.open(original/name)
- return Image.frombytes('P',(16,16),bytes(indices[p] for p in src.tobytes()))
+# Each route uses the same upright portal shape, with its own palette.
 def portal_frame(pulse=False,closed=False,key=None):
  if closed:return Image.new('P',(16,16),3)
- if key in ('RUSTY','RETURN'):
-  atlas=Image.open(original/'tiles.png')
-  metatile=608 if key=='RUSTY' else 524
-  buf=(original/'metatiles.bin').read_bytes()
-  rings=struct.unpack_from('<4H',buf,(metatile-512)*16)
-  src=Image.new('P',(16,16))
-  for j,w in enumerate(rings):
-   tile=(w&1023)-512
-   x,y=tile%16*8,tile//16*8
-   src.paste(atlas.crop((x,y,x+8,y+8)),(j%2*8,j//2*8))
-  indices={1:3,7:9,8:8,11:11} if key=='RUSTY' else {1:3,6:12,13:13,15:15}
-  return Image.frombytes('P',(16,16),bytes(indices[p] for p in src.tobytes()))
- return original_frame('portal_pulse.png' if pulse else 'portal_idle.png',{1:3,11:10,12:8,13:9,15:11})
+ if key=='RETURN':return draw_portal(Image.new('P',(16,16),3),12,13,pulse)
+ return draw_portal(Image.new('P',(16,16),3),8,9 if not pulse else 10,pulse)
 for k,((x,y),bank) in portal_names.items():
  im.paste(portal_frame(closed=k in ('RUSTY','CORRUPTED','SAND','RIFT'),key=k),(x*16,y*16))
  # The desert is only reached from Etty; the old reserve is plain walkable Void.

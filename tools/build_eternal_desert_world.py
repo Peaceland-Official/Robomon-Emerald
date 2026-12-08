@@ -5,6 +5,7 @@ from random import Random
 import math
 import struct
 from PIL import Image, ImageDraw
+from robomon_portal_art import draw_portal
 
 root = Path(__file__).resolve().parents[1]
 out = root / 'data/tilesets/secondary/eternal_desert'
@@ -14,6 +15,12 @@ palettes = [
     ('000000','eec481','f4d399','ddb273','cc9760','b67c49','8e603d','523a34','b7ac63','80a653','618440','436840','31513b','a7c96c','e8a064','fff0ab'),
     ('000000','96a66b','abb479','859b60','627853','7c8860','535e49','343c32','d8ccab','b5a581','a08e72','786e59','594e44','eee3be','988267','d2bf93'),
 ]
+# Dedicated portal palette banks leave the existing terrain colours untouched.
+yellow, yellow_mark = 'ffeb00', 'ded572'
+palettes += (
+    palettes[0][:8] + (yellow, yellow_mark) + palettes[0][10:],
+    palettes[2][:4] + (yellow, yellow_mark) + palettes[2][6:],
+)
 for bank, pal in enumerate(palettes,6):
     rgb = [tuple(bytes.fromhex(c)) for c in pal]
     (out/f'{bank:02d}.pal').write_text('JASC-PAL\n0100\n16\n'+'\n'.join(' '.join(map(str,c)) for c in rgb)+'\n')
@@ -84,12 +91,7 @@ d.polygon([(3,9),(6,5),(9,4),(11,5),(8,7)],fill=5)
 d.line((9,9,12,9),fill=7)
 rock=block(p)
 
-p=ground(); d=ImageDraw.Draw(p)
-d.ellipse((0,1,15,14),fill=12)
-d.ellipse((1,2,14,13),outline=10,width=2)
-d.ellipse((3,4,12,11),outline=9,width=2)
-d.ellipse((5,6,10,9),fill=8)
-desert_portal=block(p)
+desert_portal=block(draw_portal(ground(),8,9),9)
 p=ground(); d=ImageDraw.Draw(p)
 d.arc((1,3,14,13),10,352,fill=6,width=1)
 d.arc((3,4,12,11),-80,240,fill=11,width=1)
@@ -112,12 +114,7 @@ def paving(seed):
         d.line((0,y+1,15,y+1),fill=8)
     return p
 road=[block(paving(q),8) for q in range(3)]
-p=paving(2);d=ImageDraw.Draw(p)
-d.ellipse((0,1,15,14),fill=7)
-d.ellipse((1,2,14,13),outline=10,width=2)
-d.ellipse((3,4,12,11),outline=9,width=2)
-# Tile's portal uses the desert palette deliberately so it reads as yellow.
-gate_portal=block(p,6)
+gate_portal=block(draw_portal(paving(2),4,5),10)
 p=Image.new('P',(16,16),12);d=ImageDraw.Draw(p)
 for y in range(0,16,5):
     d.rectangle((0,y,15,y+3),fill=10)

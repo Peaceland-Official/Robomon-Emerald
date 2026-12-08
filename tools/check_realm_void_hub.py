@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import struct
 from PIL import Image
+from robomon_portal_art import draw_portal
 
 root = Path(__file__).resolve().parents[1]
 def read(path):
@@ -76,10 +77,8 @@ assert green[1] > green[0] and max(green) < 80
 assert brown[0] > brown[1] > brown[2]
 assert blue[2] > blue[1] > blue[0] >= 165
 assert purple[2] > purple[0] > purple[1] and max(purple) < 130
-# The five portals use the original ring silhouette. Placement and colour
-# may change independently without substituting drawings from the sketch.
-native = Image.open(root / 'data/tilesets/secondary/chibi_verse/portal_idle.png')
-original_ring = bytes(pixel != 1 for pixel in native.tobytes())
+# Every realm uses the same upright shape and four distinct marks.
+portal = draw_portal(Image.new('P',(16,16),3),8,9)
 for name in list(positions)[:5]:
     x, y = positions[name]
     tile = (blocks[y*w+x] & 1023)
@@ -91,7 +90,7 @@ for name in list(positions)[:5]:
         k = (word & 1023) - 512
         xx, yy = k % 16 * 8, k // 16 * 8
         ring.paste(atlas.crop((xx, yy, xx+8, yy+8)), (i%2*8, i//2*8))
-    assert bytes(pixel != 3 for pixel in ring.tobytes()) == original_ring, name
+    assert ring.tobytes() == portal.tobytes(), name
 assert 'if (gMapHeader.mapLayoutId != LAYOUT_REALM_VOID_HUB)\n        LoadSavedMapView();' in read('src/fieldmap.c')
 assert 'FlagSet(FLAG_CORRUPTED_TP_ACCESS)' in read('src/robomon_progression.c')
 assert 'migrateVoid = gMapHeader.mapLayoutId == LAYOUT_REALM_VOID_HUB' in read('src/overworld.c')
