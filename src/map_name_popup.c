@@ -26,6 +26,15 @@ enum MapPopUp_Themes
     MAPPOPUP_THEME_BRICK,
     MAPPOPUP_THEME_UNDERWATER,
     MAPPOPUP_THEME_STONE2,
+    MAPPOPUP_THEME_RUSTY,
+    MAPPOPUP_THEME_UNDERWORLD,
+    MAPPOPUP_THEME_FOOD,
+    MAPPOPUP_THEME_CHIBI,
+    MAPPOPUP_THEME_CORRUPTED,
+    MAPPOPUP_THEME_DESERT,
+    MAPPOPUP_THEME_VOID,
+    MAPPOPUP_THEME_RIFT,
+    MAPPOPUP_THEME_SKYLANDS,
 };
 
 // static functions
@@ -45,6 +54,15 @@ static const u8 sMapPopUp_Table[][960] =
     [MAPPOPUP_THEME_BRICK]      = INCGFX_U8("graphics/map_popup/brick.png", ".4bpp"),
     [MAPPOPUP_THEME_UNDERWATER] = INCGFX_U8("graphics/map_popup/underwater.png", ".4bpp"),
     [MAPPOPUP_THEME_STONE2]     = INCGFX_U8("graphics/map_popup/stone2.png", ".4bpp"),
+    [MAPPOPUP_THEME_RUSTY] = INCGFX_U8("graphics/map_popup/realm_rusty.png", ".4bpp"),
+    [MAPPOPUP_THEME_UNDERWORLD] = INCGFX_U8("graphics/map_popup/realm_underworld.png", ".4bpp"),
+    [MAPPOPUP_THEME_FOOD] = INCGFX_U8("graphics/map_popup/realm_food.png", ".4bpp"),
+    [MAPPOPUP_THEME_CHIBI] = INCGFX_U8("graphics/map_popup/realm_chibi.png", ".4bpp"),
+    [MAPPOPUP_THEME_CORRUPTED] = INCGFX_U8("graphics/map_popup/realm_corrupted.png", ".4bpp"),
+    [MAPPOPUP_THEME_DESERT] = INCGFX_U8("graphics/map_popup/realm_desert.png", ".4bpp"),
+    [MAPPOPUP_THEME_VOID] = INCGFX_U8("graphics/map_popup/realm_void.png", ".4bpp"),
+    [MAPPOPUP_THEME_RIFT] = INCGFX_U8("graphics/map_popup/realm_rift.png", ".4bpp"),
+    [MAPPOPUP_THEME_SKYLANDS] = INCGFX_U8("graphics/map_popup/realm_skylands.png", ".4bpp"),
 };
 
 static const u8 sMapPopUp_OutlineTable[][960] =
@@ -55,6 +73,15 @@ static const u8 sMapPopUp_OutlineTable[][960] =
     [MAPPOPUP_THEME_BRICK]      = INCGFX_U8("graphics/map_popup/brick_outline.png", ".4bpp"),
     [MAPPOPUP_THEME_UNDERWATER] = INCGFX_U8("graphics/map_popup/underwater_outline.png", ".4bpp"),
     [MAPPOPUP_THEME_STONE2]     = INCGFX_U8("graphics/map_popup/stone2_outline.png", ".4bpp"),
+    [MAPPOPUP_THEME_RUSTY] = INCGFX_U8("graphics/map_popup/realm_rusty_outline.png", ".4bpp"),
+    [MAPPOPUP_THEME_UNDERWORLD] = INCGFX_U8("graphics/map_popup/realm_underworld_outline.png", ".4bpp"),
+    [MAPPOPUP_THEME_FOOD] = INCGFX_U8("graphics/map_popup/realm_food_outline.png", ".4bpp"),
+    [MAPPOPUP_THEME_CHIBI] = INCGFX_U8("graphics/map_popup/realm_chibi_outline.png", ".4bpp"),
+    [MAPPOPUP_THEME_CORRUPTED] = INCGFX_U8("graphics/map_popup/realm_corrupted_outline.png", ".4bpp"),
+    [MAPPOPUP_THEME_DESERT] = INCGFX_U8("graphics/map_popup/realm_desert_outline.png", ".4bpp"),
+    [MAPPOPUP_THEME_VOID] = INCGFX_U8("graphics/map_popup/realm_void_outline.png", ".4bpp"),
+    [MAPPOPUP_THEME_RIFT] = INCGFX_U8("graphics/map_popup/realm_rift_outline.png", ".4bpp"),
+    [MAPPOPUP_THEME_SKYLANDS] = INCGFX_U8("graphics/map_popup/realm_skylands_outline.png", ".4bpp"),
 };
 
 static const u16 sMapPopUp_PaletteTable[][16] =
@@ -65,6 +92,15 @@ static const u16 sMapPopUp_PaletteTable[][16] =
     [MAPPOPUP_THEME_BRICK]      = INCGFX_U16("graphics/map_popup/brick_outline.png", ".gbapal"),
     [MAPPOPUP_THEME_UNDERWATER] = INCGFX_U16("graphics/map_popup/underwater_outline.png", ".gbapal"),
     [MAPPOPUP_THEME_STONE2]     = INCGFX_U16("graphics/map_popup/stone2_outline.png", ".gbapal"),
+    [MAPPOPUP_THEME_RUSTY] = INCGFX_U16("graphics/map_popup/realm_rusty.png", ".gbapal"),
+    [MAPPOPUP_THEME_UNDERWORLD] = INCGFX_U16("graphics/map_popup/realm_underworld.png", ".gbapal"),
+    [MAPPOPUP_THEME_FOOD] = INCGFX_U16("graphics/map_popup/realm_food.png", ".gbapal"),
+    [MAPPOPUP_THEME_CHIBI] = INCGFX_U16("graphics/map_popup/realm_chibi.png", ".gbapal"),
+    [MAPPOPUP_THEME_CORRUPTED] = INCGFX_U16("graphics/map_popup/realm_corrupted.png", ".gbapal"),
+    [MAPPOPUP_THEME_DESERT] = INCGFX_U16("graphics/map_popup/realm_desert.png", ".gbapal"),
+    [MAPPOPUP_THEME_VOID] = INCGFX_U16("graphics/map_popup/realm_void.png", ".gbapal"),
+    [MAPPOPUP_THEME_RIFT] = INCGFX_U16("graphics/map_popup/realm_rift.png", ".gbapal"),
+    [MAPPOPUP_THEME_SKYLANDS] = INCGFX_U16("graphics/map_popup/realm_skylands.png", ".gbapal"),
 };
 
 static const u16 sMapPopUp_Palette_Underwater[16] = INCGFX_U16("graphics/map_popup/underwater.pal", ".gbapal");
@@ -202,6 +238,45 @@ static const u8 *const sBattlePyramid_MapHeaderStrings[FRONTIER_STAGES_PER_CHALL
     sText_Pyramid,
 };
 
+static const u8 sRealmName_Etty[] = _("Etty");
+static const u8 sRealmName_Chibi[] = _("Chibi Verse");
+static const u8 sRealmName_Food[] = _("Food Realm");
+static const u8 sRealmName_Underworld[] = _("Underworld");
+static const u8 sRealmName_Rusty[] = _("Rusty Realm");
+static const u8 sRealmName_Corrupted[] = _("Corrupted Realm");
+static const u8 sRealmName_Desert[] = _("Eternal Desert");
+static const u8 sRealmName_Void[] = _("The Void");
+static const u8 sRealmName_Rift[] = _("Time Rift");
+static const u8 sRealmName_Skylands[] = _("Skylands");
+
+static const u8 *GetRobomonArrivalBanner(u8 *theme)
+{
+    const u8 *name;
+    u8 style;
+
+    switch (gMapHeader.mapLayoutId)
+    {
+    case LAYOUT_ETTY:            name = sRealmName_Etty;       style = MAPPOPUP_THEME_WOOD; break;
+    case LAYOUT_CHIBI_VERSE:     name = sRealmName_Chibi;      style = MAPPOPUP_THEME_CHIBI; break;
+    case LAYOUT_FOOD_REALM:      name = sRealmName_Food;       style = MAPPOPUP_THEME_FOOD; break;
+    case LAYOUT_UNDERWORLD:      name = sRealmName_Underworld; style = MAPPOPUP_THEME_UNDERWORLD; break;
+    case LAYOUT_RUSTY_REALM:     name = sRealmName_Rusty;      style = MAPPOPUP_THEME_RUSTY; break;
+    case LAYOUT_CORRUPTED_REALM: name = sRealmName_Corrupted;  style = MAPPOPUP_THEME_CORRUPTED; break;
+    case LAYOUT_REALM_VOID_HUB:  name = sRealmName_Void;       style = MAPPOPUP_THEME_VOID; break;
+    case LAYOUT_REALM_VOID:      name = sRealmName_Rift;       style = MAPPOPUP_THEME_RIFT; break;
+    case LAYOUT_SKYLANDS_DESTROYED:
+    case LAYOUT_SKYLANDS_RESTORED: name = sRealmName_Skylands; style = MAPPOPUP_THEME_SKYLANDS; break;
+#ifdef LAYOUT_ETERNAL_DESERT
+    case LAYOUT_ETERNAL_DESERT:  name = sRealmName_Desert;     style = MAPPOPUP_THEME_DESERT; break;
+#endif
+    default: return NULL;
+    }
+
+    if (theme != NULL)
+        *theme = style;
+    return name;
+}
+
 static bool8 UNUSED StartMenu_ShowMapNamePopup(void)
 {
     HideStartMenu();
@@ -264,6 +339,12 @@ static void Task_MapNamePopUpWindow(u8 taskId)
         {
             task->tState = STATE_SLIDE_IN;
             task->tPrintTimer = 0;
+            if (GetRobomonArrivalBanner(NULL) != NULL)
+            {
+                task->tState = STATE_WAIT;
+                task->tOnscreenTimer = 0;
+                task->tYOffset = 0;
+            }
             ShowMapNamePopUpWindow();
         }
         break;
@@ -279,7 +360,15 @@ static void Task_MapNamePopUpWindow(u8 taskId)
         break;
     case STATE_WAIT:
         // Wait while the window is fully onscreen.
-        if (++task->tOnscreenTimer > 120)
+        if (GetRobomonArrivalBanner(NULL) != NULL)
+        {
+            if (++task->tOnscreenTimer >= 180)
+            {
+                HideMapNamePopUpWindow();
+                return;
+            }
+        }
+        else if (++task->tOnscreenTimer > 120)
         {
             task->tOnscreenTimer = 0;
             task->tState = STATE_SLIDE_OUT;
@@ -338,9 +427,14 @@ static void ShowMapNamePopUpWindow(void)
     u8 mapDisplayHeader[24];
     u8 *withoutPrefixPtr;
     u8 x;
-    const u8 *mapDisplayHeaderSource;
+    const u8 *mapDisplayHeaderSource = GetRobomonArrivalBanner(NULL);
 
-    if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
+    if (mapDisplayHeaderSource != NULL)
+    {
+        withoutPrefixPtr = &(mapDisplayHeader[3]);
+        StringCopy(withoutPrefixPtr, mapDisplayHeaderSource);
+    }
+    else if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
     {
         if (gMapHeader.mapLayoutId == LAYOUT_BATTLE_FRONTIER_BATTLE_PYRAMID_TOP)
         {
@@ -414,7 +508,8 @@ static void LoadMapNamePopUpWindowBg(void)
         else
             regionMapSectionId = 0; // Discard kanto region sections;
     }
-    popUpThemeId = sMapSectionToThemeId[regionMapSectionId];
+    if (GetRobomonArrivalBanner(&popUpThemeId) == NULL)
+        popUpThemeId = regionMapSectionId < ARRAY_COUNT(sMapSectionToThemeId) ? sMapSectionToThemeId[regionMapSectionId] : MAPPOPUP_THEME_WOOD;
 
     LoadBgTiles(GetWindowAttribute(popupWindowId, WINDOW_BG), sMapPopUp_OutlineTable[popUpThemeId], 0x400, 0x21D);
     CallWindowFunction(popupWindowId, DrawMapNamePopUpFrame);

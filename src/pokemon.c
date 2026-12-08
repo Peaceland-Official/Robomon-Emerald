@@ -1494,6 +1494,7 @@ const s8 gNatureStatTable[NUM_NATURES][NUM_NATURE_STATS] =
 #include "data/pokemon/species_info.h"
 #include "data/pokemon/level_up_learnsets.h"
 #include "data/pokemon/evolution.h"
+#include "data/pokemon/evolution_moves.h"
 #include "data/pokemon/level_up_learnset_pointers.h"
 
 // SPECIES_NONE are ignored in the following two tables, so decrement before accessing these arrays to get the right result
@@ -6493,43 +6494,117 @@ u32 CanSpeciesLearnTMHM(u16 species, u8 tm)
     }
 }
 
-u8 GetMoveRelearnerMoves(struct Pokemon *mon, u16 *moves)
+static void AddRelearnMove(u16 *pool, u8 *count, u16 move)
 {
-    u16 learnedMoves[MAX_MON_MOVES];
-    u8 numMoves = 0;
-    u16 species = GetMonData(mon, MON_DATA_SPECIES, 0);
-    u8 level = GetMonData(mon, MON_DATA_LEVEL, 0);
-    int i, j, k;
+    u8 i;
 
-    for (i = 0; i < MAX_MON_MOVES; i++)
-        learnedMoves[i] = GetMonData(mon, MON_DATA_MOVE1 + i, 0);
+    if (move == MOVE_NONE || *count >= MAX_RELEARNER_MOVES)
+        return;
+    for (i = 0; i < *count; i++)
+        if (pool[i] == move)
+            return;
 
-    for (i = 0; i < MAX_LEVEL_UP_MOVES; i++)
+    pool[(*count)++] = move;
+}
+
+static void CollectEvolutionMovePool(u16 species, u8 level, u8 depth, u16 *pool, u8 *count)
+{
+    int i, parent;
+
+    for (i = 0; i < ARRAY_COUNT(sEvolutionMoves[0]); i++)
+        AddRelearnMove(pool, count, sEvolutionMoves[species][i]);
+
+    for (i = 0; i < MAX_LEVEL_UP_MOVES && gLevelUpLearnsets[species][i] != LEVEL_UP_END; i++)
     {
-        u16 moveLevel;
-
-        if (gLevelUpLearnsets[species][i] == LEVEL_UP_END)
-            break;
-
-        moveLevel = gLevelUpLearnsets[species][i] & LEVEL_UP_MOVE_LV;
-
-        if (moveLevel <= (level << 9))
-        {
-            for (j = 0; j < MAX_MON_MOVES && learnedMoves[j] != (gLevelUpLearnsets[species][i] & LEVEL_UP_MOVE_ID); j++)
-                ;
-
-            if (j == MAX_MON_MOVES)
-            {
-                for (k = 0; k < numMoves && moves[k] != (gLevelUpLearnsets[species][i] & LEVEL_UP_MOVE_ID); k++)
-                    ;
-
-                if (k == numMoves)
-                    moves[numMoves++] = gLevelUpLearnsets[species][i] & LEVEL_UP_MOVE_ID;
-            }
-        }
+        u16 entry = gLevelUpLearnsets[species][i];
+        if ((entry & LEVEL_UP_MOVE_LV) <= (level << 9))
+            AddRelearnMove(pool, count, entry & LEVEL_UP_MOVE_ID);
     }
 
-    return numMoves;
+    // Follow incoming evolutions only. Moves exclusive to sibling branches
+    // (for example Fireclaw versus Waterclaw) don't leak into this pool.
+    if (depth == 0)
+        return;
+    for (parent = 1; parent < NUM_SPECIES; parent++)
+        for (i = 0; i < EVOS_PER_MON; i++)
+            if (gEvolutionTable[parent][i].targetSpecies == species)
+            {
+                CollectEvolutionMovePool(parent, level, depth - 1, pool, count);
+                break;
+            }
+}
+
+static bool8 MonHasMoveSlot(struct Pokemon *mon, u16 move)
+{
+    u8 i;
+
+    for (i = 0; i < MAX_MON_MOVES; i++)
+        if (GetMonData(mon, MON_DATA_MOVE1 + i) == move)
+            return TRUE;
+
+    return FALSE;
+}
+
+void GiveMonEvolutionMoves(struct Pokemon *mon)
+{
+    u16 species = GetMonData(mon, MON_DATA_SPECIES);
+    u16 pool[MAX_RELEARNER_MOVES];
+    u8 count = 0;
+    u8 i, j, k;
+    int slot;
+
+    if (species == SPECIES_NONE || species >= NUM_SPECIES || sEvolutionMoves[species][0] == MOVE_NONE)
+        return;
+
+    CollectEvolutionMovePool(species, GetMonData(mon, MON_DATA_LEVEL), 3, pool, &count);
+    for (i = 0; i < ARRAY_COUNT(sEvolutionMoves[0]); i++)
+    {
+        u16 move = sEvolutionMoves[species][i];
+        if (move == MOVE_NONE || MonHasMoveSlot(mon, move))
+            continue;
+
+        if (GiveMoveToMon(mon, move) != MON_HAS_MAX_MOVES)
+            continue;
+
+        for (slot = 0; slot < MAX_MON_MOVES; slot++)
+        {
+            u16 old = GetMonData(mon, MON_DATA_MOVE1 + slot);
+            if (IsHMMove2(old))
+                continue;
+            for (j = 0; j < ARRAY_COUNT(sEvolutionMoves[0]); j++)
+                if (old == sEvolutionMoves[species][j])
+                    break;
+            if (j < ARRAY_COUNT(sEvolutionMoves[0]))
+                continue;
+            for (k = 0; k < count; k++)
+                if (old == pool[k])
+                    break;
+            // Preserve moves that aren't freely relearnable, such as TMs.
+            if (k == count)
+                continue;
+
+            RemoveMonPPBonus(mon, slot);
+            SetMonMoveSlot(mon, move, slot);
+            break;
+        }
+    }
+}
+
+u8 GetMoveRelearnerMoves(struct Pokemon *mon, u16 *moves)
+{
+    u16 species = GetMonData(mon, MON_DATA_SPECIES_OR_EGG);
+    u8 count = 0;
+    u8 i, out = 0;
+
+    if (species == SPECIES_NONE || species == SPECIES_EGG || species >= NUM_SPECIES)
+        return 0;
+
+    CollectEvolutionMovePool(species, GetMonData(mon, MON_DATA_LEVEL), 3, moves, &count);
+    for (i = 0; i < count; i++)
+        if (!MonHasMoveSlot(mon, moves[i]))
+            moves[out++] = moves[i];
+
+    return out;
 }
 
 u8 GetLevelUpMovesBySpecies(u16 species, u16 *moves)
@@ -6538,52 +6613,15 @@ u8 GetLevelUpMovesBySpecies(u16 species, u16 *moves)
     int i;
 
     for (i = 0; i < MAX_LEVEL_UP_MOVES && gLevelUpLearnsets[species][i] != LEVEL_UP_END; i++)
-         moves[numMoves++] = gLevelUpLearnsets[species][i] & LEVEL_UP_MOVE_ID;
+        moves[numMoves++] = gLevelUpLearnsets[species][i] & LEVEL_UP_MOVE_ID;
 
-     return numMoves;
+    return numMoves;
 }
 
 u8 GetNumberOfRelearnableMoves(struct Pokemon *mon)
 {
-    u16 learnedMoves[MAX_MON_MOVES];
-    u16 moves[MAX_LEVEL_UP_MOVES];
-    u8 numMoves = 0;
-    u16 species = GetMonData(mon, MON_DATA_SPECIES_OR_EGG, 0);
-    u8 level = GetMonData(mon, MON_DATA_LEVEL, 0);
-    int i, j, k;
-
-    if (species == SPECIES_EGG)
-        return 0;
-
-    for (i = 0; i < MAX_MON_MOVES; i++)
-        learnedMoves[i] = GetMonData(mon, MON_DATA_MOVE1 + i, 0);
-
-    for (i = 0; i < MAX_LEVEL_UP_MOVES; i++)
-    {
-        u16 moveLevel;
-
-        if (gLevelUpLearnsets[species][i] == LEVEL_UP_END)
-            break;
-
-        moveLevel = gLevelUpLearnsets[species][i] & LEVEL_UP_MOVE_LV;
-
-        if (moveLevel <= (level << 9))
-        {
-            for (j = 0; j < MAX_MON_MOVES && learnedMoves[j] != (gLevelUpLearnsets[species][i] & LEVEL_UP_MOVE_ID); j++)
-                ;
-
-            if (j == MAX_MON_MOVES)
-            {
-                for (k = 0; k < numMoves && moves[k] != (gLevelUpLearnsets[species][i] & LEVEL_UP_MOVE_ID); k++)
-                    ;
-
-                if (k == numMoves)
-                    moves[numMoves++] = gLevelUpLearnsets[species][i] & LEVEL_UP_MOVE_ID;
-            }
-        }
-    }
-
-    return numMoves;
+    u16 pool[MAX_RELEARNER_MOVES];
+    return GetMoveRelearnerMoves(mon, pool);
 }
 
 u16 SpeciesToPokedexNum(u16 species)
