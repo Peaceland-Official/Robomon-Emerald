@@ -44,6 +44,7 @@
 #include "constants/items.h"
 #include "constants/songs.h"
 #include "constants/map_types.h"
+#include "constants/layouts.h"
 #include "constants/trainers.h"
 #include "constants/trainer_hill.h"
 #include "constants/weather.h"
@@ -635,7 +636,10 @@ static void CB2_EndScriptedWildBattle(void)
 
     if (IsPlayerDefeated(gBattleOutcome) == TRUE)
     {
-        if (IsUncatchableStoryBattle() || CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
+        if (IsUncatchableStoryBattle()
+         || gMapHeader.mapLayoutId == LAYOUT_RUSTY_THRONE
+         || gMapHeader.mapLayoutId == LAYOUT_RUSTY_PRISON
+         || CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
             SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
         else
             SetMainCallback2(CB2_WhiteOut);
@@ -1000,6 +1004,8 @@ static u16 TrainerIdToFlag(u16 trainerId)
         return FLAG_CHIBI_TRAINER_WON;
     if (trainerId == TRAINER_CRIME_STEAK)
         return FLAG_FOOD_TRAINER_WON;
+    if (trainerId == TRAINER_RUSTY_GHOSTKING)
+        return FLAG_RUSTY_GHOST_PARTY;
     return TRAINER_FLAGS_START + trainerId;
 }
 
@@ -1352,7 +1358,8 @@ static void CB2_EndTrainerBattle(void)
      || ((gTrainerBattleOpponent_A == TRAINER_MININGVILLE_PROWER
           || gTrainerBattleOpponent_A == TRAINER_KRITTY_JULIET
           || gTrainerBattleOpponent_A == TRAINER_KRITTY_SHADOW
-          || gTrainerBattleOpponent_A == TRAINER_CHIBI_KING) && IsPlayerDefeated(gBattleOutcome)))
+          || gTrainerBattleOpponent_A == TRAINER_CHIBI_KING
+          || gTrainerBattleOpponent_A == TRAINER_RUSTY_GHOSTKING) && IsPlayerDefeated(gBattleOutcome)))
     {
         SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
     }

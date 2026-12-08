@@ -1,5 +1,6 @@
 #include "global.h"
 #include "overworld.h"
+#include "rusty_realm.h"
 #include "battle_pyramid.h"
 #include "battle_setup.h"
 #include "berry.h"
@@ -625,9 +626,15 @@ static void SetPlayerCoordsFromWarp(void)
 
 void WarpIntoMap(void)
 {
+    bool8 wasInRustyRealm = IsRustyRealmLayout(gMapHeader.mapLayoutId);
+    bool8 inRustyRealm;
+
     ApplyCurrentWarp();
     LoadCurrentMapData();
     SetPlayerCoordsFromWarp();
+    inRustyRealm = IsRustyRealmLayout(gMapHeader.mapLayoutId);
+    if (inRustyRealm != wasInRustyRealm)
+        UpdateRustyRealmMawForms(inRustyRealm);
 }
 
 void SetWarpDestination(s8 mapGroup, s8 mapNum, s8 warpId, s8 x, s8 y)
@@ -1753,6 +1760,7 @@ void CB2_ContinueSavedGame(void)
     }
     else
     {
+        UpdateRustyRealmMawForms(IsRustyRealmLayout(gMapHeader.mapLayoutId));
         TryPutTodaysRivalTrainerOnAir();
         gFieldCallback = FieldCB_FadeTryShowMapPopup;
         SetMainCallback1(CB1_Overworld);

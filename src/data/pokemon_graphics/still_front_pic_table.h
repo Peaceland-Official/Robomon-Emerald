@@ -459,4 +459,12 @@ const struct CompressedSpriteSheet gMonStillFrontPicTable[] =
     SPECIES_SPRITE(BONE_KING, gMonFrontPic_BoneKing),
     SPECIES_SPRITE(UNDERSNAKE, gMonFrontPic_Undersnake),
     SPECIES_SPRITE(UNDERQUEEN, gMonFrontPic_Underqueen),
+    SPECIES_SPRITE(MAW, gMonFrontPic_Maw),
+    SPECIES_SPRITE(LIVING_MAW, gMonFrontPic_LivingMaw),
+    SPECIES_SPRITE(SACRED_MAW, gMonFrontPic_SacredMaw),
+    SPECIES_SPRITE(LIGHT_MAW, gMonFrontPic_LightMaw),
+    SPECIES_SPRITE(SHADOW_MAW, gMonFrontPic_ShadowMaw),
+    SPECIES_SPRITE(GHOSTIE, gMonFrontPic_Ghostie),
+    SPECIES_SPRITE(GHOSTKING, gMonFrontPic_GhostKing),
+    SPECIES_SPRITE(LEGENDARY_MACHINE, gMonFrontPic_LegendaryMachine),
 };

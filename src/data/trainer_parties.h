@@ -12507,3 +12507,11 @@ static const struct TrainerMonNoItemDefaultMoves sParty_CrimeSteak[] =
 {
     { .iv = 150, .lvl = 56, .species = SPECIES_CRIMINAL_STEAK },
 };
+
+static const struct TrainerMonNoItemDefaultMoves sParty_RustyGhostKing[] =
+{
+    { .iv = 120, .lvl = 40, .species = SPECIES_GHOSTIE },
+    { .iv = 120, .lvl = 40, .species = SPECIES_GHOSTIE },
+    { .iv = 120, .lvl = 40, .species = SPECIES_GHOSTIE },
+    { .iv = 175, .lvl = 80, .species = SPECIES_GHOSTKING },
+};

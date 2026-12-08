@@ -429,4 +429,12 @@ const u8 *const gMonFootprintTable[] =
     [SPECIES_BONE_KING] = gMonFootprint_QuestionMark,
     [SPECIES_UNDERSNAKE] = gMonFootprint_QuestionMark,
     [SPECIES_UNDERQUEEN] = gMonFootprint_QuestionMark,
+    [SPECIES_MAW] = gMonFootprint_QuestionMark,
+    [SPECIES_LIVING_MAW] = gMonFootprint_QuestionMark,
+    [SPECIES_SACRED_MAW] = gMonFootprint_QuestionMark,
+    [SPECIES_LIGHT_MAW] = gMonFootprint_QuestionMark,
+    [SPECIES_SHADOW_MAW] = gMonFootprint_QuestionMark,
+    [SPECIES_GHOSTIE] = gMonFootprint_QuestionMark,
+    [SPECIES_GHOSTKING] = gMonFootprint_QuestionMark,
+    [SPECIES_LEGENDARY_MACHINE] = gMonFootprint_QuestionMark,
 };

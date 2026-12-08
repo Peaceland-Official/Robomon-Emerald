@@ -505,6 +505,14 @@ const u8 *const gMonIconTable[] =
     [SPECIES_BONE_KING] = gMonIcon_BoneKing,
     [SPECIES_UNDERSNAKE] = gMonIcon_Undersnake,
     [SPECIES_UNDERQUEEN] = gMonIcon_Underqueen,
+    [SPECIES_MAW] = gMonIcon_Maw,
+    [SPECIES_LIVING_MAW] = gMonIcon_LivingMaw,
+    [SPECIES_SACRED_MAW] = gMonIcon_SacredMaw,
+    [SPECIES_LIGHT_MAW] = gMonIcon_LightMaw,
+    [SPECIES_SHADOW_MAW] = gMonIcon_ShadowMaw,
+    [SPECIES_GHOSTIE] = gMonIcon_Ghostie,
+    [SPECIES_GHOSTKING] = gMonIcon_GhostKing,
+    [SPECIES_LEGENDARY_MACHINE] = gMonIcon_LegendaryMachine,
 };
 
 const u8 gMonIconPaletteIndices[] =
@@ -591,6 +599,14 @@ const u8 gMonIconPaletteIndices[] =
     [SPECIES_BONE_KING] = 0,
     [SPECIES_UNDERSNAKE] = 3,
     [SPECIES_UNDERQUEEN] = 3,
+    [SPECIES_MAW] = 3,
+    [SPECIES_LIVING_MAW] = 0,
+    [SPECIES_SACRED_MAW] = 3,
+    [SPECIES_LIGHT_MAW] = 3,
+    [SPECIES_SHADOW_MAW] = 3,
+    [SPECIES_GHOSTIE] = 3,
+    [SPECIES_GHOSTKING] = 3,
+    [SPECIES_LEGENDARY_MACHINE] = 1,
 };
 
 const struct SpritePalette gMonIconPaletteTable[] =

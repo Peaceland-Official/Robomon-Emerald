@@ -428,4 +428,12 @@ const u16 *const gLevelUpLearnsets[NUM_SPECIES] =
     [SPECIES_BONE_KING] = sBoneKingLearnset,
     [SPECIES_UNDERSNAKE] = sUndersnakeLearnset,
     [SPECIES_UNDERQUEEN] = sUnderqueenLearnset,
+    [SPECIES_MAW] = sMawLearnset,
+    [SPECIES_LIVING_MAW] = sLivingMawLearnset,
+    [SPECIES_SACRED_MAW] = sSacredMawLearnset,
+    [SPECIES_LIGHT_MAW] = sLightMawLearnset,
+    [SPECIES_SHADOW_MAW] = sShadowMawLearnset,
+    [SPECIES_GHOSTIE] = sGhostieLearnset,
+    [SPECIES_GHOSTKING] = sGhostKingLearnset,
+    [SPECIES_LEGENDARY_MACHINE] = sLegendaryMachineLearnset,
 };

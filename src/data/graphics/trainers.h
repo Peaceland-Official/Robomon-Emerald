@@ -312,3 +312,5 @@ const u32 gTrainerFrontPic_ChibiKing[] = INCGFX_U32("graphics/pokemon/chibi_king
 const u32 gTrainerFrontPic_CrimeSteak[] = INCGFX_U32("graphics/pokemon/crime_steak/front.png", ".4bpp.lz");
 const u32 gTrainerPalette_ChibiKing[] = INCGFX_U32("graphics/pokemon/chibi_king/normal.pal", ".gbapal.lz");
 const u32 gTrainerPalette_CrimeSteak[] = INCGFX_U32("graphics/pokemon/crime_steak/normal.pal", ".gbapal.lz");
+
+const u32 gTrainerFrontPic_RustyGhostKing[] = INCGFX_U32("graphics/pokemon/ghostking/trainer.png", ".4bpp.lz");

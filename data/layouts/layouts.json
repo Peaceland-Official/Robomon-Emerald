@@ -4830,6 +4830,56 @@
       "secondary_tileset": "gTileset_Underworld",
       "border_filepath": "data/layouts/UnderworldCastle/border.bin",
       "blockdata_filepath": "data/layouts/UnderworldCastle/map.bin"
+    },
+    {
+      "id": "LAYOUT_RUSTY_REALM",
+      "name": "RustyRealm_Layout",
+      "width": 44,
+      "height": 35,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_RustyRealm",
+      "border_filepath": "data/layouts/RustyRealm/border.bin",
+      "blockdata_filepath": "data/layouts/RustyRealm/map.bin"
+    },
+    {
+      "id": "LAYOUT_RUSTY_SHOP",
+      "name": "RustyShop_Layout",
+      "width": 15,
+      "height": 13,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_RustyRealm",
+      "border_filepath": "data/layouts/RustyShop/border.bin",
+      "blockdata_filepath": "data/layouts/RustyShop/map.bin"
+    },
+    {
+      "id": "LAYOUT_RUSTY_CASTLE",
+      "name": "RustyCastle_Layout",
+      "width": 24,
+      "height": 22,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_RustyRealm",
+      "border_filepath": "data/layouts/RustyCastle/border.bin",
+      "blockdata_filepath": "data/layouts/RustyCastle/map.bin"
+    },
+    {
+      "id": "LAYOUT_RUSTY_THRONE",
+      "name": "RustyThrone_Layout",
+      "width": 25,
+      "height": 19,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_RustyRealm",
+      "border_filepath": "data/layouts/RustyThrone/border.bin",
+      "blockdata_filepath": "data/layouts/RustyThrone/map.bin"
+    },
+    {
+      "id": "LAYOUT_RUSTY_PRISON",
+      "name": "RustyPrison_Layout",
+      "width": 21,
+      "height": 17,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_RustyRealm",
+      "border_filepath": "data/layouts/RustyPrison/border.bin",
+      "blockdata_filepath": "data/layouts/RustyPrison/map.bin"
     }
   ]
 }

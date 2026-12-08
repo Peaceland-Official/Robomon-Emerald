@@ -5,6 +5,8 @@
 #include "decoration.h"
 #include "decoration_inventory.h"
 #include "event_object_movement.h"
+#include "event_data.h"
+#include "constants/layouts.h"
 #include "field_player_avatar.h"
 #include "field_screen_effect.h"
 #include "field_weather.h"
@@ -375,6 +377,19 @@ static void SetShopMenuCallback(void (*callback)(void))
     sMartInfo.callback = callback;
 }
 
+static bool8 CanSellShopItem(u16 item)
+{
+    if (sMartInfo.martType != MART_TYPE_NORMAL)
+        return TRUE;
+    if (item == ITEM_COSMIC_STONE)
+        return FALSE;
+    if (item == ITEM_RUSTED_STONE)
+        return gMapHeader.mapLayoutId == LAYOUT_RUSTY_SHOP;
+    if (item == ITEM_REVIVE)
+        return gMapHeader.mapLayoutId != LAYOUT_RUSTY_SHOP && FlagGet(FLAG_RUSTY_DERUSTERS);
+    return TRUE;
+}
+
 static void SetShopItemsForSale(const u16 *items)
 {
     u16 i = 0;
@@ -385,7 +400,8 @@ static void SetShopItemsForSale(const u16 *items)
     // Read items until ITEM_NONE / DECOR_NONE is reached
     while (sMartInfo.itemList[i])
     {
-        sMartInfo.itemCount++;
+        if (CanSellShopItem(items[i]))
+            sMartInfo.itemCount++;
         i++;
     }
 }
@@ -591,8 +607,15 @@ static bool8 BuyMenuBuildListMenuTemplate(void)
         sItemNames = NULL;
         return FALSE;
     }
-    for (i = 0; i < sMartInfo.itemCount; i++)
-        BuyMenuSetListEntry(&sListMenuItems[i], sMartInfo.itemList[i], sItemNames[i]);
+    i = 0;
+    for (const u16 *item = sMartInfo.itemList; *item != ITEM_NONE; item++)
+    {
+        if (CanSellShopItem(*item))
+        {
+            BuyMenuSetListEntry(&sListMenuItems[i], *item, sItemNames[i]);
+            i++;
+        }
+    }
 
     StringCopy(sItemNames[i], gText_Cancel2);
     sListMenuItems[i].name = sItemNames[i];

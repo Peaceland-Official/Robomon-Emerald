@@ -1718,3 +1718,8 @@ const u16 gTilesetPalettes_Underworld[16][16] =
     [6] = INCGFX_U16("data/tilesets/secondary/underworld/rock.pal", ".gbapal"),
     [10] = INCGFX_U16("data/tilesets/secondary/underworld/underworld_portal.pal", ".gbapal"),
 };
+const u32 gTilesetTiles_RustyRealm[] = INCGFX_U32("data/tilesets/secondary/rusty_realm/tiles.png", ".4bpp.lz");
+const u16 gTilesetPalettes_RustyRealm[16][16] =
+{
+    [6] = INCGFX_U16("data/tilesets/secondary/rusty_realm/rust.pal", ".gbapal"),
+};

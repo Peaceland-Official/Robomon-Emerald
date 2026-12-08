@@ -399,6 +399,14 @@ static const u16 sSpeciesToHoennPokedexNum[NUM_SPECIES - 1] =
     SPECIES_TO_HOENN(BONE_KING),
     SPECIES_TO_HOENN(UNDERSNAKE),
     SPECIES_TO_HOENN(UNDERQUEEN),
+    SPECIES_TO_HOENN(MAW),
+    SPECIES_TO_HOENN(LIVING_MAW),
+    SPECIES_TO_HOENN(SACRED_MAW),
+    SPECIES_TO_HOENN(LIGHT_MAW),
+    SPECIES_TO_HOENN(SHADOW_MAW),
+    SPECIES_TO_HOENN(GHOSTIE),
+    SPECIES_TO_HOENN(GHOSTKING),
+    SPECIES_TO_HOENN(LEGENDARY_MACHINE),
     SPECIES_TO_HOENN(TREECKO),
     SPECIES_TO_HOENN(GROVYLE),
     SPECIES_TO_HOENN(SCEPTILE),
@@ -831,6 +839,14 @@ static const u16 sSpeciesToNationalPokedexNum[NUM_SPECIES - 1] =
     SPECIES_TO_NATIONAL(BONE_KING),
     SPECIES_TO_NATIONAL(UNDERSNAKE),
     SPECIES_TO_NATIONAL(UNDERQUEEN),
+    SPECIES_TO_NATIONAL(MAW),
+    SPECIES_TO_NATIONAL(LIVING_MAW),
+    SPECIES_TO_NATIONAL(SACRED_MAW),
+    SPECIES_TO_NATIONAL(LIGHT_MAW),
+    SPECIES_TO_NATIONAL(SHADOW_MAW),
+    SPECIES_TO_NATIONAL(GHOSTIE),
+    SPECIES_TO_NATIONAL(GHOSTKING),
+    SPECIES_TO_NATIONAL(LEGENDARY_MACHINE),
     SPECIES_TO_NATIONAL(TREECKO),
     SPECIES_TO_NATIONAL(GROVYLE),
     SPECIES_TO_NATIONAL(SCEPTILE),
@@ -1398,6 +1414,14 @@ static const u16 sHoennToNationalOrder[NUM_SPECIES - 1] =
     HOENN_TO_NATIONAL(BONE_KING),
     HOENN_TO_NATIONAL(UNDERSNAKE),
     HOENN_TO_NATIONAL(UNDERQUEEN),
+    HOENN_TO_NATIONAL(MAW),
+    HOENN_TO_NATIONAL(LIVING_MAW),
+    HOENN_TO_NATIONAL(SACRED_MAW),
+    HOENN_TO_NATIONAL(LIGHT_MAW),
+    HOENN_TO_NATIONAL(SHADOW_MAW),
+    HOENN_TO_NATIONAL(GHOSTIE),
+    HOENN_TO_NATIONAL(GHOSTKING),
+    HOENN_TO_NATIONAL(LEGENDARY_MACHINE),
 };
 
 const struct SpindaSpot gSpindaSpotGraphics[] =
@@ -2267,7 +2291,9 @@ void CreateBoxMon(struct BoxPokemon *boxMon, u16 species, u8 level, u8 fixedIV, 
 
     SetBoxMonData(boxMon, MON_DATA_PERSONALITY, &personality);
 
-    // Determine original trainer ID
+    // Determine original trainer ID.
+    if (species == SPECIES_LEGENDARY_MACHINE)
+        otIdType = OT_ID_RANDOM_NO_SHINY;
     if (otIdType == OT_ID_RANDOM_NO_SHINY)
     {
         u32 shinyValue;
@@ -4686,6 +4712,10 @@ const u8 *GetSpeciesDisplayName(u16 species)
 
     static const u8 sBoneWarden[] = _("BONE WARDEN");
 
+    static const u8 sLegendaryMachine[] = _("LEGENDARY MACHINE");
+
+    if (species == SPECIES_LEGENDARY_MACHINE)
+        return sLegendaryMachine;
     if (species == SPECIES_BONE_WARDEN)
         return sBoneWarden;
     if (species == SPECIES_EVIL_PRINCESS)
@@ -4701,7 +4731,7 @@ const u8 *GetSpeciesDisplayName(u16 species)
 
 const u8 *GetMonDisplayName(u16 species, const u8 *nickname)
 {
-    if ((species == SPECIES_BEAST_PROWER || species == SPECIES_LIGHTNINGCLAW || species == SPECIES_EVIL_PRINCESS || species == SPECIES_BONE_WARDEN)
+    if ((species == SPECIES_BEAST_PROWER || species == SPECIES_LIGHTNINGCLAW || species == SPECIES_EVIL_PRINCESS || species == SPECIES_BONE_WARDEN || species == SPECIES_LEGENDARY_MACHINE)
      && StringCompare(nickname, gSpeciesNames[species]) == 0)
         return GetSpeciesDisplayName(species);
     return nickname;
@@ -5804,7 +5834,7 @@ bool8 IsRobomonSpecies(u16 species)
         || species == SPECIES_WATERCLAW
         || species == SPECIES_RIARK
         || species == SPECIES_RIGHT
-        || (species >= SPECIES_EVIL_PRINCESS && species <= SPECIES_UNDERQUEEN);
+        || (species >= SPECIES_EVIL_PRINCESS && species <= SPECIES_LEGENDARY_MACHINE);
 }
 
 u16 SpeciesToCryId(u16 species)
@@ -5815,7 +5845,7 @@ u16 SpeciesToCryId(u16 species)
     if (species < SPECIES_TREECKO - 1)
         return SPECIES_UNOWN - 1;
 
-    if (species >= SPECIES_BOB && species <= SPECIES_UNDERQUEEN)
+    if (species >= SPECIES_BOB && species <= SPECIES_LEGENDARY_MACHINE)
         return gSpeciesIdToCryId[SPECIES_TIGERCLAW - (SPECIES_TREECKO - 1)];
 
     return gSpeciesIdToCryId[species - (SPECIES_TREECKO - 1)];

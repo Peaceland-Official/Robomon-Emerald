@@ -239,3 +239,5 @@ const u16 gMetatileAttributes_FoodRealm[] = INCBIN_U16("data/tilesets/secondary/
 
 const u16 gMetatiles_Underworld[] = INCBIN_U16("data/tilesets/secondary/underworld/metatiles.bin");
 const u16 gMetatileAttributes_Underworld[] = INCBIN_U16("data/tilesets/secondary/underworld/metatile_attributes.bin");
+const u16 gMetatiles_RustyRealm[] = INCBIN_U16("data/tilesets/secondary/rusty_realm/metatiles.bin");
+const u16 gMetatileAttributes_RustyRealm[] = INCBIN_U16("data/tilesets/secondary/rusty_realm/metatile_attributes.bin");

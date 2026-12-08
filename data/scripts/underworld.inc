@@ -94,6 +94,7 @@ Underworld_BattleKing:
 Underworld_Peace:
     msgbox Underworld_PeaceText, MSGBOX_DEFAULT
     setflag FLAG_UNDERWORLD_DONE
+    setflag FLAG_RUSTY_UNLOCKED
     goto Underworld_Reward
 
 Underworld_Retry:

@@ -19,7 +19,23 @@ static const u8 sDexText_Undersnake[] = _("Senses rocky paths\nwith its bone arm
 
 static const u8 sDexText_Underqueen[] = _("Guides residents home\nin dark tunnels.");
 
-const struct PokedexEntry gPokedexEntries[NATIONAL_DEX_UNDERQUEEN + 1] =
+static const u8 sDexText_Maw[] = _("A rusted resident of the\nrealm beyond PeaceLand.");
+
+static const u8 sDexText_LivingMaw[] = _("Maw outside the Rusty\nRealm, free of rust.");
+
+static const u8 sDexText_SacredMaw[] = _("Its eye guides lost\nrobots through the rust.");
+
+static const u8 sDexText_LightMaw[] = _("It lights the paths\nfor newly arrived robots.");
+
+static const u8 sDexText_ShadowMaw[] = _("Its bright eyes watch\nover the darkest paths.");
+
+static const u8 sDexText_Ghostie[] = _("A shy resident that\ndrifts near the castle.");
+
+static const u8 sDexText_GhostKing[] = _("It once seized the\nrealm from its guardian.");
+
+static const u8 sDexText_LegendaryMachine[] = _("The legendary guardian\nof the Rusty Realm.");
+
+const struct PokedexEntry gPokedexEntries[NATIONAL_DEX_LEGENDARY_MACHINE + 1] =
 {
     [NATIONAL_DEX_NONE ... NATIONAL_DEX_COUNT] =
     {
@@ -172,6 +188,46 @@ const struct PokedexEntry gPokedexEntries[NATIONAL_DEX_UNDERQUEEN + 1] =
     [NATIONAL_DEX_UNDERQUEEN] =
     {
         .categoryName = _("ROBOT"), .description = sDexText_Underqueen,
+        .pokemonScale = 256, .trainerScale = 256,
+    },
+    [NATIONAL_DEX_MAW] =
+    {
+        .categoryName = _("ROBOT"), .description = sDexText_Maw,
+        .pokemonScale = 256, .trainerScale = 256,
+    },
+    [NATIONAL_DEX_LIVING_MAW] =
+    {
+        .categoryName = _("ROBOT"), .description = sDexText_LivingMaw,
+        .pokemonScale = 256, .trainerScale = 256,
+    },
+    [NATIONAL_DEX_SACRED_MAW] =
+    {
+        .categoryName = _("ROBOT"), .description = sDexText_SacredMaw,
+        .pokemonScale = 256, .trainerScale = 256,
+    },
+    [NATIONAL_DEX_LIGHT_MAW] =
+    {
+        .categoryName = _("ROBOT"), .description = sDexText_LightMaw,
+        .pokemonScale = 256, .trainerScale = 256,
+    },
+    [NATIONAL_DEX_SHADOW_MAW] =
+    {
+        .categoryName = _("ROBOT"), .description = sDexText_ShadowMaw,
+        .pokemonScale = 256, .trainerScale = 256,
+    },
+    [NATIONAL_DEX_GHOSTIE] =
+    {
+        .categoryName = _("ROBOT"), .description = sDexText_Ghostie,
+        .pokemonScale = 256, .trainerScale = 256,
+    },
+    [NATIONAL_DEX_GHOSTKING] =
+    {
+        .categoryName = _("ROBOT"), .description = sDexText_GhostKing,
+        .pokemonScale = 256, .trainerScale = 256,
+    },
+    [NATIONAL_DEX_LEGENDARY_MACHINE] =
+    {
+        .categoryName = _("ROBOT"), .description = sDexText_LegendaryMachine,
         .pokemonScale = 256, .trainerScale = 256,
     },
 };

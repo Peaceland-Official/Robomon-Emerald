@@ -26,6 +26,7 @@ Etty_RoboMart_DiscStock:
 	.2byte ITEM_FIRE_STONE
 	.2byte ITEM_THUNDER_STONE
 	.2byte ITEM_WATER_STONE
+	.2byte ITEM_REVIVE
     pokemartlistend
 Etty_RoboMart_Stock:
 	.2byte ITEM_POKE_BALL
@@ -36,6 +37,7 @@ Etty_RoboMart_Stock:
 	.2byte ITEM_FIRE_STONE
 	.2byte ITEM_THUNDER_STONE
 	.2byte ITEM_WATER_STONE
+	.2byte ITEM_REVIVE
 	pokemartlistend
 
 @ Interacting with RoboMart's display shelves, not the clerk's stock menu.

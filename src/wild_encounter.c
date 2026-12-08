@@ -20,6 +20,7 @@
 #include "constants/game_stat.h"
 #include "constants/items.h"
 #include "constants/layouts.h"
+#include "constants/rusty_realm.h"
 #include "constants/weather.h"
 
 extern const u8 EventScript_RepelWoreOff[];
@@ -639,6 +640,36 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
         {
             species = SPECIES_BONE_WARDEN;
             level = 35 + Random() % 11;
+        }
+        if (!IsWildLevelAllowedByRepel(level))
+            return FALSE;
+
+        CreateWildMon(species, level);
+        BattleSetup_StartWildBattle();
+        return TRUE;
+    }
+
+    if (gMapHeader.mapLayoutId == LAYOUT_RUSTY_REALM)
+    {
+        s16 x, y;
+        u16 tile, species;
+        u8 level;
+
+        if (gPlayerPartyCount == 0 || !MetatileBehavior_IsTallGrass(curMetatileBehavior)
+         || Random() % 100 >= 12)
+            return FALSE;
+
+        PlayerGetDestCoords(&x, &y);
+        tile = MapGridGetMetatileIdAt(x, y);
+        if (tile == RUSTY_CASTLE_GRASS_METATILE && Random() % 100 < 75)
+        {
+            species = SPECIES_GHOSTIE;
+            level = 40 + Random() % 10;
+        }
+        else
+        {
+            species = SPECIES_MAW;
+            level = 36 + Random() % 10;
         }
         if (!IsWildLevelAllowedByRepel(level))
             return FALSE;

@@ -2511,3 +2511,15 @@ static const struct SpriteFrameImage sPicTable_Undersnake[] = {
 static const struct SpriteFrameImage sPicTable_Underqueen[] = {
     overworld_frame(gObjectEventPic_Underqueen, 4, 4, 0),
 };
+static const struct SpriteFrameImage sPicTable_RustyMaw[] = {
+    overworld_frame(gObjectEventPic_RustyMaw, 4, 4, 0),
+};
+static const struct SpriteFrameImage sPicTable_RustyGhostie[] = {
+    overworld_frame(gObjectEventPic_RustyGhostie, 4, 4, 0),
+};
+static const struct SpriteFrameImage sPicTable_RustyGhostKing[] = {
+    overworld_frame(gObjectEventPic_RustyGhostKing, 4, 4, 0),
+};
+static const struct SpriteFrameImage sPicTable_RustyLegendaryMachine[] = {
+    overworld_frame(gObjectEventPic_RustyLegendaryMachine, 4, 4, 0),
+};

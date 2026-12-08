@@ -1,4 +1,5 @@
 #include "global.h"
+#include "rusty_realm.h"
 #include "malloc.h"
 #include "battle_pyramid.h"
 #include "berry.h"
@@ -494,6 +495,10 @@ const u8 gInitialMovementTypeFacingDirections[] = {
 #define OBJ_EVENT_PAL_TAG_BONE_KING 0x1138
 #define OBJ_EVENT_PAL_TAG_UNDERSNAKE 0x1139
 #define OBJ_EVENT_PAL_TAG_UNDERQUEEN 0x113A
+#define OBJ_EVENT_PAL_TAG_RUSTY_MAW 0x113B
+#define OBJ_EVENT_PAL_TAG_RUSTY_GHOSTIE 0x113C
+#define OBJ_EVENT_PAL_TAG_RUSTY_GHOSTKING 0x113D
+#define OBJ_EVENT_PAL_TAG_RUSTY_MACHINE 0x113E
 #define OBJ_EVENT_PAL_TAG_NONE                    0x11FF
 
 #include "data/object_events/object_event_graphics_info_pointers.h"
@@ -562,6 +567,10 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_BoneKing, OBJ_EVENT_PAL_TAG_BONE_KING},
     {gObjectEventPal_Undersnake, OBJ_EVENT_PAL_TAG_UNDERSNAKE},
     {gObjectEventPal_Underqueen, OBJ_EVENT_PAL_TAG_UNDERQUEEN},
+    {gObjectEventPal_RustyMaw, OBJ_EVENT_PAL_TAG_RUSTY_MAW},
+    {gObjectEventPal_RustyGhostie, OBJ_EVENT_PAL_TAG_RUSTY_GHOSTIE},
+    {gObjectEventPal_RustyGhostKing, OBJ_EVENT_PAL_TAG_RUSTY_GHOSTKING},
+    {gObjectEventPal_RustyLegendaryMachine, OBJ_EVENT_PAL_TAG_RUSTY_MACHINE},
     {gObjectEventPal_Prower,                OBJ_EVENT_PAL_TAG_PROWER},
 #ifdef BUGFIX
     {NULL,                                  OBJ_EVENT_PAL_TAG_NONE},
@@ -1973,6 +1982,17 @@ const struct ObjectEventGraphicsInfo *GetObjectEventGraphicsInfo(u8 graphicsId)
        && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_FALSE_PRINCESS_CORRIDOR))))
         return &sObjectEventGraphicsInfo_FalseTerminal;
 
+    if (IsRustyRealmLayout(gMapHeader.mapLayoutId))
+    {
+        switch (graphicsId)
+        {
+        case OBJ_EVENT_GFX_RUSTY_MAW: return &sObjectEventGraphicsInfo_RustyMaw;
+        case OBJ_EVENT_GFX_RUSTY_GHOSTIE: return &sObjectEventGraphicsInfo_RustyGhostie;
+        case OBJ_EVENT_GFX_RUSTY_GHOSTKING: return &sObjectEventGraphicsInfo_RustyGhostKing;
+        case OBJ_EVENT_GFX_RUSTY_MACHINE: return &sObjectEventGraphicsInfo_RustyLegendaryMachine;
+        }
+    }
+
     if (gMapHeader.mapLayoutId == LAYOUT_UNDERWORLD
      || gMapHeader.mapLayoutId == LAYOUT_UNDERWORLD_PRISON
      || gMapHeader.mapLayoutId == LAYOUT_UNDERWORLD_CASTLE)
@@ -2686,6 +2706,14 @@ void InitObjectEventPalettes(u8 reflectionType)
         PatchObjectPalette(OBJ_EVENT_PAL_TAG_EVIL_PRINCESS, PALSLOT_NPC_1);
         PatchObjectPalette(OBJ_EVENT_PAL_TAG_EVIL_QUEEN, PALSLOT_NPC_2);
     }
+    if (IsRustyRealmLayout(gMapHeader.mapLayoutId))
+    {
+        PatchObjectPalette(OBJ_EVENT_PAL_TAG_RUSTY_MAW, PALSLOT_NPC_1);
+        PatchObjectPalette(OBJ_EVENT_PAL_TAG_RUSTY_GHOSTIE, PALSLOT_NPC_2);
+        PatchObjectPalette(OBJ_EVENT_PAL_TAG_RUSTY_GHOSTKING, PALSLOT_NPC_3);
+        PatchObjectPalette(OBJ_EVENT_PAL_TAG_RUSTY_MACHINE, PALSLOT_NPC_4);
+    }
+
     switch (gMapHeader.mapLayoutId)
     {
     case LAYOUT_UNDERWORLD:

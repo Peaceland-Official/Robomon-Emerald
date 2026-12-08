@@ -2255,6 +2255,14 @@ static const u8 sText_BoneWarden[] = _("Bone Warden");
 static const u8 sText_BoneKing[] = _("Bone King");
 static const u8 sText_Undersnake[] = _("Undersnake");
 static const u8 sText_Underqueen[] = _("Underqueen");
+static const u8 sText_Maw[] = _("Maw");
+static const u8 sText_LivingMaw[] = _("Living Maw");
+static const u8 sText_SacredMaw[] = _("SacredMaw");
+static const u8 sText_LightMaw[] = _("Light Maw");
+static const u8 sText_ShadowMaw[] = _("Shadow Maw");
+static const u8 sText_Ghostie[] = _("Ghostie");
+static const u8 sText_GhostKing[] = _("GhostKing");
+static const u8 sText_LegendaryMachine[] = _("Legendary Machine");
 static const u8 sText_Watcheree[] = _("WatchEree");
 static const u8 sText_EvilPrincess[] = _("Evil Princess");
 static const u8 sText_EvilQueen[] = _("Evil Queen");
@@ -2304,6 +2312,14 @@ static const struct
     {NATIONAL_DEX_BONE_KING, 87, 0, sText_BoneKing, sDexText_BoneKing},
     {NATIONAL_DEX_UNDERSNAKE, 88, 0, sText_Undersnake, sDexText_Undersnake},
     {NATIONAL_DEX_UNDERQUEEN, 89, 0, sText_Underqueen, sDexText_Underqueen},
+    {NATIONAL_DEX_MAW, 90, 0, sText_Maw, sDexText_Maw},
+    {NATIONAL_DEX_LIVING_MAW, 91, 0, sText_LivingMaw, sDexText_LivingMaw},
+    {NATIONAL_DEX_SACRED_MAW, 92, 0, sText_SacredMaw, sDexText_SacredMaw},
+    {NATIONAL_DEX_LIGHT_MAW, 93, 0, sText_LightMaw, sDexText_LightMaw},
+    {NATIONAL_DEX_SHADOW_MAW, 94, 0, sText_ShadowMaw, sDexText_ShadowMaw},
+    {NATIONAL_DEX_GHOSTIE, 95, 0, sText_Ghostie, sDexText_Ghostie},
+    {NATIONAL_DEX_GHOSTKING, 96, 0, sText_GhostKing, sDexText_GhostKing},
+    {NATIONAL_DEX_LEGENDARY_MACHINE, 97, 0, sText_LegendaryMachine, sDexText_LegendaryMachine},
     {NATIONAL_DEX_OLD_UNOWN_B, NATIONAL_DEX_OLD_UNOWN_B, 0, sText_Watcheree, NULL},
     {NATIONAL_DEX_BOB, NATIONAL_DEX_BOB, 0, sText_DexBOB, NULL},
     {NATIONAL_DEX_BORILLA, NATIONAL_DEX_BORILLA, 0, sText_DexBORILLA, NULL},
@@ -4596,6 +4612,39 @@ s8 GetSetPokedexFlag(u16 nationalDexNo, u8 caseID)
         return 0;
     }
 
+    if (nationalDexNo >= NATIONAL_DEX_MAW && nationalDexNo <= NATIONAL_DEX_LEGENDARY_MACHINE)
+    {
+        static const u16 seenFlags[] = {
+            FLAG_RUSTY_DEX_SEEN_MAW,
+            FLAG_RUSTY_DEX_SEEN_LIVING_MAW,
+            FLAG_RUSTY_DEX_SEEN_SACRED_MAW,
+            FLAG_RUSTY_DEX_SEEN_LIGHT_MAW,
+            FLAG_RUSTY_DEX_SEEN_SHADOW_MAW,
+            FLAG_RUSTY_DEX_SEEN_GHOSTIE,
+            FLAG_RUSTY_DEX_SEEN_GHOSTKING,
+            FLAG_RUSTY_DEX_SEEN_LEGENDARY_MACHINE,
+        };
+        static const u16 caughtFlags[] = {
+            FLAG_RUSTY_DEX_CAUGHT_MAW,
+            FLAG_RUSTY_DEX_CAUGHT_LIVING_MAW,
+            FLAG_RUSTY_DEX_CAUGHT_SACRED_MAW,
+            FLAG_RUSTY_DEX_CAUGHT_LIGHT_MAW,
+            FLAG_RUSTY_DEX_CAUGHT_SHADOW_MAW,
+            FLAG_RUSTY_DEX_CAUGHT_GHOSTIE,
+            FLAG_RUSTY_DEX_CAUGHT_GHOSTKING,
+            FLAG_RUSTY_DEX_CAUGHT_LEGENDARY_MACHINE,
+        };
+        u16 index = nationalDexNo - NATIONAL_DEX_MAW;
+        switch (caseID)
+        {
+        case FLAG_GET_SEEN: return FlagGet(seenFlags[index]);
+        case FLAG_GET_CAUGHT: return FlagGet(caughtFlags[index]);
+        case FLAG_SET_SEEN: FlagSet(seenFlags[index]); break;
+        case FLAG_SET_CAUGHT: FlagSet(seenFlags[index]); FlagSet(caughtFlags[index]); break;
+        }
+        return 0;
+    }
+
     if (nationalDexNo == NATIONAL_DEX_EVIL_PRINCESS || nationalDexNo == NATIONAL_DEX_EVIL_QUEEN)
     {
         u16 seen = nationalDexNo == NATIONAL_DEX_EVIL_PRINCESS ? FLAG_FALSE_PRINCESS_SEEN : FLAG_FALSE_QUEEN_SEEN;
@@ -4685,7 +4734,7 @@ static u16 CountStarterEvolutionRecords(u8 caseID)
     u16 dexNum;
     u16 count = GetSetPokedexFlag(NATIONAL_DEX_OLD_UNOWN_B, caseID);
 
-    for (dexNum = NATIONAL_DEX_BOB; dexNum <= NATIONAL_DEX_UNDERQUEEN; dexNum++)
+    for (dexNum = NATIONAL_DEX_BOB; dexNum <= NATIONAL_DEX_LEGENDARY_MACHINE; dexNum++)
         count += GetSetPokedexFlag(dexNum, caseID);
     return count;
 }

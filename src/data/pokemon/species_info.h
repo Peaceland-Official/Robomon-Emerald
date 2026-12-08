@@ -11989,4 +11989,92 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .eggGroups = {EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED},
         .abilities = {ABILITY_SHED_SKIN, ABILITY_NONE},
     },
+    [SPECIES_MAW] =
+    {
+        .baseHP = 72, .baseAttack = 66, .baseDefense = 62,
+        .baseSpeed = 71, .baseSpAttack = 83, .baseSpDefense = 70,
+        .types = {TYPE_GHOST, TYPE_GHOST},
+        .catchRate = 130, .expYield = 100,
+        .genderRatio = MON_GENDERLESS, .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP, .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = {EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED},
+        .abilities = {ABILITY_LEVITATE, ABILITY_NONE},
+    },
+    [SPECIES_LIVING_MAW] =
+    {
+        .baseHP = 72, .baseAttack = 66, .baseDefense = 62,
+        .baseSpeed = 71, .baseSpAttack = 83, .baseSpDefense = 70,
+        .types = {TYPE_GHOST, TYPE_GHOST},
+        .catchRate = 0, .expYield = 100,
+        .genderRatio = MON_GENDERLESS, .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP, .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = {EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED},
+        .abilities = {ABILITY_LEVITATE, ABILITY_NONE},
+    },
+    [SPECIES_SACRED_MAW] =
+    {
+        .baseHP = 82, .baseAttack = 78, .baseDefense = 108,
+        .baseSpeed = 61, .baseSpAttack = 108, .baseSpDefense = 95,
+        .types = {TYPE_GHOST, TYPE_STEEL},
+        .catchRate = 0, .expYield = 175,
+        .genderRatio = MON_GENDERLESS, .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP, .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = {EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED},
+        .abilities = {ABILITY_LEVITATE, ABILITY_NONE},
+    },
+    [SPECIES_LIGHT_MAW] =
+    {
+        .baseHP = 81, .baseAttack = 65, .baseDefense = 80,
+        .baseSpeed = 97, .baseSpAttack = 105, .baseSpDefense = 104,
+        .types = {TYPE_GHOST, TYPE_LIGHT},
+        .catchRate = 0, .expYield = 175,
+        .genderRatio = MON_GENDERLESS, .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP, .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = {EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED},
+        .abilities = {ABILITY_LEVITATE, ABILITY_NONE},
+    },
+    [SPECIES_SHADOW_MAW] =
+    {
+        .baseHP = 86, .baseAttack = 105, .baseDefense = 68,
+        .baseSpeed = 96, .baseSpAttack = 103, .baseSpDefense = 74,
+        .types = {TYPE_GHOST, TYPE_DARK},
+        .catchRate = 0, .expYield = 175,
+        .genderRatio = MON_GENDERLESS, .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP, .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = {EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED},
+        .abilities = {ABILITY_LEVITATE, ABILITY_NONE},
+    },
+    [SPECIES_GHOSTIE] =
+    {
+        .baseHP = 66, .baseAttack = 58, .baseDefense = 57,
+        .baseSpeed = 73, .baseSpAttack = 80, .baseSpDefense = 76,
+        .types = {TYPE_GHOST, TYPE_GHOST},
+        .catchRate = 115, .expYield = 100,
+        .genderRatio = MON_GENDERLESS, .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP, .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = {EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED},
+        .abilities = {ABILITY_LEVITATE, ABILITY_NONE},
+    },
+    [SPECIES_GHOSTKING] =
+    {
+        .baseHP = 96, .baseAttack = 100, .baseDefense = 90,
+        .baseSpeed = 89, .baseSpAttack = 114, .baseSpDefense = 99,
+        .types = {TYPE_GHOST, TYPE_DARK},
+        .catchRate = 24, .expYield = 175,
+        .genderRatio = MON_GENDERLESS, .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP, .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = {EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED},
+        .abilities = {ABILITY_LEVITATE, ABILITY_NONE},
+    },
+    [SPECIES_LEGENDARY_MACHINE] =
+    {
+        .baseHP = 106, .baseAttack = 99, .baseDefense = 118,
+        .baseSpeed = 77, .baseSpAttack = 123, .baseSpDefense = 107,
+        .types = {TYPE_STEEL, TYPE_PSYCHIC},
+        .catchRate = 12, .expYield = 220,
+        .genderRatio = MON_GENDERLESS, .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP, .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = {EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED},
+        .abilities = {ABILITY_CLEAR_BODY, ABILITY_NONE},
+    },
 };

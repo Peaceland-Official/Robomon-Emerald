@@ -3,6 +3,10 @@ RealmVoid_MapScripts::
     .byte 0
 
 RealmVoid_Load:
+    goto_if_unset FLAG_UNDERWORLD_DONE, RealmVoid_CheckRift
+    setflag FLAG_RUSTY_UNLOCKED
+    setmetatile 14, 3, 523, TRUE
+RealmVoid_CheckRift:
     goto_if_unset FLAG_SYS_GAME_CLEAR, RealmVoid_LoadDone
     goto_if_unset FLAG_FALSE_DONE, RealmVoid_LoadDone
     setmetatile 4, 3, 522, TRUE

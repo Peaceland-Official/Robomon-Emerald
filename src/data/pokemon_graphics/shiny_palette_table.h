@@ -456,4 +456,12 @@ const struct CompressedSpritePalette gMonShinyPaletteTable[] =
     SPECIES_SHINY_PAL(BONE_KING, gMonShinyPalette_BoneKing),
     SPECIES_SHINY_PAL(UNDERSNAKE, gMonShinyPalette_Undersnake),
     SPECIES_SHINY_PAL(UNDERQUEEN, gMonShinyPalette_Underqueen),
+    SPECIES_SHINY_PAL(MAW, gMonShinyPalette_Maw),
+    SPECIES_SHINY_PAL(LIVING_MAW, gMonShinyPalette_LivingMaw),
+    SPECIES_SHINY_PAL(SACRED_MAW, gMonShinyPalette_SacredMaw),
+    SPECIES_SHINY_PAL(LIGHT_MAW, gMonShinyPalette_LightMaw),
+    SPECIES_SHINY_PAL(SHADOW_MAW, gMonShinyPalette_ShadowMaw),
+    SPECIES_SHINY_PAL(GHOSTIE, gMonShinyPalette_Ghostie),
+    SPECIES_SHINY_PAL(GHOSTKING, gMonShinyPalette_GhostKing),
+    SPECIES_SHINY_PAL(LEGENDARY_MACHINE, gMonPalette_LegendaryMachine),
 };

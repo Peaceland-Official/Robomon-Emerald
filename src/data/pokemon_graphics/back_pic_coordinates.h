@@ -460,5 +460,13 @@ const struct MonCoords gMonBackPicCoords[] =
     [SPECIES_BONE_KING] = { .size = MON_COORDS_SIZE(64, 64), .y_offset = 0 },
     [SPECIES_UNDERSNAKE] = { .size = MON_COORDS_SIZE(64, 64), .y_offset = 0 },
     [SPECIES_UNDERQUEEN] = { .size = MON_COORDS_SIZE(64, 64), .y_offset = 0 },
+    [SPECIES_MAW] = { .size = MON_COORDS_SIZE(64, 64), .y_offset = 0 },
+    [SPECIES_LIVING_MAW] = { .size = MON_COORDS_SIZE(64, 64), .y_offset = 0 },
+    [SPECIES_SACRED_MAW] = { .size = MON_COORDS_SIZE(64, 64), .y_offset = 0 },
+    [SPECIES_LIGHT_MAW] = { .size = MON_COORDS_SIZE(64, 64), .y_offset = 0 },
+    [SPECIES_SHADOW_MAW] = { .size = MON_COORDS_SIZE(64, 64), .y_offset = 0 },
+    [SPECIES_GHOSTIE] = { .size = MON_COORDS_SIZE(64, 64), .y_offset = 0 },
+    [SPECIES_GHOSTKING] = { .size = MON_COORDS_SIZE(64, 64), .y_offset = 0 },
+    [SPECIES_LEGENDARY_MACHINE] = { .size = MON_COORDS_SIZE(64, 64), .y_offset = 0 },
 };
 
