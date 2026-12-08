@@ -1,5 +1,6 @@
 LittlerootTown_ProfessorBirchsLab_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, LittlerootTown_ProfessorBirchsLab_OnTransition
+	map_script MAP_SCRIPT_ON_LOAD, Postgame_LabDoorOnLoad
 	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, LittlerootTown_ProfessorBirchsLab_OnWarp
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, LittlerootTown_ProfessorBirchsLab_OnFrame
 	.byte 0
@@ -925,6 +926,7 @@ Robomon_Lab_Text_ReadyForMeeting:
 Robomon_Lab_WemAfterStarter::
 	lock
 	faceplayer
+	goto_if_set FLAG_ETERNAL_SANDS_CAUGHT, Postgame_Wem
 	msgbox Robomon_Lab_WemAfterStarterText, MSGBOX_DEFAULT
 	release
 	end

@@ -250,3 +250,6 @@ const u16 gMetatileAttributes_RealmVoidHub[] = INCBIN_U16("data/tilesets/seconda
 
 const u16 gMetatiles_EternalDesert[] = INCBIN_U16("data/tilesets/secondary/eternal_desert/metatiles.bin");
 const u16 gMetatileAttributes_EternalDesert[] = INCBIN_U16("data/tilesets/secondary/eternal_desert/metatile_attributes.bin");
+
+const u16 gMetatiles_RealmOfForces[] = INCBIN_U16("data/tilesets/secondary/realm_of_forces/metatiles.bin");
+const u16 gMetatileAttributes_RealmOfForces[] = INCBIN_U16("data/tilesets/secondary/realm_of_forces/metatile_attributes.bin");

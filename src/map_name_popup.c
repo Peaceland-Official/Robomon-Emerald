@@ -245,6 +245,9 @@ static const u8 sRealmName_Underworld[] = _("Underworld");
 static const u8 sRealmName_Rusty[] = _("Rusty Realm");
 static const u8 sRealmName_Corrupted[] = _("Corrupted Realm");
 static const u8 sRealmName_Desert[] = _("Eternal Desert");
+static const u8 sRealmName_Forces[] = _("Realm of the Forces");
+static const u8 sRealmName_ForcesFirst[] = _("Realm of");
+static const u8 sRealmName_ForcesSecond[] = _("the Forces");
 static const u8 sRealmName_Void[] = _("The Void");
 static const u8 sRealmName_Rift[] = _("Time Rift");
 static const u8 sRealmName_Skylands[] = _("Skylands");
@@ -268,6 +271,7 @@ static const u8 *GetRobomonArrivalBanner(u8 *theme)
     case LAYOUT_SKYLANDS_RESTORED: name = sRealmName_Skylands; style = MAPPOPUP_THEME_SKYLANDS; break;
 #ifdef LAYOUT_ETERNAL_DESERT
     case LAYOUT_ETERNAL_DESERT:  name = sRealmName_Desert;     style = MAPPOPUP_THEME_DESERT; break;
+    case LAYOUT_REALM_OF_FORCES: name = sRealmName_Forces;     style = MAPPOPUP_THEME_DESERT; break;
 #endif
     default: return NULL;
     }
@@ -459,7 +463,19 @@ static void ShowMapNamePopUpWindow(void)
     mapDisplayHeader[0] = EXT_CTRL_CODE_BEGIN;
     mapDisplayHeader[1] = EXT_CTRL_CODE_HIGHLIGHT;
     mapDisplayHeader[2] = TEXT_COLOR_TRANSPARENT;
-    AddTextPrinterParameterized(GetMapNamePopUpWindowId(), FONT_NARROW, mapDisplayHeader, x, 3, TEXT_SKIP_DRAW, NULL);
+    if (gMapHeader.mapLayoutId == LAYOUT_REALM_OF_FORCES)
+    {
+        StringCopy(withoutPrefixPtr, sRealmName_ForcesFirst);
+        x = GetStringCenterAlignXOffset(FONT_SMALL_NARROW, withoutPrefixPtr, 80);
+        AddTextPrinterParameterized(GetMapNamePopUpWindowId(), FONT_SMALL_NARROW, mapDisplayHeader, x, 0, TEXT_SKIP_DRAW, NULL);
+        StringCopy(withoutPrefixPtr, sRealmName_ForcesSecond);
+        x = GetStringCenterAlignXOffset(FONT_SMALL_NARROW, withoutPrefixPtr, 80);
+        AddTextPrinterParameterized(GetMapNamePopUpWindowId(), FONT_SMALL_NARROW, mapDisplayHeader, x, 8, TEXT_SKIP_DRAW, NULL);
+    }
+    else
+    {
+        AddTextPrinterParameterized(GetMapNamePopUpWindowId(), FONT_NARROW, mapDisplayHeader, x, 3, TEXT_SKIP_DRAW, NULL);
+    }
     CopyWindowToVram(GetMapNamePopUpWindowId(), COPYWIN_FULL);
 }
 

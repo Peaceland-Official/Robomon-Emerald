@@ -555,6 +555,8 @@ Etty_ChibiMayorDirectionsText:
 
 Etty_OnTransition:
     setflag FLAG_HIDE_ETTY_JADEN
+    goto_if_set FLAG_POSTGAME_JADEN_FAREWELL, Skylands_SetEttySprits
+    goto_if_set FLAG_ETERNAL_SANDS_CAUGHT, Etty_ShowJaden
     goto_if_set FLAG_CORRUPTED_BOSS_CAUGHT, Etty_ShowJaden
     goto_if_unset FLAG_ETERNAL_NORTH_LEAD, Skylands_SetEttySprits
 Etty_ShowJaden:
@@ -565,6 +567,7 @@ Etty_ShowJaden:
 Etty_TalkJaden::
     lock
     faceplayer
+    goto_if_set FLAG_ETERNAL_SANDS_CAUGHT, Postgame_Jaden
     msgbox Etty_JadenDesertText, MSGBOX_DEFAULT
     release
     end

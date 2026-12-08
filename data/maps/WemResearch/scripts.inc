@@ -1,0 +1,209 @@
+    .equ POSTGAME_DOOR_TOP, 670
+    .equ POSTGAME_DOOR_BOTTOM, 671
+    .equ POSTGAME_RIFT_TILE, 672
+
+Postgame_Jaden::
+    msgbox Postgame_JadenFarewellText, MSGBOX_DEFAULT
+    closemessage
+    setflag FLAG_POSTGAME_JADEN_FAREWELL
+    setflag FLAG_HIDE_ETTY_JADEN
+    removeobject LOCALID_ETTY_JADEN
+    release
+    end
+
+Postgame_Wem::
+    goto_if_unset FLAG_POSTGAME_JADEN_FAREWELL, Postgame_WemWait
+    goto_if_set FLAG_POSTGAME_WEM_BRIEFED, Postgame_WemReminder
+    msgbox Postgame_WemBriefingText, MSGBOX_DEFAULT
+    closemessage
+    setflag FLAG_POSTGAME_WEM_BRIEFED
+    call Postgame_DrawDoor
+    special DrawWholeMapView
+    release
+    end
+
+Postgame_WemWait:
+    msgbox Postgame_WemWaitText, MSGBOX_DEFAULT
+    release
+    end
+
+Postgame_WemReminder:
+    msgbox Postgame_WemReminderText, MSGBOX_DEFAULT
+    release
+    end
+
+Postgame_LabDoorOnLoad::
+    call_if_set FLAG_POSTGAME_WEM_BRIEFED, Postgame_DrawDoor
+    end
+
+Postgame_DrawDoor:
+    setmetatile 9, 0, POSTGAME_DOOR_TOP, TRUE
+    setmetatile 9, 1, POSTGAME_DOOR_BOTTOM, TRUE
+    setmetatile 9, 2, 514, FALSE
+    return
+
+Postgame_BackDoor::
+    goto_if_unset FLAG_POSTGAME_WEM_BRIEFED, Postgame_BackDoorInactive
+    lockall
+    warp MAP_WEM_RESEARCH, 6, 11
+    waitstate
+    end
+
+Postgame_BackDoorInactive:
+    end
+
+WemResearch_MapScripts::
+    map_script MAP_SCRIPT_ON_LOAD, Postgame_ResearchOnLoad
+    map_script MAP_SCRIPT_ON_TRANSITION, Postgame_ResearchOnTransition
+    .byte 0
+
+Postgame_ResearchOnLoad:
+    goto_if_unset FLAG_POSTGAME_RIFT_OPEN, Postgame_ResearchLoadDone
+    setmetatile 7, 4, POSTGAME_RIFT_TILE, TRUE
+Postgame_ResearchLoadDone:
+    end
+
+Postgame_ResearchOnTransition:
+    goto_if_unset FLAG_POSTGAME_RIFT_OPEN, Postgame_ResearchLoadDone
+    setobjectxyperm LOCALID_POSTGAME_TECH, 4, 4
+    end
+
+Postgame_ExitResearch::
+    lockall
+    warp MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB, 9, 2
+    waitstate
+    end
+
+Postgame_ResearchWem::
+    lock
+    faceplayer
+    goto_if_set FLAG_POSTGAME_RIFT_OPEN, Postgame_WemAfterOpening
+    msgbox Postgame_AskScientistText, MSGBOX_DEFAULT
+    release
+    end
+
+Postgame_WemAfterOpening:
+    msgbox Postgame_RiftIsReadyText, MSGBOX_DEFAULT
+    release
+    end
+
+Postgame_LabBriefing::
+    lockall
+    applywaitmovement LOCALID_POSTGAME_LEAD, Postgame_FacePlayer
+    goto_if_set FLAG_POSTGAME_RIFT_OPEN, Postgame_ResearchRepeat
+    msgbox Postgame_ReadingsText, MSGBOX_DEFAULT
+    closemessage
+    applywaitmovement LOCALID_POSTGAME_TECH, Postgame_FacePlayer
+    msgbox Postgame_DiscoveryText, MSGBOX_DEFAULT
+    closemessage
+    applywaitmovement LOCALID_POSTGAME_TECH, Postgame_OperateComputer
+    playse SE_SELECT
+    delay 20
+    playse SE_WARP_IN
+    setmetatile 7, 4, POSTGAME_RIFT_TILE, TRUE
+    special DrawWholeMapView
+    delay 40
+    msgbox Postgame_WemRiftText, MSGBOX_DEFAULT
+    closemessage
+    applymovement LOCALID_POSTGAME_LEAD, Postgame_FacePlayer
+    applymovement LOCALID_POSTGAME_TECH, Postgame_FacePlayer
+    applywaitmovement LOCALID_POSTGAME_WEM, Postgame_FacePlayer
+    delay 30
+    setflag FLAG_POSTGAME_RIFT_OPEN
+    setobjectxyperm LOCALID_POSTGAME_TECH, 4, 4
+    releaseall
+    end
+
+Postgame_ResearchRepeat:
+    msgbox Postgame_ResearchRepeatText, MSGBOX_DEFAULT
+    releaseall
+    end
+
+Postgame_EnterRift::
+    goto_if_unset FLAG_POSTGAME_RIFT_OPEN, Postgame_BackDoorInactive
+    lockall
+    warp MAP_REALM_OF_FORCES, 11, 17
+    waitstate
+    end
+
+Postgame_FacePlayer:
+    face_player
+    step_end
+
+Postgame_OperateComputer:
+    walk_up
+    face_up
+    step_end
+
+Postgame_JadenFarewellText:
+    .string "JADEN: Great job!\n"
+    .string "That's all the realms!\p"
+    .string "You should head back to\n"
+    .string "Professor Wem. I think he has\l"
+    .string "something to talk about.\p"
+    .string "I guess I'll see you sometime\n"
+    .string "later. I'm sure our paths will\l"
+    .string "cross again.\p"
+    .string "I hope my help made a difference.\n"
+    .string "I'll see you around. Bye-bye!$"
+
+Postgame_WemWaitText:
+    .string "PROF. WEM: Jaden was waiting for\n"
+    .string "you outside your house.$"
+
+Postgame_WemBriefingText:
+    .string "PROF. WEM: Great job!\n"
+    .string "That's all the realms. I think.\p"
+    .string "Our scientists picked up some\n"
+    .string "strange readings. They think\l"
+    .string "there might be another realm.\p"
+    .string "Come and check the back door.\n"
+    .string "Our scientists are through there.$"
+
+Postgame_WemReminderText:
+    .string "PROF. WEM: The scientists are\n"
+    .string "through the back door.$"
+
+Postgame_AskScientistText:
+    .string "PROF. WEM: Go on. Ask the\n"
+    .string "scientists what they found.$"
+
+Postgame_ReadingsText:
+    .string "SCIENTIST: We think we've found\n"
+    .string "another realm with more ROBOMON.\p"
+    .string "We've picked up at least ten\n"
+    .string "different signals so far.$"
+
+Postgame_DiscoveryText:
+    .string "SCIENTIST: Guys, I think I found\n"
+    .string "something!$"
+
+Postgame_WemRiftText:
+    .string "PROF. WEM: Well, guys, I think\n"
+    .string "we all know who should go inside.$"
+
+Postgame_RiftIsReadyText:
+    .string "PROF. WEM: Go in when you're\n"
+    .string "ready, {PLAYER}.$"
+
+Postgame_ResearchRepeatText:
+    .string "SCIENTIST: The portal is holding.\n"
+    .string "You can go through whenever\l"
+    .string "you're ready.$"
+
+Postgame_Tech::
+    lock
+    faceplayer
+    goto_if_set FLAG_POSTGAME_RIFT_OPEN, Postgame_TechAfterRift
+    msgbox Postgame_TechText, MSGBOX_DEFAULT
+    release
+    end
+
+Postgame_TechAfterRift:
+    msgbox Postgame_ResearchRepeatText, MSGBOX_DEFAULT
+    release
+    end
+
+Postgame_TechText:
+    .string "SCIENTIST: I'm checking the signal.\n"
+    .string "My colleague can fill you in.$"

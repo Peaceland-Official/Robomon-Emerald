@@ -174,6 +174,8 @@ gStdScripts_End::
 	.include "data/maps/CorruptedRealm/scripts.inc"
 	.include "data/maps/EttyNorthGate/scripts.inc"
 	.include "data/maps/EternalDesert/scripts.inc"
+	.include "data/maps/WemResearch/scripts.inc"
+	.include "data/maps/RealmOfForces/scripts.inc"
 	.include "data/scripts/corrupted_realm.inc"
 	.include "data/maps/FoodMarket/scripts.inc"
 	.include "data/maps/FoodMansion/scripts.inc"

@@ -1275,9 +1275,9 @@
 #define FLAG_DESERT_DEX_CAUGHT_SAGECLAW                         0x4D5
 #define FLAG_DESERT_DEX_CAUGHT_SAGE_REALM                       0x4D6
 #define FLAG_DESERT_DEX_CAUGHT_SANDS_OF_TIME                    0x4D7
-#define FLAG_UNUSED_0x4D8                                           0x4D8 // Unused Flag
-#define FLAG_UNUSED_0x4D9                                           0x4D9 // Unused Flag
-#define FLAG_UNUSED_0x4DA                                           0x4DA // Unused Flag
+#define FLAG_POSTGAME_JADEN_FAREWELL 0x4D8
+#define FLAG_POSTGAME_WEM_BRIEFED 0x4D9
+#define FLAG_POSTGAME_RIFT_OPEN 0x4DA
 #define FLAG_UNUSED_0x4DB                                           0x4DB // Unused Flag
 #define FLAG_UNUSED_0x4DC                                           0x4DC // Unused Flag
 #define FLAG_UNUSED_0x4DD                                           0x4DD // Unused Flag

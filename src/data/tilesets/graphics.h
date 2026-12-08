@@ -932,7 +932,7 @@ const u16 gTilesetPalettes_BrendansMaysHouse[][16] =
 	INCGFX_U16("data/tilesets/secondary/brendans_mays_house/palettes/15.pal", ".gbapal"),
 };
 
-const u32 gTilesetTiles_Lab[] = INCGFX_U32("data/tilesets/secondary/lab/tiles.png", ".4bpp.lz", "-num_tiles 500 -Wnum_tiles");
+const u32 gTilesetTiles_Lab[] = INCGFX_U32("data/tilesets/secondary/lab/tiles.png", ".4bpp.lz", "-num_tiles 512 -Wnum_tiles");
 
 const u16 gTilesetPalettes_Lab[][16] =
 {
@@ -1761,4 +1761,10 @@ const u16 gTilesetPalettes_EternalDesert[16][16] =
     [10] = INCGFX_U16("data/tilesets/secondary/eternal_desert/10.pal", ".gbapal"),
     [11] = INCGFX_U16("data/tilesets/secondary/eternal_desert/11.pal", ".gbapal"),
     [12] = INCGFX_U16("data/tilesets/secondary/eternal_desert/12.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_RealmOfForces[] = INCGFX_U32("data/tilesets/secondary/realm_of_forces/tiles.png", ".4bpp.lz");
+const u16 gTilesetPalettes_RealmOfForces[16][16] =
+{
+    [6] = INCGFX_U16("data/tilesets/secondary/realm_of_forces/gold.pal", ".gbapal"),
 };

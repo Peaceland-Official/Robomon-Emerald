@@ -989,3 +989,13 @@ const struct Tileset gTileset_EternalDesert =
     .tiles = gTilesetTiles_EternalDesert, .palettes = gTilesetPalettes_EternalDesert,
     .metatiles = gMetatiles_EternalDesert, .metatileAttributes = gMetatileAttributes_EternalDesert,
 };
+
+const struct Tileset gTileset_RealmOfForces =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RealmOfForces,
+    .palettes = gTilesetPalettes_RealmOfForces,
+    .metatiles = gMetatiles_RealmOfForces,
+    .metatileAttributes = gMetatileAttributes_RealmOfForces,
+};
