@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import re
 import struct
+from PIL import Image
 
 root = Path(__file__).resolve().parents[1]
 def read(path):
@@ -22,6 +23,15 @@ blocks = words(layout['blockdata_filepath'])
 assert len(blocks) == w * h and (w + 15) * (h + 14) <= 8944
 tilebank = words('data/tilesets/secondary/realm_void_hub/metatiles.bin')
 assert len(tilebank) % 8 == 0
+# Palette index 0 is transparent on the GBA and would expose the shared
+# building tileset's backdrop. The base layer and border must be opaque.
+atlas = Image.open(root / 'data/tilesets/secondary/realm_void_hub/tiles.png')
+for i in range(0, len(tilebank), 8):
+    for v in tilebank[i : i + 4]:
+        n = (v & 1023) - 512
+        x, y = n % 16 * 8, n // 16 * 8
+        assert all(color != 0 for count, color in atlas.crop((x, y, x + 8, y + 8)).getcolors())
+
 e = {(x['x'], x['y']): x['script'] for x in void['bg_events']}
 positions = dict(RustyRealm_Enter=(6,6), Underworld_Enter=(6,20), FoodRealm_Enter=(17,12),
                  RealmVoid_EnterChibi=(27,12), CorruptedRealm_Enter=(37,20),

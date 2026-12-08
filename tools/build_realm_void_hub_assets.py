@@ -21,7 +21,7 @@ rooms={
  'SAND':((34,2,42,7),(38,6),12,'SAND REALM'),
 }
 exit=(21,25); spawn=(21,24); rift=(24,22)
-common=['#080a18','#171c32','#222941','#2c344f','#343e5c','#495472','#667598','#a9b7d1']
+common=['#000000','#080a18','#222941','#2c344f','#343e5c','#495472','#667598','#a9b7d1']
 special={
  6:['#333352','#665c88','#c9b7ed','#808cc4','#453e6c','#9ba8e4','#d8deff','#f5f6ff'],
  7:['#76320f','#a8521b','#db853b','#b0adc0','#d4d0d7','#6c6a81','#8f4a1f','#f0a45b'],
@@ -35,12 +35,12 @@ def rgb(s): return tuple(bytes.fromhex(s[1:]))
 pals={k:[rgb(x) for x in common+v] for k,v in special.items()}
 for k,p in pals.items():
  (base/f'{k:02}.pal').write_text('JASC-PAL\n0100\n16\n'+'\n'.join(' '.join(map(str,x)) for x in p)+'\n')
-im=Image.new('P',(W*16,H*16)); px=ImageDraw.Draw(im)
+im=Image.new('P',(W*16,H*16),1); px=ImageDraw.Draw(im)
 palmap=[[6]*W for _ in range(H)]
 walk=set()
 # Sparse starpoints in the Void. Walkable areas are painted above them.
 for x,y in [(14,19),(65,19),(206,48),(223,79),(298,32),(389,51),(472,19),(520,79),(690,20),(706,152),(705,225),(653,139),(572,209),(526,233),(452,272),(373,250),(311,281),(233,265),(210,316),(23,185),(18,240),(70,202),(670,378),(482,407),(123,410),(43,389),(610,14),(354,108),(490,117),(543,164),(97,11),(255,30),(348,7),(699,343)]:
- px.point((x,y),fill=1);px.point((x+1,y),fill=1)
+ px.point((x,y),fill=2);px.point((x+1,y),fill=2)
 links=[
  [(6,7),(6,16)],
  [(8,17),(9,15),(10,14),(11,13),(12,12),(13,11),(14,11)],
@@ -185,7 +185,7 @@ def metatile(vals,bank,animated=False):
 # Reserve no-op black tile independently of the animated portal range.
 blank=bytes(64);td[blank]=len(tiles);tiles.append(blank)
 ptr=512+td[blank]
-b0=metatile([blank]*4,6)
+b0=metatile([bytes([1])*64]*4,6)
 blocks=[]
 for y in range(H):
  for x in range(W):
