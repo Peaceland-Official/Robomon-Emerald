@@ -254,7 +254,6 @@ static const u8 sTpFood[] = _("FOOD REALM");
 static const u8 sTpVoid[] = _("VOID");
 static const u8 sTpUnderworld[] = _("UNDERWORLD");
 static const u8 sTpRustyRealm[] = _("RUSTY REALM");
-static const u8 sTpRustyLocked[] = _("Finish the Underworld first.");
 static const u8 sTpSkyPart1[] = _("Part 1 - Bothanie & Leo");
 static const u8 sTpSkyPart2[] = _("Part 2 - Evil Princess");
 static const u8 sTpSkyCancel[] = _("Cancel");
@@ -403,9 +402,12 @@ static void TpApplyRealm(u8 realm)
         ShowCheatResult(sTpNeedStarter);
         return;
     }
-    if (realm == 9 && !FlagGet(FLAG_UNDERWORLD_DONE))
+    if (realm == 9)
     {
-        ShowCheatResult(sTpRustyLocked);
+        // This shortcut begins at the normal arrival point without advancing story flags.
+        SetWarpDestination(MAP_GROUP(MAP_RUSTY_REALM), MAP_NUM(MAP_RUSTY_REALM),
+                           WARP_ID_NONE, RUSTY_ARRIVAL_X, RUSTY_ARRIVAL_Y);
+        DoWarp();
         return;
     }
 
@@ -472,12 +474,6 @@ static void TpApplyRealm(u8 realm)
         map = MAP_UNDERWORLD;
         x = UNDERWORLD_ARRIVAL_X;
         y = UNDERWORLD_ARRIVAL_Y;
-        break;
-    case 9:
-        FlagSet(FLAG_RUSTY_UNLOCKED);
-        map = MAP_RUSTY_REALM;
-        x = RUSTY_ARRIVAL_X;
-        y = RUSTY_ARRIVAL_Y;
         break;
     }
     SetWarpDestination(MAP_GROUP(map), MAP_NUM(map), WARP_ID_NONE, x, y);
