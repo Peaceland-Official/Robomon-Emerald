@@ -4935,6 +4935,22 @@ void ItemUseCB_RareCandy(u8 taskId, TaskFunc task)
     }
     else
     {
+        u16 species = GetMonData(mon, MON_DATA_SPECIES);
+        if ((species == SPECIES_WALKER || species == SPECIES_HUNTER || species == SPECIES_FLYER)
+         && !GetMonData(mon, MON_DATA_SANITY_IS_EGG)
+         && CheckBagHasItem(*itemPtr, 1))
+        {
+            // Older saves could raise these forms to the cap before their evolutions were added.
+            u16 target = GetEvolutionTargetSpecies(mon, EVO_MODE_NORMAL, ITEM_NONE);
+            if (target != SPECIES_NONE)
+            {
+                PlaySE(SE_SELECT);
+                gCB2_AfterEvolution = gPartyMenu.exitCallback;
+                BeginEvolutionScene(mon, target, TRUE, gPartyMenu.slotId, *itemPtr);
+                FreePartyPointers();
+                return;
+            }
+        }
         cannotUseEffect = TRUE;
     }
     PlaySE(SE_SELECT);

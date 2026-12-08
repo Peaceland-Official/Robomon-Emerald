@@ -41,9 +41,10 @@ enum
     CHEAT_MAXGEAR,
     CHEAT_MAXPARTY,
     CHEAT_TPANYWHERE,
+    CHEAT_ALLCORRUPTEDMON,
 };
 
-static const u8 sCheatCodes[][12] =
+static const u8 sCheatCodes[][sizeof("ALLCORRUPTEDMON")] =
 {
     [CHEAT_RICHROBOT] = _("RICHROBOT"),
     [CHEAT_GEARUP] = _("GEARUP"),
@@ -56,6 +57,7 @@ static const u8 sCheatCodes[][12] =
     [CHEAT_MAXGEAR] = _("MAXGEAR"),
     [CHEAT_MAXPARTY] = _("MAXPARTY"),
     [CHEAT_TPANYWHERE] = _("TPANYWHERE"),
+    [CHEAT_ALLCORRUPTEDMON] = _("ALLCORRUPTEDMON"),
 };
 
 static const struct
@@ -82,7 +84,12 @@ static const u8 sCheatLevels[] = _("Level boost complete!");
 static const u8 sCheatNoEligible[] = _("No ROBOMON can gain levels.");
 static const u8 sCheatInvalidMon[] = _("Choose a ROBOMON below Lv100.");
 
-static EWRAM_DATA u8 sCheatEntry[12] = {0};
+static const u8 sCheatCorruptedReceived[] = _("Corrupted ROBOMON received!\nCheck your party and Box.");
+static const u8 sCheatCorruptedAlreadyOwned[] = _("You already have all eight\nCorrupted ROBOMON.");
+static const u8 sCheatCorruptedStorageFull[] = _("Free up space in your party\nor Box first.");
+static const u8 sCheatCorruptedGiveFailed[] = _("Couldn't give every ROBOMON.\nCheck your party and Box.");
+
+static EWRAM_DATA u8 sCheatEntry[sizeof(sCheatCodes[0])] = {0};
 static EWRAM_DATA u8 sSelectedCheatSlot = 0;
 
 static bool8 CanGainLevels(u8 slot)
@@ -177,6 +184,8 @@ void ApplyRobomonMaxGear(void)
     StartRobomonLevelBatch(targets, CB2_ReturnToFieldContinueScript);
 }
 
+static void GiveCorruptedRoster(void);
+
 static void CB2_ApplyRobomonCheat(void)
 {
     u8 code;
@@ -224,6 +233,9 @@ static void CB2_ApplyRobomonCheat(void)
     case CHEAT_MAXGEAR:
         SelectRobomonForLevelBatch(CB2_MaxGearChosen);
         break;
+    case CHEAT_ALLCORRUPTEDMON:
+        GiveCorruptedRoster();
+        break;
     default:
         ShowCheatResult(sCheatUnknown);
         break;
@@ -243,6 +255,7 @@ static const struct ListMenuItem sSelectableCheats[] =
     {sCheatCodes[CHEAT_MAXGEAR], CHEAT_MAXGEAR},
     {sCheatCodes[CHEAT_MAXPARTY], CHEAT_MAXPARTY},
     {sCheatCodes[CHEAT_TPANYWHERE], CHEAT_TPANYWHERE},
+    {sCheatCodes[CHEAT_ALLCORRUPTEDMON], CHEAT_ALLCORRUPTEDMON},
 };
 
 
@@ -349,6 +362,68 @@ static bool8 TpOwnsSpecies(u16 species)
             if (GetBoxMonDataAt(b, i, MON_DATA_SPECIES) == species)
                 return TRUE;
     return FALSE;
+}
+
+static void GiveCorruptedRoster(void)
+{
+    static const struct { u16 species; u8 level; } roster[] =
+    {
+        {SPECIES_WALKER, 60},
+        {SPECIES_CRAWLER, 60},
+        {SPECIES_HUNTER, 60},
+        {SPECIES_PINCER, 60},
+        {SPECIES_FLYER, 60},
+        {SPECIES_AIR_BITER, 60},
+        {SPECIES_CORRUPTED_SKELETON, 60},
+        {SPECIES_CORRUPTED_ONE, 90},
+    };
+    bool8 missing[ARRAY_COUNT(roster)] = {0};
+    u8 i, needed = 0;
+    u16 freeSlots = 0;
+    struct Pokemon mon;
+
+    // Don't substitute the reward for a proper starter on a new save.
+    if (!CalculatePlayerPartyCount())
+    {
+        ShowCheatResult(sTpNeedStarter);
+        return;
+    }
+
+    for (i = 0; i < ARRAY_COUNT(roster); i++)
+    {
+        missing[i] = !TpOwnsSpecies(roster[i].species);
+        needed += missing[i];
+    }
+    if (needed == 0)
+    {
+        ShowCheatResult(sCheatCorruptedAlreadyOwned);
+        return;
+    }
+    // Match GiveMonToPlayer's actual occupancy checks, including eggs.
+    for (i = 0; i < PARTY_SIZE; i++)
+        freeSlots += GetMonData(&gPlayerParty[i], MON_DATA_SPECIES) == SPECIES_NONE;
+    for (i = 0; i < TOTAL_BOXES_COUNT; i++)
+        freeSlots += IN_BOX_COUNT - CountMonsInBox(i);
+    if (needed > freeSlots)
+    {
+        ShowCheatResult(sCheatCorruptedStorageFull);
+        return;
+    }
+
+    for (i = 0; i < ARRAY_COUNT(roster); i++)
+    {
+        if (!missing[i])
+            continue;
+        CreateMon(&mon, roster[i].species, roster[i].level, USE_RANDOM_IVS, FALSE, 0, OT_ID_PLAYER_ID, 0);
+        if (GiveMonToPlayer(&mon) == MON_CANT_GIVE)
+        {
+            ShowCheatResult(sCheatCorruptedGiveFailed);
+            return;
+        }
+    }
+    // The Corrupted Realm challenge checks Robodex catch flags; keep the
+    // normal challenge and all its story rewards untouched by this cheat.
+    ShowCheatResult(sCheatCorruptedReceived);
 }
 
 static bool8 TpNeedsStoryMon(u16 species)

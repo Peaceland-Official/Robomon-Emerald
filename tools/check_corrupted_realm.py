@@ -72,6 +72,13 @@ assert re.search(r"B_OUTCOME_WON[^\n]*\n[^\n]*CorruptedRealm_RetryText[^\n]*\n\s
 ws=contents("src/wild_encounter.c")
 grass=ws.split("if (gMapHeader.mapLayoutId == LAYOUT_CORRUPTED_REALM)",1)[1].split("if (gMapHeader.mapLayoutId",1)[0]
 assert all(f"SPECIES_{name}" in grass for name in names)
+evos = contents("src/data/pokemon/evolution.h")
+for base, evolved in (("WALKER", "CRAWLER"), ("HUNTER", "PINCER"), ("FLYER", "AIR_BITER")):
+    assert f"[SPECIES_{base}] = {{{{EVO_LEVEL, 30, SPECIES_{evolved}}}}}" in evos
+assert '"ALLCORRUPTEDMON"' in tp
+gift = tp.split("static void GiveCorruptedRoster(void)\n{", 1)[1].split("static bool8 TpNeedsStoryMon", 1)[0]
+assert tuple(re.findall(r"\{SPECIES_(\w+), \d+\}", gift)) == (*names, "CORRUPTED_SKELETON", "CORRUPTED_ONE")
+assert "GiveMonToPlayer" in gift and "needed > freeSlots" in gift and "FlagSet(" not in gift
 assert "MetatileBehavior_IsTallGrass" in grass and "SPECIES_CORRUPTED_ONE" not in grass
 assert "SPECIES_CORRUPTED_ONE, 90" in ws.split("MAP_TIME_RIFT",1)[1].split("LAYOUT_CHIBI_VERSE",1)[0]
 assert "species == SPECIES_CORRUPTED_ONE" in contents("src/script_pokemon_util.c")
