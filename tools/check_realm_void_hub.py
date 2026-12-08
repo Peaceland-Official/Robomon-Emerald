@@ -16,7 +16,7 @@ def words(path):
 
 void = json.loads(read('data/maps/RealmVoid/map.json'))
 rift = json.loads(read('data/maps/TimeRift/map.json'))
-assert void['layout'] == 'LAYOUT_REALM_VOID_COMPACT' and rift['layout'] == 'LAYOUT_REALM_VOID'
+assert void['layout'] == 'LAYOUT_REALM_VOID_SCREEN' and rift['layout'] == 'LAYOUT_REALM_VOID'
 layouts = json.loads(read('data/layouts/layouts.json'))['layouts']
 layout = next(k for k in layouts if k['id'] == void['layout'])
 w, h = layout['width'], layout['height']
@@ -34,16 +34,16 @@ for i in range(0, len(tilebank), 8):
         assert all(color != 0 for count, color in atlas.crop((x, y, x + 8, y + 8)).getcolors())
 
 e = {(x['x'], x['y']): x['script'] for x in void['bg_events']}
-positions = dict(RustyRealm_Enter=(5,5), Underworld_Enter=(5,14), FoodRealm_Enter=(11,9),
-                 RealmVoid_EnterChibi=(21,9), CorruptedRealm_Enter=(27,14),
-                 FalsePrincess_EnterRift=(19,15), RealmVoid_Return=(16,18))
+positions = dict(RustyRealm_Enter=(2,2), Underworld_Enter=(2,6), FoodRealm_Enter=(6,3),
+                 RealmVoid_EnterChibi=(10,3), CorruptedRealm_Enter=(12,6),
+                 FalsePrincess_EnterRift=(9,7), RealmVoid_Return=(7,8))
 assert e == {p:k for k,p in positions.items()}
-assert (w,h) == (33,21)
+assert (w,h) == (15,10)
 prev_layout = next(k for k in layouts if k['id'] == 'LAYOUT_REALM_VOID_HUB')
 assert (prev_layout['width'],prev_layout['height']) == (45,27)
 assert prev_layout['blockdata_filepath'] != layout['blockdata_filepath']
 walk = {(x,y) for y in range(h) for x in range(w) if blocks[y*w+x] >> 10 == 12}
-spawn = (16,17)
+spawn = (7,6)
 seen = {spawn}
 dist = {spawn: 0}
 q = deque([spawn])
@@ -54,7 +54,11 @@ while q:
             seen.add(p)
             dist[p] = dist[x,y] + 1
             q.append(p)
-assert walk == seen == {(x,y) for y in range(h) for x in range(w)} - e.keys()
+assert walk == seen == {(x,y) for y in range(1,h-1) for x in range(1,w-1)} - e.keys()
+# Main portals are separated by at least four tiles, even on one screen.
+main = list(positions.values())[:5]
+assert all(abs(x-u)+abs(y-v)>=4 for i,(x,y) in enumerate(main) for u,v in main[i+1:])
+assert "IsSingleScreenVoid" in read("src/field_camera.c")
 # The map and border render fully black outside rings.
 plain = [blocks[y*w+x] for x,y in walk]
 plain += words(layout['border_filepath'])
@@ -69,7 +73,7 @@ for tile in set(plain):
 for x,y in e:
     assert (x,y) not in walk
     approach = [(x+dx,y+dy) for dx,dy in ((0,1),(0,-1),(1,0),(-1,0)) if (x+dx,y+dy) in seen]
-    assert approach and min(dist[p] for p in approach) <= 22
+    assert approach and min(dist[p] for p in approach) <= 8
 for name,bank in zip(list(positions)[:5],range(7,12)):
     x,y = positions[name]
     tile = (blocks[y*w+x] & 1023) - 512
@@ -96,9 +100,9 @@ for name in list(positions)[:5]:
         xx, yy = k % 16 * 8, k // 16 * 8
         ring.paste(atlas.crop((xx, yy, xx+8, yy+8)), (i%2*8, i//2*8))
     assert ring.tobytes() == portal.tobytes(), name
-assert 'gMapHeader.mapLayoutId != LAYOUT_REALM_VOID_COMPACT' in read('src/fieldmap.c')
+assert 'gMapHeader.mapLayoutId != LAYOUT_REALM_VOID_SCREEN' in read('src/fieldmap.c')
 assert 'FlagSet(FLAG_CORRUPTED_TP_ACCESS)' in read('src/robomon_progression.c')
-assert 'migrateVoid = gMapHeader.mapLayoutId == LAYOUT_REALM_VOID_COMPACT' in read('src/overworld.c')
+assert 'migrateVoid = gMapHeader.mapLayoutId == LAYOUT_REALM_VOID_SCREEN' in read('src/overworld.c')
 assert 'RealmVoid_SandReserved' not in read('data/maps/RealmVoid/scripts.inc')
 assert all('Desert' not in script and 'Sand' not in script for script in e.values())
-print('PASS: compact 33x21 Void, exact portal graphics and colours, all approaches within 22 steps, no desert link.')
+print('PASS: fixed-screen 15x10 Void, exact portal graphics and colours, all approaches within 8 steps, no desert link.')

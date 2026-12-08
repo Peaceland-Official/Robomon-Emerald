@@ -262,7 +262,7 @@ static const u8 *GetRobomonArrivalBanner(u8 *theme)
     case LAYOUT_UNDERWORLD:      name = sRealmName_Underworld; style = MAPPOPUP_THEME_UNDERWORLD; break;
     case LAYOUT_RUSTY_REALM:     name = sRealmName_Rusty;      style = MAPPOPUP_THEME_RUSTY; break;
     case LAYOUT_CORRUPTED_REALM: name = sRealmName_Corrupted;  style = MAPPOPUP_THEME_CORRUPTED; break;
-    case LAYOUT_REALM_VOID_COMPACT:  name = sRealmName_Void;       style = MAPPOPUP_THEME_VOID; break;
+    case LAYOUT_REALM_VOID_SCREEN:  name = sRealmName_Void;       style = MAPPOPUP_THEME_VOID; break;
     case LAYOUT_REALM_VOID:      name = sRealmName_Rift;       style = MAPPOPUP_THEME_RIFT; break;
     case LAYOUT_SKYLANDS_DESTROYED:
     case LAYOUT_SKYLANDS_RESTORED: name = sRealmName_Skylands; style = MAPPOPUP_THEME_SKYLANDS; break;

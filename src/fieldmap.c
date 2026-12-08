@@ -75,7 +75,7 @@ void InitMapFromSavedGame(void)
     SetOccupiedSecretBaseEntranceMetatiles(gMapHeader.events);
     // These layouts rebuild their map edits on load. Keep the saved
     // position, but don't restore stale scenery or collision from old ROMs.
-    if (gMapHeader.mapLayoutId != LAYOUT_REALM_VOID_COMPACT
+    if (gMapHeader.mapLayoutId != LAYOUT_REALM_VOID_SCREEN
      && gMapHeader.mapLayoutId != LAYOUT_ETTY
      && gMapHeader.mapLayoutId != LAYOUT_ETTY_NORTH_GATE
      && gMapHeader.mapLayoutId != LAYOUT_ETERNAL_DESERT)

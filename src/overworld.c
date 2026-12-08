@@ -63,6 +63,7 @@
 #include "frontier_util.h"
 #include "constants/abilities.h"
 #include "constants/flags.h"
+#include "constants/event_objects.h"
 #include "constants/layouts.h"
 #include "constants/map_types.h"
 #include "constants/region_map_sections.h"
@@ -1719,6 +1720,46 @@ static void FieldCB_FadeTryShowMapPopup(void)
     FieldCB_WarpExitFadeFromBlack();
 }
 
+static void MigrateEttyJadenGraphics(void)
+{
+    struct ObjectEventTemplate *templates = gSaveBlock1Ptr->objectEventTemplates;
+    const struct WarpData *location = &gSaveBlock1Ptr->location;
+    u8 localId = 0;
+    u8 i;
+
+    if (location->mapGroup != MAP_GROUP(MAP_ETTY) || location->mapNum != MAP_NUM(MAP_ETTY))
+        return;
+
+    // Only Jaden's graphics were changed. Keep all saved positions and state.
+    for (i = 0; i < OBJECT_EVENT_TEMPLATES_COUNT; i++)
+    {
+        if (templates[i].flagId == FLAG_HIDE_ETTY_JADEN)
+        {
+            localId = templates[i].localId;
+            if (templates[i].graphicsId == OBJ_EVENT_GFX_CAMPER)
+                templates[i].graphicsId = OBJ_EVENT_GFX_MAN_4;
+            break;
+        }
+    }
+    if (localId == 0)
+        return;
+
+    for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
+    {
+        struct ObjectEvent *object = &gObjectEvents[i];
+        struct ObjectEvent *saved = &gSaveBlock1Ptr->objectEvents[i];
+
+        if (object->active && object->localId == localId
+         && object->mapGroup == MAP_GROUP(MAP_ETTY) && object->mapNum == MAP_NUM(MAP_ETTY)
+         && object->graphicsId == OBJ_EVENT_GFX_CAMPER)
+            object->graphicsId = OBJ_EVENT_GFX_MAN_4;
+        if (saved->active && saved->localId == localId
+         && saved->mapGroup == MAP_GROUP(MAP_ETTY) && saved->mapNum == MAP_NUM(MAP_ETTY)
+         && saved->graphicsId == OBJ_EVENT_GFX_CAMPER)
+            saved->graphicsId = OBJ_EVENT_GFX_MAN_4;
+    }
+}
+
 void CB2_ContinueSavedGame(void)
 {
     u8 trainerHillMapId;
@@ -1732,10 +1773,11 @@ void CB2_ContinueSavedGame(void)
         ResetWinStreaks();
 
     LoadSaveblockMapHeader();
+    MigrateEttyJadenGraphics();
     // Previous Void layouts have different dimensions and portal coordinates.
-    // Bring saves from either earlier version to the compact hub entrance.
-    migrateVoid = gMapHeader.mapLayoutId == LAYOUT_REALM_VOID_COMPACT
-               && gSaveBlock1Ptr->mapLayoutId != LAYOUT_REALM_VOID_COMPACT;
+    // Bring saves from any earlier version to the one-screen hub entrance.
+    migrateVoid = gMapHeader.mapLayoutId == LAYOUT_REALM_VOID_SCREEN
+               && gSaveBlock1Ptr->mapLayoutId != LAYOUT_REALM_VOID_SCREEN;
     // Older saves inside Wem's lab can still have the removed rival and the
     // old starter-board object IDs. Rebuild the objects at the saved tile.
     migrateLab = gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB)

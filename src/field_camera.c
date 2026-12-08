@@ -1,4 +1,5 @@
 #include "global.h"
+#include "constants/layouts.h"
 #include "berry.h"
 #include "bike.h"
 #include "field_camera.h"
@@ -36,6 +37,7 @@ static void CameraPanningCB_PanAhead(void);
 static struct FieldCameraOffset sFieldCameraOffset;
 static s16 sHorizontalCameraPan;
 static s16 sVerticalCameraPan;
+static s16 sVoidSpriteOffsetX, sVoidSpriteOffsetY;
 static bool8 sBikeCameraPanFlag;
 static void (*sFieldCameraPanningCallback)(void);
 
@@ -66,16 +68,33 @@ static void AddCameraPixelOffset(struct FieldCameraOffset *cameraOffset, u32 xOf
     cameraOffset->yPixelOffset += yOffset;
 }
 
+static bool8 IsSingleScreenVoid(void)
+{
+    return gMapHeader.mapLayoutId == LAYOUT_REALM_VOID_SCREEN;
+}
+
 void ResetFieldCamera(void)
 {
     ResetCameraOffset(&sFieldCameraOffset);
+    if (IsSingleScreenVoid())
+    {
+        // Keep sprite motion in world coordinates despite the fixed backdrop.
+        // Return-from-menu sprite rebuilds may still use the prior camera offset.
+        sVoidSpriteOffsetX = (gSaveBlock1Ptr->pos.x - MAP_OFFSET) * 16 + (s16)gTotalCameraPixelOffsetX;
+        sVoidSpriteOffsetY = (gSaveBlock1Ptr->pos.y - MAP_OFFSET) * 16 + (s16)gTotalCameraPixelOffsetY;
+    }
 }
 
 void FieldUpdateBgTilemapScroll(void)
 {
     u32 r4, r5;
-    r5 = sFieldCameraOffset.xPixelOffset + sHorizontalCameraPan;
-    r4 = sVerticalCameraPan + sFieldCameraOffset.yPixelOffset + 8;
+    if (IsSingleScreenVoid())
+        r4 = r5 = 0;
+    else
+    {
+        r5 = sFieldCameraOffset.xPixelOffset + sHorizontalCameraPan;
+        r4 = sVerticalCameraPan + sFieldCameraOffset.yPixelOffset + 8;
+    }
 
     SetGpuReg(REG_OFFSET_BG1HOFS, r5);
     SetGpuReg(REG_OFFSET_BG1VOFS, r4);
@@ -87,13 +106,21 @@ void FieldUpdateBgTilemapScroll(void)
 
 void GetCameraOffsetWithPan(s16 *x, s16 *y)
 {
+    if (IsSingleScreenVoid())
+    {
+        *x = *y = 0;
+        return;
+    }
     *x = sFieldCameraOffset.xPixelOffset + sHorizontalCameraPan;
     *y = sFieldCameraOffset.yPixelOffset + sVerticalCameraPan + 8;
 }
 
 void DrawWholeMapView(void)
 {
-    DrawWholeMapViewInternal(gSaveBlock1Ptr->pos.x, gSaveBlock1Ptr->pos.y, gMapHeader.mapLayout);
+    if (IsSingleScreenVoid())
+        DrawWholeMapViewInternal(MAP_OFFSET, MAP_OFFSET, gMapHeader.mapLayout);
+    else
+        DrawWholeMapViewInternal(gSaveBlock1Ptr->pos.x, gSaveBlock1Ptr->pos.y, gMapHeader.mapLayout);
     sFieldCameraOffset.copyBGToVRAM = TRUE;
 }
 
@@ -311,7 +338,7 @@ static void DrawMetatile(s32 metatileLayerType, const u16 *tiles, u16 offset)
 
 static s32 MapPosToBgTilemapOffset(struct FieldCameraOffset *cameraOffset, s32 x, s32 y)
 {
-    x -= gSaveBlock1Ptr->pos.x;
+    x -= IsSingleScreenVoid() ? MAP_OFFSET : gSaveBlock1Ptr->pos.x;
     x *= 2;
     if (x >= 32 || x < 0)
         return -1;
@@ -319,7 +346,7 @@ static s32 MapPosToBgTilemapOffset(struct FieldCameraOffset *cameraOffset, s32 x
     if (x >= 32)
         x -= 32;
 
-    y = (y - gSaveBlock1Ptr->pos.y) * 2;
+    y = (y - (IsSingleScreenVoid() ? MAP_OFFSET : gSaveBlock1Ptr->pos.y)) * 2;
     if (y >= 32 || y < 0)
         return -1;
     y = y + cameraOffset->yTileOffset;
@@ -416,11 +443,15 @@ void CameraUpdate(void)
         UpdateObjectEventsForCameraUpdate(deltaX, deltaY);
         RotatingGatePuzzleCameraUpdate(deltaX, deltaY);
         SetBerryTreesSeen();
-        AddCameraTileOffset(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
-        RedrawMapSlicesForCameraUpdate(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
+        if (!IsSingleScreenVoid())
+        {
+            AddCameraTileOffset(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
+            RedrawMapSlicesForCameraUpdate(&sFieldCameraOffset, deltaX * 2, deltaY * 2);
+        }
     }
 
-    AddCameraPixelOffset(&sFieldCameraOffset, movementSpeedX, movementSpeedY);
+    if (!IsSingleScreenVoid())
+        AddCameraPixelOffset(&sFieldCameraOffset, movementSpeedX, movementSpeedY);
     gTotalCameraPixelOffsetX -= movementSpeedX;
     gTotalCameraPixelOffsetY -= movementSpeedY;
 }
@@ -455,6 +486,12 @@ void InstallCameraPanAheadCallback(void)
 
 void UpdateCameraPanning(void)
 {
+    if (IsSingleScreenVoid())
+    {
+        gSpriteCoordOffsetX = sVoidSpriteOffsetX;
+        gSpriteCoordOffsetY = sVoidSpriteOffsetY;
+        return;
+    }
     if (sFieldCameraPanningCallback != NULL)
         sFieldCameraPanningCallback();
     //Update sprite offset of overworld objects

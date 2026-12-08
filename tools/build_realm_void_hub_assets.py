@@ -10,17 +10,17 @@ from robomon_portal_art import draw_portal
 from pathlib import Path
 from collections import deque
 import json, struct, sys
-W,H=33,21
+W,H=15,10
 base=Path('data/tilesets/secondary/realm_void_hub'); base.mkdir(parents=True,exist_ok=True)
-mapping=Path('data/layouts/RealmVoidCompact'); mapping.mkdir(parents=True,exist_ok=True)
+mapping=Path('data/layouts/RealmVoidScreen'); mapping.mkdir(parents=True,exist_ok=True)
 rooms={
- 'RUSTY':((5,5),7),
- 'UNDERWORLD':((5,14),8),
- 'FOOD':((11,9),9),
- 'CHIBI':((21,9),10),
- 'CORRUPTED':((27,14),11),
+ 'RUSTY':((2,2),7),
+ 'UNDERWORLD':((2,6),8),
+ 'FOOD':((6,3),9),
+ 'CHIBI':((10,3),10),
+ 'CORRUPTED':((12,6),11),
 }
-exit=(16,18); spawn=(16,17); rift=(19,15)
+exit=(7,8); spawn=(7,6); rift=(9,7)
 # Index 0 is transparent; index 3 is opaque black.
 common=['#000000']*8
 special={
@@ -36,11 +36,11 @@ def rgb(s): return tuple(bytes.fromhex(s[1:]))
 pals={k:[rgb(x) for x in common+v] for k,v in special.items()}
 for k,p in pals.items():
  (base/f'{k:02}.pal').write_text('JASC-PAL\n0100\n16\n'+'\n'.join(' '.join(map(str,x)) for x in p)+'\n')
-# The sketch specifies portal positions only. Every non-portal tile can be
-# crossed, without invisible corridor walls or visible platforms.
+# The sketch specifies portal positions only. The outer tile of black space
+# keeps the player fully visible; all interior floor tiles are traversable.
 im=Image.new('P',(W*16,H*16),3)
 palmap=[[6]*W for _ in range(H)]
-walk={(x,y) for y in range(H) for x in range(W)}
+walk={(x,y) for y in range(1,H-1) for x in range(1,W-1)}
 portal_names={**rooms,'RETURN':(exit,6),'RIFT':(rift,6)}
 for (x,y),bank in portal_names.values():
  palmap[y][x]=bank

@@ -4414,7 +4414,7 @@
     {
       "id": "LAYOUT_ETTY",
       "name": "Etty_Layout",
-      "width": 96,
+      "width": 120,
       "height": 28,
       "primary_tileset": "gTileset_General",
       "secondary_tileset": "gTileset_EternalDesert",
@@ -4930,6 +4930,16 @@
       "secondary_tileset": "gTileset_RealmVoidHub",
       "border_filepath": "data/layouts/RealmVoidCompact/border.bin",
       "blockdata_filepath": "data/layouts/RealmVoidCompact/map.bin"
+    },
+    {
+      "id": "LAYOUT_REALM_VOID_SCREEN",
+      "name": "RealmVoidScreen_Layout",
+      "width": 15,
+      "height": 10,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_RealmVoidHub",
+      "border_filepath": "data/layouts/RealmVoidScreen/border.bin",
+      "blockdata_filepath": "data/layouts/RealmVoidScreen/map.bin"
     }
   ]
 }
