@@ -5,7 +5,7 @@ Run from the repository root with Pillow. Optionally pass a PNG path to
 preview the complete map. Check printed positions/tile IDs against
 include/constants/realm_void.h if changing the layout or portal placement.
 """
-from PIL import Image, ImageDraw
+from PIL import Image
 from pathlib import Path
 from collections import deque
 import json, struct, sys
@@ -13,15 +13,16 @@ W,H=45,27
 base=Path('data/tilesets/secondary/realm_void_hub'); base.mkdir(parents=True,exist_ok=True)
 mapping=Path('data/layouts/RealmVoidHub'); mapping.mkdir(parents=True,exist_ok=True)
 rooms={
- 'RUSTY':((2,2,10,7),(6,6),7,'RUSTY REALM'),
- 'UNDERWORLD':((2,16,10,21),(6,20),8,'UNDERWORLD'),
- 'FOOD':((13,8,21,13),(17,12),9,'FOOD REALM'),
- 'CHIBI':((23,8,31,13),(27,12),10,'CHIBI VERSE'),
- 'CORRUPTED':((33,16,41,21),(37,20),11,'CORRUPTED REALM'),
- 'SAND':((34,2,42,7),(38,6),12,'SAND REALM'),
+ 'RUSTY':((6,6),7),
+ 'UNDERWORLD':((6,20),8),
+ 'FOOD':((17,12),9),
+ 'CHIBI':((27,12),10),
+ 'CORRUPTED':((37,20),11),
+ 'SAND':((38,6),12),
 }
 exit=(21,25); spawn=(21,24); rift=(24,22)
-common=['#000000','#080a18','#222941','#2c344f','#343e5c','#495472','#667598','#a9b7d1']
+# Index 0 is transparent; index 3 is opaque black.
+common=['#000000']*8
 special={
  6:['#8ac0d7','#636da9','#f3e7bd','#f0ebf2','#b8dc8c','#899f70','#f3e7bd','#f0ebf2'],
  7:['#ae591e','#79370f','#dc8b48','#f0ae74','#8f4a1f','#f0a45b','#efba82','#f0ebf2'],
@@ -35,58 +36,14 @@ def rgb(s): return tuple(bytes.fromhex(s[1:]))
 pals={k:[rgb(x) for x in common+v] for k,v in special.items()}
 for k,p in pals.items():
  (base/f'{k:02}.pal').write_text('JASC-PAL\n0100\n16\n'+'\n'.join(' '.join(map(str,x)) for x in p)+'\n')
-im=Image.new('P',(W*16,H*16),1); px=ImageDraw.Draw(im)
+# The sketch specifies portal positions only. Every non-portal tile can be
+# crossed, without invisible corridor walls or visible platforms.
+im=Image.new('P',(W*16,H*16),3)
 palmap=[[6]*W for _ in range(H)]
-walk=set()
-# Sparse starpoints in the Void. Walkable areas are painted above them.
-for x,y in [(14,19),(65,19),(206,48),(223,79),(298,32),(389,51),(472,19),(520,79),(690,20),(706,152),(705,225),(653,139),(572,209),(526,233),(452,272),(373,250),(311,281),(233,265),(210,316),(23,185),(18,240),(70,202),(670,378),(482,407),(123,410),(43,389),(610,14),(354,108),(490,117),(543,164),(97,11),(255,30),(348,7),(699,343)]:
- px.point((x,y),fill=2);px.point((x+1,y),fill=2)
-links=[
- [(6,7),(6,16)],
- [(8,17),(9,15),(10,14),(11,13),(12,12),(13,11),(14,11)],
- [(21,11),(23,11)],
- [(6,21),(6,23),(7,24),(36,24),(37,23),(37,21)],
- [(38,7),(38,12),(37,14),(37,16)],
-]
-def pixel_pos(pos): return (pos[0]*16+8,pos[1]*16+8)
-def walk_path(points):
- # Walkability derives from the exact same drawn corridor centerline.
- mask=Image.new('1',im.size)
- q=ImageDraw.Draw(mask); pp=list(map(pixel_pos,points))
- q.line(pp,fill=1,width=39,joint='curve')
- for x,y in pp:q.ellipse((x-18,y-18,x+18,y+18),fill=1)
- for y in range(H):
-  for x in range(W):
-   if mask.getpixel(pixel_pos((x,y))):walk.add((x,y))
-def paint_path(points):
- pp=list(map(pixel_pos,points))
- for width,ink in ((46,2),(40,5),(34,6),(29,3)):
-  px.line(pp,fill=ink,width=width,joint='curve')
-  for x,y in pp:px.ellipse((x-width//2,y-width//2,x+width//2,y+width//2),fill=ink)
- # Discrete inlaid dash marks based on tile centers.
- for y in range(H):
-  for x in range(W):
-   c=pixel_pos((x,y))
-   if im.getpixel(c)==3 and (x+y)%3==0:
-    px.point(c,fill=5)
-for link in links:
- walk_path(link);paint_path(link)
-# The small entrance/exit quay also houses the original Time Rift.
-for y in range(22,26):
- for x in range(18,27):walk.add((x,y))
-px.rounded_rectangle((18*16,22*16,27*16-1,26*16-1),radius=10,fill=3,outline=6,width=2)
-px.rounded_rectangle((18*16+5,22*16+5,27*16-6,26*16-6),radius=7,outline=5,width=1)
-portal_names={}
-for k,((x1,y1,x2,y2),(qx,qy),bank,label) in rooms.items():
- X,Y=x1*16,y1*16;X2,Y2=(x2+1)*16-1,(y2+1)*16-1
- px.rounded_rectangle((X,Y,X2,Y2),radius=12,fill=2)
- px.rounded_rectangle((X+3,Y+3,X2-3,Y2-3),radius=9,outline=6,fill=3,width=2)
- for y in range(y1,y2+1):
-  for x in range(x1,x2+1):
-   palmap[y][x]=bank;walk.add((x,y))
- portal_names[k]=((qx,qy),bank)
-portal_names['RETURN']=(exit,6)
-portal_names['RIFT']=(rift,6)
+walk={(x,y) for y in range(H) for x in range(W)}
+portal_names={**rooms,'RETURN':(exit,6),'RIFT':(rift,6)}
+for (x,y),bank in portal_names.values():
+ palmap[y][x]=bank
 
 # Use the original Void ring pixels, not new artwork based on the sketch.
 # Keep the original alternating Chibi/Rift frames and recolour by destination.
@@ -132,7 +89,7 @@ def metatile(vals,bank,animated=False):
 # Reserve no-op black tile independently of the animated portal range.
 blank=bytes(64);td[blank]=len(tiles);tiles.append(blank)
 ptr=512+td[blank]
-b0=metatile([bytes([1])*64]*4,6)
+b0=metatile([bytes([3])*64]*4,6)
 blocks=[]
 for y in range(H):
  for x in range(W):
@@ -172,4 +129,4 @@ for y in range(H):
   q=im.crop((x*16,y*16,x*16+16,y*16+16)); q.putpalette([v for s in pals[palmap[y][x]] for v in s]);view.paste(q.convert('RGB'),(x*16,y*16))
 if len(sys.argv) > 1:
  view.save(sys.argv[1])
-print(json.dumps(dict(size=(W,H),rooms={k:v[1] for k,v in rooms.items()},exit=exit,spawn=spawn,rift=rift,metatiles=active,nTiles=len(tiles),nMetatiles=len(mts))))
+print(json.dumps(dict(size=(W,H),rooms={k:v[0] for k,v in rooms.items()},exit=exit,spawn=spawn,rift=rift,metatiles=active,nTiles=len(tiles),nMetatiles=len(mts))))

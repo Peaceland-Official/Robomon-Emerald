@@ -47,7 +47,20 @@ while q:
         if p in walk and p not in seen:
             seen.add(p)
             q.append(p)
-assert walk == seen
+assert walk == seen == {(x,y) for y in range(h) for x in range(w)} - e.keys()
+# The map, border, and reserved sand slot render fully black outside rings.
+plain = [blocks[y*w+x] for x,y in walk]
+plain += words(layout['border_filepath'])
+sx, sy = positions['RealmVoid_SandReserved']
+plain.append(blocks[sy*w+sx])
+for tile in set(plain):
+    offset = ((tile & 1023) - 512)*8
+    for word in tilebank[offset:offset+4]:
+        bank = word >> 12
+        n = (word & 1023) - 512
+        xx, yy = n % 16 * 8, n // 16 * 8
+        palette = read(f'data/tilesets/secondary/realm_void_hub/{bank:02}.pal').splitlines()[3:]
+        assert all(palette[index] == '0 0 0' for _, index in atlas.crop((xx, yy, xx+8, yy+8)).getcolors())
 for x,y in e:
     assert (x,y) not in walk
     assert any((x+dx,y+dy) in seen for dx,dy in ((0,1),(0,-1),(1,0),(-1,0)))
