@@ -444,7 +444,8 @@ static void TpApplyRealm(u8 realm)
     }
     if (realm == 9)
     {
-        // Warp only after delivering the missing ROBOMON; leave story flags alone.
+        // Unlock portal travel without completing the Underworld or Rusty Realm.
+        FlagSet(FLAG_RUSTY_UNLOCKED);
         SetWarpDestination(MAP_GROUP(MAP_RUSTY_REALM), MAP_NUM(MAP_RUSTY_REALM),
                            WARP_ID_NONE, RUSTY_ARRIVAL_X, RUSTY_ARRIVAL_Y);
         DoWarp();

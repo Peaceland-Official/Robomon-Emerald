@@ -66,7 +66,9 @@ FoodRealm_ChangeWall:
 
 FoodRealm_Enter::
     lockall
+    goto_if_set FLAG_RUSTY_UNLOCKED, FoodRealm_FindRitty
     goto_if_unset FLAG_CHIBI_LIBERATED, FoodRealm_PortalLocked
+FoodRealm_FindRitty:
     setvar VAR_0x8004, 0
 FoodRealm_CheckRitty:
     specialvar VAR_RESULT, ScriptGetPartyMonSpecies

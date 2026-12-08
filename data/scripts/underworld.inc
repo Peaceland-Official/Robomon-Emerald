@@ -1,6 +1,8 @@
 Underworld_Enter::
     lockall
+    goto_if_set FLAG_RUSTY_UNLOCKED, Underworld_WarpFromVoid
     goto_if_unset FLAG_FALSE_DONE, Underworld_Locked
+Underworld_WarpFromVoid:
     warp MAP_UNDERWORLD, UNDERWORLD_ARRIVAL_X, UNDERWORLD_ARRIVAL_Y
     waitstate
     end

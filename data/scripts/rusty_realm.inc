@@ -1,6 +1,8 @@
 RustyRealm_Enter::
     lockall
+    goto_if_set FLAG_RUSTY_UNLOCKED, RustyRealm_WarpFromVoid
     goto_if_unset FLAG_UNDERWORLD_DONE, RustyRealm_Locked
+RustyRealm_WarpFromVoid:
     setflag FLAG_RUSTY_UNLOCKED
     warp MAP_RUSTY_REALM, RUSTY_ARRIVAL_X, RUSTY_ARRIVAL_Y
     waitstate
@@ -11,6 +13,7 @@ RustyRealm_Locked:
     goto RustyRealm_Release
 
 RustyRealm_ReturnVoid::
+    setflag FLAG_RUSTY_UNLOCKED
     warp MAP_REALM_VOID, 14, 4
     waitstate
     end
