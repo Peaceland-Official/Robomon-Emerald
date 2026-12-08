@@ -1,5 +1,13 @@
 RealmVoid_MapScripts::
+    map_script MAP_SCRIPT_ON_LOAD, RealmVoid_Load
     .byte 0
+
+RealmVoid_Load:
+    goto_if_unset FLAG_SYS_GAME_CLEAR, RealmVoid_LoadDone
+    goto_if_unset FLAG_FALSE_DONE, RealmVoid_LoadDone
+    setmetatile 4, 3, 522, TRUE
+RealmVoid_LoadDone:
+    end
 
 RealmVoid_EnterChibi::
     lockall

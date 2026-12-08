@@ -1,7 +1,7 @@
 Underworld_Enter::
     lockall
     goto_if_unset FLAG_FALSE_DONE, Underworld_Locked
-    warp MAP_UNDERWORLD, 22, 31
+    warp MAP_UNDERWORLD, UNDERWORLD_ARRIVAL_X, UNDERWORLD_ARRIVAL_Y
     waitstate
     end
 
@@ -10,7 +10,7 @@ Underworld_Locked:
     goto Underworld_Release
 
 Underworld_ReturnVoid::
-    warp MAP_REALM_VOID, 2, 12
+    warp MAP_REALM_VOID, 4, 8
     waitstate
     end
 

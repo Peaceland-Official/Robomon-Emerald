@@ -293,6 +293,7 @@ FalsePrincess_InventoryFull:
     goto FalsePrincess_Release
 
 FalsePrincess_EnterRift::
+    goto_if_unset FLAG_SYS_GAME_CLEAR, FalsePrincess_End
     lockall
     goto_if_unset FLAG_FALSE_DONE, FalsePrincess_RiftLocked
     msgbox FalsePrincess_RiftText, MSGBOX_YESNO
@@ -305,7 +306,7 @@ FalsePrincess_RiftLocked:
     goto FalsePrincess_Release
 FalsePrincess_ExitRift::
     lockall
-    warp MAP_REALM_VOID, 4, 8
+    warp MAP_REALM_VOID, 4, 4
     waitstate
     end
 

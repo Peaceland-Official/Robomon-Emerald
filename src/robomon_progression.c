@@ -21,6 +21,7 @@
 #include "script.h"
 #include "string_util.h"
 #include "constants/items.h"
+#include "constants/underworld.h"
 
 extern const u8 EventScript_RobomonCheatResult[];
 extern const u8 EventScript_RobomonMaxGearConfirm[];
@@ -459,7 +460,11 @@ static void TpApplyRealm(u8 realm)
         // The False Princess opening requires the Food Realm victory.
         FlagSet(FLAG_FOOD_CRIME_DEFEATED);
         map = MAP_SKYLANDS_RESTORED; x = 16; y = 19; break;
-    case 8: map = MAP_UNDERWORLD; x = 22; y = 31; break;
+    case 8:
+        map = MAP_UNDERWORLD;
+        x = UNDERWORLD_ARRIVAL_X;
+        y = UNDERWORLD_ARRIVAL_Y;
+        break;
     }
     SetWarpDestination(MAP_GROUP(map), MAP_NUM(map), WARP_ID_NONE, x, y);
     DoWarp();

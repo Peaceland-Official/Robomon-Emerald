@@ -581,7 +581,8 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
             SPECIES_EVIL_PRINCESS, SPECIES_TIGERCLAW, SPECIES_RITTY, SPECIES_LILY, SPECIES_MAD_SCIENTIST,
         };
         u8 level = 53 + Random() % 7;
-        if (!FlagGet(FLAG_FALSE_DONE) || gPlayerPartyCount == 0 || Random() % 100 >= 12
+        if (!FlagGet(FLAG_SYS_GAME_CLEAR) || !FlagGet(FLAG_FALSE_DONE)
+         || gPlayerPartyCount == 0 || Random() % 100 >= 12
          || !IsWildLevelAllowedByRepel(level))
             return FALSE;
 

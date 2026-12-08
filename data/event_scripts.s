@@ -1,5 +1,6 @@
 #include "config.h"
 #include "constants/global.h"
+#include "constants/underworld.h"
 #include "constants/apprentice.h"
 #include "constants/battle.h"
 #include "constants/battle_arena.h"

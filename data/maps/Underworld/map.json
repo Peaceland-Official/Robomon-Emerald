@@ -108,6 +108,24 @@
       "var": "VAR_TEMP_1",
       "var_value": "0",
       "script": "Underworld_EnterPrison"
+    },
+    {
+      "type": "trigger",
+      "x": 16,
+      "y": 27,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "Underworld_ReturnVoid"
+    },
+    {
+      "type": "trigger",
+      "x": 16,
+      "y": 28,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "Underworld_ReturnVoid"
     }
   ],
   "bg_events": []
