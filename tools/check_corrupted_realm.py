@@ -80,7 +80,7 @@ gift = tp.split("static void GiveCorruptedRoster(void)\n{", 1)[1].split("static 
 assert tuple(re.findall(r"\{SPECIES_(\w+), \d+\}", gift)) == (*names, "CORRUPTED_SKELETON", "CORRUPTED_ONE")
 assert "GiveMonToPlayer" in gift and "needed > freeSlots" in gift and "FlagSet(" not in gift
 assert set(re.findall(r"case (LAYOUT_\w+):", gift)) == {
-    "LAYOUT_UNDERWORLD", "LAYOUT_UNDERWORLD_PRISON", "LAYOUT_UNDERWORLD_CASTLE"
+    "LAYOUT_CORRUPTED_REALM"
 }
 assert gift.index("sCheatCorruptedWrongRealm") < gift.index("GiveMonToPlayer")
 assert "CORRUPTED_WILD_COUNT = 6" in gift and "i < CORRUPTED_WILD_COUNT" in gift

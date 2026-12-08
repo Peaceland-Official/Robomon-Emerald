@@ -85,7 +85,7 @@ static const u8 sCheatLevels[] = _("Level boost complete!");
 static const u8 sCheatNoEligible[] = _("No ROBOMON can gain levels.");
 static const u8 sCheatInvalidMon[] = _("Choose a ROBOMON below Lv100.");
 
-static const u8 sCheatCorruptedWrongRealm[] = _("Use this cheat only while\nin the Underworld.");
+static const u8 sCheatCorruptedWrongRealm[] = _("Use this cheat only in the\nCorrupted Realm.");
 static const u8 sCheatCorruptedReceived[] = _("Corrupted ROBOMON received!\nCheck your party and Box.");
 static const u8 sCheatCorruptedAlreadyOwned[] = _("You already have all eight\nCorrupted ROBOMON.");
 static const u8 sCheatCorruptedStorageFull[] = _("Free up space in your party\nor Box first.");
@@ -386,12 +386,9 @@ static void GiveCorruptedRoster(void)
     struct Pokemon mon;
 
     // Use the real current map layout, not a visit flag or the TP choice.
-    // The prison and castle are part of the Underworld.
     switch (gMapHeader.mapLayoutId)
     {
-    case LAYOUT_UNDERWORLD:
-    case LAYOUT_UNDERWORLD_PRISON:
-    case LAYOUT_UNDERWORLD_CASTLE:
+    case LAYOUT_CORRUPTED_REALM:
         break;
     default:
         ShowCheatResult(sCheatCorruptedWrongRealm);
