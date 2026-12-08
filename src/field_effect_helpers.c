@@ -288,13 +288,86 @@ void UpdateShadowFieldEffect(struct Sprite *sprite)
 #define sCurrentMap  data[5]
 #define sObjectMoved data[7]
 
+extern const struct SpritePalette gSpritePalette_GeneralFieldEffect1;
+extern const struct Tileset gTileset_CorruptedRealm;
+extern const struct Tileset gTileset_RustyRealm;
+extern const struct Tileset gTileset_Underworld;
+
+// Only tint grass sprites. The ordinary palette is also used by ripples and
+// other field effects, so each custom grass palette needs its own sprite tag.
+static u8 CreateGrassFieldEffectSprite(u8 templateId, u8 effectId, s16 x, s16 y)
+{
+    const struct Tileset *tileset = gMapHeader.mapLayout->secondaryTileset;
+    const struct SpritePalette *palette = &gSpritePalette_GeneralFieldEffect1;
+    struct SpritePalette localPalette;
+    u16 colors[16];
+    u16 tag = TAG_NONE;
+    u8 dark = 0, mid = 0, light = 0;
+    u8 paletteNum, spriteId;
+
+    if (tileset == &gTileset_CorruptedRealm)
+    {
+        tag = FLDEFF_PAL_TAG_GRASS_CORRUPTED;
+        dark = 8;
+        mid = 6;
+        light = 7;
+    }
+    else if (tileset == &gTileset_RustyRealm)
+    {
+        tag = FLDEFF_PAL_TAG_GRASS_RUSTY;
+        dark = 14;
+        mid = 9;
+        light = 10;
+    }
+    else if (tileset == &gTileset_Underworld)
+    {
+        tag = FLDEFF_PAL_TAG_GRASS_UNDERWORLD;
+        dark = 2;
+        mid = 7;
+        light = 8;
+    }
+
+    if (tag != TAG_NONE)
+    {
+        const u16 *tileColors = tileset->palettes[6];
+        u8 i;
+        for (i = 0; i < ARRAY_COUNT(colors); i++)
+            colors[i] = palette->data[i];
+        colors[1] = colors[12] = tileColors[light];
+        colors[2] = colors[13] = tileColors[mid];
+        colors[3] = colors[14] = tileColors[mid];
+        colors[4] = colors[5] = tileColors[dark];
+        colors[15] = tileColors[light];
+        localPalette.data = colors;
+        localPalette.tag = tag;
+        palette = &localPalette;
+    }
+
+    paletteNum = LoadSpritePalette(palette);
+    if (paletteNum == 0xFF)
+    {
+        FieldEffectActiveListRemove(effectId);
+        return MAX_SPRITES;
+    }
+    UpdateSpritePaletteWithWeather(paletteNum);
+    spriteId = CreateSpriteAtEnd(gFieldEffectObjectTemplatePointers[templateId], x, y, 0);
+    if (spriteId == MAX_SPRITES)
+    {
+        FieldEffectFreePaletteIfUnused(paletteNum);
+        FieldEffectActiveListRemove(effectId);
+    }
+    else
+        gSprites[spriteId].oam.paletteNum = paletteNum;
+    return spriteId;
+}
+
 u32 FldEff_TallGrass(void)
 {
     u8 spriteId;
     s16 x = gFieldEffectArguments[0];
     s16 y = gFieldEffectArguments[1];
     SetSpritePosToOffsetMapCoords(&x, &y, 8, 8);
-    spriteId = CreateSpriteAtEnd(gFieldEffectObjectTemplatePointers[FLDEFFOBJ_TALL_GRASS], x, y, 0);
+    spriteId = CreateGrassFieldEffectSprite(FLDEFFOBJ_TALL_GRASS, FLDEFF_TALL_GRASS, x, y);
     if (spriteId != MAX_SPRITES)
     {
         struct Sprite *sprite = &gSprites[spriteId];
@@ -361,7 +434,7 @@ u32 FldEff_JumpTallGrass(void)
     u8 spriteId;
 
     SetSpritePosToOffsetMapCoords((s16 *)&gFieldEffectArguments[0], (s16 *)&gFieldEffectArguments[1], 8, 12);
-    spriteId = CreateSpriteAtEnd(gFieldEffectObjectTemplatePointers[FLDEFFOBJ_JUMP_TALL_GRASS], gFieldEffectArguments[0], gFieldEffectArguments[1], 0);
+    spriteId = CreateGrassFieldEffectSprite(FLDEFFOBJ_JUMP_TALL_GRASS, FLDEFF_JUMP_TALL_GRASS, gFieldEffectArguments[0], gFieldEffectArguments[1]);
     if (spriteId != MAX_SPRITES)
     {
         struct Sprite *sprite = &gSprites[spriteId];
@@ -398,7 +471,7 @@ u32 FldEff_LongGrass(void)
     s16 x = gFieldEffectArguments[0];
     s16 y = gFieldEffectArguments[1];
     SetSpritePosToOffsetMapCoords(&x, &y, 8, 8);
-    spriteId = CreateSpriteAtEnd(gFieldEffectObjectTemplatePointers[FLDEFFOBJ_LONG_GRASS], x, y, 0);
+    spriteId = CreateGrassFieldEffectSprite(FLDEFFOBJ_LONG_GRASS, FLDEFF_LONG_GRASS, x, y);
     if (spriteId != MAX_SPRITES)
     {
         struct Sprite *sprite = &gSprites[spriteId];
@@ -470,7 +543,7 @@ u32 FldEff_JumpLongGrass(void)
     u8 spriteId;
 
     SetSpritePosToOffsetMapCoords((s16 *)&gFieldEffectArguments[0], (s16 *)&gFieldEffectArguments[1], 8, 8);
-    spriteId = CreateSpriteAtEnd(gFieldEffectObjectTemplatePointers[FLDEFFOBJ_JUMP_LONG_GRASS], gFieldEffectArguments[0], gFieldEffectArguments[1], 0);
+    spriteId = CreateGrassFieldEffectSprite(FLDEFFOBJ_JUMP_LONG_GRASS, FLDEFF_JUMP_LONG_GRASS, gFieldEffectArguments[0], gFieldEffectArguments[1]);
     if (spriteId != MAX_SPRITES)
     {
         struct Sprite *sprite = &gSprites[spriteId];
@@ -493,7 +566,7 @@ u32 FldEff_ShortGrass(void)
 {
     u8 objectEventId = GetObjectEventIdByLocalIdAndMap(gFieldEffectArguments[0], gFieldEffectArguments[1], gFieldEffectArguments[2]);
     struct ObjectEvent *objectEvent = &gObjectEvents[objectEventId];
-    u8 spriteId = CreateSpriteAtEnd(gFieldEffectObjectTemplatePointers[FLDEFFOBJ_SHORT_GRASS], 0, 0, 0);
+    u8 spriteId = CreateGrassFieldEffectSprite(FLDEFFOBJ_SHORT_GRASS, FLDEFF_SHORT_GRASS, 0, 0);
     if (spriteId != MAX_SPRITES)
     {
         struct Sprite *sprite = &(gSprites[spriteId]);
