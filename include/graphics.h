@@ -2760,4 +2760,12 @@ extern const u32 gMonBackPic_LegendaryMachine[];
 extern const u32 gMonPalette_LegendaryMachine[];
 extern const u8 gMonIcon_LegendaryMachine[];
 extern const u32 gTrainerFrontPic_RustyGhostKing[];
+extern const u8 gMonIcon_Walker[];
+extern const u8 gMonIcon_Crawler[];
+extern const u8 gMonIcon_Hunter[];
+extern const u8 gMonIcon_Pincer[];
+extern const u8 gMonIcon_Flyer[];
+extern const u8 gMonIcon_AirBiter[];
+extern const u8 gMonIcon_CorruptedSkeleton[];
+extern const u8 gMonIcon_CorruptedOne[];
 #endif //GUARD_GRAPHICS_H
