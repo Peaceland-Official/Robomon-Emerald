@@ -1,30 +1,19 @@
 
 gText_Birch_Welcome::
-	.string "Hello there! Welcome, adventurer!\p"
-	.string "Welcome to the world of ROBOMON!\p"
-	.string "My name is PROFESSOR WEM.\p"
-	.string "I study the amazing ROBOMON\n"
-	.string "that live throughout our world.\p"
+	.string "Hello traveller!\p"
+	.string "I am a ROBOMON studier!\p"
+	.string "I enjoy learning about all\n"
+	.string "ROBOMON species!\p"
 	.string "$"
 
 gText_Birch_Pokemon::
-	.string "This incredible creature is\n"
-	.string "called a ROBOMON!\p"
+	.string "This ROBOMON is called Billy!\p"
 	.string "$"
 
 gText_Birch_MainSpeech::
-	.string "Our world is home to many\n"
-	.string "extraordinary ROBOMON!\p"
-	.string "Some are fast, some are strong,\n"
-	.string "and some are full of surprises!\p"
-	.string "Humans and ROBOMON work together\n"
-	.string "to explore this amazing world.\p"
-	.string "Beyond every town and forest,\n"
-	.string "new discoveries are waiting!\p"
-	.string "But there are still mysteries\n"
-	.string "that nobody has solved.\p"
-	.string "Perhaps YOU will be the one\n"
-	.string "to uncover them!\p"
+	.string "You seem like someone who\n"
+	.string "can take my place!\p"
+	.string "Your plane should land soon.\p"
 	.string "$"
 
 gText_Birch_AndYouAre::
@@ -32,10 +21,9 @@ gText_Birch_AndYouAre::
 
 gText_Birch_BoyOrGirl::
 	.string "Are you a male\n"
-	.string "or a female?$"
+	.string "or female?$"
 
 gText_Birch_WhatsYourName::
-	.string "Wonderful!\n"
 	.string "What is your name?$"
 
 gText_Birch_SoItsPlayer::
@@ -57,4 +45,7 @@ gText_Birch_AreYouReady::
 	.string "secrets, and grow stronger!\p"
 	.string "The world of ROBOMON awaits!\p"
 	.string "Your adventure begins NOW!\p"
+	.string "Your plane TV will switch\n"
+	.string "off now!\p"
+	.string "I'll meet you when you land!\p"
 	.string "$"
