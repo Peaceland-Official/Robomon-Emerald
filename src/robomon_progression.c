@@ -43,6 +43,7 @@ enum
     CHEAT_MAXPARTY,
     CHEAT_TPANYWHERE,
     CHEAT_ALLCORRUPTEDMON,
+    CHEAT_CUSTOM_ROBOMON,
 };
 
 static const u8 sCheatCodes[][sizeof("ALLCORRUPTEDMON")] =
@@ -59,6 +60,7 @@ static const u8 sCheatCodes[][sizeof("ALLCORRUPTEDMON")] =
     [CHEAT_MAXPARTY] = _("MAXPARTY"),
     [CHEAT_TPANYWHERE] = _("TPANYWHERE"),
     [CHEAT_ALLCORRUPTEDMON] = _("ALLCORRUPTEDMON"),
+    [CHEAT_CUSTOM_ROBOMON] = _("CUSTOM ROBOMON"),
 };
 
 static const struct
@@ -258,6 +260,7 @@ static const struct ListMenuItem sSelectableCheats[] =
     {sCheatCodes[CHEAT_MAXPARTY], CHEAT_MAXPARTY},
     {sCheatCodes[CHEAT_TPANYWHERE], CHEAT_TPANYWHERE},
     {sCheatCodes[CHEAT_ALLCORRUPTEDMON], CHEAT_ALLCORRUPTEDMON},
+    {sCheatCodes[CHEAT_CUSTOM_ROBOMON], CHEAT_CUSTOM_ROBOMON},
 };
 
 
@@ -782,6 +785,16 @@ static void Task_SelectRobomonCheat(u8 taskId)
     {
         if (CalculatePlayerPartyCount())
             OpenTpRealmMenu();
+        else
+        {
+            CleanupOverworldWindowsAndTilemaps();
+            ShowCheatResult(sTpNeedStarter);
+        }
+    }
+    else if (choice == CHEAT_CUSTOM_ROBOMON)
+    {
+        if (CalculatePlayerPartyCount())
+            OpenRobomonCustomCheat();
         else
         {
             CleanupOverworldWindowsAndTilemaps();

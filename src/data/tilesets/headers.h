@@ -914,6 +914,17 @@ const struct Tileset gTileset_ChibiVerse =
     .callback = InitTilesetAnim_ChibiVerse,
 };
 
+const struct Tileset gTileset_ChibiVerseReadable =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_ChibiVerse,
+    .palettes = gTilesetPalettes_ChibiVerseReadable,
+    .metatiles = gMetatiles_ChibiVerse,
+    .metatileAttributes = gMetatileAttributes_ChibiVerse,
+    .callback = InitTilesetAnim_ChibiVerse,
+};
+
 const struct Tileset gTileset_Skylands =
 {
     .isCompressed = TRUE,

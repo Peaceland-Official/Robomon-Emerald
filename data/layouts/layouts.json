@@ -4717,7 +4717,7 @@
       "width": 44,
       "height": 34,
       "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_ChibiVerse",
+      "secondary_tileset": "gTileset_ChibiVerseReadable",
       "border_filepath": "data/layouts/ChibiVerse/border.bin",
       "blockdata_filepath": "data/layouts/ChibiVerse/map.bin"
     },
@@ -4727,7 +4727,7 @@
       "width": 15,
       "height": 11,
       "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_ChibiVerse",
+      "secondary_tileset": "gTileset_ChibiVerseReadable",
       "border_filepath": "data/layouts/ChibiHome/border.bin",
       "blockdata_filepath": "data/layouts/ChibiHome/map.bin"
     },
@@ -4737,7 +4737,7 @@
       "width": 15,
       "height": 11,
       "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_ChibiVerse",
+      "secondary_tileset": "gTileset_ChibiVerseReadable",
       "border_filepath": "data/layouts/ChibiSockHome/border.bin",
       "blockdata_filepath": "data/layouts/ChibiSockHome/map.bin"
     },
@@ -4747,7 +4747,7 @@
       "width": 15,
       "height": 11,
       "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_ChibiVerse",
+      "secondary_tileset": "gTileset_ChibiVerseReadable",
       "border_filepath": "data/layouts/ChibiPalace/border.bin",
       "blockdata_filepath": "data/layouts/ChibiPalace/map.bin"
     },
