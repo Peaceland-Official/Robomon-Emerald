@@ -158,28 +158,9 @@ for y in range(17, 25):
     water = etty_cells[y * 96 + 94]
     assert water & 0x400, ("Expected blocked offshore water", y)
     etty_cells[y * 96 + 95] = water
-# Remove stray walkable tree-edge graphics from the town's paths.
-# Preserve solid trees, buildings, water and every movement/elevation bit.
-# Use the same road metatile as the dock for consistent paving.
-for i, cell in enumerate(etty_cells):
-    y, x = divmod(i, 96)
-    # Preserve the Delta-approved dock paving during tree cleanup.
-    if 19 <= y < 24 and 35 <= x < 90:
-        continue
-    if not (cell & 0x400) and (cell & 0x3FF) in (0x1CE, 0x1CF, 0x00E, 0x131, 0x1C6, 0x1C7, 0x025, 0x01B):
-        etty_cells[i] = (cell & 0xFC00) | 0x001
-assert not any((c & 0x3FF) == 0x01B and not (c & 0x400) for i, c in enumerate(etty_cells) if not (19 <= i // 96 < 24 and 35 <= i % 96 < 90)), "Stray tree fragment remains"
-# A tree base with the extra foliage is correct only when another tree
-# continues directly below it. Use the matching clean base on outer edges.
-tree_bases_with_fringe = range(0x1DC, 0x1E0)
-lower_canopies = {0x1D4, 0x1D5, 0x1D6, 0x1D7, 0x1FC, 0x1FD}
-for i, cell in enumerate(etty_cells):
-    if cell & 0x3FF not in tree_bases_with_fringe:
-        continue
-    if i + 96 < len(etty_cells) and etty_cells[i + 96] & 0x3FF in lower_canopies:
-        continue
-    # The clean variants are eight metatiles later and retain the trunk.
-    etty_cells[i] = cell + 8
+# Safety for older source maps; protect tree fringes that still join a canopy.
+from etty_tree_tiles import strip_detached_tree_tiles
+strip_detached_tree_tiles(etty_cells, 96)
 etty_path.write_bytes(struct.pack("<2688H", *etty_cells))
 print("PASS: paved Etty dock road restored")
 

@@ -73,9 +73,12 @@ void InitMapFromSavedGame(void)
     InitMapLayoutData(&gMapHeader);
     InitSecretBaseAppearance(FALSE);
     SetOccupiedSecretBaseEntranceMetatiles(gMapHeader.events);
-    // The Void has no persistent tile edits; its portal gates are redrawn on load.
-    // Keep the saved position, but discard old graphics from prior Void layouts.
-    if (gMapHeader.mapLayoutId != LAYOUT_REALM_VOID_HUB)
+    // These layouts rebuild their map edits on load. Keep the saved
+    // position, but don't restore stale scenery or collision from old ROMs.
+    if (gMapHeader.mapLayoutId != LAYOUT_REALM_VOID_COMPACT
+     && gMapHeader.mapLayoutId != LAYOUT_ETTY
+     && gMapHeader.mapLayoutId != LAYOUT_ETTY_NORTH_GATE
+     && gMapHeader.mapLayoutId != LAYOUT_ETERNAL_DESERT)
         LoadSavedMapView();
     RunOnLoadMapScript();
     UpdateTVScreensOnMap(gBackupMapLayout.width, gBackupMapLayout.height);

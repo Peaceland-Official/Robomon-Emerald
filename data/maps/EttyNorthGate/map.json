@@ -12,7 +12,18 @@
   "allow_running": true,
   "show_map_name": false,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
-  "connections": null,
+  "connections": [
+    {
+      "map": "MAP_ETTY",
+      "offset": -11,
+      "direction": "down"
+    },
+    {
+      "map": "MAP_ETERNAL_DESERT",
+      "offset": -25,
+      "direction": "up"
+    }
+  ],
   "object_events": [
     {
       "local_id": "LOCALID_ETERNAL_GATE_GUARD",
@@ -30,25 +41,6 @@
     }
   ],
   "warp_events": [],
-  "coord_events": [
-    {
-      "type": "trigger",
-      "x": 15,
-      "y": 19,
-      "elevation": 3,
-      "var": "VAR_TEMP_1",
-      "var_value": "0",
-      "script": "EttyNorthGate_ReturnToEtty"
-    }
-  ],
-  "bg_events": [
-    {
-      "type": "sign",
-      "x": 15,
-      "y": 4,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "EttyNorthGate_YellowPortal"
-    }
-  ]
+  "coord_events": [],
+  "bg_events": []
 }

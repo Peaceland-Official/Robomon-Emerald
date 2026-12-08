@@ -52,22 +52,6 @@ EttyNorthGate_Release:
     release
     end
 
-EttyNorthGate_YellowPortal::
-    lockall
-    goto_if_unset FLAG_ETERNAL_GATE_OPEN, EttyNorthGate_PortalLocked
-    warp MAP_ETERNAL_DESERT, 40, 48
-    waitstate
-    end
-
-EttyNorthGate_PortalLocked:
-    msgbox EttyNorthGate_LockedText, MSGBOX_DEFAULT
-    releaseall
-    end
-
-EttyNorthGate_ReturnToEtty::
-    warp MAP_ETTY, 26, 2
-    waitstate
-    end
 
 EttyNorthGate_HungryText:
     .string "Man, am I hungry.\p"
@@ -85,5 +69,5 @@ EttyNorthGate_LockedText:
     .string "No trespassing.$"
 
 EttyNorthGate_OpenText:
-    .string "The yellow portal is up ahead.\n"
+    .string "Follow the trail north to the desert.\n"
     .string "Be careful out there.$"

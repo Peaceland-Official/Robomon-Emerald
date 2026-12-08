@@ -10,18 +10,17 @@ from robomon_portal_art import draw_portal
 from pathlib import Path
 from collections import deque
 import json, struct, sys
-W,H=45,27
+W,H=33,21
 base=Path('data/tilesets/secondary/realm_void_hub'); base.mkdir(parents=True,exist_ok=True)
-mapping=Path('data/layouts/RealmVoidHub'); mapping.mkdir(parents=True,exist_ok=True)
+mapping=Path('data/layouts/RealmVoidCompact'); mapping.mkdir(parents=True,exist_ok=True)
 rooms={
- 'RUSTY':((6,6),7),
- 'UNDERWORLD':((6,20),8),
- 'FOOD':((17,12),9),
- 'CHIBI':((27,12),10),
- 'CORRUPTED':((37,20),11),
- 'SAND':((38,6),12),
+ 'RUSTY':((5,5),7),
+ 'UNDERWORLD':((5,14),8),
+ 'FOOD':((11,9),9),
+ 'CHIBI':((21,9),10),
+ 'CORRUPTED':((27,14),11),
 }
-exit=(21,25); spawn=(21,24); rift=(24,22)
+exit=(16,18); spawn=(16,17); rift=(19,15)
 # Index 0 is transparent; index 3 is opaque black.
 common=['#000000']*8
 special={
@@ -52,9 +51,8 @@ def portal_frame(pulse=False,closed=False,key=None):
  if key=='RETURN':return draw_portal(Image.new('P',(16,16),3),12,13,pulse)
  return draw_portal(Image.new('P',(16,16),3),8,9 if not pulse else 10,pulse)
 for k,((x,y),bank) in portal_names.items():
- im.paste(portal_frame(closed=k in ('RUSTY','CORRUPTED','SAND','RIFT'),key=k),(x*16,y*16))
- # The desert is only reached from Etty; the old reserve is plain walkable Void.
- if k != "SAND":walk.discard((x,y))
+ im.paste(portal_frame(closed=k in ('RUSTY','CORRUPTED','RIFT'),key=k),(x*16,y*16))
+ walk.discard((x,y))
 # The first four adjacent (row-major) tiles are a reserved animation slot.
 def quads(pic):return [pic.crop((x,y,x+8,y+8)).tobytes() for x,y in [(0,0),(8,0),(0,8),(8,8)]]
 tiles=quads(portal_frame())
@@ -76,6 +74,10 @@ def metatile(vals,bank,animated=False):
 blank=bytes(64);td[blank]=len(tiles);tiles.append(blank)
 ptr=512+td[blank]
 b0=metatile([bytes([3])*64]*4,6)
+# Keep the original metatile IDs and atlas intact for the old Void layout.
+# Palette 12's old, invisible reserve remains in the tileset only, never on the map.
+metatile([bytes([3])*64]*4, 7)
+metatile([bytes([3])*64]*4, 12)
 blocks=[]
 for y in range(H):
  for x in range(W):

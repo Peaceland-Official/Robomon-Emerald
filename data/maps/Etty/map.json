@@ -11,7 +11,13 @@
   "allow_running": true,
   "show_map_name": true,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
-  "connections": null,
+  "connections": [
+    {
+      "map": "MAP_ETTY_NORTH_GATE",
+      "offset": 11,
+      "direction": "up"
+    }
+  ],
   "object_events": [
     {
       "local_id": "LOCALID_ETTY_WEM",
@@ -162,17 +168,7 @@
       "flag": "FLAG_HIDE_ETTY_JADEN"
     }
   ],
-  "coord_events": [
-    {
-      "type": "trigger",
-      "x": 26,
-      "y": 1,
-      "elevation": 3,
-      "var": "VAR_TEMP_1",
-      "var_value": "0",
-      "script": "Etty_ToNorthGate"
-    }
-  ],
+  "coord_events": [],
   "bg_events": [
     {
       "type": "sign",

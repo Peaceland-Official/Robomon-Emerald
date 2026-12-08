@@ -4,6 +4,7 @@ from collections import deque
 import json
 from pathlib import Path
 import struct
+from PIL import Image
 
 ROOT=Path(__file__).resolve().parents[1]
 def js(p):return json.loads((ROOT/p).read_text())
@@ -39,7 +40,44 @@ assert sum(attrs[((desert[p]&0x3ff)-512)*2]==6 for p in tiles)>300
 assert 'MAP_ETERNAL_DESERT' not in text('data/maps/RealmVoid/scripts.inc')
 assert not any('Sand' in ev['script'] for ev in js('data/maps/RealmVoid/map.json')['bg_events'])
 etty=js('data/maps/Etty/map.json')
-assert any((ev['x'],ev['y'],ev['script'])==(26,1,'Etty_ToNorthGate') for ev in etty['coord_events'])
+gate_events = js('data/maps/EttyNorthGate/map.json')
+desert_events = js('data/maps/EternalDesert/map.json')
+def connection(events, target, offset, direction):
+    assert {'map':target, 'offset':offset, 'direction':direction} in events['connections']
+connection(etty, 'MAP_ETTY_NORTH_GATE', 11, 'up')
+connection(gate_events, 'MAP_ETTY', -11, 'down')
+connection(gate_events, 'MAP_ETERNAL_DESERT', -25, 'up')
+connection(desert_events, 'MAP_ETTY_NORTH_GATE', 25, 'down')
+assert not etty['coord_events'] and not gate_events['coord_events']
+assert not gate_events['warp_events'] and not desert_events['warp_events']
+assert not any('Portal' in ev['script'] for ev in gate_events['bg_events']+desert_events['bg_events'])
+assert [(x,y) for (x,y),t in gate.items() if y==20 and not t&0xc00]==[(15,20)]
+assert [(x,y) for (x,y),t in gate.items() if y==0 and not t&0xc00]==[(14,0),(15,0),(16,0)]
+assert [(x,y) for (x,y),t in desert.items() if y==51 and not t&0xc00]==[(39,51),(40,51),(41,51)]
+assert (15,0) not in reach(gate,(15,20),{guard})
+assert (15,0) in reach(gate,(15,20),{(16,8)})
+assert all((x,51) in tiles for x in (39,40,41))
+# Reusing Etty's exact metatile ids here keeps connected edges intact. Only
+# these copied secondary ids can be present on the Etty-facing side.
+assert {(t&0x3ff) for (x,y),t in gate.items() if y>=14 and t&0x3ff>=512}=={0x201}
+# Keep Etty's exact old VRAM tiles, metatile entries and used map palettes.
+# A connection changes the adjacent map without a fade or blanket redraw.
+base_tiles=ROOT/'data/tilesets/secondary/petalburg'
+combined_tiles=ROOT/'data/tilesets/secondary/eternal_desert'
+for name in ('metatiles.bin','metatile_attributes.bin'):
+    assert (combined_tiles/name).read_bytes().startswith((base_tiles/name).read_bytes())
+native=Image.open(base_tiles/'tiles.png')
+assert Image.open(combined_tiles/'tiles.png').crop((0,0,*native.size)).tobytes()==native.tobytes()
+for bank in (6,8,9,10):
+    assert (combined_tiles/f'{bank:02d}.pal').read_bytes()==(base_tiles/'palettes'/f'{bank:02d}.pal').read_bytes()
+layout_data={it['name']:it for it in js('data/layouts/layouts.json')['layouts']}
+for name in ('Etty','EttyNorthGate','EternalDesert'):
+    assert layout_data[name+'_Layout']['primary_tileset']=='gTileset_General'
+    assert layout_data[name+'_Layout']['secondary_tileset']=='gTileset_EternalDesert'
+scripts=text('data/maps/EternalDesert/scripts.inc')
+assert f'.equ ETERNAL_DESERT_SWIRL, {desert[(40,13)]&0x3ff}' in scripts
+assert not any('warp MAP_' in text(p) for p in (
+    'data/maps/EttyNorthGate/scripts.inc','data/maps/EternalDesert/scripts.inc'))
 assert 'EternalDesertMomEnteredFromEtty' in text('data/maps/Etty_PlayerHouse_1F/scripts.inc')
 assert 'dowildbattle' in text('data/maps/EternalDesert/scripts.inc')
-print('PASS: only North Gate entrance, guard cannot be bypassed, open gate and boss accessible, sand encounters present.')
+print('PASS: reciprocal walks Etty ↔ Gate ↔ Desert; guard cannot be bypassed; no portal; boss accessible; sand encounters present.')

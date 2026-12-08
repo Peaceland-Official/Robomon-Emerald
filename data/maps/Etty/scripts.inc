@@ -581,10 +581,6 @@ Etty_ShowJaden:
     clearflag FLAG_HIDE_ETTY_JADEN
     goto Skylands_SetEttySprits
 
-Etty_ToNorthGate::
-    warp MAP_ETTY_NORTH_GATE, 15, 18
-    waitstate
-    end
 
 Etty_TalkJaden::
     lock

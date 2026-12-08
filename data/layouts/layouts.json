@@ -4417,7 +4417,7 @@
       "width": 96,
       "height": 28,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Petalburg",
+      "secondary_tileset": "gTileset_EternalDesert",
       "border_filepath": "data/layouts/Etty/border.bin",
       "blockdata_filepath": "data/layouts/Etty/map.bin"
     },
@@ -4906,7 +4906,7 @@
       "name": "EttyNorthGate_Layout",
       "width": 31,
       "height": 21,
-      "primary_tileset": "gTileset_Building",
+      "primary_tileset": "gTileset_General",
       "secondary_tileset": "gTileset_EternalDesert",
       "border_filepath": "data/layouts/EttyNorthGate/border.bin",
       "blockdata_filepath": "data/layouts/EttyNorthGate/map.bin"
@@ -4916,10 +4916,20 @@
       "name": "EternalDesert_Layout",
       "width": 80,
       "height": 52,
-      "primary_tileset": "gTileset_Building",
+      "primary_tileset": "gTileset_General",
       "secondary_tileset": "gTileset_EternalDesert",
       "border_filepath": "data/layouts/EternalDesert/border.bin",
       "blockdata_filepath": "data/layouts/EternalDesert/map.bin"
+    },
+    {
+      "id": "LAYOUT_REALM_VOID_COMPACT",
+      "name": "RealmVoidCompact_Layout",
+      "width": 33,
+      "height": 21,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_RealmVoidHub",
+      "border_filepath": "data/layouts/RealmVoidCompact/border.bin",
+      "blockdata_filepath": "data/layouts/RealmVoidCompact/map.bin"
     }
   ]
 }

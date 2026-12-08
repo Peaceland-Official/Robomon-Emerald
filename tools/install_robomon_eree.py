@@ -197,8 +197,11 @@ assert not expanded[21 * width + 89] & 0x400
 # town's landscaping and every house/lab/facility footprint stay intact.
 # North Gate path runs between the two houses without moving their doors.
 # A coordinate event at the north end, not the Void, leads to the gate.
-for y in range(1, 12):
+from etty_tree_tiles import strip_detached_tree_tiles
+for y in range(12):
     expanded[y * width + 26] = road_paving
+detached = strip_detached_tree_tiles(expanded, width)
+print(f"Etty: cleaned {len(detached)} detached tree details across the map.")
 write_map(ROOT / "data/layouts/Etty/map.bin", expanded)
 shutil.copyfile(ROOT / "data/layouts/LittlerootTown/border.bin",
                 ROOT / "data/layouts/Etty/border.bin")

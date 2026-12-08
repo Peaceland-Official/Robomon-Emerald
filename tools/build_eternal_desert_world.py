@@ -5,7 +5,6 @@ from random import Random
 import math
 import struct
 from PIL import Image, ImageDraw
-from robomon_portal_art import draw_portal
 
 root = Path(__file__).resolve().parents[1]
 out = root / 'data/tilesets/secondary/eternal_desert'
@@ -15,28 +14,41 @@ palettes = [
     ('000000','eec481','f4d399','ddb273','cc9760','b67c49','8e603d','523a34','b7ac63','80a653','618440','436840','31513b','a7c96c','e8a064','fff0ab'),
     ('000000','96a66b','abb479','859b60','627853','7c8860','535e49','343c32','d8ccab','b5a581','a08e72','786e59','594e44','eee3be','988267','d2bf93'),
 ]
-# Dedicated portal palette banks leave the existing terrain colours untouched.
-yellow, yellow_mark = 'ffeb00', 'e3d969'
-palettes += (
-    palettes[0][:8] + (yellow, yellow_mark) + palettes[0][10:],
-    palettes[2][:4] + (yellow, yellow_mark) + palettes[2][6:],
-)
-for bank, pal in enumerate(palettes,6):
-    rgb = [tuple(bytes.fromhex(c)) for c in pal]
+petalburg = root / 'data/tilesets/secondary/petalburg'
+# All three connected maps use the same tileset. Keep the full Petalburg
+# metatiles and raw graphics at their original indices for Etty. This also
+# keeps already drawn VRAM tiles valid while the camera crosses a seam.
+sand_bank, cactus_bank, gate_bank = 7, 11, 12
+for bank,pal in zip((sand_bank,cactus_bank,gate_bank),palettes):
+    rgb=[tuple(bytes.fromhex(c)) for c in pal]
     (out/f'{bank:02d}.pal').write_text('JASC-PAL\n0100\n16\n'+'\n'.join(' '.join(map(str,c)) for c in rgb)+'\n')
+for bank in (6,8,9,10):
+    (out/f'{bank:02d}.pal').write_bytes((petalburg/'palettes'/f'{bank:02d}.pal').read_bytes())
 rng = Random(512)
 tiles=[]
 lookup={}
-metas=[]
-attributes=[]
+def read_words(path):
+    return [w for w, in struct.iter_unpack('<H',path.read_bytes())]
+metas=read_words(petalburg/'metatiles.bin')
+attributes=read_words(petalburg/'metatile_attributes.bin')
+original=Image.open(petalburg/'tiles.png')
+assert original.width==128
+original_count=(original.width//8)*(original.height//8)
+# Petalburg's highest legacy graphics reference is local tile 307.
+# Allocate desert assets after local tile 320, beyond all legacy references.
+first_custom_tile=320
+assert max((w&0x3ff)-512 for w in metas) < first_custom_tile
+assert len(metas) == 8*len(attributes)
 
 def tile(bytes_):
     if bytes_ not in lookup:
         lookup[bytes_]=len(tiles)
         tiles.append(bytes_)
-    return lookup[bytes_]+512
+    return lookup[bytes_]+512+first_custom_tile
+
 transparent=tile(bytes(64))
-def block(pic,bank=6,attr=0):
+
+def block(pic,bank=sand_bank,attr=0):
     quads=[pic.crop((x,y,x+8,y+8)).tobytes() for x,y in [(0,0),(8,0),(0,8),(8,8)]]
     metas.extend([tile(q)|(bank<<12) for q in quads]+[transparent]*4)
     attributes.append(attr)
@@ -82,7 +94,7 @@ d.line((12,6,12,9),fill=9)
 d.line((11,9,12,9),fill=10)
 d.point((8,6),fill=11)
 d.point((7,9),fill=11)
-cactus=block(p,7)
+cactus=block(p,cactus_bank)
 
 p=ground(); d=ImageDraw.Draw(p)
 d.ellipse((2,9,14,14),fill=4)
@@ -91,7 +103,6 @@ d.polygon([(3,9),(6,5),(9,4),(11,5),(8,7)],fill=5)
 d.line((9,9,12,9),fill=7)
 rock=block(p)
 
-desert_portal=block(draw_portal(ground(),8,9),9)
 p=ground(); d=ImageDraw.Draw(p)
 d.arc((1,3,14,13),10,352,fill=6,width=1)
 d.arc((3,4,12,11),-80,240,fill=11,width=1)
@@ -102,7 +113,7 @@ d.ellipse((1,1,14,14),fill=6,outline=8)
 d.arc((2,2,13,13),15,341,fill=10,width=2)
 d.arc((4,4,11,11),-80,250,fill=8,width=2)
 storm=block(p)
-gate_grass=[block(ground(),8) for _ in range(4)]
+gate_grass=[block(ground(),gate_bank) for _ in range(4)]
 
 def paving(seed):
     p=Image.new('P',(16,16),9); d=ImageDraw.Draw(p)
@@ -113,14 +124,13 @@ def paving(seed):
         d.line((off+8,y,off+8,y+7),fill=11)
         d.line((0,y+1,15,y+1),fill=8)
     return p
-road=[block(paving(q),8) for q in range(3)]
-gate_portal=block(draw_portal(paving(2),4,5),10)
+road=[block(paving(q),gate_bank) for q in range(3)]
 p=Image.new('P',(16,16),12);d=ImageDraw.Draw(p)
 for y in range(0,16,5):
     d.rectangle((0,y,15,y+3),fill=10)
     d.line((0,y,15,y),fill=8)
     for x in range((y%3)*2,16,8):d.line((x,y+1,x,y+4),fill=11)
-wall=block(p,8)
+wall=block(p,gate_bank)
 arch=[]
 for k in range(3):
     p=paving(1);d=ImageDraw.Draw(p)
@@ -130,10 +140,10 @@ for k in range(3):
         x=0 if k==0 else 15
         d.rectangle((min(x,x+ (5 if k==0 else -5)),0,max(x,x+(5 if k==0 else -5)),15),fill=12)
         d.line((x+(5 if k==0 else -5),0,x+(5 if k==0 else -5),15),fill=10)
-    arch.append(block(p,8))
+    arch.append(block(p,gate_bank))
 
 p=paving(2);d=ImageDraw.Draw(p);d.line((0,13,7,4,15,13),fill=12,width=3);d.line((0,14,7,5,15,14),fill=8)
-arrow=block(p,8)
+arrow=block(p,gate_bank)
 
 encode=lambda values:struct.pack('<'+'H'*len(values),*values)
 def save_map(name,rows,border):
@@ -143,7 +153,7 @@ def save_map(name,rows,border):
 def mk(m,solid=False):return 0x3000|m|(0xc00 if solid else 0)
 
 # Open sand on an 80x52 map: cactus patches break the horizon without
-# turning the desert into a maze. A safe strip connects the portal + boss.
+# turning the desert into a maze. The safe southern pass leads north.
 width,height=80,52
 desert=[]
 for y in range(height):
@@ -157,8 +167,11 @@ for y in range(height):
             elif rng.random() < .014:base,solid=rock,True
         row.append(mk(base,solid))
     desert.append(row)
-desert[49][40]=mk(desert_portal,True)
 desert[13][40]=mk(swirl,True)
+# The seam is x=39..41 in the desert, matching x=14..16 at the gate.
+# Rocks along the rest of the lip signal where the walkable trail ends.
+for x in range(width):
+    desert[-1][x]=mk(rock if x not in (39,40,41) else variants[x%8],x not in (39,40,41))
 save_map('EternalDesert',desert,[mk(q) for q in variants[:4]])
 
 # North Gate: a single-tile passage blocks the approach until the guard moves.
@@ -176,16 +189,29 @@ for x in (14,15,16):
     gate[10][x]=mk(arch[x-14],x!=15)
 for y in range(12,21):
     for x in (0,width-1):gate[y][x]=mk(wall,True)
-gate[4][15]=mk(gate_portal,True)
-gate[15][15]=mk(arrow)
+gate[4][15]=mk(arrow)
+# The entry road is grass and native paving on the Etty side of the seam.
+# Use primary General tree pairs for a readable outside boundary, rather
+# than leaving an invisible wall or rendering desert tiles in Petalburg.
+for y in range(14,21):
+    for x in range(width):
+        gate[y][x]=0x3201 if x in range(13,18) else 0x3001
+for x in range(width):
+    if x!=15:
+        gate[19][x]=0x05D4+x%2
+        gate[20][x]=0x05E4+x%2
+    gate[0][x]=mk(rock if x not in (14,15,16) else variants[(x+25)%8], x not in (14,15,16))
+# The A-facing guard and arch remain at (15,10); an unbroken wooden wall
+# across rows 8..10 leaves no alternate route around them.
 save_map('EttyNorthGate',gate,[mk(wall,True)]*4)
 
 atlas=Image.new('P',(128,256))
 atlas.putpalette([v for c in palettes[0] for v in bytes.fromhex(c)]+[0]*720)
-for i,t in enumerate(tiles):
+atlas.paste(original,(0,0))
+for i,t in enumerate(tiles, first_custom_tile):
     atlas.paste(Image.frombytes('P',(8,8),t),(i%16*8,i//16*8))
 atlas.save(out/'tiles.png')
 (out/'metatiles.bin').write_bytes(encode(metas))
 (out/'metatile_attributes.bin').write_bytes(encode(attributes))
 print('Swirl/Storm metatiles:',swirl,storm,'tiles:',len(tiles))
-assert len(tiles)<=512 and len(attributes)<=512
+assert len(tiles)+first_custom_tile<=512 and len(attributes)<=512

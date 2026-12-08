@@ -827,8 +827,9 @@ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
     ResetFieldTasksArgs();
     RunOnResumeMapScript();
 
-    if (gMapHeader.regionMapSectionId != MAPSEC_BATTLE_FRONTIER
-     || gMapHeader.regionMapSectionId != sLastMapSectionId)
+    if ((gMapHeader.mapLayoutId != LAYOUT_ETTY_NORTH_GATE || gMapHeader.showMapName)
+     && (gMapHeader.regionMapSectionId != MAPSEC_BATTLE_FRONTIER
+      || gMapHeader.regionMapSectionId != sLastMapSectionId))
         ShowMapNamePopup();
 }
 
@@ -1729,10 +1730,10 @@ void CB2_ContinueSavedGame(void)
         ResetWinStreaks();
 
     LoadSaveblockMapHeader();
-    // The former Void layout is still used by the Time Rift. Move saved
-    // Void visitors to the new entrance instead of using old floor tiles.
-    migrateVoid = gMapHeader.mapLayoutId == LAYOUT_REALM_VOID_HUB
-               && gSaveBlock1Ptr->mapLayoutId != LAYOUT_REALM_VOID_HUB;
+    // Previous Void layouts have different dimensions and portal coordinates.
+    // Bring saves from either earlier version to the compact hub entrance.
+    migrateVoid = gMapHeader.mapLayoutId == LAYOUT_REALM_VOID_COMPACT
+               && gSaveBlock1Ptr->mapLayoutId != LAYOUT_REALM_VOID_COMPACT;
     if (migrateVoid)
     {
         SetWarpDestination(MAP_GROUP(MAP_REALM_VOID), MAP_NUM(MAP_REALM_VOID),

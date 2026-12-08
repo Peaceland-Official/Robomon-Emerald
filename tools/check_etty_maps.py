@@ -4,6 +4,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from etty_tree_tiles import detached_tree_tiles
 
 ROOT = Path(__file__).resolve().parents[1]
 MAPS = ROOT / "data/maps"
@@ -166,25 +167,20 @@ def main():
             # The eastern extension is open sea with collision for the player.
             land_width = 96
             check(all(cells[y * w + x] == 0x3001
-                      for y in range(1, 4) for x in range(20, land_width - 1)),
+                      for y in range(1, 4) for x in range(20, land_width - 1) if x != 26),
                   "Etty: floating forest fragments in northeast expansion")
             check(all(cells[y * w + x] == 0x3001
                       for y in range(h - 3, h - 1) for x in range(land_width - 1)),
                   "Etty: floating forest fragments in southern expansion")
-            check(all(cells[x] == 0x3401 for x in range(20, land_width)),
+            check(all(cells[x] == 0x3401 for x in range(20, land_width) if x != 26),
                   "Etty: expanded northern land boundary must be solid grass")
             check(all(cells[(h - 1) * w + x] == 0x3401 for x in range(land_width)),
                   "Etty: expanded southern land boundary must be solid grass")
             check(all(cells[y * w + x] == 0x34A1
                       for y in range(h) for x in range(land_width, w)),
                   "Etty: eastern sea extension must be unobstructed, collision-protected water")
-            tree_bases_with_fringe = range(0x1DC, 0x1E0)
-            lower_canopies = {0x1D4, 0x1D5, 0x1D6, 0x1D7, 0x1FC, 0x1FD}
-            detached = [
-                (i % w, i // w) for i, cell in enumerate(cells)
-                if cell & 0x3FF in tree_bases_with_fringe
-                and (i + w >= len(cells) or cells[i + w] & 0x3FF not in lower_canopies)
-            ]
+            detached = [(i % w, i // w) for i in detached_tree_tiles(cells, w)]
+            check(not blocked(26, 0), "Etty: the North Gate path must reach the map edge")
             check(not detached, f"Etty: detached tree-top fringes at {detached}")
             print("ETTY TILE IDS (hex, collision bit included):")
             for y in range(h):
