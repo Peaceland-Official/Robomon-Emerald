@@ -123,7 +123,6 @@ LittlerootTown_EventScript_StepOffTruckMale::
 	waitmovement 0
 	msgbox Etty_Text_WemHouseMale, MSGBOX_DEFAULT
 	call Etty_EventScript_PanToLab
-	msgbox Etty_Text_WemLabYuto, MSGBOX_DEFAULT
 	setvar VAR_LITTLEROOT_INTRO_STATE, 7
 	setflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCH
 	removeobject LOCALID_LITTLEROOT_BIRCH
@@ -146,7 +145,6 @@ LittlerootTown_EventScript_StepOffTruckFemale::
 	waitmovement 0
 	msgbox Etty_Text_WemHouseFemale, MSGBOX_DEFAULT
 	call Etty_EventScript_PanToLab
-	msgbox Etty_Text_WemLabYuna, MSGBOX_DEFAULT
 	setvar VAR_LITTLEROOT_INTRO_STATE, 7
 	setflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCH
 	removeobject LOCALID_LITTLEROOT_BIRCH
@@ -197,14 +195,6 @@ Etty_Text_WemHouseFemale:
 	.string "PROF. WEM: Check out your house\n"
 	.string "and speak to your mother inside!\p"
 	.string "Then head to my lab over there.$"
-
-Etty_Text_WemLabYuna:
-	.string "I need to talk to you and Yuna\n"
-	.string "about something!$"
-
-Etty_Text_WemLabYuto:
-	.string "I need to talk to you and Yuto\n"
-	.string "about something!$"
 
 LittlerootTown_Movement_MomExitHouse:
 	walk_down

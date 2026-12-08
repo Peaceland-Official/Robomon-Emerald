@@ -764,7 +764,7 @@ def main():
         return
     report["starter_board_dialogue_observed"] = True
     # Default YES accepts the starter; the remaining presses advance
-    # rival selection and Wem's final speech. Record all key milestones.
+    # Wem's final speech. Record all key milestones.
     for n in range(1, 31):
         press_key("x", hold=0.24, settle=0.55)
         if n in (1, 2, 3, 5, 8, 12, 16, 20, 25, 30):

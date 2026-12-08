@@ -16,13 +16,12 @@ LittlerootTown_ProfessorBirchsLab_MapScripts::
 	@ 1: Never occurs
 	@ 2: Chose starter
 	@ 3: Received starter in lab
-	@ 4: Defeated rival on Route 103
+	@ 4: Legacy save pending its Robodex
 	@ 5: Received pokedex
 
 LittlerootTown_ProfessorBirchsLab_OnTransition:
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_RIVAL
 	call_if_ge VAR_LITTLEROOT_INTRO_STATE, 10, Robomon_Lab_HideChosenBoards
-	call_if_eq VAR_LITTLEROOT_INTRO_STATE, 8, Robomon_Lab_PrepareRival
-	call Common_EventScript_SetupRivalGfxId
 	call ProfBirch_EventScript_UpdateLocation
 	goto_if_ge VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 6, LittlerootTown_ProfessorBirchsLab_EventScript_SetAfterJohtoStarterLayout
 	goto_if_ge VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 4, LittlerootTown_ProfessorBirchsLab_EventScript_SetJohtoStarterLayout
@@ -32,8 +31,6 @@ LittlerootTown_ProfessorBirchsLab_OnTransition:
 LittlerootTown_ProfessorBirchsLab_EventScript_CheckReadyForJohtoStarter::
 	specialvar VAR_RESULT, HasAllHoennMons
 	goto_if_eq VAR_RESULT, TRUE, LittlerootTown_ProfessorBirchsLab_EventScript_SetReadyForJohtoStarter
-	setobjectmovementtype LOCALID_BIRCHS_LAB_RIVAL, MOVEMENT_TYPE_WANDER_UP_AND_DOWN
-	setobjectxyperm LOCALID_BIRCHS_LAB_RIVAL, 5, 10
 	end
 
 LittlerootTown_ProfessorBirchsLab_EventScript_SetReadyForJohtoStarter::
@@ -46,8 +43,6 @@ LittlerootTown_ProfessorBirchsLab_EventScript_SetJohtoStarterLayout::
 
 LittlerootTown_ProfessorBirchsLab_EventScript_SetAfterJohtoStarterLayout::
 	setmaplayoutindex LAYOUT_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB_WITH_TABLE
-	setobjectmovementtype LOCALID_BIRCHS_LAB_RIVAL, MOVEMENT_TYPE_WANDER_UP_AND_DOWN
-	setobjectxyperm LOCALID_BIRCHS_LAB_RIVAL, 5, 10
 	end
 
 Robomon_Lab_HideChosenBoards::
@@ -58,8 +53,6 @@ LittlerootTown_ProfessorBirchsLab_OnWarp:
 	map_script_2 VAR_BIRCH_LAB_STATE, 2, LittlerootTown_ProfessorBirchsLab_EventScript_SetPlayerPosForReceiveStarter
 	map_script_2 VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 1, LittlerootTown_ProfessorBirchsLab_EventScript_SetObjectPosForDexUpgrade
 	map_script_2 VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 2, LittlerootTown_ProfessorBirchsLab_EventScript_SetObjectPosForDexUpgrade
-	map_script_2 VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 3, LittlerootTown_ProfessorBirchsLab_EventScript_AddRivalObject
-	map_script_2 VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 6, LittlerootTown_ProfessorBirchsLab_EventScript_AddRivalObject
 	map_script_2 VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 4, LittlerootTown_ProfessorBirchsLab_EventScript_SetObjectPosForJohtoStarters
 	map_script_2 VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 5, LittlerootTown_ProfessorBirchsLab_EventScript_SetObjectPosForJohtoStarters
 	.2byte 0
@@ -71,24 +64,16 @@ LittlerootTown_ProfessorBirchsLab_EventScript_SetPlayerPosForReceiveStarter::
 LittlerootTown_ProfessorBirchsLab_EventScript_SetObjectPosForDexUpgrade::
 	turnobject LOCALID_PLAYER, DIR_NORTH
 	addobject LOCALID_BIRCHS_LAB_BIRCH
-	addobject LOCALID_BIRCHS_LAB_RIVAL
-	turnobject LOCALID_BIRCHS_LAB_RIVAL, DIR_NORTH
-	setobjectxy LOCALID_BIRCHS_LAB_RIVAL, 5, 5
 	turnobject LOCALID_BIRCHS_LAB_BIRCH, DIR_SOUTH
 	setobjectxy LOCALID_BIRCHS_LAB_BIRCH, 6, 4
 	turnobject LOCALID_BIRCHS_LAB_AIDE, DIR_EAST
 	setobjectxy LOCALID_BIRCHS_LAB_AIDE, 10, 10
 	end
 
-LittlerootTown_ProfessorBirchsLab_EventScript_AddRivalObject::
-	addobject LOCALID_BIRCHS_LAB_RIVAL
-	end
-
 LittlerootTown_ProfessorBirchsLab_EventScript_SetObjectPosForJohtoStarters::
 	addobject LOCALID_BIRCHS_LAB_CYNDAQUIL_BALL
 	addobject LOCALID_BIRCHS_LAB_TOTODILE_BALL
 	addobject LOCALID_BIRCHS_LAB_CHIKORITA_BALL
-	addobject LOCALID_BIRCHS_LAB_RIVAL
 	turnobject LOCALID_BIRCHS_LAB_CYNDAQUIL_BALL, DIR_SOUTH
 	setobjectxy LOCALID_BIRCHS_LAB_CYNDAQUIL_BALL, 8, 4
 	turnobject LOCALID_BIRCHS_LAB_TOTODILE_BALL, DIR_SOUTH
@@ -97,8 +82,6 @@ LittlerootTown_ProfessorBirchsLab_EventScript_SetObjectPosForJohtoStarters::
 	setobjectxy LOCALID_BIRCHS_LAB_CHIKORITA_BALL, 10, 4
 	turnobject LOCALID_BIRCHS_LAB_BIRCH, DIR_SOUTH
 	setobjectxy LOCALID_BIRCHS_LAB_BIRCH, 6, 4
-	turnobject LOCALID_BIRCHS_LAB_RIVAL, DIR_EAST
-	setobjectxy LOCALID_BIRCHS_LAB_RIVAL, 5, 5
 	end
 
 LittlerootTown_ProfessorBirchsLab_OnFrame:
@@ -120,33 +103,17 @@ LittlerootTown_ProfessorBirchsLab_EventScript_GiveStarterEvent::
 	waitfanfare
 	msgbox LittlerootTown_ProfessorBirchsLab_Text_WhyNotGiveNicknameToMon, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, LittlerootTown_ProfessorBirchsLab_EventScript_NicknameStarter
-	goto_if_eq VAR_RESULT, NO, LittlerootTown_ProfessorBirchsLab_EventScript_GoSeeRival
+	goto_if_eq VAR_RESULT, NO, LittlerootTown_ProfessorBirchsLab_EventScript_FinishLegacyStarter
 	end
 
 LittlerootTown_ProfessorBirchsLab_EventScript_NicknameStarter::
 	setvar VAR_0x8004, 0
 	call Common_EventScript_NameReceivedPartyMon
-	goto LittlerootTown_ProfessorBirchsLab_EventScript_GoSeeRival
+	goto LittlerootTown_ProfessorBirchsLab_EventScript_FinishLegacyStarter
 	end
 
-LittlerootTown_ProfessorBirchsLab_EventScript_GoSeeRival::
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_MightBeGoodIdeaToGoSeeRival, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, YES, LittlerootTown_ProfessorBirchsLab_EventScript_AgreeToSeeRival
-	goto_if_eq VAR_RESULT, NO, LittlerootTown_ProfessorBirchsLab_EventScript_DeclineSeeingRival
-	end
-
-LittlerootTown_ProfessorBirchsLab_EventScript_AgreeToSeeRival::
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_GetRivalToTeachYou, MSGBOX_DEFAULT
-	clearflag FLAG_HIDE_ROUTE_101_BOY
-	setvar VAR_BIRCH_LAB_STATE, 3
-	releaseall
-	end
-
-LittlerootTown_ProfessorBirchsLab_EventScript_DeclineSeeingRival::
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_DontBeThatWay, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, YES, LittlerootTown_ProfessorBirchsLab_EventScript_AgreeToSeeRival
-	goto_if_eq VAR_RESULT, NO, LittlerootTown_ProfessorBirchsLab_EventScript_DeclineSeeingRival
-	end
+LittlerootTown_ProfessorBirchsLab_EventScript_FinishLegacyStarter::
+	goto LittlerootTown_ProfessorBirchsLab_EventScript_GivePokedex
 
 LittlerootTown_ProfessorBirchsLab_EventScript_GivePokedexEvent::
 	lockall
@@ -179,17 +146,13 @@ LittlerootTown_ProfessorBirchsLab_EventScript_UpgradeToNationalDex::
 	delay 10
 	playse SE_CLICK
 	delay 20
-	applymovement LOCALID_BIRCHS_LAB_RIVAL, Common_Movement_WalkInPlaceFasterRight
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
 	waitmovement 0
 	checkplayergender
-	call_if_eq VAR_RESULT, MALE, LittlerootTown_ProfessorBirchsLab_EventScript_MayUpgradeComment
-	call_if_eq VAR_RESULT, FEMALE, LittlerootTown_ProfessorBirchsLab_EventScript_BrendanUpgradeComment
 	playse SE_PC_ON
 	waitse
 	delay 20
 	applywaitmovement LOCALID_BIRCHS_LAB_BIRCH, LittlerootTown_ProfessorBirchsLab_Movement_BirchReturnPokedex
-	applymovement LOCALID_BIRCHS_LAB_RIVAL, Common_Movement_WalkInPlaceFasterUp
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
 	waitmovement 0
 	msgbox LittlerootTown_ProfessorBirchsLab_Text_OkayAllDone, MSGBOX_DEFAULT
@@ -208,16 +171,6 @@ LittlerootTown_ProfessorBirchsLab_EventScript_UpgradeToNationalDex::
 	setflag FLAG_SCOTT_CALL_BATTLE_FRONTIER
 	releaseall
 	end
-
-LittlerootTown_ProfessorBirchsLab_EventScript_MayUpgradeComment::
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_MayUpgradeSoCool, MSGBOX_DEFAULT
-	closemessage
-	return
-
-LittlerootTown_ProfessorBirchsLab_EventScript_BrendanUpgradeComment::
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_BrendanYouCanThankMe, MSGBOX_DEFAULT
-	closemessage
-	return
 
 LittlerootTown_ProfessorBirchsLab_Movement_BirchRetrievePokedexes:
 	walk_left
@@ -489,7 +442,7 @@ LittlerootTown_ProfessorBirchsLab_EventScript_TryRatePokedexOrRegister::
 	goto_if_eq VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 3, ProfBirch_EventScript_RatePokedexOrRegister
 	goto_if_ge VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 6, ProfBirch_EventScript_RatePokedexOrRegister
 	goto_if_eq VAR_BIRCH_LAB_STATE, 5, LittlerootTown_ProfessorBirchsLab_EventScript_PokemonAwait
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_BirchRivalGoneHome, MSGBOX_DEFAULT
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_RestAtHome, MSGBOX_DEFAULT
 	release
 	end
 
@@ -508,15 +461,12 @@ EventScript_RegisterProfBirch::
 	end
 
 LittlerootTown_ProfessorBirchsLab_EventScript_GivePokedex::
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_HeardYouBeatRivalTakePokedex, MSGBOX_DEFAULT
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_WemOffersRobodex, MSGBOX_DEFAULT
 	call LittlerootTown_ProfessorBirchsLab_EventScript_ReceivePokedex
 	msgbox LittlerootTown_ProfessorBirchsLab_Text_ExplainPokedex, MSGBOX_DEFAULT
 	closemessage
-	applywaitmovement LOCALID_BIRCHS_LAB_RIVAL, LittlerootTown_ProfessorBirchsLab_Movement_RivalApproachPlayer
-	applywaitmovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
-	checkplayergender
-	call_if_eq VAR_RESULT, MALE, LittlerootTown_ProfessorBirchsLab_EventScript_MayGivePokeBalls
-	call_if_eq VAR_RESULT, FEMALE, LittlerootTown_ProfessorBirchsLab_EventScript_BrendanGivePokeBalls
+	giveitem ITEM_POKE_BALL, 5
+	call_if_eq VAR_RESULT, FALSE, LittlerootTown_ProfessorBirchsLab_EventScript_WemNoRoomForBoards
 	setvar VAR_BIRCH_LAB_STATE, 5
 	setflag FLAG_ADVENTURE_STARTED
 	setvar VAR_OLDALE_TOWN_STATE, 1
@@ -524,22 +474,6 @@ LittlerootTown_ProfessorBirchsLab_EventScript_GivePokedex::
 	setvar VAR_LITTLEROOT_TOWN_STATE, 3
 	releaseall
 	end
-
-LittlerootTown_ProfessorBirchsLab_EventScript_MayGivePokeBalls::
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_MayGotPokedexTooTakeThese, MSGBOX_DEFAULT
-	giveitem ITEM_POKE_BALL, 5
-	call_if_eq VAR_RESULT, FALSE, LittlerootTown_ProfessorBirchsLab_EventScript_MayNoRoomForPokeBalls
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_CatchCutePokemonWithPokeBalls, MSGBOX_DEFAULT
-	setvar VAR_RESULT, 0
-	return
-
-LittlerootTown_ProfessorBirchsLab_EventScript_BrendanGivePokeBalls::
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_BrendanGotPokedexTooTakeThese, MSGBOX_DEFAULT
-	giveitem ITEM_POKE_BALL, 5
-	call_if_eq VAR_RESULT, FALSE, LittlerootTown_ProfessorBirchsLab_EventScript_BrendanNoRoomForPokeBalls
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_CatchCoolPokemonWithPokeBalls, MSGBOX_DEFAULT
-	setvar VAR_RESULT, 1
-	return
 
 LittlerootTown_ProfessorBirchsLab_EventScript_ReceivePokedex::
 	playfanfare MUS_OBTAIN_ITEM
@@ -556,103 +490,13 @@ LittlerootTown_ProfessorBirchsLab_EventScript_PokemonAwait::
 	release
 	end
 
-LittlerootTown_ProfessorBirchsLab_EventScript_MayNoRoomForPokeBalls::
+LittlerootTown_ProfessorBirchsLab_EventScript_WemNoRoomForBoards::
 	msgbox LittlerootTown_ProfessorBirchsLab_Text_OhYourBagsFull, MSGBOX_DEFAULT
 	return
-
-LittlerootTown_ProfessorBirchsLab_EventScript_BrendanNoRoomForPokeBalls::
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_HeyYourBagsFull, MSGBOX_DEFAULT
-	return
-
-LittlerootTown_ProfessorBirchsLab_Movement_RivalApproachPlayer:
-	walk_down
-	walk_in_place_faster_left
-	step_end
 
 LittlerootTown_ProfessorBirchsLab_EventScript_Machine::
 	msgbox LittlerootTown_ProfessorBirchsLab_Text_SeriousLookingMachine, MSGBOX_SIGN
 	end
-
-LittlerootTown_ProfessorBirchsLab_EventScript_Rival::
-	goto_if_ge VAR_LITTLEROOT_INTRO_STATE, 10, Robomon_Lab_RivalAfterStarter
-	lock
-	faceplayer
-	goto_if_eq VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 5, LittlerootTown_ProfessorBirchsLab_EventScript_RivalFuturePlans
-	goto_if_ge VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 6, LittlerootTown_ProfessorBirchsLab_EventScript_RivalHaveYouGoneToBattleFrontier
-	goto_if_ge VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 2, LittlerootTown_ProfessorBirchsLab_EventScript_RivalTakeBreakFromFieldwork
-	@ ROBOMON's first lab visit uses Yuna/Yuto, not Emerald's
-	@ leftover May/Brendan dialogue about catching Pokemon.
-	checkplayergender
-	goto_if_eq VAR_RESULT, MALE, Robomon_Lab_RivalYutoBeforeStarter
-	msgbox Robomon_Lab_YunaBeforeStarterText, MSGBOX_DEFAULT
-	release
-	end
-
-Robomon_Lab_RivalYutoBeforeStarter::
-	msgbox Robomon_Lab_YutoBeforeStarterText, MSGBOX_DEFAULT
-	release
-	end
-
-Robomon_Lab_YunaBeforeStarterText:
-	.string "YUNA: Which ROBOMON will you\n"
-	.string "choose, {PLAYER}? I can't wait!$"
-
-Robomon_Lab_YutoBeforeStarterText:
-	.string "YUTO: Which ROBOMON will you\n"
-	.string "choose, {PLAYER}? I can't wait!$"
-
-LittlerootTown_ProfessorBirchsLab_EventScript_MayWhereShouldIGoNext::
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_MayWhereShouldIGoNext, MSGBOX_DEFAULT
-	return
-
-LittlerootTown_ProfessorBirchsLab_EventScript_BrendanWhereShouldIGoNext::
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_BrendanWhereShouldIGoNext, MSGBOX_DEFAULT
-	return
-
-LittlerootTown_ProfessorBirchsLab_EventScript_RivalFuturePlans::
-	checkplayergender
-	call_if_eq VAR_RESULT, MALE, LittlerootTown_ProfessorBirchsLab_EventScript_MayWhatNextImStayingHere
-	call_if_eq VAR_RESULT, FEMALE, LittlerootTown_ProfessorBirchsLab_EventScript_BrendanPreferCollectingSlowly
-	release
-	end
-
-LittlerootTown_ProfessorBirchsLab_EventScript_MayWhatNextImStayingHere::
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_MayWhatNextImStayingHere, MSGBOX_DEFAULT
-	return
-
-LittlerootTown_ProfessorBirchsLab_EventScript_BrendanPreferCollectingSlowly:
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_BrendanPreferCollectingSlowly, MSGBOX_DEFAULT
-	return
-
-LittlerootTown_ProfessorBirchsLab_EventScript_RivalHaveYouGoneToBattleFrontier::
-	checkplayergender
-	call_if_eq VAR_RESULT, MALE, LittlerootTown_ProfessorBirchsLab_EventScript_MayHaveYouGoneToBattleFrontier
-	call_if_eq VAR_RESULT, FEMALE, LittlerootTown_ProfessorBirchsLab_EventScript_BrendanHaveYouGoneToBattleFrontier
-	release
-	end
-
-LittlerootTown_ProfessorBirchsLab_EventScript_MayHaveYouGoneToBattleFrontier::
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_MayHaveYouGoneToBattleFrontier, MSGBOX_DEFAULT
-	return
-
-LittlerootTown_ProfessorBirchsLab_EventScript_BrendanHaveYouGoneToBattleFrontier::
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_BrendanHaveYouGoneToBattleFrontier, MSGBOX_DEFAULT
-	return
-
-LittlerootTown_ProfessorBirchsLab_EventScript_RivalTakeBreakFromFieldwork::
-	checkplayergender
-	call_if_eq VAR_RESULT, MALE, LittlerootTown_ProfessorBirchsLab_EventScript_MayTakeBreakFromFieldwork
-	call_if_eq VAR_RESULT, FEMALE, LittlerootTown_ProfessorBirchsLab_EventScript_BrendanTakeBreakFromFieldwork
-	release
-	end
-
-LittlerootTown_ProfessorBirchsLab_EventScript_MayTakeBreakFromFieldwork::
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_MayTakeBreakFromFieldwork, MSGBOX_DEFAULT
-	return
-
-LittlerootTown_ProfessorBirchsLab_EventScript_BrendanTakeBreakFromFieldwork::
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_BrendanTakeBreakFromFieldwork, MSGBOX_DEFAULT
-	return
 
 LittlerootTown_ProfessorBirchsLab_EventScript_PC::
 	msgbox LittlerootTown_ProfessorBirchsLab_Text_PCUsedForResearch, MSGBOX_SIGN
@@ -693,12 +537,6 @@ LittlerootTown_ProfessorBirchsLab_Text_BirchIsntOneForDeskWork:
 	.string "rather go outside and experience\l"
 	.string "things than read about them here.$"
 
-LittlerootTown_ProfessorBirchsLab_Text_BirchEnjoysRivalsHelpToo:
-	.string "PROF. BIRCH is studying the habitats\n"
-	.string "and distribution of ROBOMON.\p"
-	.string "The PROF enjoys {RIVAL}'s help, too.\n"
-	.string "There's a lot of love there.$"
-
 LittlerootTown_ProfessorBirchsLab_Text_LikeYouToHavePokemon:
 	.string "PROF. BIRCH: So, {PLAYER}{KUN}.\p"
 	.string "I've heard so much about you from\n"
@@ -718,58 +556,20 @@ LittlerootTown_ProfessorBirchsLab_Text_WhyNotGiveNicknameToMon:
 	.string "PROF. BIRCH: While you're at it, why not\n"
 	.string "give a nickname to that {STR_VAR_1}?$"
 
-LittlerootTown_ProfessorBirchsLab_Text_MightBeGoodIdeaToGoSeeRival:
-	.string "PROF. BIRCH: If you work at ROBOMON\n"
-	.string "and gain experience, I think you'll make\l"
-	.string "an extremely good TRAINER.\p"
-	.string "My kid, {RIVAL}, is also studying\n"
-	.string "ROBOMON while helping me out.\p"
-	.string "{PLAYER}{KUN}, don't you think it might be\n"
-	.string "a good idea to go see {RIVAL}?$"
+LittlerootTown_ProfessorBirchsLab_Text_RestAtHome:
+	.string "PROF. WEM: If you or your ROBOMON\n"
+	.string "get tired, get some rest at home.$"
 
-LittlerootTown_ProfessorBirchsLab_Text_GetRivalToTeachYou:
-	.string "PROF. BIRCH: Great!\n"
-	.string "{RIVAL} should be happy, too.\p"
-	.string "Get {RIVAL} to teach you what it\n"
-	.string "means to be a TRAINER.$"
-
-LittlerootTown_ProfessorBirchsLab_Text_DontBeThatWay:
-	.string "PROF. BIRCH: Oh, don't be that way.\n"
-	.string "You should go meet my kid.$"
-
-LittlerootTown_ProfessorBirchsLab_Text_BirchRivalGoneHome:
-	.string "PROF. BIRCH: {RIVAL}?\n"
-	.string "Gone home, I think.\p"
-	.string "Or maybe that kid's scrabbling around\n"
-	.string "in tall grass again somewhere…\p"
-	.string "If you or your ROBOMON get tired,\n"
-	.string "you should get some rest at home.$"
-
-LittlerootTown_ProfessorBirchsLab_Text_HeardYouBeatRivalTakePokedex:
-	.string "PROF. BIRCH: Oh, hi, {PLAYER}{KUN}!\p"
-	.string "I heard you beat {RIVAL} on\n"
-	.string "your first try. That's excellent!\p"
-	.string "{RIVAL}'s been helping with my research\n"
-	.string "for a long time.\p"
-	.string "{RIVAL} has an extensive history as\n"
-	.string "a TRAINER already.\p"
-	.string "Here, {PLAYER}{KUN}, I ordered this for my\n"
-	.string "research, but I think you should have\l"
-	.string "this Robodex.$"
+LittlerootTown_ProfessorBirchsLab_Text_WemOffersRobodex:
+	.string "PROF. WEM: Here, {PLAYER}.\n"
+	.string "Take this Robodex for your journey!$"
 
 LittlerootTown_ProfessorBirchsLab_Text_ReceivedPokedex:
 	.string "{PLAYER} received the Robodex!$"
 
 LittlerootTown_ProfessorBirchsLab_Text_ExplainPokedex:
-	.string "PROF. BIRCH: The Robodex is a high-tech\n"
-	.string "tool that automatically makes a record\l"
-	.string "of any ROBOMON you meet or catch.\p"
-	.string "My kid, {RIVAL}, goes everywhere\n"
-	.string "with it.\p"
-	.string "Whenever my kid catches a rare ROBOMON\n"
-	.string "and records its data in the Robodex,\l"
-	.string "why, {RIVAL} looks for me while I'm out\l"
-	.string "doing fieldwork, and shows me.$"
+	.string "PROF. WEM: The Robodex records\n"
+	.string "any ROBOMON you meet or catch.$"
 
 LittlerootTown_ProfessorBirchsLab_Text_CountlessPokemonAwait:
 	.string "PROF. BIRCH: Countless ROBOMON\n"
@@ -777,47 +577,8 @@ LittlerootTown_ProfessorBirchsLab_Text_CountlessPokemonAwait:
 	.string "Argh, I'm getting the itch to get out\n"
 	.string "and do fieldwork again!$"
 
-LittlerootTown_ProfessorBirchsLab_Text_MayGotPokedexTooTakeThese:
-	.string "MAY: Oh, wow, {PLAYER}{KUN}!\n"
-	.string "You got a Robodex, too!\p"
-	.string "That's great! Just like me!\n"
-	.string "I've got something for you, too!$"
-
-LittlerootTown_ProfessorBirchsLab_Text_CatchCutePokemonWithPokeBalls:
-	.string "MAY: It's fun if you can get a lot of\n"
-	.string "ROBOMON!\p"
-	.string "I'm going to look all over the place\n"
-	.string "because I want different ROBOMON.\p"
-	.string "If I find any cute ROBOMON, I'll catch\n"
-	.string "them with Roboboards!$"
-
 LittlerootTown_ProfessorBirchsLab_Text_OhYourBagsFull:
 	.string "Oh? Your BAG's full.$"
-
-LittlerootTown_ProfessorBirchsLab_Text_MayWhereShouldIGoNext:
-	.string "MAY: I wonder where I should go look\n"
-	.string "for ROBOMON next?$"
-
-LittlerootTown_ProfessorBirchsLab_Text_BrendanGotPokedexTooTakeThese:
-	.string "BRENDAN: Huh…\n"
-	.string "So you got a Robodex, too.\p"
-	.string "Well then, here.\n"
-	.string "I'll give you these.$"
-
-LittlerootTown_ProfessorBirchsLab_Text_CatchCoolPokemonWithPokeBalls:
-	.string "BRENDAN: You know it's more fun to\n"
-	.string "have a whole bunch of ROBOMON.\p"
-	.string "I'm going to explore all over the place\n"
-	.string "to find different ROBOMON.\p"
-	.string "If I find any cool ROBOMON, you bet\n"
-	.string "I'll try to get them with Roboboards.$"
-
-LittlerootTown_ProfessorBirchsLab_Text_HeyYourBagsFull:
-	.string "Hey, your BAG's full.$"
-
-LittlerootTown_ProfessorBirchsLab_Text_BrendanWhereShouldIGoNext:
-	.string "BRENDAN: Where should I look for\n"
-	.string "ROBOMON next…$"
 
 LittlerootTown_ProfessorBirchsLab_Text_SeriousLookingMachine:
 	.string "It's a serious-looking machine.\n"
@@ -835,8 +596,8 @@ LittlerootTown_ProfessorBirchsLab_Text_BookTooHardToRead:
 
 LittlerootTown_ProfessorBirchsLab_Text_OtherRegionsUpgradeToNational:
 	.string "PROF. BIRCH: Now…\p"
-	.string "{PLAYER}{KUN} and {RIVAL}, I've had the two\n"
-	.string "of you help me study ROBOMON.\p"
+	.string "{PLAYER}, you've helped me study\n"
+	.string "ROBOMON.\p"
 	.string "Thanks to your help, new facts\n"
 	.string "are coming to light.\p"
 	.string "It appears that in the HOENN region,\n"
@@ -848,21 +609,7 @@ LittlerootTown_ProfessorBirchsLab_Text_OtherRegionsUpgradeToNational:
 	.string "That's why I think it's necessary for\n"
 	.string "me to upgrade your Robodex to\l"
 	.string "the NATIONAL Mode.\p"
-	.string "Here, let me see your Robodex units.$"
-
-LittlerootTown_ProfessorBirchsLab_Text_MayUpgradeSoCool:
-	.string "MAY: Eheheh!\p"
-	.string "It's so cool that even my Robodex\n"
-	.string "is getting updated!\p"
-	.string "It's because you went out and caught\n"
-	.string "so many ROBOMON, {PLAYER}{KUN}!$"
-
-LittlerootTown_ProfessorBirchsLab_Text_BrendanYouCanThankMe:
-	.string "BRENDAN: I went out all over HOENN\n"
-	.string "and checked out ROBOMON.\p"
-	.string "You can thank me for getting\n"
-	.string "the NATIONAL Mode Robodex.\p"
-	.string "Yep, you're lucky, {PLAYER}!$"
+	.string "Here, let me see your Robodex.$"
 
 LittlerootTown_ProfessorBirchsLab_Text_OkayAllDone:
 	.string "PROF. BIRCH: Okay, all done!$"
@@ -879,18 +626,6 @@ LittlerootTown_ProfessorBirchsLab_Text_GrassyPatchWaiting2:
 	.string "that is ROBOMON.\p"
 	.string "Somewhere, there is a grassy patch\n"
 	.string "that's waiting for you!$"
-
-LittlerootTown_ProfessorBirchsLab_Text_MayTakeBreakFromFieldwork:
-	.string "MAY: I think I'll take a short break\n"
-	.string "from fieldwork.\p"
-	.string "I think I'll help the PROF here for\n"
-	.string "a while.$"
-
-LittlerootTown_ProfessorBirchsLab_Text_BrendanTakeBreakFromFieldwork:
-	.string "BRENDAN: For the time being,\n"
-	.string "I'm taking a break from fieldwork.\p"
-	.string "I'll be helping out the PROF here\n"
-	.string "for a while.$"
 
 LittlerootTown_ProfessorBirchsLab_Text_CompletedDexChoosePokemon:
 	.string "PROF. BIRCH: Oh, {PLAYER}{KUN}!\n"
@@ -970,30 +705,6 @@ LittlerootTown_ProfessorBirchsLab_Text_DontHaveAnyRoomForPokemon:
 	.string "Oh, you don't have any room for\n"
 	.string "this ROBOMON.$"
 
-LittlerootTown_ProfessorBirchsLab_Text_MayWhatNextImStayingHere:
-	.string "MAY: {PLAYER}{KUN}, after this…\n"
-	.string "What are you going to do?\p"
-	.string "Are you going to keep battling\n"
-	.string "and sharpening your skills?\p"
-	.string "Or are you going to try filling\n"
-	.string "the NATIONAL Robodex?\p"
-	.string "I'm staying here to help the PROF.$"
-
-LittlerootTown_ProfessorBirchsLab_Text_BrendanPreferCollectingSlowly:
-	.string "BRENDAN: Rather than collecting\n"
-	.string "ROBOMON, I prefer slowly and \l"
-	.string "steadily raising the one I chose.$"
-
-LittlerootTown_ProfessorBirchsLab_Text_MayHaveYouGoneToBattleFrontier:
-	.string "MAY: Oh, hi, {PLAYER}{KUN}!\n"
-	.string "Have you gone to that place,\l"
-	.string "the BATTLE FRONTIER?$"
-
-LittlerootTown_ProfessorBirchsLab_Text_BrendanHaveYouGoneToBattleFrontier:
-	.string "BRENDAN: Hey, {PLAYER}!\n"
-	.string "Have you gone out to that place,\l"
-	.string "the BATTLE FRONTIER?$"
-
 LittlerootTown_ProfessorBirchsLab_Text_ScottAboardSSTidalCall:
 	.string "… … … … … …\n"
 	.string "… … … … … Beep!\p"
@@ -1012,35 +723,15 @@ LittlerootTown_ProfessorBirchsLab_Text_ScottAboardSSTidalCall:
 	.string "… … … … … Click!$"
 
 
-@ First visit after speaking to Mom. Same-gender rival is already waiting.
-Robomon_Lab_PrepareRival::
-	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_RIVAL
-	return
-
+@ First visit after speaking to Mom.
 Robomon_Lab_FirstMeeting::
 	lockall
 	setvar VAR_LITTLEROOT_INTRO_STATE, 9
-	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_RIVAL
-	addobject LOCALID_BIRCHS_LAB_RIVAL
-	setobjectxy LOCALID_BIRCHS_LAB_RIVAL, 7, 5
 	turnobject LOCALID_BIRCHS_LAB_BIRCH, DIR_SOUTH
-	turnobject LOCALID_BIRCHS_LAB_RIVAL, DIR_SOUTH
 	msgbox Robomon_Lab_Text_WemWelcome, MSGBOX_DEFAULT
 	msgbox Robomon_Lab_Text_WemPotential, MSGBOX_DEFAULT
 	msgbox Robomon_Lab_Text_WemLee, MSGBOX_DEFAULT
-	checkplayergender
-	goto_if_eq VAR_RESULT, MALE, Robomon_Lab_RivalYuto
-	msgbox Robomon_Lab_Text_YunaQuestion, MSGBOX_DEFAULT
-	goto Robomon_Lab_WemReply
-
-Robomon_Lab_RivalYuto::
-	msgbox Robomon_Lab_Text_YutoQuestion, MSGBOX_DEFAULT
-
-Robomon_Lab_WemReply::
-	msgbox Robomon_Lab_Text_WemTooOld, MSGBOX_DEFAULT
-	msgbox Robomon_Lab_Text_WemYourTurn, MSGBOX_DEFAULT
 	msgbox Robomon_Lab_Text_WemStarters, MSGBOX_DEFAULT
-	@ The three starter boards can now be interacted with.
 	releaseall
 	end
 
@@ -1056,8 +747,8 @@ Robomon_Lab_Text_WemWelcome:
 	.string "You're here!$"
 
 Robomon_Lab_Text_WemPotential:
-	.string "Both of you have high potential,\n"
-	.string "and I believe one of you could\l"
+	.string "You have great potential,\n"
+	.string "and I believe you could\l"
 	.string "be the ultimate ROBOMON Master\l"
 	.string "and overthrow Lee!$"
 
@@ -1068,23 +759,6 @@ Robomon_Lab_Text_WemLee:
 	.string "Either that, or the information\n"
 	.string "is hidden away by Lee and his\l"
 	.string "guards!$"
-
-Robomon_Lab_Text_YutoQuestion:
-	.string "YUTO: Can't you?$"
-
-Robomon_Lab_Text_YunaQuestion:
-	.string "YUNA: Can't you?$"
-
-Robomon_Lab_Text_WemTooOld:
-	.string "PROF. WEM: Hahaha!\n"
-	.string "I am far too old for such a job!\p"
-	.string "I wouldn't be able to complete\n"
-	.string "it in my lifetime!$"
-
-Robomon_Lab_Text_WemYourTurn:
-	.string "But you--both of you!\n"
-	.string "You are young and have\l"
-	.string "great potential!$"
 
 Robomon_Lab_Text_WemStarters:
 	.string "Choose one of these ROBOMON\n"
@@ -1139,18 +813,16 @@ Robomon_Lab_CancelBoard::
 	release
 	end
 
-@ Store the player's choice in VAR_0x8005 while selecting a rival board.
 Robomon_Lab_ChosenBilly::
-	setvar VAR_0x8005, 0
+	bufferstring STR_VAR_1, Robomon_Lab_NameBilly
 	goto Robomon_Lab_StarterChosen
 
 Robomon_Lab_ChosenBob::
-	setvar VAR_0x8005, 1
+	bufferstring STR_VAR_1, Robomon_Lab_NameBob
 	goto Robomon_Lab_StarterChosen
 
 Robomon_Lab_ChosenSapling::
-	setvar VAR_0x8005, 2
-	goto Robomon_Lab_StarterChosen
+	bufferstring STR_VAR_1, Robomon_Lab_NameSapling
 
 Robomon_Lab_StarterChosen::
 	setflag FLAG_SYS_POKEMON_GET
@@ -1161,100 +833,8 @@ Robomon_Lab_StarterChosen::
 	removeobject LOCALID_BIRCHS_LAB_CYNDAQUIL_BALL
 	removeobject LOCALID_BIRCHS_LAB_TOTODILE_BALL
 	removeobject LOCALID_BIRCHS_LAB_CHIKORITA_BALL
-	random 2
-	goto_if_eq VAR_0x8005, 0, Robomon_Lab_RivalFromBilly
-	goto_if_eq VAR_0x8005, 1, Robomon_Lab_RivalFromBob
-	goto Robomon_Lab_RivalFromSapling
-
-Robomon_Lab_RivalFromBilly::
-	goto_if_eq VAR_RESULT, 0, Robomon_Lab_RivalBoardBob
-	goto Robomon_Lab_RivalBoardSapling
-
-Robomon_Lab_RivalFromBob::
-	goto_if_eq VAR_RESULT, 0, Robomon_Lab_RivalBoardBilly
-	goto Robomon_Lab_RivalBoardSapling
-
-Robomon_Lab_RivalFromSapling::
-	goto_if_eq VAR_RESULT, 0, Robomon_Lab_RivalBoardBilly
-	goto Robomon_Lab_RivalBoardBob
-
-Robomon_Lab_RivalBoardBilly::
-	addobject LOCALID_BIRCHS_LAB_CYNDAQUIL_BALL
-	setvar VAR_0x8006, 0
-	goto Robomon_Lab_RivalClaimsBoard
-
-Robomon_Lab_RivalBoardBob::
-	addobject LOCALID_BIRCHS_LAB_TOTODILE_BALL
-	setvar VAR_0x8006, 1
-	goto Robomon_Lab_RivalClaimsBoard
-
-Robomon_Lab_RivalBoardSapling::
-	addobject LOCALID_BIRCHS_LAB_CHIKORITA_BALL
-	setvar VAR_0x8006, 2
-	goto Robomon_Lab_RivalClaimsBoard
-
-Robomon_Lab_RivalClaimsBoard::
 	fadescreen FADE_FROM_BLACK
-	checkplayergender
-	goto_if_eq VAR_RESULT, MALE, Robomon_Lab_YutoClaimsBoard
-	msgbox Robomon_Lab_YunaClaimsText, MSGBOX_DEFAULT
-	goto Robomon_Lab_RemoveRivalBoard
-
-Robomon_Lab_YutoClaimsBoard::
-	msgbox Robomon_Lab_YutoClaimsText, MSGBOX_DEFAULT
-
-Robomon_Lab_RemoveRivalBoard::
-	fadescreen FADE_TO_BLACK
-	goto_if_eq VAR_0x8006, 0, Robomon_Lab_RemoveBillyBoard
-	goto_if_eq VAR_0x8006, 1, Robomon_Lab_RemoveBobBoard
-	removeobject LOCALID_BIRCHS_LAB_CHIKORITA_BALL
-	goto Robomon_Lab_FinishRivalClaim
-
-Robomon_Lab_RemoveBillyBoard::
-	removeobject LOCALID_BIRCHS_LAB_CYNDAQUIL_BALL
-	goto Robomon_Lab_FinishRivalClaim
-
-Robomon_Lab_RemoveBobBoard::
-	removeobject LOCALID_BIRCHS_LAB_TOTODILE_BALL
-
-Robomon_Lab_FinishRivalClaim::
-	fadescreen FADE_FROM_BLACK
-	@ Display the selected pair using the existing starter choice indices.
-	goto_if_eq VAR_0x8005, 0, Robomon_Lab_BufferPlayerBilly
-	goto_if_eq VAR_0x8005, 1, Robomon_Lab_BufferPlayerBob
-	bufferstring STR_VAR_1, Robomon_Lab_NameSapling
-	goto Robomon_Lab_BufferRival
-
-Robomon_Lab_BufferPlayerBilly::
-	bufferstring STR_VAR_1, Robomon_Lab_NameBilly
-	goto Robomon_Lab_BufferRival
-
-Robomon_Lab_BufferPlayerBob::
-	bufferstring STR_VAR_1, Robomon_Lab_NameBob
-
-Robomon_Lab_BufferRival::
-	goto_if_eq VAR_0x8006, 0, Robomon_Lab_BufferRivalBilly
-	goto_if_eq VAR_0x8006, 1, Robomon_Lab_BufferRivalBob
-	bufferstring STR_VAR_2, Robomon_Lab_NameSapling
-	goto Robomon_Lab_WemFinalSpeech
-
-Robomon_Lab_BufferRivalBilly::
-	bufferstring STR_VAR_2, Robomon_Lab_NameBilly
-	goto Robomon_Lab_WemFinalSpeech
-
-Robomon_Lab_BufferRivalBob::
-	bufferstring STR_VAR_2, Robomon_Lab_NameBob
-
-Robomon_Lab_WemFinalSpeech::
-	checkplayergender
-	goto_if_eq VAR_RESULT, MALE, Robomon_Lab_WemFinalYuto
-	msgbox Robomon_Lab_Text_WemFinalYuna, MSGBOX_DEFAULT
-	goto Robomon_Lab_EndSelection
-
-Robomon_Lab_WemFinalYuto::
-	msgbox Robomon_Lab_Text_WemFinalYuto, MSGBOX_DEFAULT
-
-Robomon_Lab_EndSelection::
+	msgbox Robomon_Lab_Text_WemFinal, MSGBOX_DEFAULT
 	release
 	end
 
@@ -1267,17 +847,9 @@ Robomon_Lab_NameBob:
 Robomon_Lab_NameSapling:
 	.string "SAPLING$"
 
-Robomon_Lab_Text_WemFinalYuto:
+Robomon_Lab_Text_WemFinal:
 	.string "PROF. WEM: Well, it is decided!\p"
-	.string "{PLAYER} gets {STR_VAR_1},\n"
-	.string "and YUTO gets {STR_VAR_2}!\p"
-	.string "Enjoy your very own\n"
-	.string "ROBOMON adventure!$"
-
-Robomon_Lab_Text_WemFinalYuna:
-	.string "PROF. WEM: Well, it is decided!\p"
-	.string "{PLAYER} gets {STR_VAR_1},\n"
-	.string "and YUNA gets {STR_VAR_2}!\p"
+	.string "{PLAYER} gets {STR_VAR_1}!\p"
 	.string "Enjoy your very own\n"
 	.string "ROBOMON adventure!$"
 
@@ -1323,12 +895,6 @@ Robomon_Lab_Text_AideWonder:
 	.string "creatures! It's a shame we\l"
 	.string "know almost nothing about them...$"
 
-Robomon_Lab_YutoClaimsText:
-	.string "YUTO: I'll take this ROBOMON!$"
-
-Robomon_Lab_YunaClaimsText:
-	.string "YUNA: I'll take this ROBOMON!$"
-
 Robomon_Lab_WaitForMom::
 	msgbox Robomon_Lab_Text_SeeMomFirst, MSGBOX_DEFAULT
 	release
@@ -1363,31 +929,8 @@ Robomon_Lab_WemAfterStarter::
 	release
 	end
 
-Robomon_Lab_RivalAfterStarter::
-	lock
-	faceplayer
-	checkplayergender
-	goto_if_eq VAR_RESULT, MALE, Robomon_Lab_YutoAfterStarter
-	msgbox Robomon_Lab_YunaAfterStarterText, MSGBOX_DEFAULT
-	release
-	end
-
-Robomon_Lab_YutoAfterStarter::
-	msgbox Robomon_Lab_YutoAfterStarterText, MSGBOX_DEFAULT
-	release
-	end
-
 Robomon_Lab_WemAfterStarterText:
 	.string "PROF. WEM: Your first ROBOMON!\p"
 	.string "Take good care of your new\n"
 	.string "friend, {PLAYER}!$"
 
-Robomon_Lab_YutoAfterStarterText:
-	.string "YUTO: We've both got ROBOMON\n"
-	.string "now! Let's see who gets\l"
-	.string "stronger first!$"
-
-Robomon_Lab_YunaAfterStarterText:
-	.string "YUNA: We both have ROBOMON!\p"
-	.string "I can't wait to discover\n"
-	.string "what they can do!$"

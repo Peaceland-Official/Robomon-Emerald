@@ -22,15 +22,6 @@ Etty_EventScript_WemWelcome::
 	applywaitmovement LOCALID_ETTY_WEM, Etty_WemApproach
 	msgbox Etty_WemWelcomeText, MSGBOX_DEFAULT
 	msgbox Etty_WemHouseText, MSGBOX_DEFAULT
-	checkplayergender
-	goto_if_eq VAR_RESULT, MALE, Etty_WemRivalMale
-	msgbox Etty_WemRivalFemaleText, MSGBOX_DEFAULT
-	goto Etty_WemWelcomeDone
-
-Etty_WemRivalMale::
-	msgbox Etty_WemRivalMaleText, MSGBOX_DEFAULT
-
-Etty_WemWelcomeDone::
 	setvar VAR_LITTLEROOT_INTRO_STATE, 7
 	setflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCH
 	removeobject LOCALID_ETTY_WEM
@@ -52,17 +43,6 @@ Etty_WemHouseText:
 	.string "Go in and speak to Mom.\p"
 	.string "Then visit my ROBOMON laboratory.$"
 
-Etty_WemRivalMaleText:
-	.string "I need to talk to you and Yuto\n"
-	.string "about something!$"
-
-Etty_WemRivalFemaleText:
-	.string "I need to talk to you and Yuna\n"
-	.string "about something!$"
-
-
-@ Etty expansion: these scripts are prepared for placement once the
-@ corresponding sign and NPC coordinates have been mapped.
 Etty_RandomPersonsHouseSign::
     goto_if_set FLAG_SKYLANDS_LIBERATED, Etty_ChibiEnterKeeper
     msgbox Etty_RandomPersonsHouseText, MSGBOX_SIGN

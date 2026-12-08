@@ -24,43 +24,51 @@ def block(text, label):
     require(match is not None, f"Missing script label {label}")
     return match.group(1)
 
-lab = source("data/maps/LittlerootTown_ProfessorBirchsLab/scripts.inc")
+lab_path = "data/maps/LittlerootTown_ProfessorBirchsLab"
+lab = source(f"{lab_path}/scripts.inc")
+etty_intro = block(source("data/maps/Etty/scripts.inc"), "Etty_EventScript_WemWelcome")
+for phrase in ("Etty_WemWelcomeText", "Etty_WemHouseText",
+               "setvar VAR_LITTLEROOT_INTRO_STATE, 7"):
+    require(phrase in etty_intro, "Etty welcome must still direct the player home first")
+require(not re.search(r"\byut[oa]\b|\byuna\b", lab + source("data/maps/Etty/scripts.inc"), re.I),
+        "Yuto and Yuna must not appear or speak in the Etty welcome or lab")
+require("LOCALID_BIRCHS_LAB_RIVAL" not in lab and "{RIVAL}" not in lab,
+        "Wem's Lab must not retain rival actions or dialogue, including legacy branches")
+events = json.loads(source(f"{lab_path}/map.json"))["object_events"]
+require({e["script"] for e in events} == {
+    "LittlerootTown_ProfessorBirchsLab_EventScript_Aide",
+    "LittlerootTown_ProfessorBirchsLab_EventScript_Birch",
+    "Robomon_Lab_BoardBilly", "Robomon_Lab_BoardBob", "Robomon_Lab_BoardSapling"},
+    "Wem, the aide and all three boards are the only laboratory object events")
 intro = block(lab, "Robomon_Lab_FirstMeeting")
-require("goto_if_eq VAR_RESULT, MALE, Robomon_Lab_RivalYuto" in intro,
-        "Riku must meet Yuto; Mei must meet Yuna")
-require("msgbox Robomon_Lab_Text_YunaQuestion, MSGBOX_DEFAULT" in intro,
-        "Mei's Yuna line is not connected to the first meeting")
-require('YUNA: Can\'t you?' in block(lab, "Robomon_Lab_Text_YunaQuestion"),
-        "Yuna's original approved 'Can't you?' line was changed")
-require('YUTO: Can\'t you?' in block(lab, "Robomon_Lab_Text_YutoQuestion"),
-        "Yuto's original question was changed")
+require("setvar VAR_LITTLEROOT_INTRO_STATE, 9" in intro and
+        "releaseall" in intro and "checkplayergender" not in intro,
+        "Both playable characters must unlock the same starter choices")
 for label, fragment in (
     ("Robomon_Lab_Text_WemWelcome", "Ahh, {PLAYER}!"),
     ("Robomon_Lab_Text_WemPotential", "overthrow Lee!"),
     ("Robomon_Lab_Text_WemLee", "hidden away by Lee"),
-    ("Robomon_Lab_Text_WemTooOld", "far too old for such a job!"),
     ("Robomon_Lab_Text_WemStarters", "Choose one of these ROBOMON"),
 ):
-    require(fragment in block(lab, label), f"Approved Professor Wem dialogue missing: {label}")
-
-final = block(lab, "Robomon_Lab_WemFinalSpeech")
-require("goto_if_eq VAR_RESULT, MALE, Robomon_Lab_WemFinalYuto" in final,
-        "Wem's final speech has wrong gender routing")
-require("msgbox Robomon_Lab_Text_WemFinalYuna, MSGBOX_DEFAULT" in final,
-        "Wem's Yuna final speech is not reachable")
-for label, rival in (("Robomon_Lab_Text_WemFinalYuna", "YUNA"),
-                     ("Robomon_Lab_Text_WemFinalYuto", "YUTO")):
-    text = block(lab, label)
-    for fragment in ("Well, it is decided!", "{PLAYER} gets {STR_VAR_1}",
-                     f"and {rival} gets {{STR_VAR_2}}!", "ROBOMON adventure!"):
-        require(fragment in text, f"{label}: missing agreed post-selection phrase {fragment}")
-for label, line in (("Robomon_Lab_YunaAfterStarterText", "YUNA:"),
-                    ("Robomon_Lab_YutoAfterStarterText", "YUTO:")):
-    require(line in block(lab, label), f"Rival after-starter line missing: {label}")
-require("msgbox Robomon_Lab_YunaAfterStarterText, MSGBOX_DEFAULT" in
-        block(lab, "Robomon_Lab_RivalAfterStarter"),
-        "Yuna must speak after starter selection")
-print("PASS: approved Wem/Yuna/Yuto dialogue and gender routes")
+    require(f"msgbox {label}" in intro and fragment in block(lab, label),
+            f"Approved Professor Wem dialogue missing: {label}")
+for species, script in (("SPECIES_ARON", "Billy"), ("SPECIES_ZIGZAGOON", "Bob"),
+                        ("SPECIES_TREECKO", "Sapling")):
+    choose = block(lab, f"Robomon_Lab_Board{script}")
+    require(f"givemon {species}, 5" in choose and
+            f"MON_GIVEN_TO_PARTY, Robomon_Lab_Chosen{script}" in choose and
+            "Robomon_Lab_CancelBoard" in choose,
+            f"Starter {script} must retain its animation, choice and handoff")
+selected = block(lab, "Robomon_Lab_StarterChosen")
+for snippet in ("setflag FLAG_SYS_POKEMON_GET", "setvar VAR_LITTLEROOT_INTRO_STATE, 10",
+                "Robomon_Lab_HideChosenBoards", "msgbox Robomon_Lab_Text_WemFinal", "release"):
+    require(snippet in selected, f"Starter completion lost {snippet}")
+require(selected.count("removeobject") == 3 and "addobject" not in selected,
+        "Finish by putting away all three boards without spawning a rival")
+for fragment in ("Well, it is decided!", "{PLAYER} gets {STR_VAR_1}", "ROBOMON adventure!"):
+    require(fragment in block(lab, "Robomon_Lab_Text_WemFinal"),
+            f"Missing solo post-selection phrase {fragment}")
+print("PASS: Etty and Wem's Lab have no rival; solo starter progression preserved")
 
 # Protect both Rouse exits against the original softlock: the player lands
 # at (8,7), then must be able to step south onto either scripted exit tile.

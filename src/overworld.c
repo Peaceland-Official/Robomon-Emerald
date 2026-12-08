@@ -62,6 +62,7 @@
 #include "wild_encounter.h"
 #include "frontier_util.h"
 #include "constants/abilities.h"
+#include "constants/flags.h"
 #include "constants/layouts.h"
 #include "constants/map_types.h"
 #include "constants/region_map_sections.h"
@@ -1722,6 +1723,7 @@ void CB2_ContinueSavedGame(void)
 {
     u8 trainerHillMapId;
     bool8 migrateVoid;
+    bool8 migrateLab;
 
     FieldClearVBlankHBlankCallbacks();
     StopMapMusic();
@@ -1734,6 +1736,11 @@ void CB2_ContinueSavedGame(void)
     // Bring saves from either earlier version to the compact hub entrance.
     migrateVoid = gMapHeader.mapLayoutId == LAYOUT_REALM_VOID_COMPACT
                && gSaveBlock1Ptr->mapLayoutId != LAYOUT_REALM_VOID_COMPACT;
+    // Older saves inside Wem's lab can still have the removed rival and the
+    // old starter-board object IDs. Rebuild the objects at the saved tile.
+    migrateLab = gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB)
+              && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB)
+              && gSaveBlock1Ptr->objectEventTemplates[2].flagId == FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_RIVAL;
     if (migrateVoid)
     {
         SetWarpDestination(MAP_GROUP(MAP_REALM_VOID), MAP_NUM(MAP_REALM_VOID),
@@ -1741,9 +1748,18 @@ void CB2_ContinueSavedGame(void)
         WarpIntoMap();
         memset(gSaveBlock1Ptr->mapView, 0, sizeof(gSaveBlock1Ptr->mapView));
     }
+    if (migrateLab)
+    {
+        SetWarpDestination(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum,
+                           WARP_ID_NONE, gSaveBlock1Ptr->pos.x, gSaveBlock1Ptr->pos.y);
+        WarpIntoMap();
+        memset(gSaveBlock1Ptr->mapView, 0, sizeof(gSaveBlock1Ptr->mapView));
+    }
     ClearDiveAndHoleWarps();
     trainerHillMapId = GetCurrentTrainerHillMapId();
-    if (gMapHeader.mapLayoutId == LAYOUT_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR)
+    if (migrateLab)
+        LoadObjEventTemplatesFromHeader();
+    else if (gMapHeader.mapLayoutId == LAYOUT_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR)
         LoadBattlePyramidFloorObjectEventScripts();
     else if (trainerHillMapId != 0 && trainerHillMapId != TRAINER_HILL_ENTRANCE)
         LoadTrainerHillFloorObjectEventScripts();
@@ -1764,7 +1780,7 @@ void CB2_ContinueSavedGame(void)
     ScriptContext_Init();
     UnlockPlayerFieldControls();
     InitMatchCallCounters();
-    if (migrateVoid)
+    if (migrateVoid || migrateLab)
     {
         ClearContinueGameWarpStatus();
         TryPutTodaysRivalTrainerOnAir();
