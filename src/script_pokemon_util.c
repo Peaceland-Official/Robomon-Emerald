@@ -147,8 +147,19 @@ void CreateScriptedWildMon(u16 species, u8 level, u16 item)
     const u8 origin = ROBOMON_ORIGIN_SCRIPTED;
 
     ZeroEnemyPartyMons();
-    if (IsUncatchableStoryBattle() || species == SPECIES_GHOSTKING || species == SPECIES_LEGENDARY_MACHINE || species == SPECIES_CORRUPTED_ONE)
+    if (IsUncatchableStoryBattle())
         CreateMon(&gEnemyParty[0], species, level, USE_RANDOM_IVS, FALSE, 0, OT_ID_RANDOM_NO_SHINY, 0);
+    else if (species == SPECIES_GHOSTKING || species == SPECIES_LEGENDARY_MACHINE || species == SPECIES_CORRUPTED_ONE)
+    {
+        u32 owner = GetPlayerIDAsU32();
+        u32 personality;
+        do
+        {
+            personality = Random32();
+        } while (GET_SHINY_VALUE(owner, personality) < SHINY_ODDS);
+        CreateMon(&gEnemyParty[0], species, level, USE_RANDOM_IVS, TRUE,
+                  personality, OT_ID_PLAYER_ID, 0);
+    }
     else if ((species >= SPECIES_CHIBIBUILD && species <= SPECIES_CHIBIKING_BUILDING)
      || (species == SPECIES_CHIBI_KING && FlagGet(FLAG_ROBOMON_CHEAT_SHINY)))
     {

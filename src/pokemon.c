@@ -2329,8 +2329,6 @@ void CreateBoxMon(struct BoxPokemon *boxMon, u16 species, u8 level, u8 fixedIV, 
     SetBoxMonData(boxMon, MON_DATA_PERSONALITY, &personality);
 
     // Determine original trainer ID.
-    if (species == SPECIES_LEGENDARY_MACHINE)
-        otIdType = OT_ID_RANDOM_NO_SHINY;
     if (otIdType == OT_ID_RANDOM_NO_SHINY)
     {
         u32 shinyValue;
@@ -4535,11 +4533,27 @@ void CopyMon(void *dest, void *src, size_t size)
 
 u8 GiveMonToPlayer(struct Pokemon *mon)
 {
+    struct BoxPokemon *boxMon = &mon->box;
     s32 i;
+    const u8 *trainerId = gSaveBlock2Ptr->playerTrainerId;
+    u32 playerOtId = (u32)trainerId[0] | ((u32)trainerId[1] << 8)
+                   | ((u32)trainerId[2] << 16) | ((u32)trainerId[3] << 24);
+
+    // OT ID is part of the encryption key. Verify the original record before
+    // changing ownership, and never overwrite or bless an existing Bad Egg.
+    if (boxMon->isBadEgg)
+        return MON_CANT_GIVE;
+    DecryptBoxMon(boxMon);
+    if (CalculateBoxMonChecksum(boxMon) != boxMon->checksum)
+    {
+        EncryptBoxMon(boxMon);
+        return MON_CANT_GIVE;
+    }
+    boxMon->otId = playerOtId;
+    EncryptBoxMon(boxMon);
 
     SetMonData(mon, MON_DATA_OT_NAME, gSaveBlock2Ptr->playerName);
     SetMonData(mon, MON_DATA_OT_GENDER, &gSaveBlock2Ptr->playerGender);
-    SetMonData(mon, MON_DATA_OT_ID, gSaveBlock2Ptr->playerTrainerId);
 
     for (i = 0; i < PARTY_SIZE; i++)
     {
