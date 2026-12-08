@@ -38,7 +38,11 @@ while queue:
         if 0 <= pos[0] < w and 0 <= pos[1] < h and pos not in reach and block(pos)>>10 == 12:
             reach.add(pos);queue.append(pos)
 assert (10,13) in reach and sum(attr(pos)==2 for pos in reach)>100
-assert any((e["x"],e["y"],e["script"])==(9,2,"CorruptedRealm_Enter") for e in meta("data/maps/RealmVoid/map.json")["bg_events"])
+void_constants = contents("include/constants/realm_void.h")
+def void_pos(const):
+    return tuple(int(re.search(rf"#define VOID_CORRUPTED_{x} (\d+)", void_constants).group(1)) for x in const)
+assert any((e["x"],e["y"],e["script"])==(*void_pos(("X", "Y")), "CorruptedRealm_Enter")
+           for e in meta("data/maps/RealmVoid/map.json")["bg_events"])
 hub=contents("data/maps/RealmVoid/scripts.inc")
 assert "call RealmVoid_CheckCorrupted" in hub
 assert re.search(
@@ -59,7 +63,7 @@ assert re.search(
 tp=contents("src/robomon_progression.c")
 assert re.search(r"case TP_CORRUPTED_REALM:[^:]*FlagSet\(FLAG_CORRUPTED_TP_ACCESS\);",tp)
 assert not re.search(r"FlagSet\(FLAG_(RUSTY_MACHINE_CAUGHT|CORRUPTED_BOSS_CAUGHT)\);",tp)
-assert "warp MAP_CORRUPTED_REALM, 10, 12" in s and "warp MAP_REALM_VOID, 9, 3" in s
+assert "warp MAP_CORRUPTED_REALM, 10, 12" in s and "warp MAP_REALM_VOID, VOID_CORRUPTED_X, VOID_CORRUPTED_RETURN_Y" in s
 names=("WALKER","CRAWLER","HUNTER","PINCER","FLYER","AIR_BITER")
 assert tuple(re.findall(r"goto_if_unset FLAG_CORRUPTED_DEX_CAUGHT_(\w+), CorruptedRealm_NotReady",s))==names
 assert "setwildbattle SPECIES_CORRUPTED_ONE, 90" in s and "Don’t kill them! Catch them!" in s

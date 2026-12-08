@@ -2,6 +2,7 @@
 #include "constants/global.h"
 #include "constants/underworld.h"
 #include "constants/rusty_realm.h"
+#include "constants/realm_void.h"
 #include "constants/apprentice.h"
 #include "constants/battle.h"
 #include "constants/battle_arena.h"

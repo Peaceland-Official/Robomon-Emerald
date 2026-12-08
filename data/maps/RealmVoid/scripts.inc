@@ -9,7 +9,7 @@ RealmVoid_Load:
 RealmVoid_CheckRift:
     goto_if_unset FLAG_SYS_GAME_CLEAR, RealmVoid_LoadDone
     goto_if_unset FLAG_FALSE_DONE, RealmVoid_LoadDone
-    setmetatile 4, 3, 522, TRUE
+    setmetatile VOID_RIFT_X, VOID_RIFT_Y, VOID_METATILE_RIFT_ACTIVE, TRUE
 RealmVoid_LoadDone:
     end
 
@@ -18,8 +18,7 @@ RealmVoid_UnlockRusty:
     return
 
 RealmVoid_DrawRusty:
-    @ Orange portal at the existing Rusty Realm interaction tile.
-    setmetatile 14, 3, 608, TRUE
+    setmetatile VOID_RUSTY_X, VOID_RUSTY_Y, VOID_METATILE_RUSTY_ACTIVE, TRUE
     return
 
 RealmVoid_CheckCorrupted:
@@ -28,7 +27,7 @@ RealmVoid_CheckCorrupted:
     return
 
 RealmVoid_DrawCorrupted:
-    setmetatile 9, 2, 523, TRUE
+    setmetatile VOID_CORRUPTED_X, VOID_CORRUPTED_Y, VOID_METATILE_CORRUPTED_ACTIVE, TRUE
     return
 
 RealmVoid_EnterChibi::
@@ -55,3 +54,11 @@ RealmVoid_ChibiQuestion:
 RealmVoid_LockedText:
     .string "You can’t go in here yet.\n"
     .string "You are not strong enough.$"
+
+RealmVoid_SandReserved::
+    msgbox RealmVoid_SandReservedText, MSGBOX_SIGN
+    closemessage
+    end
+
+RealmVoid_SandReservedText:
+    .string "The sand realm is not open yet.$"

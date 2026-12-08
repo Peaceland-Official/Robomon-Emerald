@@ -1214,3 +1214,22 @@ void InitTilesetAnim_ChibiVerse(void)
     sSecondaryTilesetAnimCounterMax = 48;
     sSecondaryTilesetAnimCallback = TilesetAnim_ChibiPortal;
 }
+
+// Every Void hub portal uses the same four ring tiles, with station-specific
+// palette banks. Inactive pedestals use static tiles and do not pulse.
+static const u16 sVoidHubPortalIdle[] = INCGFX_U16("data/tilesets/secondary/realm_void_hub/portal_idle.png", ".4bpp", "-mwidth 2 -mheight 2");
+static const u16 sVoidHubPortalPulse[] = INCGFX_U16("data/tilesets/secondary/realm_void_hub/portal_pulse.png", ".4bpp", "-mwidth 2 -mheight 2");
+
+static void TilesetAnim_RealmVoidHub(u16 timer)
+{
+    if (timer == 0 || timer == 24)
+        AppendTilesetAnimToBuffer(timer == 0 ? sVoidHubPortalIdle : sVoidHubPortalPulse,
+                                  (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY)),
+                                  4 * TILE_SIZE_4BPP);
+}
+
+void InitTilesetAnim_RealmVoidHub(void)
+{
+    sSecondaryTilesetAnimCounterMax = 48;
+    sSecondaryTilesetAnimCallback = TilesetAnim_RealmVoidHub;
+}

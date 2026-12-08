@@ -960,3 +960,14 @@ const struct Tileset gTileset_CorruptedRealm =
     .tiles = gTilesetTiles_CorruptedRealm, .palettes = gTilesetPalettes_CorruptedRealm,
     .metatiles = gMetatiles_CorruptedRealm, .metatileAttributes = gMetatileAttributes_CorruptedRealm,
 };
+
+const struct Tileset gTileset_RealmVoidHub =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RealmVoidHub,
+    .palettes = gTilesetPalettes_RealmVoidHub,
+    .metatiles = gMetatiles_RealmVoidHub,
+    .metatileAttributes = gMetatileAttributes_RealmVoidHub,
+    .callback = InitTilesetAnim_RealmVoidHub,
+};

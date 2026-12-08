@@ -306,7 +306,7 @@ FalsePrincess_RiftLocked:
     goto FalsePrincess_Release
 FalsePrincess_ExitRift::
     lockall
-    warp MAP_REALM_VOID, 4, 4
+    warp MAP_REALM_VOID, VOID_RIFT_X, VOID_RIFT_RETURN_Y
     waitstate
     end
 

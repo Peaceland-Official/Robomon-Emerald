@@ -8,7 +8,7 @@ CorruptedRealm_WarpFromVoid:
     end
 
 CorruptedRealm_Exit::
-    warp MAP_REALM_VOID, 9, 3
+    warp MAP_REALM_VOID, VOID_CORRUPTED_X, VOID_CORRUPTED_RETURN_Y
     waitstate
     end
 

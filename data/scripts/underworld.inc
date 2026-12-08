@@ -12,7 +12,7 @@ Underworld_Locked:
     goto Underworld_Release
 
 Underworld_ReturnVoid::
-    warp MAP_REALM_VOID, 4, 8
+    warp MAP_REALM_VOID, VOID_UNDERWORLD_X, VOID_UNDERWORLD_RETURN_Y
     waitstate
     end
 

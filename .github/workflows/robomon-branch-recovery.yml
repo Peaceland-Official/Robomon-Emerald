@@ -77,6 +77,7 @@ jobs:
             python3 tools/check_robomon_party_icons.py --rom pokeemerald_modern.gba
             python3 tools/check_robomon_world_map_navigation.py
             python3 tools/check_corrupted_realm.py
+            python3 tools/check_realm_void_hub.py
             python3 tools/check_miningville_castle.py
             python3 tools/check_etty_mom_kitchen.py
             python3 tools/check_etty_maps.py

@@ -23,6 +23,7 @@
 #include "constants/items.h"
 #include "constants/underworld.h"
 #include "constants/rusty_realm.h"
+#include "constants/realm_void.h"
 
 extern const u8 EventScript_RobomonCheatResult[];
 extern const u8 EventScript_RobomonMaxGearConfirm[];
@@ -547,7 +548,7 @@ static void TpApplyRealm(u8 realm)
         break;
     case TP_CHIBIVERSE: map = MAP_CHIBI_VERSE; x = 12; y = 15; break;
     case TP_FOOD_REALM: map = MAP_FOOD_REALM; x = 16; y = 23; break;
-    case TP_VOID: map = MAP_REALM_VOID; x = 9; y = 11; break;
+    case TP_VOID: map = MAP_REALM_VOID; x = VOID_SPAWN_X; y = VOID_SPAWN_Y; break;
     case TP_SKYLANDS_2:
         map = MAP_SKYLANDS_RESTORED; x = 16; y = 19; break;
     case TP_UNDERWORLD:

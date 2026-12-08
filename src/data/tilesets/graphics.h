@@ -1729,3 +1729,15 @@ const u16 gTilesetPalettes_CorruptedRealm[16][16] =
 {
     [6] = INCGFX_U16("data/tilesets/secondary/corrupted_realm/realm.pal", ".gbapal"),
 };
+
+const u32 gTilesetTiles_RealmVoidHub[] = INCGFX_U32("data/tilesets/secondary/realm_void_hub/tiles.png", ".4bpp.lz");
+const u16 gTilesetPalettes_RealmVoidHub[16][16] =
+{
+    [6] = INCGFX_U16("data/tilesets/secondary/realm_void_hub/06.pal", ".gbapal"),
+    [7] = INCGFX_U16("data/tilesets/secondary/realm_void_hub/07.pal", ".gbapal"),
+    [8] = INCGFX_U16("data/tilesets/secondary/realm_void_hub/08.pal", ".gbapal"),
+    [9] = INCGFX_U16("data/tilesets/secondary/realm_void_hub/09.pal", ".gbapal"),
+    [10] = INCGFX_U16("data/tilesets/secondary/realm_void_hub/10.pal", ".gbapal"),
+    [11] = INCGFX_U16("data/tilesets/secondary/realm_void_hub/11.pal", ".gbapal"),
+    [12] = INCGFX_U16("data/tilesets/secondary/realm_void_hub/12.pal", ".gbapal"),
+};

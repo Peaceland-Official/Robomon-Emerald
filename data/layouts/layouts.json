@@ -4890,6 +4890,16 @@
       "secondary_tileset": "gTileset_CorruptedRealm",
       "border_filepath": "data/layouts/CorruptedRealm/border.bin",
       "blockdata_filepath": "data/layouts/CorruptedRealm/map.bin"
+    },
+    {
+      "id": "LAYOUT_REALM_VOID_HUB",
+      "name": "RealmVoidHub_Layout",
+      "width": 45,
+      "height": 27,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_RealmVoidHub",
+      "border_filepath": "data/layouts/RealmVoidHub/border.bin",
+      "blockdata_filepath": "data/layouts/RealmVoidHub/map.bin"
     }
   ]
 }

@@ -14,7 +14,7 @@ RustyRealm_Locked:
 
 RustyRealm_ReturnVoid::
     setflag FLAG_RUSTY_UNLOCKED
-    warp MAP_REALM_VOID, 14, 4
+    warp MAP_REALM_VOID, VOID_RUSTY_X, VOID_RUSTY_RETURN_Y
     waitstate
     end
 

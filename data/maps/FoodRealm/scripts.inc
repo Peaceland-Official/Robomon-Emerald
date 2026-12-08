@@ -91,7 +91,7 @@ FoodRealm_Offer:
 
 FoodRealm_Return::
     lockall
-    warp MAP_REALM_VOID, 14, 8
+    warp MAP_REALM_VOID, VOID_FOOD_X, VOID_FOOD_RETURN_Y
     waitstate
     end
 

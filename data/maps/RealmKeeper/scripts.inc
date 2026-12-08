@@ -6,7 +6,7 @@ RealmKeeper_Talk::
     faceplayer
     msgbox RealmKeeper_Ask, MSGBOX_YESNO
     goto_if_ne VAR_RESULT, YES, ChibiVerse_Release
-    warp MAP_REALM_VOID, 9, 11
+    warp MAP_REALM_VOID, VOID_SPAWN_X, VOID_SPAWN_Y
     waitstate
     end
 

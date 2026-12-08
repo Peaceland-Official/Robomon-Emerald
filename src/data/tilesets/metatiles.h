@@ -244,3 +244,6 @@ const u16 gMetatileAttributes_RustyRealm[] = INCBIN_U16("data/tilesets/secondary
 
 const u16 gMetatiles_CorruptedRealm[] = INCBIN_U16("data/tilesets/secondary/corrupted_realm/metatiles.bin");
 const u16 gMetatileAttributes_CorruptedRealm[] = INCBIN_U16("data/tilesets/secondary/corrupted_realm/metatile_attributes.bin");
+
+const u16 gMetatiles_RealmVoidHub[] = INCBIN_U16("data/tilesets/secondary/realm_void_hub/metatiles.bin");
+const u16 gMetatileAttributes_RealmVoidHub[] = INCBIN_U16("data/tilesets/secondary/realm_void_hub/metatile_attributes.bin");

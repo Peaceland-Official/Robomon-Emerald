@@ -35,7 +35,7 @@ ChibiVerse_WelcomeScene:
 
 ChibiVerse_Return::
     lockall
-    warp MAP_REALM_VOID, 9, 5
+    warp MAP_REALM_VOID, VOID_CHIBI_X, VOID_CHIBI_RETURN_Y
     waitstate
     end
 

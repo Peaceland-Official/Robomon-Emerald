@@ -1,4 +1,5 @@
 #include "global.h"
+#include "constants/realm_void.h"
 #include "overworld.h"
 #include "rusty_realm.h"
 #include "battle_pyramid.h"
@@ -1719,6 +1720,7 @@ static void FieldCB_FadeTryShowMapPopup(void)
 void CB2_ContinueSavedGame(void)
 {
     u8 trainerHillMapId;
+    bool8 migrateVoid;
 
     FieldClearVBlankHBlankCallbacks();
     StopMapMusic();
@@ -1727,6 +1729,17 @@ void CB2_ContinueSavedGame(void)
         ResetWinStreaks();
 
     LoadSaveblockMapHeader();
+    // The former Void layout is still used by the Time Rift. Move saved
+    // Void visitors to the new entrance instead of using old floor tiles.
+    migrateVoid = gMapHeader.mapLayoutId == LAYOUT_REALM_VOID_HUB
+               && gSaveBlock1Ptr->mapLayoutId != LAYOUT_REALM_VOID_HUB;
+    if (migrateVoid)
+    {
+        SetWarpDestination(MAP_GROUP(MAP_REALM_VOID), MAP_NUM(MAP_REALM_VOID),
+                           WARP_ID_NONE, VOID_SPAWN_X, VOID_SPAWN_Y);
+        WarpIntoMap();
+        memset(gSaveBlock1Ptr->mapView, 0, sizeof(gSaveBlock1Ptr->mapView));
+    }
     ClearDiveAndHoleWarps();
     trainerHillMapId = GetCurrentTrainerHillMapId();
     if (gMapHeader.mapLayoutId == LAYOUT_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR)
@@ -1750,7 +1763,13 @@ void CB2_ContinueSavedGame(void)
     ScriptContext_Init();
     UnlockPlayerFieldControls();
     InitMatchCallCounters();
-    if (UseContinueGameWarp() == TRUE)
+    if (migrateVoid)
+    {
+        ClearContinueGameWarpStatus();
+        TryPutTodaysRivalTrainerOnAir();
+        SetMainCallback2(CB2_LoadMap);
+    }
+    else if (UseContinueGameWarp() == TRUE)
     {
         ClearContinueGameWarpStatus();
         SetWarpDestinationToContinueGameWarp();
