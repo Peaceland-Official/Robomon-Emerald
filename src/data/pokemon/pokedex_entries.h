@@ -39,8 +39,18 @@ static const u8 sDexText_DesertSage[] = _("It rolls across the dunes,\nriding th
 static const u8 sDexText_DesertSageClaw[] = _("Its branching claws dig in\nwhen a sandstorm sweeps past.");
 static const u8 sDexText_DesertSageRealm[] = _("It keeps its balance even\nin the strongest desert winds.");
 static const u8 sDexText_DesertSandsOfTime[] = _("The living sand of the Eternal\nDesert. The dunes restore it.");
+static const u8 sDexText_ForceLight[] = _("A force of light.\nIt wields a spear.");
+static const u8 sDexText_ForceDarkness[] = _("A force of shadow.\nIt bends darkness.");
+static const u8 sDexText_ForceNature[] = _("A force of nature.\nIt wields a staff.");
+static const u8 sDexText_ForceTechnology[] = _("Its circuits pulse\nwith bright light.");
+static const u8 sDexText_ForceChaos[] = _("A force of chaos.\nIts power surges.");
+static const u8 sDexText_ForcePeace[] = _("A force of peace.\nIt moves calmly.");
+static const u8 sDexText_ForceCreation[] = _("It carries a globe\nof bright power.");
+static const u8 sDexText_ForceDestruction[] = _("Its orb crackles\nwith raw power.");
+static const u8 sDexText_ForceLife[] = _("This force gives\nlife room to grow.");
+static const u8 sDexText_ForceDeath[] = _("It takes a skeletal\nGalactic form.");
 
-const struct PokedexEntry gPokedexEntries[NATIONAL_DEX_SANDS_OF_TIME + 1] =
+const struct PokedexEntry gPokedexEntries[NATIONAL_DEX_FORCE_DEATH + 1] =
 {
     [NATIONAL_DEX_NONE ... NATIONAL_DEX_COUNT] =
     {
@@ -242,6 +252,16 @@ const struct PokedexEntry gPokedexEntries[NATIONAL_DEX_SANDS_OF_TIME + 1] =
     [NATIONAL_DEX_SAGECLAW] = { .categoryName = _("DUNE CLAW"), .height = 10, .weight = 100, .description = sDexText_DesertSageClaw, .pokemonScale = 256, .trainerScale = 256 },
     [NATIONAL_DEX_SAGE_REALM] = { .categoryName = _("SAND ORBIT"), .height = 10, .weight = 100, .description = sDexText_DesertSageRealm, .pokemonScale = 256, .trainerScale = 256 },
     [NATIONAL_DEX_SANDS_OF_TIME] = { .categoryName = _("LIVING SAND"), .height = 10, .weight = 100, .description = sDexText_DesertSandsOfTime, .pokemonScale = 256, .trainerScale = 256 },
+    [NATIONAL_DEX_FORCE_LIGHT] = { .categoryName = _("FORCE"), .height = 18, .weight = 100, .description = sDexText_ForceLight, .pokemonScale = 256, .trainerScale = 256 },
+    [NATIONAL_DEX_FORCE_DARKNESS] = { .categoryName = _("FORCE"), .height = 18, .weight = 100, .description = sDexText_ForceDarkness, .pokemonScale = 256, .trainerScale = 256 },
+    [NATIONAL_DEX_FORCE_NATURE] = { .categoryName = _("FORCE"), .height = 18, .weight = 100, .description = sDexText_ForceNature, .pokemonScale = 256, .trainerScale = 256 },
+    [NATIONAL_DEX_FORCE_TECHNOLOGY] = { .categoryName = _("FORCE"), .height = 18, .weight = 100, .description = sDexText_ForceTechnology, .pokemonScale = 256, .trainerScale = 256 },
+    [NATIONAL_DEX_FORCE_CHAOS] = { .categoryName = _("FORCE"), .height = 18, .weight = 100, .description = sDexText_ForceChaos, .pokemonScale = 256, .trainerScale = 256 },
+    [NATIONAL_DEX_FORCE_PEACE] = { .categoryName = _("FORCE"), .height = 18, .weight = 100, .description = sDexText_ForcePeace, .pokemonScale = 256, .trainerScale = 256 },
+    [NATIONAL_DEX_FORCE_CREATION] = { .categoryName = _("FORCE"), .height = 18, .weight = 100, .description = sDexText_ForceCreation, .pokemonScale = 256, .trainerScale = 256 },
+    [NATIONAL_DEX_FORCE_DESTRUCTION] = { .categoryName = _("FORCE"), .height = 18, .weight = 100, .description = sDexText_ForceDestruction, .pokemonScale = 256, .trainerScale = 256 },
+    [NATIONAL_DEX_FORCE_LIFE] = { .categoryName = _("FORCE"), .height = 18, .weight = 100, .description = sDexText_ForceLife, .pokemonScale = 256, .trainerScale = 256 },
+    [NATIONAL_DEX_FORCE_DEATH] = { .categoryName = _("FORCE"), .height = 18, .weight = 100, .description = sDexText_ForceDeath, .pokemonScale = 256, .trainerScale = 256 },
     [NATIONAL_DEX_LEGENDARY_MACHINE] =
     {
         .categoryName = _("ROBOT"), .description = sDexText_LegendaryMachine,

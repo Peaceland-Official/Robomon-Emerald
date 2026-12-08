@@ -293,6 +293,10 @@ static const u8 sContextMenuItems_KeyItemsPocket[] = {
     ACTION_DUMMY,       ACTION_CANCEL
 };
 
+static const u8 sContextMenuItems_FormOrb[] = {
+    ACTION_USE, ACTION_CANCEL
+};
+
 static const u8 sContextMenuItems_BallsPocket[] = {
     ACTION_GIVE,        ACTION_DUMMY,
     ACTION_TOSS,        ACTION_CANCEL
@@ -1613,6 +1617,14 @@ static void OpenContextMenu(u8 taskId)
                     gBagMenu->contextMenuItemsBuffer[0] = ACTION_CHECK;
                 break;
             case KEYITEMS_POCKET:
+                // The form orbs are party-targeted and require a live Bag
+                // callback; don't offer the registered field-use shortcut.
+                if (gSpecialVar_ItemId == ITEM_FORCE_ORB || gSpecialVar_ItemId == ITEM_GALACTIC_ORB)
+                {
+                    gBagMenu->contextMenuItemsPtr = sContextMenuItems_FormOrb;
+                    gBagMenu->contextMenuNumItems = ARRAY_COUNT(sContextMenuItems_FormOrb);
+                    break;
+                }
                 gBagMenu->contextMenuItemsPtr = gBagMenu->contextMenuItemsBuffer;
                 gBagMenu->contextMenuNumItems = ARRAY_COUNT(sContextMenuItems_KeyItemsPocket);
                 memcpy(&gBagMenu->contextMenuItemsBuffer, &sContextMenuItems_KeyItemsPocket, sizeof(sContextMenuItems_KeyItemsPocket));

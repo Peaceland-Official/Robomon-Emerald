@@ -944,6 +944,12 @@ static void ConfirmCosmicStone(u8 taskId)
     DoYesNoFuncWithChoice(taskId, &callbacks);
 }
 
+void ItemUseOutOfBattle_ForceOrb(u8 taskId)
+{
+    gItemUseCB = ItemUseCB_ForceOrb;
+    SetUpItemUseCallback(taskId);
+}
+
 void ItemUseOutOfBattle_EvolutionStone(u8 taskId)
 {
     if (gSpecialVar_ItemId == ITEM_COSMIC_STONE)

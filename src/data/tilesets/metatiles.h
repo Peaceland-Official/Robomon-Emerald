@@ -253,3 +253,33 @@ const u16 gMetatileAttributes_EternalDesert[] = INCBIN_U16("data/tilesets/second
 
 const u16 gMetatiles_RealmOfForces[] = INCBIN_U16("data/tilesets/secondary/realm_of_forces/metatiles.bin");
 const u16 gMetatileAttributes_RealmOfForces[] = INCBIN_U16("data/tilesets/secondary/realm_of_forces/metatile_attributes.bin");
+
+const u16 gMetatiles_ForceLightStadium[] = INCBIN_U16("data/tilesets/secondary/force_light/metatiles.bin");
+const u16 gMetatileAttributes_ForceLightStadium[] = INCBIN_U16("data/tilesets/secondary/force_light/metatile_attributes.bin");
+
+const u16 gMetatiles_ForceDarknessStadium[] = INCBIN_U16("data/tilesets/secondary/force_darkness/metatiles.bin");
+const u16 gMetatileAttributes_ForceDarknessStadium[] = INCBIN_U16("data/tilesets/secondary/force_darkness/metatile_attributes.bin");
+
+const u16 gMetatiles_ForceNatureStadium[] = INCBIN_U16("data/tilesets/secondary/force_nature/metatiles.bin");
+const u16 gMetatileAttributes_ForceNatureStadium[] = INCBIN_U16("data/tilesets/secondary/force_nature/metatile_attributes.bin");
+
+const u16 gMetatiles_ForceTechnologyStadium[] = INCBIN_U16("data/tilesets/secondary/force_technology/metatiles.bin");
+const u16 gMetatileAttributes_ForceTechnologyStadium[] = INCBIN_U16("data/tilesets/secondary/force_technology/metatile_attributes.bin");
+
+const u16 gMetatiles_ForceChaosStadium[] = INCBIN_U16("data/tilesets/secondary/force_chaos/metatiles.bin");
+const u16 gMetatileAttributes_ForceChaosStadium[] = INCBIN_U16("data/tilesets/secondary/force_chaos/metatile_attributes.bin");
+
+const u16 gMetatiles_ForcePeaceStadium[] = INCBIN_U16("data/tilesets/secondary/force_peace/metatiles.bin");
+const u16 gMetatileAttributes_ForcePeaceStadium[] = INCBIN_U16("data/tilesets/secondary/force_peace/metatile_attributes.bin");
+
+const u16 gMetatiles_ForceCreationStadium[] = INCBIN_U16("data/tilesets/secondary/force_creation/metatiles.bin");
+const u16 gMetatileAttributes_ForceCreationStadium[] = INCBIN_U16("data/tilesets/secondary/force_creation/metatile_attributes.bin");
+
+const u16 gMetatiles_ForceDestructionStadium[] = INCBIN_U16("data/tilesets/secondary/force_destruction/metatiles.bin");
+const u16 gMetatileAttributes_ForceDestructionStadium[] = INCBIN_U16("data/tilesets/secondary/force_destruction/metatile_attributes.bin");
+
+const u16 gMetatiles_ForceLifeStadium[] = INCBIN_U16("data/tilesets/secondary/force_life/metatiles.bin");
+const u16 gMetatileAttributes_ForceLifeStadium[] = INCBIN_U16("data/tilesets/secondary/force_life/metatile_attributes.bin");
+
+const u16 gMetatiles_ForceDeathStadium[] = INCBIN_U16("data/tilesets/secondary/force_death/metatiles.bin");
+const u16 gMetatileAttributes_ForceDeathStadium[] = INCBIN_U16("data/tilesets/secondary/force_death/metatile_attributes.bin");

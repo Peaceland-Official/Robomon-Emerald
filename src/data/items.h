@@ -6,6 +6,8 @@ static const u8 sCosmicStoneDesc[] = _("A unique stone that\nevolves Tigerclaw."
 static const u8 sMomChickenDesc[] = _(
     "A freshly cooked\n"
     "chicken from Mom.");
+static const u8 sForceOrbDesc[] = _("Galactic to Force.\nDefense up, attack\ndown. Reusable.");
+static const u8 sGalacticOrbDesc[] = _("Force to Galactic.\nAttack up, defense\ndown. Reusable.");
 const struct Item gItems[] =
 {
     [ITEM_NONE] =
@@ -4585,6 +4587,28 @@ const struct Item gItems[] =
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+    },
+
+    [ITEM_FORCE_ORB] =
+    {
+        .name = _("FORCE ORB"),
+        .itemId = ITEM_FORCE_ORB,
+        .description = sForceOrbDesc,
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_ForceOrb,
+    },
+
+    [ITEM_GALACTIC_ORB] =
+    {
+        .name = _("GALACTIC ORB"),
+        .itemId = ITEM_GALACTIC_ORB,
+        .description = sGalacticOrbDesc,
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_ForceOrb,
     },
 
     [ITEM_OLD_SEA_MAP] =

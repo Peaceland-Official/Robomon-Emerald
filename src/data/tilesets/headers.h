@@ -999,3 +999,103 @@ const struct Tileset gTileset_RealmOfForces =
     .metatiles = gMetatiles_RealmOfForces,
     .metatileAttributes = gMetatileAttributes_RealmOfForces,
 };
+
+const struct Tileset gTileset_ForceLightStadium =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_ForceLightStadium,
+    .palettes = gTilesetPalettes_ForceLightStadium,
+    .metatiles = gMetatiles_ForceLightStadium,
+    .metatileAttributes = gMetatileAttributes_ForceLightStadium,
+};
+
+const struct Tileset gTileset_ForceDarknessStadium =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_ForceDarknessStadium,
+    .palettes = gTilesetPalettes_ForceDarknessStadium,
+    .metatiles = gMetatiles_ForceDarknessStadium,
+    .metatileAttributes = gMetatileAttributes_ForceDarknessStadium,
+};
+
+const struct Tileset gTileset_ForceNatureStadium =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_ForceNatureStadium,
+    .palettes = gTilesetPalettes_ForceNatureStadium,
+    .metatiles = gMetatiles_ForceNatureStadium,
+    .metatileAttributes = gMetatileAttributes_ForceNatureStadium,
+};
+
+const struct Tileset gTileset_ForceTechnologyStadium =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_ForceTechnologyStadium,
+    .palettes = gTilesetPalettes_ForceTechnologyStadium,
+    .metatiles = gMetatiles_ForceTechnologyStadium,
+    .metatileAttributes = gMetatileAttributes_ForceTechnologyStadium,
+};
+
+const struct Tileset gTileset_ForceChaosStadium =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_ForceChaosStadium,
+    .palettes = gTilesetPalettes_ForceChaosStadium,
+    .metatiles = gMetatiles_ForceChaosStadium,
+    .metatileAttributes = gMetatileAttributes_ForceChaosStadium,
+};
+
+const struct Tileset gTileset_ForcePeaceStadium =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_ForcePeaceStadium,
+    .palettes = gTilesetPalettes_ForcePeaceStadium,
+    .metatiles = gMetatiles_ForcePeaceStadium,
+    .metatileAttributes = gMetatileAttributes_ForcePeaceStadium,
+};
+
+const struct Tileset gTileset_ForceCreationStadium =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_ForceCreationStadium,
+    .palettes = gTilesetPalettes_ForceCreationStadium,
+    .metatiles = gMetatiles_ForceCreationStadium,
+    .metatileAttributes = gMetatileAttributes_ForceCreationStadium,
+};
+
+const struct Tileset gTileset_ForceDestructionStadium =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_ForceDestructionStadium,
+    .palettes = gTilesetPalettes_ForceDestructionStadium,
+    .metatiles = gMetatiles_ForceDestructionStadium,
+    .metatileAttributes = gMetatileAttributes_ForceDestructionStadium,
+};
+
+const struct Tileset gTileset_ForceLifeStadium =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_ForceLifeStadium,
+    .palettes = gTilesetPalettes_ForceLifeStadium,
+    .metatiles = gMetatiles_ForceLifeStadium,
+    .metatileAttributes = gMetatileAttributes_ForceLifeStadium,
+};
+
+const struct Tileset gTileset_ForceDeathStadium =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_ForceDeathStadium,
+    .palettes = gTilesetPalettes_ForceDeathStadium,
+    .metatiles = gMetatiles_ForceDeathStadium,
+    .metatileAttributes = gMetatileAttributes_ForceDeathStadium,
+};

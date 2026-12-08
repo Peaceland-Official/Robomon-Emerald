@@ -4960,6 +4960,106 @@
       "secondary_tileset": "gTileset_RealmOfForces",
       "border_filepath": "data/layouts/RealmOfForces/border.bin",
       "blockdata_filepath": "data/layouts/RealmOfForces/map.bin"
+    },
+    {
+      "id": "LAYOUT_FORCE_LIGHT_STADIUM",
+      "name": "ForceLightStadium_Layout",
+      "width": 17,
+      "height": 13,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_ForceLightStadium",
+      "border_filepath": "data/layouts/ForceLightStadium/border.bin",
+      "blockdata_filepath": "data/layouts/ForceLightStadium/map.bin"
+    },
+    {
+      "id": "LAYOUT_FORCE_DARKNESS_STADIUM",
+      "name": "ForceDarknessStadium_Layout",
+      "width": 17,
+      "height": 13,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_ForceDarknessStadium",
+      "border_filepath": "data/layouts/ForceDarknessStadium/border.bin",
+      "blockdata_filepath": "data/layouts/ForceDarknessStadium/map.bin"
+    },
+    {
+      "id": "LAYOUT_FORCE_NATURE_STADIUM",
+      "name": "ForceNatureStadium_Layout",
+      "width": 17,
+      "height": 13,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_ForceNatureStadium",
+      "border_filepath": "data/layouts/ForceNatureStadium/border.bin",
+      "blockdata_filepath": "data/layouts/ForceNatureStadium/map.bin"
+    },
+    {
+      "id": "LAYOUT_FORCE_TECHNOLOGY_STADIUM",
+      "name": "ForceTechnologyStadium_Layout",
+      "width": 17,
+      "height": 13,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_ForceTechnologyStadium",
+      "border_filepath": "data/layouts/ForceTechnologyStadium/border.bin",
+      "blockdata_filepath": "data/layouts/ForceTechnologyStadium/map.bin"
+    },
+    {
+      "id": "LAYOUT_FORCE_CHAOS_STADIUM",
+      "name": "ForceChaosStadium_Layout",
+      "width": 17,
+      "height": 13,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_ForceChaosStadium",
+      "border_filepath": "data/layouts/ForceChaosStadium/border.bin",
+      "blockdata_filepath": "data/layouts/ForceChaosStadium/map.bin"
+    },
+    {
+      "id": "LAYOUT_FORCE_PEACE_STADIUM",
+      "name": "ForcePeaceStadium_Layout",
+      "width": 17,
+      "height": 13,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_ForcePeaceStadium",
+      "border_filepath": "data/layouts/ForcePeaceStadium/border.bin",
+      "blockdata_filepath": "data/layouts/ForcePeaceStadium/map.bin"
+    },
+    {
+      "id": "LAYOUT_FORCE_CREATION_STADIUM",
+      "name": "ForceCreationStadium_Layout",
+      "width": 17,
+      "height": 13,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_ForceCreationStadium",
+      "border_filepath": "data/layouts/ForceCreationStadium/border.bin",
+      "blockdata_filepath": "data/layouts/ForceCreationStadium/map.bin"
+    },
+    {
+      "id": "LAYOUT_FORCE_DESTRUCTION_STADIUM",
+      "name": "ForceDestructionStadium_Layout",
+      "width": 17,
+      "height": 13,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_ForceDestructionStadium",
+      "border_filepath": "data/layouts/ForceDestructionStadium/border.bin",
+      "blockdata_filepath": "data/layouts/ForceDestructionStadium/map.bin"
+    },
+    {
+      "id": "LAYOUT_FORCE_LIFE_STADIUM",
+      "name": "ForceLifeStadium_Layout",
+      "width": 17,
+      "height": 13,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_ForceLifeStadium",
+      "border_filepath": "data/layouts/ForceLifeStadium/border.bin",
+      "blockdata_filepath": "data/layouts/ForceLifeStadium/map.bin"
+    },
+    {
+      "id": "LAYOUT_FORCE_DEATH_STADIUM",
+      "name": "ForceDeathStadium_Layout",
+      "width": 17,
+      "height": 13,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_ForceDeathStadium",
+      "border_filepath": "data/layouts/ForceDeathStadium/border.bin",
+      "blockdata_filepath": "data/layouts/ForceDeathStadium/map.bin"
     }
   ]
 }

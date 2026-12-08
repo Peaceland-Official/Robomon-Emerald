@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+"""Check native Force stadium layout/collision and its exact catch gates."""
+from collections import deque
+import json
+from pathlib import Path
+import re
+import struct
+
+ROOT=Path(__file__).resolve().parents[1]
+STAGES=('Light','Darkness','Nature','Technology','Chaos','Peace','Creation','Destruction','Life','Death')
+ENTRY=(8,11)
+NODE=(8,3)
+EXIT=(8,12)
+
+def source(rel):return (ROOT/rel).read_text()
+def model(rel):return json.loads(source(rel))
+def W(rel):return tuple(x[0] for x in struct.iter_unpack('<H',(ROOT/rel).read_bytes()))
+def walkable(tiles,w,h):
+    seen={ENTRY}
+    wake=deque(seen)
+    while wake:
+        x,y=wake.popleft()
+        for a,b in ((x+1,y),(x-1,y),(x,y+1),(x,y-1)):
+            if 0<=a<w and 0<=b<h and not tiles[b*w+a]&0xc00 and (a,b) not in seen:
+                seen.add((a,b))
+                wake.append((a,b))
+    return seen
+
+layouts={ent['id']:ent for ent in model('data/layouts/layouts.json')['layouts']}
+hub=source('data/maps/RealmOfForces/scripts.inc')
+groups=model('data/maps/map_groups.json')['gMapGroup_IndoorLittleroot']
+flags=source('include/constants/flags.h')
+used=[]
+for i,name in enumerate(STAGES):
+    upper=name.upper()
+    mid='Force'+name+'Stadium'
+    directory=f'data/maps/{mid}/'
+    script=source(directory+'scripts.inc')
+    events=model(directory+'map.json')
+    layout=layouts[events['layout']]
+    w,h=layout['width'],layout['height']
+    mapdata=W(layout['blockdata_filepath'])
+    border=W(layout['border_filepath'])
+    assert len(mapdata)==w*h and len(border)==4 and border[0]&0xc00
+    cells=walkable(mapdata,w,h)
+    assert (NODE[0],NODE[1]+1) in cells and ENTRY in cells
+    for x,y in (NODE,EXIT):
+        assert mapdata[y*w+x]&0xc00 and (x,y) not in cells
+    assert all(x not in (0,w-1) and y not in (0,h-1) for x,y in cells)
+    assert events['music']=='MUS_NONE' and not events['connections']
+    assert events['bg_events'][0]['script']==f'Force{name}_Encounter'
+    assert events['bg_events'][1]['script']=='ForceStadium_ReturnToHub'
+    assert groups.count(mid)==1
+    ids=re.findall(rf'(?m)^#define FLAG_FORCE_STADIUM_CAUGHT_{upper}\s+0x([0-9A-F]+)',flags)
+    assert len(ids)==1
+    used+=ids
+    assert f'goto_if_unset FLAG_FORCE_STADIUM_CAUGHT_{upper}, Forces_Enter{name}' in hub
+    assert f'setwildbattle SPECIES_FORCE_{upper}, {91+i}, ITEM_NONE' in script
+    assert f'goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, Force{name}_Caught' in script
+    assert f'Force{name}_Caught:\n    setflag FLAG_FORCE_STADIUM_CAUGHT_{upper}' in script
+    assert 'B_OUTCOME_LOST, ForceStadium_PlayerLost' in script and 'B_OUTCOME_DREW, ForceStadium_PlayerLost' in script
+    if i+1<len(STAGES):
+        assert f'warp MAP_FORCE_{STAGES[i+1].upper()}_STADIUM, 8, 11' in script
+    else:
+        assert 'ForceStadium_AllCaughtText' in script and 'warp MAP_FORCE_' not in script
+    art=f'data/tilesets/secondary/force_{name.lower()}/'
+    attr=W(art+'metatile_attributes.bin')
+    metas=W(art+'metatiles.bin')
+    assert len(metas)==8*len(attr)
+    assert max((cell&0x3ff)-512 for cell in mapdata)<len(attr)
+    assert all((v&0x3ff)>=512 and v>>12==6 for v in metas)
+assert len(used)==len(set(used))
+assert 'goto_if_unset FLAG_FORCE_STADIUM_CAUGHT_LIGHT, ForceStadium_PrizeReturn' in hub
+for ticket in ('FORCE_ORB','GALACTIC_ORB'):
+    assert hub.count(f'additem ITEM_{ticket}, 1')==1
+    assert hub.count(f'setflag FLAG_FORCE_STADIUM_GOT_{ticket}')==1
+assert 'special HealPlayerParty\n    warp MAP_ETTY_PLAYER_HOUSE_2F, 4, 2' in hub
+print('PASS: ten distinct pixel-art layouts, routes to challenge and exit, exact catch sequence, one-time prize retry and Etty whiteout.')

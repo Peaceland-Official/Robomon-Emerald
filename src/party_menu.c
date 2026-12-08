@@ -5152,6 +5152,58 @@ static void Task_SacredAshDisplayHPRestored(u8 taskId)
 #undef tHadEffect
 #undef tLastSlotUsed
 
+static const u8 sText_ShiftedToForce[] = _("{STR_VAR_1} returned to\nForce form!");
+static const u8 sText_ShiftedToGalactic[] = _("{STR_VAR_1} shifted to\nGalactic form!");
+
+void ItemUseCB_ForceOrb(u8 taskId, TaskFunc task)
+{
+    u16 item = gSpecialVar_ItemId;
+    struct Pokemon *mon = &gPlayerParty[gPartyMenu.slotId];
+    u16 species = GetMonData(mon, MON_DATA_SPECIES);
+    u16 target = SPECIES_NONE;
+    u16 hp;
+    u8 currentName[POKEMON_NAME_LENGTH + 1];
+    u8 defaultName[POKEMON_NAME_LENGTH + 1];
+
+    if (item == ITEM_GALACTIC_ORB && species >= SPECIES_FORCE_LIGHT && species <= SPECIES_FORCE_DEATH)
+        target = SPECIES_GALACTIC_LIGHT + (species - SPECIES_FORCE_LIGHT);
+    else if (item == ITEM_FORCE_ORB && species >= SPECIES_GALACTIC_LIGHT && species <= SPECIES_GALACTIC_DEATH)
+        target = SPECIES_FORCE_LIGHT + (species - SPECIES_GALACTIC_LIGHT);
+
+    if (target == SPECIES_NONE || GetMonData(mon, MON_DATA_SANITY_IS_BAD_EGG)
+        || GetMonData(mon, MON_DATA_IS_EGG) || !CheckBagHasItem(item, 1))
+    {
+        PlaySE(SE_SELECT);
+        gPartyMenuUseExitCallback = FALSE;
+        DisplayPartyMenuMessage(gText_WontHaveEffect, TRUE);
+    }
+    else
+    {
+        GetMonData(mon, MON_DATA_NICKNAME, currentName);
+        GetSpeciesName(defaultName, species);
+        hp = GetMonData(mon, MON_DATA_HP);
+        GetMonNickname(mon, gStringVar1);
+
+        // Form changes are not evolutions: leave all identity, moves, status,
+        // and story/Dex records alone. The item is never consumed.
+        SetMonData(mon, MON_DATA_SPECIES, &target);
+        if (StringCompare(currentName, defaultName) == 0)
+        {
+            GetSpeciesName(defaultName, target);
+            SetMonData(mon, MON_DATA_NICKNAME, defaultName);
+        }
+        CalculateMonStats(mon);
+        SetMonData(mon, MON_DATA_HP, &hp);
+
+        PlaySE(SE_SELECT);
+        StringExpandPlaceholders(gStringVar4, item == ITEM_FORCE_ORB ? sText_ShiftedToForce : sText_ShiftedToGalactic);
+        gPartyMenuUseExitCallback = TRUE;
+        DisplayPartyMenuMessage(gStringVar4, TRUE);
+    }
+    ScheduleBgCopyTilemapToVram(2);
+    gTasks[taskId].func = task;
+}
+
 void ItemUseCB_EvolutionStone(u8 taskId, TaskFunc task)
 {
     u16 item = gSpecialVar_ItemId;

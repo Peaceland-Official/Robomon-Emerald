@@ -419,6 +419,26 @@ static const u16 sSpeciesToHoennPokedexNum[NUM_SPECIES - 1] =
     SPECIES_TO_HOENN(SAGECLAW),
     SPECIES_TO_HOENN(SAGE_REALM),
     SPECIES_TO_HOENN(SANDS_OF_TIME),
+    SPECIES_TO_HOENN(FORCE_LIGHT),
+    SPECIES_TO_HOENN(FORCE_DARKNESS),
+    SPECIES_TO_HOENN(FORCE_NATURE),
+    SPECIES_TO_HOENN(FORCE_TECHNOLOGY),
+    SPECIES_TO_HOENN(FORCE_CHAOS),
+    SPECIES_TO_HOENN(FORCE_PEACE),
+    SPECIES_TO_HOENN(FORCE_CREATION),
+    SPECIES_TO_HOENN(FORCE_DESTRUCTION),
+    SPECIES_TO_HOENN(FORCE_LIFE),
+    SPECIES_TO_HOENN(FORCE_DEATH),
+    [SPECIES_GALACTIC_LIGHT - 1] = HOENN_DEX_FORCE_LIGHT,
+    [SPECIES_GALACTIC_DARKNESS - 1] = HOENN_DEX_FORCE_DARKNESS,
+    [SPECIES_GALACTIC_NATURE - 1] = HOENN_DEX_FORCE_NATURE,
+    [SPECIES_GALACTIC_TECHNOLOGY - 1] = HOENN_DEX_FORCE_TECHNOLOGY,
+    [SPECIES_GALACTIC_CHAOS - 1] = HOENN_DEX_FORCE_CHAOS,
+    [SPECIES_GALACTIC_PEACE - 1] = HOENN_DEX_FORCE_PEACE,
+    [SPECIES_GALACTIC_CREATION - 1] = HOENN_DEX_FORCE_CREATION,
+    [SPECIES_GALACTIC_DESTRUCTION - 1] = HOENN_DEX_FORCE_DESTRUCTION,
+    [SPECIES_GALACTIC_LIFE - 1] = HOENN_DEX_FORCE_LIFE,
+    [SPECIES_GALACTIC_DEATH - 1] = HOENN_DEX_FORCE_DEATH,
     SPECIES_TO_HOENN(TREECKO),
     SPECIES_TO_HOENN(GROVYLE),
     SPECIES_TO_HOENN(SCEPTILE),
@@ -871,6 +891,26 @@ static const u16 sSpeciesToNationalPokedexNum[NUM_SPECIES - 1] =
     SPECIES_TO_NATIONAL(SAGECLAW),
     SPECIES_TO_NATIONAL(SAGE_REALM),
     SPECIES_TO_NATIONAL(SANDS_OF_TIME),
+    SPECIES_TO_NATIONAL(FORCE_LIGHT),
+    SPECIES_TO_NATIONAL(FORCE_DARKNESS),
+    SPECIES_TO_NATIONAL(FORCE_NATURE),
+    SPECIES_TO_NATIONAL(FORCE_TECHNOLOGY),
+    SPECIES_TO_NATIONAL(FORCE_CHAOS),
+    SPECIES_TO_NATIONAL(FORCE_PEACE),
+    SPECIES_TO_NATIONAL(FORCE_CREATION),
+    SPECIES_TO_NATIONAL(FORCE_DESTRUCTION),
+    SPECIES_TO_NATIONAL(FORCE_LIFE),
+    SPECIES_TO_NATIONAL(FORCE_DEATH),
+    [SPECIES_GALACTIC_LIGHT - 1] = NATIONAL_DEX_FORCE_LIGHT,
+    [SPECIES_GALACTIC_DARKNESS - 1] = NATIONAL_DEX_FORCE_DARKNESS,
+    [SPECIES_GALACTIC_NATURE - 1] = NATIONAL_DEX_FORCE_NATURE,
+    [SPECIES_GALACTIC_TECHNOLOGY - 1] = NATIONAL_DEX_FORCE_TECHNOLOGY,
+    [SPECIES_GALACTIC_CHAOS - 1] = NATIONAL_DEX_FORCE_CHAOS,
+    [SPECIES_GALACTIC_PEACE - 1] = NATIONAL_DEX_FORCE_PEACE,
+    [SPECIES_GALACTIC_CREATION - 1] = NATIONAL_DEX_FORCE_CREATION,
+    [SPECIES_GALACTIC_DESTRUCTION - 1] = NATIONAL_DEX_FORCE_DESTRUCTION,
+    [SPECIES_GALACTIC_LIFE - 1] = NATIONAL_DEX_FORCE_LIFE,
+    [SPECIES_GALACTIC_DEATH - 1] = NATIONAL_DEX_FORCE_DEATH,
     SPECIES_TO_NATIONAL(TREECKO),
     SPECIES_TO_NATIONAL(GROVYLE),
     SPECIES_TO_NATIONAL(SCEPTILE),
@@ -1458,6 +1498,16 @@ static const u16 sHoennToNationalOrder[NUM_SPECIES - 1] =
     HOENN_TO_NATIONAL(SAGECLAW),
     HOENN_TO_NATIONAL(SAGE_REALM),
     HOENN_TO_NATIONAL(SANDS_OF_TIME),
+    HOENN_TO_NATIONAL(FORCE_LIGHT),
+    HOENN_TO_NATIONAL(FORCE_DARKNESS),
+    HOENN_TO_NATIONAL(FORCE_NATURE),
+    HOENN_TO_NATIONAL(FORCE_TECHNOLOGY),
+    HOENN_TO_NATIONAL(FORCE_CHAOS),
+    HOENN_TO_NATIONAL(FORCE_PEACE),
+    HOENN_TO_NATIONAL(FORCE_CREATION),
+    HOENN_TO_NATIONAL(FORCE_DESTRUCTION),
+    HOENN_TO_NATIONAL(FORCE_LIFE),
+    HOENN_TO_NATIONAL(FORCE_DEATH),
 };
 
 const struct SpindaSpot gSpindaSpotGraphics[] =
@@ -4774,6 +4824,35 @@ const u8 *GetSpeciesDisplayName(u16 species)
     static const u8 sFullCorruptedOne[] = _("THE CORRUPTED ONE");
     static const u8 sFullSandsOfTime[] = _("SANDS OF TIME");
 
+    static const u8 sFullForceDestruction[] = _("DESTRUCTION");
+    static const u8 sFullGalacticLight[] = _("GALACTIC LIGHT");
+    static const u8 sFullGalacticDarkness[] = _("GALACTIC DARKNESS");
+    static const u8 sFullGalacticNature[] = _("GALACTIC NATURE");
+    static const u8 sFullGalacticTechnology[] = _("GALACTIC TECHNOLOGY");
+    static const u8 sFullGalacticChaos[] = _("GALACTIC CHAOS");
+    static const u8 sFullGalacticPeace[] = _("GALACTIC PEACE");
+    static const u8 sFullGalacticCreation[] = _("GALACTIC CREATION");
+    static const u8 sFullGalacticDestruction[] = _("GALACTIC DESTRUCTION");
+    static const u8 sFullGalacticLife[] = _("GALACTIC LIFE");
+    static const u8 sFullGalacticDeath[] = _("GALACTIC DEATH");
+    static const u8 *const sFullGalacticNames[] = {
+        sFullGalacticLight,
+        sFullGalacticDarkness,
+        sFullGalacticNature,
+        sFullGalacticTechnology,
+        sFullGalacticChaos,
+        sFullGalacticPeace,
+        sFullGalacticCreation,
+        sFullGalacticDestruction,
+        sFullGalacticLife,
+        sFullGalacticDeath,
+    };
+
+    if (species >= SPECIES_GALACTIC_LIGHT && species <= SPECIES_GALACTIC_DEATH)
+        return sFullGalacticNames[species - SPECIES_GALACTIC_LIGHT];
+    if (species == SPECIES_FORCE_DESTRUCTION)
+        return sFullForceDestruction;
+
     if (species == SPECIES_WALKER)
         return sFullWalker;
     if (species == SPECIES_CRAWLER)
@@ -5916,7 +5995,7 @@ bool8 IsRobomonSpecies(u16 species)
         || species == SPECIES_WATERCLAW
         || species == SPECIES_RIARK
         || species == SPECIES_RIGHT
-        || (species >= SPECIES_EVIL_PRINCESS && species <= SPECIES_SANDS_OF_TIME);
+        || (species >= SPECIES_EVIL_PRINCESS && species <= SPECIES_GALACTIC_DEATH);
 }
 
 u16 SpeciesToCryId(u16 species)
@@ -5927,7 +6006,7 @@ u16 SpeciesToCryId(u16 species)
     if (species < SPECIES_TREECKO - 1)
         return SPECIES_UNOWN - 1;
 
-    if (species >= SPECIES_BOB && species <= SPECIES_SANDS_OF_TIME)
+    if (species >= SPECIES_BOB && species <= SPECIES_GALACTIC_DEATH)
         return gSpeciesIdToCryId[SPECIES_TIGERCLAW - (SPECIES_TREECKO - 1)];
 
     return gSpeciesIdToCryId[species - (SPECIES_TREECKO - 1)];

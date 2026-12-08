@@ -1768,3 +1768,63 @@ const u16 gTilesetPalettes_RealmOfForces[16][16] =
 {
     [6] = INCGFX_U16("data/tilesets/secondary/realm_of_forces/gold.pal", ".gbapal"),
 };
+
+const u32 gTilesetTiles_ForceLightStadium[] = INCGFX_U32("data/tilesets/secondary/force_light/tiles.png", ".4bpp.lz");
+const u16 gTilesetPalettes_ForceLightStadium[16][16] =
+{
+    [6] = INCGFX_U16("data/tilesets/secondary/force_light/arena.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_ForceDarknessStadium[] = INCGFX_U32("data/tilesets/secondary/force_darkness/tiles.png", ".4bpp.lz");
+const u16 gTilesetPalettes_ForceDarknessStadium[16][16] =
+{
+    [6] = INCGFX_U16("data/tilesets/secondary/force_darkness/arena.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_ForceNatureStadium[] = INCGFX_U32("data/tilesets/secondary/force_nature/tiles.png", ".4bpp.lz");
+const u16 gTilesetPalettes_ForceNatureStadium[16][16] =
+{
+    [6] = INCGFX_U16("data/tilesets/secondary/force_nature/arena.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_ForceTechnologyStadium[] = INCGFX_U32("data/tilesets/secondary/force_technology/tiles.png", ".4bpp.lz");
+const u16 gTilesetPalettes_ForceTechnologyStadium[16][16] =
+{
+    [6] = INCGFX_U16("data/tilesets/secondary/force_technology/arena.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_ForceChaosStadium[] = INCGFX_U32("data/tilesets/secondary/force_chaos/tiles.png", ".4bpp.lz");
+const u16 gTilesetPalettes_ForceChaosStadium[16][16] =
+{
+    [6] = INCGFX_U16("data/tilesets/secondary/force_chaos/arena.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_ForcePeaceStadium[] = INCGFX_U32("data/tilesets/secondary/force_peace/tiles.png", ".4bpp.lz");
+const u16 gTilesetPalettes_ForcePeaceStadium[16][16] =
+{
+    [6] = INCGFX_U16("data/tilesets/secondary/force_peace/arena.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_ForceCreationStadium[] = INCGFX_U32("data/tilesets/secondary/force_creation/tiles.png", ".4bpp.lz");
+const u16 gTilesetPalettes_ForceCreationStadium[16][16] =
+{
+    [6] = INCGFX_U16("data/tilesets/secondary/force_creation/arena.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_ForceDestructionStadium[] = INCGFX_U32("data/tilesets/secondary/force_destruction/tiles.png", ".4bpp.lz");
+const u16 gTilesetPalettes_ForceDestructionStadium[16][16] =
+{
+    [6] = INCGFX_U16("data/tilesets/secondary/force_destruction/arena.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_ForceLifeStadium[] = INCGFX_U32("data/tilesets/secondary/force_life/tiles.png", ".4bpp.lz");
+const u16 gTilesetPalettes_ForceLifeStadium[16][16] =
+{
+    [6] = INCGFX_U16("data/tilesets/secondary/force_life/arena.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_ForceDeathStadium[] = INCGFX_U32("data/tilesets/secondary/force_death/tiles.png", ".4bpp.lz");
+const u16 gTilesetPalettes_ForceDeathStadium[16][16] =
+{
+    [6] = INCGFX_U16("data/tilesets/secondary/force_death/arena.pal", ".gbapal"),
+};

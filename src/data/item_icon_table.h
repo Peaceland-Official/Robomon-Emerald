@@ -1,6 +1,11 @@
 static const u32 sChickenIcon[] = INCGFX_U32("graphics/robomon/item_icons/chicken.png", ".4bpp.lz");
 static const u32 sChickenIconPal[] = INCGFX_U32("graphics/robomon/item_icons/chicken.pal", ".gbapal.lz");
 
+static const u32 sForceOrbIcon[] = INCGFX_U32("graphics/robomon/item_icons/force_orb.png", ".4bpp.lz");
+static const u32 sForceOrbIconPal[] = INCGFX_U32("graphics/robomon/item_icons/force_orb.pal", ".gbapal.lz");
+static const u32 sGalacticOrbIcon[] = INCGFX_U32("graphics/robomon/item_icons/galactic_orb.png", ".4bpp.lz");
+static const u32 sGalacticOrbIconPal[] = INCGFX_U32("graphics/robomon/item_icons/galactic_orb.pal", ".gbapal.lz");
+
 const u32 *const gItemIconTable[ITEMS_COUNT + 1][2] =
 {
     [ITEM_NONE] = {gItemIcon_QuestionMark, gItemIconPalette_QuestionMark},
@@ -101,6 +106,8 @@ const u32 *const gItemIconTable[ITEMS_COUNT + 1][2] =
     [ITEM_REPEL] = {gItemIcon_Repel, gItemIconPalette_Repel},
     // ????????
     [ITEM_CHICKEN] = {sChickenIcon, sChickenIconPal},
+    [ITEM_FORCE_ORB] = {sForceOrbIcon, sForceOrbIconPal},
+    [ITEM_GALACTIC_ORB] = {sGalacticOrbIcon, sGalacticOrbIconPal},
     [ITEM_058] = {gItemIcon_QuestionMark, gItemIconPalette_QuestionMark},
     [ITEM_059] = {gItemIcon_QuestionMark, gItemIconPalette_QuestionMark},
     [ITEM_05A] = {gItemIcon_QuestionMark, gItemIconPalette_QuestionMark},

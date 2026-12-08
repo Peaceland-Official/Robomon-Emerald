@@ -639,6 +639,10 @@ static void CB2_EndScriptedWildBattle(void)
         if (IsUncatchableStoryBattle()
          || gMapHeader.mapLayoutId == LAYOUT_RUSTY_THRONE
          || gMapHeader.mapLayoutId == LAYOUT_RUSTY_PRISON
+         // Force stadiums resolve a loss in their scripts, returning players home
+         // without changing the usual heal point or undoing earlier captures.
+         || (gMapHeader.mapLayoutId >= LAYOUT_FORCE_LIGHT_STADIUM
+          && gMapHeader.mapLayoutId <= LAYOUT_FORCE_DEATH_STADIUM)
          || CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
             SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
         else

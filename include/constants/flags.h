@@ -1278,18 +1278,18 @@
 #define FLAG_POSTGAME_JADEN_FAREWELL 0x4D8
 #define FLAG_POSTGAME_WEM_BRIEFED 0x4D9
 #define FLAG_POSTGAME_RIFT_OPEN 0x4DA
-#define FLAG_UNUSED_0x4DB                                           0x4DB // Unused Flag
-#define FLAG_UNUSED_0x4DC                                           0x4DC // Unused Flag
-#define FLAG_UNUSED_0x4DD                                           0x4DD // Unused Flag
-#define FLAG_UNUSED_0x4DE                                           0x4DE // Unused Flag
-#define FLAG_UNUSED_0x4DF                                           0x4DF // Unused Flag
-#define FLAG_UNUSED_0x4E0                                           0x4E0 // Unused Flag
-#define FLAG_UNUSED_0x4E1                                           0x4E1 // Unused Flag
-#define FLAG_UNUSED_0x4E2                                           0x4E2 // Unused Flag
-#define FLAG_UNUSED_0x4E3                                           0x4E3 // Unused Flag
-#define FLAG_UNUSED_0x4E4                                           0x4E4 // Unused Flag
-#define FLAG_UNUSED_0x4E5                                           0x4E5 // Unused Flag
-#define FLAG_UNUSED_0x4E6                                           0x4E6 // Unused Flag
+#define FLAG_FORCE_STADIUM_CAUGHT_LIGHT 0x4DB
+#define FLAG_FORCE_STADIUM_CAUGHT_DARKNESS 0x4DC
+#define FLAG_FORCE_STADIUM_CAUGHT_NATURE 0x4DD
+#define FLAG_FORCE_STADIUM_CAUGHT_TECHNOLOGY 0x4DE
+#define FLAG_FORCE_STADIUM_CAUGHT_CHAOS 0x4DF
+#define FLAG_FORCE_STADIUM_CAUGHT_PEACE 0x4E0
+#define FLAG_FORCE_STADIUM_CAUGHT_CREATION 0x4E1
+#define FLAG_FORCE_STADIUM_CAUGHT_DESTRUCTION 0x4E2
+#define FLAG_FORCE_STADIUM_CAUGHT_LIFE 0x4E3
+#define FLAG_FORCE_STADIUM_CAUGHT_DEATH 0x4E4
+#define FLAG_FORCE_STADIUM_GOT_FORCE_ORB 0x4E5
+#define FLAG_FORCE_STADIUM_GOT_GALACTIC_ORB 0x4E6
 #define FLAG_UNUSED_0x4E7                                           0x4E7 // Unused Flag
 #define FLAG_UNUSED_0x4E8                                           0x4E8 // Unused Flag
 #define FLAG_UNUSED_0x4E9                                           0x4E9 // Unused Flag
@@ -1490,28 +1490,28 @@
 
 #define FLAG_RECEIVED_POKEDEX_FROM_BIRCH            (SYSTEM_FLAGS + 0x84)
 
-#define FLAG_UNUSED_0x8E5                           (SYSTEM_FLAGS + 0x85) // Unused Flag
-#define FLAG_UNUSED_0x8E6                           (SYSTEM_FLAGS + 0x86) // Unused Flag
-#define FLAG_UNUSED_0x8E7                           (SYSTEM_FLAGS + 0x87) // Unused Flag
-#define FLAG_UNUSED_0x8E8                           (SYSTEM_FLAGS + 0x88) // Unused Flag
-#define FLAG_UNUSED_0x8E9                           (SYSTEM_FLAGS + 0x89) // Unused Flag
-#define FLAG_UNUSED_0x8EA                           (SYSTEM_FLAGS + 0x8A) // Unused Flag
-#define FLAG_UNUSED_0x8EB                           (SYSTEM_FLAGS + 0x8B) // Unused Flag
-#define FLAG_UNUSED_0x8EC                           (SYSTEM_FLAGS + 0x8C) // Unused Flag
-#define FLAG_UNUSED_0x8ED                           (SYSTEM_FLAGS + 0x8D) // Unused Flag
-#define FLAG_UNUSED_0x8EE                           (SYSTEM_FLAGS + 0x8E) // Unused Flag
-#define FLAG_UNUSED_0x8EF                           (SYSTEM_FLAGS + 0x8F) // Unused Flag
-#define FLAG_UNUSED_0x8F0                           (SYSTEM_FLAGS + 0x90) // Unused Flag
-#define FLAG_UNUSED_0x8F1                           (SYSTEM_FLAGS + 0x91) // Unused Flag
-#define FLAG_UNUSED_0x8F2                           (SYSTEM_FLAGS + 0x92) // Unused Flag
-#define FLAG_UNUSED_0x8F3                           (SYSTEM_FLAGS + 0x93) // Unused Flag
-#define FLAG_UNUSED_0x8F4                           (SYSTEM_FLAGS + 0x94) // Unused Flag
-#define FLAG_UNUSED_0x8F5                           (SYSTEM_FLAGS + 0x95) // Unused Flag
-#define FLAG_UNUSED_0x8F6                           (SYSTEM_FLAGS + 0x96) // Unused Flag
-#define FLAG_UNUSED_0x8F7                           (SYSTEM_FLAGS + 0x97) // Unused Flag
-#define FLAG_UNUSED_0x8F8                           (SYSTEM_FLAGS + 0x98) // Unused Flag
-#define FLAG_UNUSED_0x8F9                           (SYSTEM_FLAGS + 0x99) // Unused Flag
-#define FLAG_UNUSED_0x8FA                           (SYSTEM_FLAGS + 0x9A) // Unused Flag
+#define FLAG_UNUSED_0x8E5                           (SYSTEM_FLAGS + 0x85) // Etty Rouse: Riot hidden
+#define FLAG_UNUSED_0x8E6                           (SYSTEM_FLAGS + 0x86) // Etty Rouse: Ritty hidden
+#define FLAG_FORCE_DEX_SEEN_LIGHT 0x8E7
+#define FLAG_FORCE_DEX_SEEN_DARKNESS 0x8E8
+#define FLAG_FORCE_DEX_SEEN_NATURE 0x8E9
+#define FLAG_FORCE_DEX_SEEN_TECHNOLOGY 0x8EA
+#define FLAG_FORCE_DEX_SEEN_CHAOS 0x8EB
+#define FLAG_FORCE_DEX_SEEN_PEACE 0x8EC
+#define FLAG_FORCE_DEX_SEEN_CREATION 0x8ED
+#define FLAG_FORCE_DEX_SEEN_DESTRUCTION 0x8EE
+#define FLAG_FORCE_DEX_SEEN_LIFE 0x8EF
+#define FLAG_FORCE_DEX_SEEN_DEATH 0x8F0
+#define FLAG_FORCE_DEX_CAUGHT_LIGHT 0x8F1
+#define FLAG_FORCE_DEX_CAUGHT_DARKNESS 0x8F2
+#define FLAG_FORCE_DEX_CAUGHT_NATURE 0x8F3
+#define FLAG_FORCE_DEX_CAUGHT_TECHNOLOGY 0x8F4
+#define FLAG_FORCE_DEX_CAUGHT_CHAOS 0x8F5
+#define FLAG_FORCE_DEX_CAUGHT_PEACE 0x8F6
+#define FLAG_FORCE_DEX_CAUGHT_CREATION 0x8F7
+#define FLAG_FORCE_DEX_CAUGHT_DESTRUCTION 0x8F8
+#define FLAG_FORCE_DEX_CAUGHT_LIFE 0x8F9
+#define FLAG_FORCE_DEX_CAUGHT_DEATH 0x8FA
 #define FLAG_UNUSED_0x8FB                           (SYSTEM_FLAGS + 0x9B) // Unused Flag
 #define FLAG_UNUSED_0x8FC                           (SYSTEM_FLAGS + 0x9C) // Unused Flag
 #define FLAG_UNUSED_0x8FD                           (SYSTEM_FLAGS + 0x9D) // Unused Flag

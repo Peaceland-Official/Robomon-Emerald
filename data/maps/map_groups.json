@@ -160,7 +160,17 @@
     "EttyNorthGate",
     "EternalDesert",
     "WemResearch",
-    "RealmOfForces"
+    "RealmOfForces",
+    "ForceLightStadium",
+    "ForceDarknessStadium",
+    "ForceNatureStadium",
+    "ForceTechnologyStadium",
+    "ForceChaosStadium",
+    "ForcePeaceStadium",
+    "ForceCreationStadium",
+    "ForceDestructionStadium",
+    "ForceLifeStadium",
+    "ForceDeathStadium"
   ],
   "gMapGroup_IndoorOldale": [
     "OldaleTown_House1",

@@ -2197,6 +2197,7 @@ static const u8 sText_TigerClawEvolution[] = _("Fire / Lightning / Water / Cosmi
 static const u8 sText_RittyEvolution[] = _("Evolves with a Light or Dark Stone.");
 static const u8 sText_EreeEvolution[] = _("Lv36 to WatchEree, or use a Fire Stone.");
 static const u8 sText_KrittyFinalform[] = _("Final form");
+static const u8 sText_ForceGalacticForm[] = _("Galactic form: Attack up, Defense down");
 static const u8 sText_KrittyBBack[] = _("B: Back");
 static const u8 sText_KrittyPrincess[] = _("Princess of Kritty.");
 static const u8 sText_KrittyMaid[] = _("Kritty’s maid.");
@@ -2277,6 +2278,16 @@ static const u8 sText_DesertSage[] = _("Sage");
 static const u8 sText_DesertSageClaw[] = _("SageClaw");
 static const u8 sText_DesertSageRealm[] = _("Sage Realm");
 static const u8 sText_DesertSandsOfTime[] = _("Sands of Time");
+static const u8 sText_ForceLight[] = _("Light");
+static const u8 sText_ForceDarkness[] = _("Darkness");
+static const u8 sText_ForceNature[] = _("Nature");
+static const u8 sText_ForceTechnology[] = _("Technology");
+static const u8 sText_ForceChaos[] = _("Chaos");
+static const u8 sText_ForcePeace[] = _("Peace");
+static const u8 sText_ForceCreation[] = _("Creation");
+static const u8 sText_ForceDestruction[] = _("Destruction");
+static const u8 sText_ForceLife[] = _("Life");
+static const u8 sText_ForceDeath[] = _("Death");
 static const u8 sText_LegendaryMachine[] = _("Legendary Machine");
 static const u8 sText_Watcheree[] = _("WatchEree");
 static const u8 sText_EvilPrincess[] = _("Evil Princess");
@@ -2346,6 +2357,16 @@ static const struct
     {NATIONAL_DEX_SAGECLAW, 87, 0, sText_DesertSageClaw, sDexText_DesertSageClaw},
     {NATIONAL_DEX_SAGE_REALM, 88, 0, sText_DesertSageRealm, sDexText_DesertSageRealm},
     {NATIONAL_DEX_SANDS_OF_TIME, 115, 0, sText_DesertSandsOfTime, sDexText_DesertSandsOfTime},
+    {NATIONAL_DEX_FORCE_LIGHT, 116, 0, sText_ForceLight, sDexText_ForceLight},
+    {NATIONAL_DEX_FORCE_DARKNESS, 117, 0, sText_ForceDarkness, sDexText_ForceDarkness},
+    {NATIONAL_DEX_FORCE_NATURE, 118, 0, sText_ForceNature, sDexText_ForceNature},
+    {NATIONAL_DEX_FORCE_TECHNOLOGY, 119, 0, sText_ForceTechnology, sDexText_ForceTechnology},
+    {NATIONAL_DEX_FORCE_CHAOS, 120, 0, sText_ForceChaos, sDexText_ForceChaos},
+    {NATIONAL_DEX_FORCE_PEACE, 121, 0, sText_ForcePeace, sDexText_ForcePeace},
+    {NATIONAL_DEX_FORCE_CREATION, 122, 0, sText_ForceCreation, sDexText_ForceCreation},
+    {NATIONAL_DEX_FORCE_DESTRUCTION, 123, 0, sText_ForceDestruction, sDexText_ForceDestruction},
+    {NATIONAL_DEX_FORCE_LIFE, 124, 0, sText_ForceLife, sDexText_ForceLife},
+    {NATIONAL_DEX_FORCE_DEATH, 125, 0, sText_ForceDeath, sDexText_ForceDeath},
     {NATIONAL_DEX_LEGENDARY_MACHINE, 97, 0, sText_LegendaryMachine, sDexText_LegendaryMachine},
     {NATIONAL_DEX_OLD_UNOWN_B, NATIONAL_DEX_OLD_UNOWN_B, 0, sText_Watcheree, NULL},
     {NATIONAL_DEX_OLD_UNOWN_C, NATIONAL_DEX_OLD_UNOWN_C, 0, sText_TheController, NULL},
@@ -4419,7 +4440,9 @@ static void PrintChapterRecord(u16 dexId, u8 record)
     PrintKrittyStat(sText_KrittySpeed, info->baseSpeed, 128, 105);
     PrintKrittyStat(sText_KrittySpAtk, info->baseSpAttack, 24, 118);
     PrintKrittyStat(sText_KrittySpDef, info->baseSpDefense, 128, 118);
-    if (species == SPECIES_TIGERCLAW)
+    if (species >= SPECIES_FORCE_LIGHT && species <= SPECIES_FORCE_DEATH)
+        PrintInfoScreenText(sText_ForceGalacticForm, 15, 135);
+    else if (species == SPECIES_TIGERCLAW)
         PrintInfoScreenText(sText_TigerClawEvolution, 15, 135);
     else if (species == SPECIES_RITTY)
         PrintInfoScreenText(sText_RittyEvolution, 15, 135);
@@ -4657,6 +4680,21 @@ s8 GetSetPokedexFlag(u16 nationalDexNo, u8 caseID)
         return 0;
     }
 
+    if (nationalDexNo >= NATIONAL_DEX_FORCE_LIGHT && nationalDexNo <= NATIONAL_DEX_FORCE_DEATH)
+    {
+        u16 index = nationalDexNo - NATIONAL_DEX_FORCE_LIGHT;
+        u16 seen = FLAG_FORCE_DEX_SEEN_LIGHT + index;
+        u16 caught = FLAG_FORCE_DEX_CAUGHT_LIGHT + index;
+        switch (caseID)
+        {
+        case FLAG_GET_SEEN: return FlagGet(seen);
+        case FLAG_GET_CAUGHT: return FlagGet(caught);
+        case FLAG_SET_SEEN: FlagSet(seen); break;
+        case FLAG_SET_CAUGHT: FlagSet(seen); FlagSet(caught); break;
+        }
+        return 0;
+    }
+
     if (nationalDexNo >= NATIONAL_DEX_SAGE && nationalDexNo <= NATIONAL_DEX_SANDS_OF_TIME)
     {
         u16 index = nationalDexNo - NATIONAL_DEX_SAGE;
@@ -4799,7 +4837,7 @@ static u16 CountStarterEvolutionRecords(u8 caseID)
     for (dexNum = NATIONAL_DEX_OLD_UNOWN_B; dexNum <= NATIONAL_DEX_OLD_UNOWN_E; dexNum++)
         count += GetSetPokedexFlag(dexNum, caseID);
 
-    for (dexNum = NATIONAL_DEX_BOB; dexNum <= NATIONAL_DEX_SANDS_OF_TIME; dexNum++)
+    for (dexNum = NATIONAL_DEX_BOB; dexNum <= NATIONAL_DEX_FORCE_DEATH; dexNum++)
         count += GetSetPokedexFlag(dexNum, caseID);
     return count;
 }
