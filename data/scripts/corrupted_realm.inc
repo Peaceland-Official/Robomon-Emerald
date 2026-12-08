@@ -60,7 +60,9 @@ CorruptedRealm_RetryText:
     .string "Don’t kill them! Catch them!$"
 
 CorruptedRealm_NotReadyText:
-    .string "The skeleton is still.$"
+    .string "The skeleton is still.\p"
+    .string "Register all six wild Corrupted\n"
+    .string "Realm ROBOMON to awaken it.$"
 
 CorruptedRealm_CaughtText:
     .string "The Corrupted One has accepted\n"

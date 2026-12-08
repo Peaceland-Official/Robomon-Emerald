@@ -79,6 +79,13 @@ assert '"ALLCORRUPTEDMON"' in tp
 gift = tp.split("static void GiveCorruptedRoster(void)\n{", 1)[1].split("static bool8 TpNeedsStoryMon", 1)[0]
 assert tuple(re.findall(r"\{SPECIES_(\w+), \d+\}", gift)) == (*names, "CORRUPTED_SKELETON", "CORRUPTED_ONE")
 assert "GiveMonToPlayer" in gift and "needed > freeSlots" in gift and "FlagSet(" not in gift
+assert set(re.findall(r"case (LAYOUT_\w+):", gift)) == {
+    "LAYOUT_UNDERWORLD", "LAYOUT_UNDERWORLD_PRISON", "LAYOUT_UNDERWORLD_CASTLE"
+}
+assert gift.index("sCheatCorruptedWrongRealm") < gift.index("GiveMonToPlayer")
+assert "CORRUPTED_WILD_COUNT = 6" in gift and "i < CORRUPTED_WILD_COUNT" in gift
+assert "GetSetPokedexFlag(SpeciesToNationalPokedexNum(roster[i].species), FLAG_SET_CAUGHT)" in gift
+assert "Register all six wild Corrupted" in s
 assert "MetatileBehavior_IsTallGrass" in grass and "SPECIES_CORRUPTED_ONE" not in grass
 assert "SPECIES_CORRUPTED_ONE, 90" in ws.split("MAP_TIME_RIFT",1)[1].split("LAYOUT_CHIBI_VERSE",1)[0]
 assert "species == SPECIES_CORRUPTED_ONE" in contents("src/script_pokemon_util.c")

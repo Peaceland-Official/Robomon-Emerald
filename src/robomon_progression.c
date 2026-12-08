@@ -21,6 +21,7 @@
 #include "script.h"
 #include "string_util.h"
 #include "constants/items.h"
+#include "constants/layouts.h"
 #include "constants/underworld.h"
 #include "constants/rusty_realm.h"
 #include "constants/realm_void.h"
@@ -84,6 +85,7 @@ static const u8 sCheatLevels[] = _("Level boost complete!");
 static const u8 sCheatNoEligible[] = _("No ROBOMON can gain levels.");
 static const u8 sCheatInvalidMon[] = _("Choose a ROBOMON below Lv100.");
 
+static const u8 sCheatCorruptedWrongRealm[] = _("Use this cheat only while\nin the Underworld.");
 static const u8 sCheatCorruptedReceived[] = _("Corrupted ROBOMON received!\nCheck your party and Box.");
 static const u8 sCheatCorruptedAlreadyOwned[] = _("You already have all eight\nCorrupted ROBOMON.");
 static const u8 sCheatCorruptedStorageFull[] = _("Free up space in your party\nor Box first.");
@@ -366,6 +368,7 @@ static bool8 TpOwnsSpecies(u16 species)
 
 static void GiveCorruptedRoster(void)
 {
+    enum { CORRUPTED_WILD_COUNT = 6 };
     static const struct { u16 species; u8 level; } roster[] =
     {
         {SPECIES_WALKER, 60},
@@ -382,6 +385,19 @@ static void GiveCorruptedRoster(void)
     u16 freeSlots = 0;
     struct Pokemon mon;
 
+    // Use the real current map layout, not a visit flag or the TP choice.
+    // The prison and castle are part of the Underworld.
+    switch (gMapHeader.mapLayoutId)
+    {
+    case LAYOUT_UNDERWORLD:
+    case LAYOUT_UNDERWORLD_PRISON:
+    case LAYOUT_UNDERWORLD_CASTLE:
+        break;
+    default:
+        ShowCheatResult(sCheatCorruptedWrongRealm);
+        return;
+    }
+
     // Don't substitute the reward for a proper starter on a new save.
     if (!CalculatePlayerPartyCount())
     {
@@ -393,11 +409,6 @@ static void GiveCorruptedRoster(void)
     {
         missing[i] = !TpOwnsSpecies(roster[i].species);
         needed += missing[i];
-    }
-    if (needed == 0)
-    {
-        ShowCheatResult(sCheatCorruptedAlreadyOwned);
-        return;
     }
     // Match GiveMonToPlayer's actual occupancy checks, including eggs.
     for (i = 0; i < PARTY_SIZE; i++)
@@ -421,9 +432,12 @@ static void GiveCorruptedRoster(void)
             return;
         }
     }
-    // The Corrupted Realm challenge checks Robodex catch flags; keep the
-    // normal challenge and all its story rewards untouched by this cheat.
-    ShowCheatResult(sCheatCorruptedReceived);
+    // Register only the six normal Corrupted wild species required by the
+    // challenge. This also repairs an earlier cheat grant on re-use, but
+    // never awards the boss capture or alters portal/story flags.
+    for (i = 0; i < CORRUPTED_WILD_COUNT; i++)
+        GetSetPokedexFlag(SpeciesToNationalPokedexNum(roster[i].species), FLAG_SET_CAUGHT);
+    ShowCheatResult(needed ? sCheatCorruptedReceived : sCheatCorruptedAlreadyOwned);
 }
 
 static bool8 TpNeedsStoryMon(u16 species)
