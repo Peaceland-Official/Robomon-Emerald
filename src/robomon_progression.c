@@ -266,24 +266,72 @@ static const u8 sTpNeedStarter[] = _("Choose your starter first!");
 static const u8 sTpFull[] = _("Make room in your ROBOMON Box.");
 static const u8 sTpItemsFull[] = _("Make room in your Bag first.");
 
+enum
+{
+    TP_ETTY,
+    TP_MININGVILLE,
+    TP_KRITTY,
+    TP_SKYLANDS_1,
+    TP_CHIBIVERSE,
+    TP_FOOD_REALM,
+    TP_VOID,
+    TP_SKYLANDS_2,
+    TP_UNDERWORLD,
+    TP_RUSTY_REALM,
+    TP_CORRUPTED_REALM,
+};
+
+enum
+{
+    STORY_ETTY,
+    STORY_MININGVILLE,
+    STORY_KRITTY,
+    STORY_SKYLANDS_1,
+    STORY_CHIBIVERSE,
+    STORY_FOOD_REALM,
+    STORY_SKYLANDS_2,
+    STORY_UNDERWORLD,
+    STORY_RUSTY_REALM,
+    STORY_CORRUPTED_REALM,
+};
+
 static const struct ListMenuItem sTpRealms[] =
 {
-    {sTpEtty, 0}, {sTpMining, 1}, {sTpKritty, 2},
-    {sTpSkylands, 3}, {sTpChibi, 4}, {sTpFood, 5}, {sTpVoid, 6},
-    {sTpUnderworld, 8}, {sTpRustyRealm, 9}, {sTpCorruptedRealm, 10},
+    {sTpEtty, TP_ETTY}, {sTpMining, TP_MININGVILLE}, {sTpKritty, TP_KRITTY},
+    {sTpSkylands, TP_SKYLANDS_1}, {sTpChibi, TP_CHIBIVERSE}, {sTpFood, TP_FOOD_REALM},
+    {sTpVoid, TP_VOID}, {sTpUnderworld, TP_UNDERWORLD}, {sTpRustyRealm, TP_RUSTY_REALM},
+    {sTpCorruptedRealm, TP_CORRUPTED_REALM},
+};
+
+// Complete chapters strictly before the destination's story.
+// The Void is a hub reached during ChibiVerse, not a story chapter.
+static const u8 sTpStoryChapter[] =
+{
+    [TP_ETTY] = STORY_ETTY,
+    [TP_MININGVILLE] = STORY_MININGVILLE,
+    [TP_KRITTY] = STORY_KRITTY,
+    [TP_SKYLANDS_1] = STORY_SKYLANDS_1,
+    [TP_CHIBIVERSE] = STORY_CHIBIVERSE,
+    [TP_FOOD_REALM] = STORY_FOOD_REALM,
+    [TP_VOID] = STORY_CHIBIVERSE,
+    [TP_SKYLANDS_2] = STORY_SKYLANDS_2,
+    [TP_UNDERWORLD] = STORY_UNDERWORLD,
+    [TP_RUSTY_REALM] = STORY_RUSTY_REALM,
+    [TP_CORRUPTED_REALM] = STORY_CORRUPTED_REALM,
 };
 
 // Only story encounters and progression-required ROBOMON are granted.
 static const struct { u16 species; u8 chapter; u8 level; } sTpRoster[] =
 {
-    {SPECIES_CIVILLIAN, 0, 10},
-    {SPECIES_THE_CONTROLLER, 0, 30},
-    {SPECIES_PROWER, 1, 30},
-    {SPECIES_CHIBIBUILD, 4, 34},
-    {SPECIES_CHIBISOCK, 4, 38},
-    {SPECIES_CHIBIKING_BUILDING, 4, 42},
-    {SPECIES_CHIBI_KING, 4, 50},
-    {SPECIES_RITTY, 4, 45},
+    {SPECIES_CIVILLIAN, STORY_ETTY, 10},
+    {SPECIES_THE_CONTROLLER, STORY_ETTY, 30},
+    {SPECIES_PROWER, STORY_MININGVILLE, 30},
+    {SPECIES_CHIBIBUILD, STORY_CHIBIVERSE, 34},
+    {SPECIES_CHIBISOCK, STORY_CHIBIVERSE, 38},
+    {SPECIES_CHIBIKING_BUILDING, STORY_CHIBIVERSE, 42},
+    {SPECIES_CHIBI_KING, STORY_CHIBIVERSE, 50},
+    {SPECIES_RITTY, STORY_CHIBIVERSE, 45},
+    {SPECIES_GHOSTKING, STORY_RUSTY_REALM, 80},
 };
 
 static bool8 TpOwnsSpecies(u16 species)
@@ -343,6 +391,23 @@ static const u16 sTpChibiFlags[] = {
     FLAG_CHIBI_BUILD_EAST_CAUGHT, FLAG_CHIBI_SOCK_EAST_CAUGHT,
     FLAG_CHIBI_BUILD_SOUTH_CAUGHT, FLAG_CHIBI_SOCK_SOUTH_CAUGHT
 };
+static const u16 sTpFoodFlags[] = {
+    FLAG_FOOD_JUDGE_WELCOMED, FLAG_FOOD_EVIDENCE, FLAG_FOOD_PASSAGE,
+    FLAG_FOOD_MARKET_EXPOSED, FLAG_FOOD_TRAINER_WON, FLAG_FOOD_CRIME_DEFEATED
+};
+static const u16 sTpFalsePrincessFlags[] = {
+    FLAG_FALSE_BRIEFED, FLAG_FALSE_GUARD_A, FLAG_FALSE_GUARD_B,
+    FLAG_FALSE_TERMINAL_A, FLAG_FALSE_TERMINAL_B, FLAG_FALSE_TERMINAL_C,
+    FLAG_FALSE_RESCUED, FLAG_FALSE_UPGRADED, FLAG_FALSE_DONE
+};
+static const u16 sTpUnderworldFlags[] = {
+    FLAG_UNDERWORLD_INTRO, FLAG_UNDERWORLD_DONE, FLAG_RUSTY_UNLOCKED
+};
+static const u16 sTpRustyFlags[] = {
+    FLAG_RUSTY_GHOST_PARTY, FLAG_RUSTY_GHOST_CAUGHT,
+    FLAG_RUSTY_RESCUED, FLAG_RUSTY_DONE, FLAG_RUSTY_DERUSTERS
+};
+
 static void TpSetFlags(const u16 *flags, u16 count)
 {
     u16 i;
@@ -362,7 +427,7 @@ static bool8 TpGrantItem(u16 item, u16 count, u16 flag)
 
 static bool8 TpGrantStoryItems(u8 chapter)
 {
-    if (chapter > 0)
+    if (chapter > STORY_ETTY)
     {
         if (!CheckBagHasItem(ITEM_WORLD_MAP, 1) && !AddBagItem(ITEM_WORLD_MAP, 1))
             return FALSE;
@@ -370,16 +435,16 @@ static bool8 TpGrantStoryItems(u8 chapter)
          || !TpGrantItem(ITEM_FIRE_STONE, 1, FLAG_ETTY_EREE_FIRE_STONE_TAKEN))
             return FALSE;
     }
-    if (chapter > 1)
+    if (chapter > STORY_MININGVILLE)
     {
         if (!TpGrantItem(ITEM_POTION, 2, FLAG_MININGVILLE_JADEN_OIL_GIVEN)
          || !TpGrantItem(ITEM_POKE_BALL, 40, FLAG_MININGVILLE_JADEN_BOARDS_GIVEN))
             return FALSE;
     }
-    if (chapter > 2 && !CheckBagHasItem(ITEM_VERY_IMPORTANT_LETTER, 1)
+    if (chapter > STORY_KRITTY && !CheckBagHasItem(ITEM_VERY_IMPORTANT_LETTER, 1)
      && !AddBagItem(ITEM_VERY_IMPORTANT_LETTER, 1))
         return FALSE;
-    if (chapter > 3)
+    if (chapter > STORY_SKYLANDS_1)
     {
         if (!TpGrantItem(ITEM_POKE_BALL, 20, FLAG_SKYLANDS_REWARD_BOARDS)
          || !TpGrantItem(ITEM_RARE_CANDY, 5, FLAG_SKYLANDS_REWARD_GEARS))
@@ -390,8 +455,17 @@ static bool8 TpGrantStoryItems(u8 chapter)
             FlagSet(FLAG_SKYLANDS_REWARD_MONEY);
         }
     }
-    if (chapter > 4 && !TpGrantItem(ITEM_ULTRA_BALL, 1, FLAG_CHIBI_DISC_GIVEN))
+    if (chapter > STORY_CHIBIVERSE && !TpGrantItem(ITEM_ULTRA_BALL, 1, FLAG_CHIBI_DISC_GIVEN))
         return FALSE;
+    if (chapter > STORY_FOOD_REALM
+     && (!TpGrantItem(ITEM_MYSTERIOUS_KEY, 1, FLAG_FOOD_KEY_FOUND)
+      || (!FlagGet(FLAG_FOOD_STONE_SPENT) && !TpGrantItem(ITEM_COSMIC_STONE, 1, FLAG_FOOD_STONE_GIVEN))))
+        return FALSE;
+    if (chapter > STORY_SKYLANDS_2
+     && !TpGrantItem(ITEM_PALACE_ACCESS_CARD, 1, FLAG_FALSE_CARD))
+        return FALSE;
+    // The False Princess and Underworld royals can still hand out unclaimed
+    // rewards. Do not mark rewards as collected merely for visiting.
     return TRUE;
 }
 
@@ -399,8 +473,7 @@ static void TpApplyRealm(u8 realm)
 {
     u16 i, needed = 0, freeSlots = PARTY_SIZE - CalculatePlayerPartyCount();
     u8 b;
-    // The Void is a hub. Skylands Part 2 and the Underworld come after ChibiVerse.
-    u8 chapter = realm == 6 ? 4 : realm == 7 || realm == 8 ? 5 : realm;
+    u8 chapter = sTpStoryChapter[realm];
     u16 map = MAP_ETTY;
     s8 x = 14, y = 9;
     struct Pokemon mon;
@@ -420,8 +493,7 @@ static void TpApplyRealm(u8 realm)
         ShowCheatResult(sTpFull);
         return;
     }
-    // The late-realm shortcuts grant the missing roster without advancing quests or granting items.
-    if (realm != 9 && realm != 10 && !TpGrantStoryItems(chapter))
+    if (!TpGrantStoryItems(chapter))
     {
         ShowCheatResult(sTpItemsFull);
         return;
@@ -443,53 +515,57 @@ static void TpApplyRealm(u8 realm)
         GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_SET_SEEN);
         GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_SET_CAUGHT);
     }
-    if (realm == 9 || realm == 10)
-    {
-        // Restore hub travel without marking Legendary Machine or the Corrupted One caught.
-        FlagSet(FLAG_RUSTY_UNLOCKED);
-        if (realm == 10)
-            SetWarpDestination(MAP_GROUP(MAP_CORRUPTED_REALM), MAP_NUM(MAP_CORRUPTED_REALM),
-                               WARP_ID_NONE, 10, 12);
-        else
-            SetWarpDestination(MAP_GROUP(MAP_RUSTY_REALM), MAP_NUM(MAP_RUSTY_REALM),
-                               WARP_ID_NONE, RUSTY_ARRIVAL_X, RUSTY_ARRIVAL_Y);
-        DoWarp();
-        return;
-    }
-
-    if (chapter > 0)
+    if (chapter > STORY_ETTY)
         TpSetFlags(sTpEttyFlags, ARRAY_COUNT(sTpEttyFlags));
-    if (chapter > 1)
+    if (chapter > STORY_MININGVILLE)
         TpSetFlags(sTpMiningFlags, ARRAY_COUNT(sTpMiningFlags));
-    if (chapter > 2)
+    if (chapter > STORY_KRITTY)
     {
         TpSetFlags(sTpKrittyFlags, ARRAY_COUNT(sTpKrittyFlags));
         FlagSet(FLAG_SKYLANDS_LETTER_RECEIVED);
         FlagSet(FLAG_HIDE_ROUSE_LETTER_MOM);
     }
-    if (chapter > 3)
+    if (chapter > STORY_SKYLANDS_1)
         TpSetFlags(sTpSkyFlags, ARRAY_COUNT(sTpSkyFlags));
-    if (chapter > 4)
+    if (chapter > STORY_CHIBIVERSE)
         TpSetFlags(sTpChibiFlags, ARRAY_COUNT(sTpChibiFlags));
+    if (chapter > STORY_FOOD_REALM)
+        TpSetFlags(sTpFoodFlags, ARRAY_COUNT(sTpFoodFlags));
+    if (chapter > STORY_SKYLANDS_2)
+        TpSetFlags(sTpFalsePrincessFlags, ARRAY_COUNT(sTpFalsePrincessFlags));
+    if (chapter > STORY_UNDERWORLD)
+        TpSetFlags(sTpUnderworldFlags, ARRAY_COUNT(sTpUnderworldFlags));
+    if (chapter > STORY_RUSTY_REALM)
+        TpSetFlags(sTpRustyFlags, ARRAY_COUNT(sTpRustyFlags));
     switch (realm)
     {
-    case 1: map = MAP_MINING_VILLE_ARRIVAL; x = 16; y = 14; FlagSet(FLAG_MININGVILLE_ARRIVED_BY_BOAT); break;
-    case 2: map = MAP_KRITTY_DOCKS; x = 10; y = 14; break;
-    case 3:
+    case TP_MININGVILLE: map = MAP_MINING_VILLE_ARRIVAL; x = 16; y = 14; FlagSet(FLAG_MININGVILLE_ARRIVED_BY_BOAT); break;
+    case TP_KRITTY: map = MAP_KRITTY_DOCKS; x = 10; y = 14; break;
+    case TP_SKYLANDS_1:
         map = MAP_SKYLANDS_DESTROYED; x = 16; y = 21;
         FlagSet(FLAG_SKYLANDS_ARRIVED);
         break;
-    case 4: map = MAP_CHIBI_VERSE; x = 12; y = 15; break;
-    case 5: map = MAP_FOOD_REALM; x = 16; y = 23; break;
-    case 6: map = MAP_REALM_VOID; x = 9; y = 11; break;
-    case 7:
-        // The False Princess opening requires the Food Realm victory.
-        FlagSet(FLAG_FOOD_CRIME_DEFEATED);
+    case TP_CHIBIVERSE: map = MAP_CHIBI_VERSE; x = 12; y = 15; break;
+    case TP_FOOD_REALM: map = MAP_FOOD_REALM; x = 16; y = 23; break;
+    case TP_VOID: map = MAP_REALM_VOID; x = 9; y = 11; break;
+    case TP_SKYLANDS_2:
         map = MAP_SKYLANDS_RESTORED; x = 16; y = 19; break;
-    case 8:
+    case TP_UNDERWORLD:
         map = MAP_UNDERWORLD;
         x = UNDERWORLD_ARRIVAL_X;
         y = UNDERWORLD_ARRIVAL_Y;
+        break;
+    case TP_RUSTY_REALM:
+        map = MAP_RUSTY_REALM;
+        x = RUSTY_ARRIVAL_X;
+        y = RUSTY_ARRIVAL_Y;
+        break;
+    case TP_CORRUPTED_REALM:
+        // Only the cheat can open this return portal without Legendary Machine.
+        FlagSet(FLAG_CORRUPTED_TP_ACCESS);
+        map = MAP_CORRUPTED_REALM;
+        x = 10;
+        y = 12;
         break;
     }
     SetWarpDestination(MAP_GROUP(map), MAP_NUM(map), WARP_ID_NONE, x, y);
@@ -517,9 +593,9 @@ static void Task_SelectTpRealm(u8 taskId)
     ClearStdWindowAndFrame(gTasks[taskId].data[1], TRUE);
     RemoveWindow(gTasks[taskId].data[1]);
     DestroyTask(taskId);
-    if (choice == 3)
+    if (choice == TP_SKYLANDS_1)
         OpenTpSkyMenu();
-    else if ((choice >= 0 && choice <= 6) || choice == 8 || choice == 9 || choice == 10)
+    else if (choice >= TP_ETTY && choice < ARRAY_COUNT(sTpStoryChapter))
         TpApplyRealm(choice);
     else
         OpenRobomonCheatEntry();
@@ -567,9 +643,9 @@ static void Task_SelectTpSkyPart(u8 taskId)
     RemoveWindow(gTasks[taskId].data[1]);
     DestroyTask(taskId);
     if (choice == 0)
-        TpApplyRealm(3);
+        TpApplyRealm(TP_SKYLANDS_1);
     else if (choice == 1)
-        TpApplyRealm(7);
+        TpApplyRealm(TP_SKYLANDS_2);
     else
         OpenTpRealmMenu();
 }

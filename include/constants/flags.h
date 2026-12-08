@@ -1246,7 +1246,7 @@
 #define FLAG_CORRUPTED_DEX_CAUGHT_CORRUPTED_SKELETON 0x4B8
 #define FLAG_CORRUPTED_DEX_CAUGHT_CORRUPTED_ONE 0x4B9
 #define FLAG_CORRUPTED_BOSS_CAUGHT 0x4BA
-#define FLAG_UNUSED_0x4BB                                           0x4BB // Unused Flag
+#define FLAG_CORRUPTED_TP_ACCESS 0x4BB
 #define FLAG_UNUSED_0x4BC                                           0x4BC // Unused Flag
 #define FLAG_UNUSED_0x4BD                                           0x4BD // Unused Flag
 #define FLAG_UNUSED_0x4BE                                           0x4BE // Unused Flag

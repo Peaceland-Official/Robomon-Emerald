@@ -1,5 +1,7 @@
 CorruptedRealm_Enter::
-    goto_if_unset FLAG_RUSTY_MACHINE_CAUGHT, RealmVoid_Locked
+    goto_if_set FLAG_RUSTY_MACHINE_CAUGHT, CorruptedRealm_WarpFromVoid
+    goto_if_unset FLAG_CORRUPTED_TP_ACCESS, RealmVoid_Locked
+CorruptedRealm_WarpFromVoid:
     lockall
     warp MAP_CORRUPTED_REALM, 10, 12
     waitstate

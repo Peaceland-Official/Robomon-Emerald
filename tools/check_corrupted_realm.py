@@ -40,9 +40,25 @@ while queue:
 assert (10,13) in reach and sum(attr(pos)==2 for pos in reach)>100
 assert any((e["x"],e["y"],e["script"])==(9,2,"CorruptedRealm_Enter") for e in meta("data/maps/RealmVoid/map.json")["bg_events"])
 hub=contents("data/maps/RealmVoid/scripts.inc")
-assert "call_if_set FLAG_RUSTY_MACHINE_CAUGHT, RealmVoid_DrawCorrupted" in hub
+assert "call RealmVoid_CheckCorrupted" in hub
+assert re.search(
+    r"RealmVoid_CheckCorrupted:\n"
+    r"\s*goto_if_set FLAG_RUSTY_MACHINE_CAUGHT, RealmVoid_DrawCorrupted\n"
+    r"\s*goto_if_set FLAG_CORRUPTED_TP_ACCESS, RealmVoid_DrawCorrupted\n"
+    r"\s*return",
+    hub,
+)
 s=contents("data/scripts/corrupted_realm.inc")
-assert "goto_if_unset FLAG_RUSTY_MACHINE_CAUGHT" in s
+assert re.search(
+    r"CorruptedRealm_Enter::\n"
+    r"\s*goto_if_set FLAG_RUSTY_MACHINE_CAUGHT, CorruptedRealm_WarpFromVoid\n"
+    r"\s*goto_if_unset FLAG_CORRUPTED_TP_ACCESS, RealmVoid_Locked\n"
+    r"CorruptedRealm_WarpFromVoid:",
+    s,
+)
+tp=contents("src/robomon_progression.c")
+assert re.search(r"case TP_CORRUPTED_REALM:[^:]*FlagSet\(FLAG_CORRUPTED_TP_ACCESS\);",tp)
+assert not re.search(r"FlagSet\(FLAG_(RUSTY_MACHINE_CAUGHT|CORRUPTED_BOSS_CAUGHT)\);",tp)
 assert "warp MAP_CORRUPTED_REALM, 10, 12" in s and "warp MAP_REALM_VOID, 9, 3" in s
 names=("WALKER","CRAWLER","HUNTER","PINCER","FLYER","AIR_BITER")
 assert tuple(re.findall(r"goto_if_unset FLAG_CORRUPTED_DEX_CAUGHT_(\w+), CorruptedRealm_NotReady",s))==names

@@ -5,7 +5,7 @@ RealmVoid_MapScripts::
 RealmVoid_Load:
     call_if_set FLAG_UNDERWORLD_DONE, RealmVoid_UnlockRusty
     call_if_set FLAG_RUSTY_UNLOCKED, RealmVoid_DrawRusty
-    call_if_set FLAG_RUSTY_MACHINE_CAUGHT, RealmVoid_DrawCorrupted
+    call RealmVoid_CheckCorrupted
 RealmVoid_CheckRift:
     goto_if_unset FLAG_SYS_GAME_CLEAR, RealmVoid_LoadDone
     goto_if_unset FLAG_FALSE_DONE, RealmVoid_LoadDone
@@ -20,6 +20,11 @@ RealmVoid_UnlockRusty:
 RealmVoid_DrawRusty:
     @ Orange portal at the existing Rusty Realm interaction tile.
     setmetatile 14, 3, 608, TRUE
+    return
+
+RealmVoid_CheckCorrupted:
+    goto_if_set FLAG_RUSTY_MACHINE_CAUGHT, RealmVoid_DrawCorrupted
+    goto_if_set FLAG_CORRUPTED_TP_ACCESS, RealmVoid_DrawCorrupted
     return
 
 RealmVoid_DrawCorrupted:
