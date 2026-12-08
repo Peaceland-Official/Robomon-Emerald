@@ -13,10 +13,10 @@ base = [
     ('221626','78503d','ba663b','df853b','fca145','ffb75c','ffce80','e63b28','a93325','ff6736'),
 ]
 shiny = [
-    ('241629','4c3057','744473','a05b91','c87bbe','e191dc','f3b1eb'),
-    ('241629','393957','3d4f76','4b688f','5e88ae','77a1c0','9cbbd0'),
-    ('261929','73364e','aa5067','d46f82','f48c9c','ffb0b4','ffd2c1'),
-    ('222129','305e67','427c85','539b9e','68b6ad','98d1bd','c4e6ce'),
+    ('181a21','13452e','0d8643','14bb2c','23ef0b','6dff53','b5ff8a','e63b28','a93325','ff6736'),
+    ('171920','133c1b','135611','106809','1b870a','37ad2b','72d761','e63b28','a93325','ff6736'),
+    ('171e20','214927','309e23','253be0','69ff48','9bff68','bcff8a','2296ee','1356b7','2dd5fd'),
+    ('222129','305e67','427c85','539b9e','68b6ad','98d1bd','c4e6ce','e63b28','a93325','ff6736'),
 ]
 
 def curve(points):
@@ -118,7 +118,7 @@ def save_png(im,path,pal):
 for i,name in enumerate(names):
     folder=root/name
     folder.mkdir(exist_ok=True)
-    norm=palette(base[i]); alt=palette(shiny[i]+base[i][-3:])
+    norm=palette(base[i]); alt=palette(shiny[i])
     write_pal(folder/'normal.pal',norm); write_pal(folder/'shiny.pal',alt)
     front=Image.new('P',(64,128),0); icon=Image.new('P',(32,64),0)
     for frame in range(2):
