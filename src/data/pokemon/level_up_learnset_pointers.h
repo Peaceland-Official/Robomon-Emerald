@@ -435,5 +435,13 @@ const u16 *const gLevelUpLearnsets[NUM_SPECIES] =
     [SPECIES_SHADOW_MAW] = sShadowMawLearnset,
     [SPECIES_GHOSTIE] = sGhostieLearnset,
     [SPECIES_GHOSTKING] = sGhostKingLearnset,
+    [SPECIES_WALKER] = sWalkerLearnset,
+    [SPECIES_CRAWLER] = sCrawlerLearnset,
+    [SPECIES_HUNTER] = sHunterLearnset,
+    [SPECIES_PINCER] = sPincerLearnset,
+    [SPECIES_FLYER] = sFlyerLearnset,
+    [SPECIES_AIR_BITER] = sAirBiterLearnset,
+    [SPECIES_CORRUPTED_SKELETON] = sCorruptedSkeletonLearnset,
+    [SPECIES_CORRUPTED_ONE] = sCorruptedOneLearnset,
     [SPECIES_LEGENDARY_MACHINE] = sLegendaryMachineLearnset,
 };

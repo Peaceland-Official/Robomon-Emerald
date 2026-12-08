@@ -35,7 +35,7 @@ static const u8 sDexText_GhostKing[] = _("It once seized the\nrealm from its gua
 
 static const u8 sDexText_LegendaryMachine[] = _("The legendary guardian\nof the Rusty Realm.");
 
-const struct PokedexEntry gPokedexEntries[NATIONAL_DEX_LEGENDARY_MACHINE + 1] =
+const struct PokedexEntry gPokedexEntries[NATIONAL_DEX_CORRUPTED_ONE + 1] =
 {
     [NATIONAL_DEX_NONE ... NATIONAL_DEX_COUNT] =
     {
@@ -225,6 +225,14 @@ const struct PokedexEntry gPokedexEntries[NATIONAL_DEX_LEGENDARY_MACHINE + 1] =
         .categoryName = _("ROBOT"), .description = sDexText_GhostKing,
         .pokemonScale = 256, .trainerScale = 256,
     },
+    [NATIONAL_DEX_WALKER] = { .categoryName = _("CORRUPTED"), .height = 10, .weight = 100, .description = gDummyPokedexText, .pokemonScale = 256, .trainerScale = 256 },
+    [NATIONAL_DEX_CRAWLER] = { .categoryName = _("CORRUPTED"), .height = 10, .weight = 100, .description = gDummyPokedexText, .pokemonScale = 256, .trainerScale = 256 },
+    [NATIONAL_DEX_HUNTER] = { .categoryName = _("CORRUPTED"), .height = 10, .weight = 100, .description = gDummyPokedexText, .pokemonScale = 256, .trainerScale = 256 },
+    [NATIONAL_DEX_PINCER] = { .categoryName = _("CORRUPTED"), .height = 10, .weight = 100, .description = gDummyPokedexText, .pokemonScale = 256, .trainerScale = 256 },
+    [NATIONAL_DEX_FLYER] = { .categoryName = _("CORRUPTED"), .height = 10, .weight = 100, .description = gDummyPokedexText, .pokemonScale = 256, .trainerScale = 256 },
+    [NATIONAL_DEX_AIR_BITER] = { .categoryName = _("CORRUPTED"), .height = 10, .weight = 100, .description = gDummyPokedexText, .pokemonScale = 256, .trainerScale = 256 },
+    [NATIONAL_DEX_CORRUPTED_SKELETON] = { .categoryName = _("CORRUPTED"), .height = 10, .weight = 100, .description = gDummyPokedexText, .pokemonScale = 256, .trainerScale = 256 },
+    [NATIONAL_DEX_CORRUPTED_ONE] = { .categoryName = _("CORRUPTED"), .height = 10, .weight = 100, .description = gDummyPokedexText, .pokemonScale = 256, .trainerScale = 256 },
     [NATIONAL_DEX_LEGENDARY_MACHINE] =
     {
         .categoryName = _("ROBOT"), .description = sDexText_LegendaryMachine,

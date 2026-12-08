@@ -68,6 +68,7 @@ void BeginBattleIntro(void);
 void SwitchInClearSetData(void);
 void FaintClearSetData(void);
 void BattleTurnPassed(void);
+bool8 IsRobomonWildRunGuaranteed(void);
 u8 IsRunningFromBattleImpossible(void);
 void SwitchPartyOrder(u8 battler);
 void SwapTurnOrder(u8 id1, u8 id2);

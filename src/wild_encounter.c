@@ -587,6 +587,18 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
          || !IsWildLevelAllowedByRepel(level))
             return FALSE;
 
+        if (Random() % (FlagGet(FLAG_ROBOMON_CHEAT_SHINY) ? 20 : SHINY_ODDS) == 0)
+        {
+            u32 owner = GetPlayerIDAsU32();
+            u16 low = Random();
+            u16 high = low ^ (u16)owner ^ (owner >> 16);
+            ZeroEnemyPartyMons();
+            CreateMon(&gEnemyParty[0], SPECIES_CORRUPTED_ONE, 90, USE_RANDOM_IVS, TRUE,
+                      ((u32)high << 16) | low, OT_ID_PLAYER_ID, 0);
+            BattleSetup_StartWildBattle();
+            return TRUE;
+        }
+
         CreateWildMon(riftSpecies[Random() % ARRAY_COUNT(riftSpecies)], level);
         BattleSetup_StartWildBattle();
         return TRUE;
@@ -645,6 +657,25 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
             return FALSE;
 
         CreateWildMon(species, level);
+        BattleSetup_StartWildBattle();
+        return TRUE;
+    }
+
+    if (gMapHeader.mapLayoutId == LAYOUT_CORRUPTED_REALM)
+    {
+        static const u16 wildSpecies[] = {
+            SPECIES_WALKER, SPECIES_CRAWLER, SPECIES_HUNTER,
+            SPECIES_PINCER, SPECIES_FLYER, SPECIES_AIR_BITER,
+        };
+        u8 level;
+
+        if (gPlayerPartyCount == 0 || !MetatileBehavior_IsTallGrass(curMetatileBehavior)
+         || Random() % 100 >= 12)
+            return FALSE;
+        level = 56 + Random() % 10;
+        if (!IsWildLevelAllowedByRepel(level))
+            return FALSE;
+        CreateWildMon(wildSpecies[Random() % ARRAY_COUNT(wildSpecies)], level);
         BattleSetup_StartWildBattle();
         return TRUE;
     }

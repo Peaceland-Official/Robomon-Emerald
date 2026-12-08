@@ -1229,23 +1229,23 @@
 #define FLAG_RUSTY_DONE 0x4A7
 #define FLAG_RUSTY_MACHINE_CAUGHT 0x4A8
 #define FLAG_RUSTY_DERUSTERS 0x4A9
-#define FLAG_UNUSED_0x4AA                                           0x4AA // Unused Flag
-#define FLAG_UNUSED_0x4AB                                           0x4AB // Unused Flag
-#define FLAG_UNUSED_0x4AC                                           0x4AC // Unused Flag
-#define FLAG_UNUSED_0x4AD                                           0x4AD // Unused Flag
-#define FLAG_UNUSED_0x4AE                                           0x4AE // Unused Flag
-#define FLAG_UNUSED_0x4AF                                           0x4AF // Unused Flag
-#define FLAG_UNUSED_0x4B0                                           0x4B0 // Unused Flag
-#define FLAG_UNUSED_0x4B1                                           0x4B1 // Unused Flag
-#define FLAG_UNUSED_0x4B2                                           0x4B2 // Unused Flag
-#define FLAG_UNUSED_0x4B3                                           0x4B3 // Unused Flag
-#define FLAG_UNUSED_0x4B4                                           0x4B4 // Unused Flag
-#define FLAG_UNUSED_0x4B5                                           0x4B5 // Unused Flag
-#define FLAG_UNUSED_0x4B6                                           0x4B6 // Unused Flag
-#define FLAG_UNUSED_0x4B7                                           0x4B7 // Unused Flag
-#define FLAG_UNUSED_0x4B8                                           0x4B8 // Unused Flag
-#define FLAG_UNUSED_0x4B9                                           0x4B9 // Unused Flag
-#define FLAG_UNUSED_0x4BA                                           0x4BA // Unused Flag
+#define FLAG_CORRUPTED_DEX_SEEN_WALKER 0x4AA
+#define FLAG_CORRUPTED_DEX_SEEN_CRAWLER 0x4AB
+#define FLAG_CORRUPTED_DEX_SEEN_HUNTER 0x4AC
+#define FLAG_CORRUPTED_DEX_SEEN_PINCER 0x4AD
+#define FLAG_CORRUPTED_DEX_SEEN_FLYER 0x4AE
+#define FLAG_CORRUPTED_DEX_SEEN_AIR_BITER 0x4AF
+#define FLAG_CORRUPTED_DEX_SEEN_CORRUPTED_SKELETON 0x4B0
+#define FLAG_CORRUPTED_DEX_SEEN_CORRUPTED_ONE 0x4B1
+#define FLAG_CORRUPTED_DEX_CAUGHT_WALKER 0x4B2
+#define FLAG_CORRUPTED_DEX_CAUGHT_CRAWLER 0x4B3
+#define FLAG_CORRUPTED_DEX_CAUGHT_HUNTER 0x4B4
+#define FLAG_CORRUPTED_DEX_CAUGHT_PINCER 0x4B5
+#define FLAG_CORRUPTED_DEX_CAUGHT_FLYER 0x4B6
+#define FLAG_CORRUPTED_DEX_CAUGHT_AIR_BITER 0x4B7
+#define FLAG_CORRUPTED_DEX_CAUGHT_CORRUPTED_SKELETON 0x4B8
+#define FLAG_CORRUPTED_DEX_CAUGHT_CORRUPTED_ONE 0x4B9
+#define FLAG_CORRUPTED_BOSS_CAUGHT 0x4BA
 #define FLAG_UNUSED_0x4BB                                           0x4BB // Unused Flag
 #define FLAG_UNUSED_0x4BC                                           0x4BC // Unused Flag
 #define FLAG_UNUSED_0x4BD                                           0x4BD // Unused Flag

@@ -4414,7 +4414,7 @@
     {
       "id": "LAYOUT_ETTY",
       "name": "Etty_Layout",
-      "width": 96,
+      "width": 120,
       "height": 28,
       "primary_tileset": "gTileset_General",
       "secondary_tileset": "gTileset_Petalburg",
@@ -4880,6 +4880,16 @@
       "secondary_tileset": "gTileset_RustyRealm",
       "border_filepath": "data/layouts/RustyPrison/border.bin",
       "blockdata_filepath": "data/layouts/RustyPrison/map.bin"
+    },
+    {
+      "id": "LAYOUT_CORRUPTED_REALM",
+      "name": "CorruptedRealm_Layout",
+      "width": 38,
+      "height": 26,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_CorruptedRealm",
+      "border_filepath": "data/layouts/CorruptedRealm/border.bin",
+      "blockdata_filepath": "data/layouts/CorruptedRealm/map.bin"
     }
   ]
 }

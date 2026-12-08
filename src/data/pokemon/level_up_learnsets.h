@@ -5996,3 +5996,69 @@ static const u16 sLegendaryMachineLearnset[] = {
     LEVEL_UP_MOVE(49, MOVE_METEOR_MASH),
     LEVEL_UP_END
 };
+static const u16 sWalkerLearnset[] = {
+    LEVEL_UP_MOVE(1, MOVE_BITE),
+    LEVEL_UP_MOVE(8, MOVE_QUICK_ATTACK),
+    LEVEL_UP_MOVE(15, MOVE_CRUNCH),
+    LEVEL_UP_MOVE(22, MOVE_SCARY_FACE),
+    LEVEL_UP_END
+};
+
+static const u16 sCrawlerLearnset[] = {
+    LEVEL_UP_MOVE(1, MOVE_ASTONISH),
+    LEVEL_UP_MOVE(8, MOVE_BITE),
+    LEVEL_UP_MOVE(15, MOVE_SHADOW_BALL),
+    LEVEL_UP_MOVE(22, MOVE_CRUNCH),
+    LEVEL_UP_END
+};
+
+static const u16 sHunterLearnset[] = {
+    LEVEL_UP_MOVE(1, MOVE_BITE),
+    LEVEL_UP_MOVE(8, MOVE_PURSUIT),
+    LEVEL_UP_MOVE(15, MOVE_CRUNCH),
+    LEVEL_UP_MOVE(22, MOVE_AGILITY),
+    LEVEL_UP_END
+};
+
+static const u16 sPincerLearnset[] = {
+    LEVEL_UP_MOVE(1, MOVE_VICE_GRIP),
+    LEVEL_UP_MOVE(8, MOVE_BITE),
+    LEVEL_UP_MOVE(15, MOVE_PSYBEAM),
+    LEVEL_UP_MOVE(22, MOVE_CRUNCH),
+    LEVEL_UP_MOVE(29, MOVE_PSYCHIC),
+    LEVEL_UP_END
+};
+
+static const u16 sFlyerLearnset[] = {
+    LEVEL_UP_MOVE(1, MOVE_GUST),
+    LEVEL_UP_MOVE(8, MOVE_BITE),
+    LEVEL_UP_MOVE(15, MOVE_WING_ATTACK),
+    LEVEL_UP_MOVE(22, MOVE_CRUNCH),
+    LEVEL_UP_END
+};
+
+static const u16 sAirBiterLearnset[] = {
+    LEVEL_UP_MOVE(1, MOVE_GUST),
+    LEVEL_UP_MOVE(8, MOVE_BITE),
+    LEVEL_UP_MOVE(15, MOVE_WING_ATTACK),
+    LEVEL_UP_MOVE(22, MOVE_CRUNCH),
+    LEVEL_UP_MOVE(29, MOVE_AERIAL_ACE),
+    LEVEL_UP_END
+};
+
+static const u16 sCorruptedSkeletonLearnset[] = {
+    LEVEL_UP_MOVE(1, MOVE_ASTONISH),
+    LEVEL_UP_MOVE(8, MOVE_BITE),
+    LEVEL_UP_MOVE(15, MOVE_SHADOW_BALL),
+    LEVEL_UP_END
+};
+
+static const u16 sCorruptedOneLearnset[] = {
+    LEVEL_UP_MOVE(1, MOVE_BITE),
+    LEVEL_UP_MOVE(8, MOVE_DRAGON_BREATH),
+    LEVEL_UP_MOVE(15, MOVE_CRUNCH),
+    LEVEL_UP_MOVE(22, MOVE_DRAGON_CLAW),
+    LEVEL_UP_MOVE(29, MOVE_SHADOW_BALL),
+    LEVEL_UP_MOVE(36, MOVE_DRAGON_DANCE),
+    LEVEL_UP_END
+};

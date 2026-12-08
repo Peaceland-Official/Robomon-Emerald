@@ -12077,4 +12077,92 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .eggGroups = {EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED},
         .abilities = {ABILITY_CLEAR_BODY, ABILITY_NONE},
     },
+    [SPECIES_WALKER] =
+    {
+        .baseHP = 58, .baseAttack = 82, .baseDefense = 68,
+        .baseSpeed = 76, .baseSpAttack = 52, .baseSpDefense = 65,
+        .types = {TYPE_DARK, TYPE_DARK},
+        .catchRate = 140, .expYield = 90,
+        .genderRatio = MON_GENDERLESS, .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP, .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = {EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED},
+        .abilities = {ABILITY_NONE, ABILITY_NONE},
+    },
+    [SPECIES_CRAWLER] =
+    {
+        .baseHP = 62, .baseAttack = 88, .baseDefense = 75,
+        .baseSpeed = 73, .baseSpAttack = 67, .baseSpDefense = 72,
+        .types = {TYPE_DARK, TYPE_GHOST},
+        .catchRate = 115, .expYield = 110,
+        .genderRatio = MON_GENDERLESS, .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP, .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = {EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED},
+        .abilities = {ABILITY_NONE, ABILITY_NONE},
+    },
+    [SPECIES_HUNTER] =
+    {
+        .baseHP = 72, .baseAttack = 100, .baseDefense = 75,
+        .baseSpeed = 99, .baseSpAttack = 60, .baseSpDefense = 68,
+        .types = {TYPE_DARK, TYPE_DARK},
+        .catchRate = 100, .expYield = 125,
+        .genderRatio = MON_GENDERLESS, .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP, .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = {EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED},
+        .abilities = {ABILITY_NONE, ABILITY_NONE},
+    },
+    [SPECIES_PINCER] =
+    {
+        .baseHP = 78, .baseAttack = 93, .baseDefense = 101,
+        .baseSpeed = 65, .baseSpAttack = 94, .baseSpDefense = 84,
+        .types = {TYPE_DARK, TYPE_PSYCHIC},
+        .catchRate = 80, .expYield = 145,
+        .genderRatio = MON_GENDERLESS, .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP, .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = {EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED},
+        .abilities = {ABILITY_NONE, ABILITY_NONE},
+    },
+    [SPECIES_FLYER] =
+    {
+        .baseHP = 64, .baseAttack = 71, .baseDefense = 63,
+        .baseSpeed = 105, .baseSpAttack = 82, .baseSpDefense = 85,
+        .types = {TYPE_DARK, TYPE_DARK},
+        .catchRate = 100, .expYield = 125,
+        .genderRatio = MON_GENDERLESS, .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP, .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = {EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED},
+        .abilities = {ABILITY_NONE, ABILITY_NONE},
+    },
+    [SPECIES_AIR_BITER] =
+    {
+        .baseHP = 79, .baseAttack = 105, .baseDefense = 72,
+        .baseSpeed = 112, .baseSpAttack = 69, .baseSpDefense = 76,
+        .types = {TYPE_DARK, TYPE_FLYING},
+        .catchRate = 75, .expYield = 150,
+        .genderRatio = MON_GENDERLESS, .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP, .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = {EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED},
+        .abilities = {ABILITY_NONE, ABILITY_NONE},
+    },
+    [SPECIES_CORRUPTED_SKELETON] =
+    {
+        .baseHP = 80, .baseAttack = 90, .baseDefense = 120,
+        .baseSpeed = 30, .baseSpAttack = 70, .baseSpDefense = 90,
+        .types = {TYPE_DARK, TYPE_GHOST},
+        .catchRate = 0, .expYield = 0,
+        .genderRatio = MON_GENDERLESS, .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP, .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = {EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED},
+        .abilities = {ABILITY_NONE, ABILITY_NONE},
+    },
+    [SPECIES_CORRUPTED_ONE] =
+    {
+        .baseHP = 105, .baseAttack = 120, .baseDefense = 105,
+        .baseSpeed = 91, .baseSpAttack = 115, .baseSpDefense = 107,
+        .types = {TYPE_DARK, TYPE_DRAGON},
+        .catchRate = 15, .expYield = 220,
+        .genderRatio = MON_GENDERLESS, .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP, .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = {EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED},
+        .abilities = {ABILITY_NONE, ABILITY_NONE},
+    },
 };

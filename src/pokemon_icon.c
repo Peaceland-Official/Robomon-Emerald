@@ -512,6 +512,14 @@ const u8 *const gMonIconTable[] =
     [SPECIES_SHADOW_MAW] = gMonIcon_ShadowMaw,
     [SPECIES_GHOSTIE] = gMonIcon_Ghostie,
     [SPECIES_GHOSTKING] = gMonIcon_GhostKing,
+    [SPECIES_WALKER] = gMonIcon_Walker,
+    [SPECIES_CRAWLER] = gMonIcon_Crawler,
+    [SPECIES_HUNTER] = gMonIcon_Hunter,
+    [SPECIES_PINCER] = gMonIcon_Pincer,
+    [SPECIES_FLYER] = gMonIcon_Flyer,
+    [SPECIES_AIR_BITER] = gMonIcon_AirBiter,
+    [SPECIES_CORRUPTED_SKELETON] = gMonIcon_CorruptedSkeleton,
+    [SPECIES_CORRUPTED_ONE] = gMonIcon_CorruptedOne,
     [SPECIES_LEGENDARY_MACHINE] = gMonIcon_LegendaryMachine,
 };
 
@@ -606,6 +614,14 @@ const u8 gMonIconPaletteIndices[] =
     [SPECIES_SHADOW_MAW] = 3,
     [SPECIES_GHOSTIE] = 3,
     [SPECIES_GHOSTKING] = 3,
+    [SPECIES_WALKER] = 3,
+    [SPECIES_CRAWLER] = 3,
+    [SPECIES_HUNTER] = 3,
+    [SPECIES_PINCER] = 3,
+    [SPECIES_FLYER] = 3,
+    [SPECIES_AIR_BITER] = 3,
+    [SPECIES_CORRUPTED_SKELETON] = 3,
+    [SPECIES_CORRUPTED_ONE] = 3,
     [SPECIES_LEGENDARY_MACHINE] = 1,
 };
 

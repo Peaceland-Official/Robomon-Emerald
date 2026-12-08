@@ -691,3 +691,50 @@ const u32 gMonFrontPic_LegendaryMachine[] = INCGFX_U32("graphics/pokemon/legenda
 const u32 gMonBackPic_LegendaryMachine[] = INCGFX_U32("graphics/pokemon/legendary_machine/back.png", ".4bpp.lz");
 const u32 gMonPalette_LegendaryMachine[] = INCGFX_U32("graphics/pokemon/legendary_machine/normal.pal", ".gbapal.lz");
 const u8 gMonIcon_LegendaryMachine[] = INCGFX_U8("graphics/pokemon/legendary_machine/icon.png", ".4bpp");
+const u32 gMonFrontPic_Walker[] = INCGFX_U32("graphics/pokemon/corrupted_walker/front.png", ".4bpp.lz");
+const u32 gMonBackPic_Walker[] = INCGFX_U32("graphics/pokemon/corrupted_walker/back.png", ".4bpp.lz");
+const u32 gMonPalette_Walker[] = INCGFX_U32("graphics/pokemon/corrupted_walker/normal.pal", ".gbapal.lz");
+const u32 gMonShinyPalette_Walker[] = INCGFX_U32("graphics/pokemon/corrupted_walker/shiny.pal", ".gbapal.lz");
+const u8 gMonIcon_Walker[] = INCGFX_U8("graphics/pokemon/corrupted_walker/icon.png", ".4bpp");
+
+const u32 gMonFrontPic_Crawler[] = INCGFX_U32("graphics/pokemon/corrupted_crawler/front.png", ".4bpp.lz");
+const u32 gMonBackPic_Crawler[] = INCGFX_U32("graphics/pokemon/corrupted_crawler/back.png", ".4bpp.lz");
+const u32 gMonPalette_Crawler[] = INCGFX_U32("graphics/pokemon/corrupted_crawler/normal.pal", ".gbapal.lz");
+const u32 gMonShinyPalette_Crawler[] = INCGFX_U32("graphics/pokemon/corrupted_crawler/shiny.pal", ".gbapal.lz");
+const u8 gMonIcon_Crawler[] = INCGFX_U8("graphics/pokemon/corrupted_crawler/icon.png", ".4bpp");
+
+const u32 gMonFrontPic_Hunter[] = INCGFX_U32("graphics/pokemon/corrupted_hunter/front.png", ".4bpp.lz");
+const u32 gMonBackPic_Hunter[] = INCGFX_U32("graphics/pokemon/corrupted_hunter/back.png", ".4bpp.lz");
+const u32 gMonPalette_Hunter[] = INCGFX_U32("graphics/pokemon/corrupted_hunter/normal.pal", ".gbapal.lz");
+const u32 gMonShinyPalette_Hunter[] = INCGFX_U32("graphics/pokemon/corrupted_hunter/shiny.pal", ".gbapal.lz");
+const u8 gMonIcon_Hunter[] = INCGFX_U8("graphics/pokemon/corrupted_hunter/icon.png", ".4bpp");
+
+const u32 gMonFrontPic_Pincer[] = INCGFX_U32("graphics/pokemon/corrupted_pincer/front.png", ".4bpp.lz");
+const u32 gMonBackPic_Pincer[] = INCGFX_U32("graphics/pokemon/corrupted_pincer/back.png", ".4bpp.lz");
+const u32 gMonPalette_Pincer[] = INCGFX_U32("graphics/pokemon/corrupted_pincer/normal.pal", ".gbapal.lz");
+const u32 gMonShinyPalette_Pincer[] = INCGFX_U32("graphics/pokemon/corrupted_pincer/shiny.pal", ".gbapal.lz");
+const u8 gMonIcon_Pincer[] = INCGFX_U8("graphics/pokemon/corrupted_pincer/icon.png", ".4bpp");
+
+const u32 gMonFrontPic_Flyer[] = INCGFX_U32("graphics/pokemon/corrupted_flyer/front.png", ".4bpp.lz");
+const u32 gMonBackPic_Flyer[] = INCGFX_U32("graphics/pokemon/corrupted_flyer/back.png", ".4bpp.lz");
+const u32 gMonPalette_Flyer[] = INCGFX_U32("graphics/pokemon/corrupted_flyer/normal.pal", ".gbapal.lz");
+const u32 gMonShinyPalette_Flyer[] = INCGFX_U32("graphics/pokemon/corrupted_flyer/shiny.pal", ".gbapal.lz");
+const u8 gMonIcon_Flyer[] = INCGFX_U8("graphics/pokemon/corrupted_flyer/icon.png", ".4bpp");
+
+const u32 gMonFrontPic_AirBiter[] = INCGFX_U32("graphics/pokemon/corrupted_air_biter/front.png", ".4bpp.lz");
+const u32 gMonBackPic_AirBiter[] = INCGFX_U32("graphics/pokemon/corrupted_air_biter/back.png", ".4bpp.lz");
+const u32 gMonPalette_AirBiter[] = INCGFX_U32("graphics/pokemon/corrupted_air_biter/normal.pal", ".gbapal.lz");
+const u32 gMonShinyPalette_AirBiter[] = INCGFX_U32("graphics/pokemon/corrupted_air_biter/shiny.pal", ".gbapal.lz");
+const u8 gMonIcon_AirBiter[] = INCGFX_U8("graphics/pokemon/corrupted_air_biter/icon.png", ".4bpp");
+
+const u32 gMonFrontPic_CorruptedSkeleton[] = INCGFX_U32("graphics/pokemon/corrupted_corrupted_skeleton/front.png", ".4bpp.lz");
+const u32 gMonBackPic_CorruptedSkeleton[] = INCGFX_U32("graphics/pokemon/corrupted_corrupted_skeleton/back.png", ".4bpp.lz");
+const u32 gMonPalette_CorruptedSkeleton[] = INCGFX_U32("graphics/pokemon/corrupted_corrupted_skeleton/normal.pal", ".gbapal.lz");
+const u32 gMonShinyPalette_CorruptedSkeleton[] = INCGFX_U32("graphics/pokemon/corrupted_corrupted_skeleton/shiny.pal", ".gbapal.lz");
+const u8 gMonIcon_CorruptedSkeleton[] = INCGFX_U8("graphics/pokemon/corrupted_corrupted_skeleton/icon.png", ".4bpp");
+
+const u32 gMonFrontPic_CorruptedOne[] = INCGFX_U32("graphics/pokemon/corrupted_corrupted_one/front.png", ".4bpp.lz");
+const u32 gMonBackPic_CorruptedOne[] = INCGFX_U32("graphics/pokemon/corrupted_corrupted_one/back.png", ".4bpp.lz");
+const u32 gMonPalette_CorruptedOne[] = INCGFX_U32("graphics/pokemon/corrupted_corrupted_one/normal.pal", ".gbapal.lz");
+const u32 gMonShinyPalette_CorruptedOne[] = INCGFX_U32("graphics/pokemon/corrupted_corrupted_one/shiny.pal", ".gbapal.lz");
+const u8 gMonIcon_CorruptedOne[] = INCGFX_U8("graphics/pokemon/corrupted_corrupted_one/icon.png", ".4bpp");

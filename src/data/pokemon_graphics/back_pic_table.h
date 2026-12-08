@@ -482,5 +482,13 @@ const struct CompressedSpriteSheet gMonBackPicTable[] =
     SPECIES_SPRITE(SHADOW_MAW, gMonBackPic_ShadowMaw),
     SPECIES_SPRITE(GHOSTIE, gMonBackPic_Ghostie),
     SPECIES_SPRITE(GHOSTKING, gMonBackPic_GhostKing),
+    SPECIES_SPRITE(WALKER, gMonBackPic_Walker),
+    SPECIES_SPRITE(CRAWLER, gMonBackPic_Crawler),
+    SPECIES_SPRITE(HUNTER, gMonBackPic_Hunter),
+    SPECIES_SPRITE(PINCER, gMonBackPic_Pincer),
+    SPECIES_SPRITE(FLYER, gMonBackPic_Flyer),
+    SPECIES_SPRITE(AIR_BITER, gMonBackPic_AirBiter),
+    SPECIES_SPRITE(CORRUPTED_SKELETON, gMonBackPic_CorruptedSkeleton),
+    SPECIES_SPRITE(CORRUPTED_ONE, gMonBackPic_CorruptedOne),
     SPECIES_SPRITE(LEGENDARY_MACHINE, gMonBackPic_LegendaryMachine),
 };

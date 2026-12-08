@@ -407,6 +407,14 @@ static const u16 sSpeciesToHoennPokedexNum[NUM_SPECIES - 1] =
     SPECIES_TO_HOENN(GHOSTIE),
     SPECIES_TO_HOENN(GHOSTKING),
     SPECIES_TO_HOENN(LEGENDARY_MACHINE),
+    SPECIES_TO_HOENN(WALKER),
+    SPECIES_TO_HOENN(CRAWLER),
+    SPECIES_TO_HOENN(HUNTER),
+    SPECIES_TO_HOENN(PINCER),
+    SPECIES_TO_HOENN(FLYER),
+    SPECIES_TO_HOENN(AIR_BITER),
+    SPECIES_TO_HOENN(CORRUPTED_SKELETON),
+    SPECIES_TO_HOENN(CORRUPTED_ONE),
     SPECIES_TO_HOENN(TREECKO),
     SPECIES_TO_HOENN(GROVYLE),
     SPECIES_TO_HOENN(SCEPTILE),
@@ -847,6 +855,14 @@ static const u16 sSpeciesToNationalPokedexNum[NUM_SPECIES - 1] =
     SPECIES_TO_NATIONAL(GHOSTIE),
     SPECIES_TO_NATIONAL(GHOSTKING),
     SPECIES_TO_NATIONAL(LEGENDARY_MACHINE),
+    SPECIES_TO_NATIONAL(WALKER),
+    SPECIES_TO_NATIONAL(CRAWLER),
+    SPECIES_TO_NATIONAL(HUNTER),
+    SPECIES_TO_NATIONAL(PINCER),
+    SPECIES_TO_NATIONAL(FLYER),
+    SPECIES_TO_NATIONAL(AIR_BITER),
+    SPECIES_TO_NATIONAL(CORRUPTED_SKELETON),
+    SPECIES_TO_NATIONAL(CORRUPTED_ONE),
     SPECIES_TO_NATIONAL(TREECKO),
     SPECIES_TO_NATIONAL(GROVYLE),
     SPECIES_TO_NATIONAL(SCEPTILE),
@@ -1422,6 +1438,14 @@ static const u16 sHoennToNationalOrder[NUM_SPECIES - 1] =
     HOENN_TO_NATIONAL(GHOSTIE),
     HOENN_TO_NATIONAL(GHOSTKING),
     HOENN_TO_NATIONAL(LEGENDARY_MACHINE),
+    HOENN_TO_NATIONAL(WALKER),
+    HOENN_TO_NATIONAL(CRAWLER),
+    HOENN_TO_NATIONAL(HUNTER),
+    HOENN_TO_NATIONAL(PINCER),
+    HOENN_TO_NATIONAL(FLYER),
+    HOENN_TO_NATIONAL(AIR_BITER),
+    HOENN_TO_NATIONAL(CORRUPTED_SKELETON),
+    HOENN_TO_NATIONAL(CORRUPTED_ONE),
 };
 
 const struct SpindaSpot gSpindaSpotGraphics[] =
@@ -4713,6 +4737,32 @@ const u8 *GetSpeciesDisplayName(u16 species)
     static const u8 sBoneWarden[] = _("BONE WARDEN");
 
     static const u8 sLegendaryMachine[] = _("LEGENDARY MACHINE");
+    static const u8 sFullWalker[] = _("THE WALKER");
+    static const u8 sFullCrawler[] = _("THE CRAWLER");
+    static const u8 sFullHunter[] = _("THE HUNTER");
+    static const u8 sFullPincer[] = _("THE PINCER");
+    static const u8 sFullFlyer[] = _("THE FLYER");
+    static const u8 sFullAirBiter[] = _("THE AIR BITER");
+    static const u8 sFullCorruptedSkeleton[] = _("SKELETON OF THE CORRUPTED ONE");
+    static const u8 sFullCorruptedOne[] = _("THE CORRUPTED ONE");
+
+    if (species == SPECIES_WALKER)
+        return sFullWalker;
+    if (species == SPECIES_CRAWLER)
+        return sFullCrawler;
+    if (species == SPECIES_HUNTER)
+        return sFullHunter;
+    if (species == SPECIES_PINCER)
+        return sFullPincer;
+    if (species == SPECIES_FLYER)
+        return sFullFlyer;
+    if (species == SPECIES_AIR_BITER)
+        return sFullAirBiter;
+    if (species == SPECIES_CORRUPTED_SKELETON)
+        return sFullCorruptedSkeleton;
+    if (species == SPECIES_CORRUPTED_ONE)
+        return sFullCorruptedOne;
+
 
     if (species == SPECIES_LEGENDARY_MACHINE)
         return sLegendaryMachine;
@@ -4731,7 +4781,8 @@ const u8 *GetSpeciesDisplayName(u16 species)
 
 const u8 *GetMonDisplayName(u16 species, const u8 *nickname)
 {
-    if ((species == SPECIES_BEAST_PROWER || species == SPECIES_LIGHTNINGCLAW || species == SPECIES_EVIL_PRINCESS || species == SPECIES_BONE_WARDEN || species == SPECIES_LEGENDARY_MACHINE)
+    if ((species == SPECIES_BEAST_PROWER || species == SPECIES_LIGHTNINGCLAW || species == SPECIES_EVIL_PRINCESS || species == SPECIES_BONE_WARDEN || species == SPECIES_LEGENDARY_MACHINE
+      || (species >= SPECIES_WALKER && species <= SPECIES_CORRUPTED_ONE))
      && StringCompare(nickname, gSpeciesNames[species]) == 0)
         return GetSpeciesDisplayName(species);
     return nickname;
@@ -5834,7 +5885,7 @@ bool8 IsRobomonSpecies(u16 species)
         || species == SPECIES_WATERCLAW
         || species == SPECIES_RIARK
         || species == SPECIES_RIGHT
-        || (species >= SPECIES_EVIL_PRINCESS && species <= SPECIES_LEGENDARY_MACHINE);
+        || (species >= SPECIES_EVIL_PRINCESS && species <= SPECIES_CORRUPTED_ONE);
 }
 
 u16 SpeciesToCryId(u16 species)
@@ -5845,7 +5896,7 @@ u16 SpeciesToCryId(u16 species)
     if (species < SPECIES_TREECKO - 1)
         return SPECIES_UNOWN - 1;
 
-    if (species >= SPECIES_BOB && species <= SPECIES_LEGENDARY_MACHINE)
+    if (species >= SPECIES_BOB && species <= SPECIES_CORRUPTED_ONE)
         return gSpeciesIdToCryId[SPECIES_TIGERCLAW - (SPECIES_TREECKO - 1)];
 
     return gSpeciesIdToCryId[species - (SPECIES_TREECKO - 1)];

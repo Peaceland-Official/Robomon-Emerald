@@ -170,6 +170,8 @@ gStdScripts_End::
 	.include "data/maps/RustyPrison/scripts.inc"
 	.include "data/scripts/underworld.inc"
 	.include "data/scripts/rusty_realm.inc"
+	.include "data/maps/CorruptedRealm/scripts.inc"
+	.include "data/scripts/corrupted_realm.inc"
 	.include "data/maps/FoodMarket/scripts.inc"
 	.include "data/maps/FoodMansion/scripts.inc"
 	.include "data/maps/FoodInvestigation/scripts.inc"

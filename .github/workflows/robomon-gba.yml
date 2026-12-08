@@ -41,6 +41,7 @@ jobs:
             python3 tools/check_robomon_story_regressions.py
             python3 tools/check_etty_mom_kitchen.py
             python3 tools/check_robomon_world_map_navigation.py
+            python3 tools/check_corrupted_realm.py
             python3 tools/plan_etty_lab_route.py
           } 2>&1 | tee robomon-static-checks.log
       - name: Compile GBA

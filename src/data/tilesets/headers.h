@@ -953,3 +953,10 @@ const struct Tileset gTileset_RustyRealm =
     .metatiles = gMetatiles_RustyRealm,
     .metatileAttributes = gMetatileAttributes_RustyRealm,
 };
+
+const struct Tileset gTileset_CorruptedRealm =
+{
+    .isCompressed = TRUE, .isSecondary = TRUE,
+    .tiles = gTilesetTiles_CorruptedRealm, .palettes = gTilesetPalettes_CorruptedRealm,
+    .metatiles = gMetatiles_CorruptedRealm, .metatileAttributes = gMetatileAttributes_CorruptedRealm,
+};

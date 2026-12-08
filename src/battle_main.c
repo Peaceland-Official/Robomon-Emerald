@@ -4032,6 +4032,16 @@ void BattleTurnPassed(void)
         BattleScriptExecute(BattleScript_ArenaTurnBeginning);
 }
 
+bool8 IsRobomonWildRunGuaranteed(void)
+{
+    // Only a player-selected RUN in a regular wild battle bypasses escape checks.
+    return !(gBattleTypeFlags & (BATTLE_TYPE_TRAINER | BATTLE_TYPE_LINK
+                                | BATTLE_TYPE_RECORDED | BATTLE_TYPE_RECORDED_LINK
+                                | BATTLE_TYPE_FRONTIER | BATTLE_TYPE_TRAINER_HILL
+                                | BATTLE_TYPE_FIRST_BATTLE | BATTLE_TYPE_WALLY_TUTORIAL
+                                | BATTLE_TYPE_SAFARI));
+}
+
 u8 IsRunningFromBattleImpossible(void)
 {
     u8 holdEffect;
@@ -4350,8 +4360,9 @@ static void HandleTurnActionSelectionState(void)
                     BattleScriptExecute(BattleScript_PrintCantRunFromTrainer);
                     gBattleCommunication[gActiveBattler] = STATE_BEFORE_ACTION_CHOSEN;
                 }
-                else if (IsRunningFromBattleImpossible() != BATTLE_RUN_SUCCESS
-                         && gBattleBufferB[gActiveBattler][1] == B_ACTION_RUN)
+                else if (gBattleBufferB[gActiveBattler][1] == B_ACTION_RUN
+                         && !IsRobomonWildRunGuaranteed()
+                         && IsRunningFromBattleImpossible() != BATTLE_RUN_SUCCESS)
                 {
                     gSelectionBattleScripts[gActiveBattler] = BattleScript_PrintCantEscapeFromBattle;
                     gBattleCommunication[gActiveBattler] = STATE_SELECTION_SCRIPT;

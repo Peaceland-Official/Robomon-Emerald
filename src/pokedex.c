@@ -2265,6 +2265,14 @@ static const u8 sText_LightMaw[] = _("Light Maw");
 static const u8 sText_ShadowMaw[] = _("Shadow Maw");
 static const u8 sText_Ghostie[] = _("Ghostie");
 static const u8 sText_GhostKing[] = _("GhostKing");
+static const u8 sText_CorruptedWalker[] = _("The Walker");
+static const u8 sText_CorruptedCrawler[] = _("The Crawler");
+static const u8 sText_CorruptedHunter[] = _("The Hunter");
+static const u8 sText_CorruptedPincer[] = _("The Pincer");
+static const u8 sText_CorruptedFlyer[] = _("The Flyer");
+static const u8 sText_CorruptedAirBiter[] = _("The Air Biter");
+static const u8 sText_CorruptedCorruptedSkeleton[] = _("Skeleton of the Corrupted One");
+static const u8 sText_CorruptedCorruptedOne[] = _("The Corrupted One");
 static const u8 sText_LegendaryMachine[] = _("Legendary Machine");
 static const u8 sText_Watcheree[] = _("WatchEree");
 static const u8 sText_EvilPrincess[] = _("Evil Princess");
@@ -2322,6 +2330,14 @@ static const struct
     {NATIONAL_DEX_SHADOW_MAW, 94, 0, sText_ShadowMaw, sDexText_ShadowMaw},
     {NATIONAL_DEX_GHOSTIE, 95, 0, sText_Ghostie, sDexText_Ghostie},
     {NATIONAL_DEX_GHOSTKING, 96, 0, sText_GhostKing, sDexText_GhostKing},
+    {NATIONAL_DEX_WALKER, 89, 0, sText_CorruptedWalker, NULL},
+    {NATIONAL_DEX_CRAWLER, 90, 0, sText_CorruptedCrawler, NULL},
+    {NATIONAL_DEX_HUNTER, 91, 0, sText_CorruptedHunter, NULL},
+    {NATIONAL_DEX_PINCER, 92, 0, sText_CorruptedPincer, NULL},
+    {NATIONAL_DEX_FLYER, 93, 0, sText_CorruptedFlyer, NULL},
+    {NATIONAL_DEX_AIR_BITER, 94, 0, sText_CorruptedAirBiter, NULL},
+    {NATIONAL_DEX_CORRUPTED_SKELETON, 110, 0, sText_CorruptedCorruptedSkeleton, NULL},
+    {NATIONAL_DEX_CORRUPTED_ONE, 113, 0, sText_CorruptedCorruptedOne, NULL},
     {NATIONAL_DEX_LEGENDARY_MACHINE, 97, 0, sText_LegendaryMachine, sDexText_LegendaryMachine},
     {NATIONAL_DEX_OLD_UNOWN_B, NATIONAL_DEX_OLD_UNOWN_B, 0, sText_Watcheree, NULL},
     {NATIONAL_DEX_OLD_UNOWN_C, NATIONAL_DEX_OLD_UNOWN_C, 0, sText_TheController, NULL},
@@ -4618,6 +4634,21 @@ s8 GetSetPokedexFlag(u16 nationalDexNo, u8 caseID)
         return 0;
     }
 
+    if (nationalDexNo >= NATIONAL_DEX_WALKER && nationalDexNo <= NATIONAL_DEX_CORRUPTED_ONE)
+    {
+        u16 index = nationalDexNo - NATIONAL_DEX_WALKER;
+        u16 seen = FLAG_CORRUPTED_DEX_SEEN_WALKER + index;
+        u16 caught = FLAG_CORRUPTED_DEX_CAUGHT_WALKER + index;
+        switch (caseID)
+        {
+        case FLAG_GET_SEEN: return FlagGet(seen);
+        case FLAG_GET_CAUGHT: return FlagGet(caught);
+        case FLAG_SET_SEEN: FlagSet(seen); break;
+        case FLAG_SET_CAUGHT: FlagSet(seen); FlagSet(caught); break;
+        }
+        return 0;
+    }
+
     if (nationalDexNo >= NATIONAL_DEX_MAW && nationalDexNo <= NATIONAL_DEX_LEGENDARY_MACHINE)
     {
         static const u16 seenFlags[] = {
@@ -4745,7 +4776,7 @@ static u16 CountStarterEvolutionRecords(u8 caseID)
     for (dexNum = NATIONAL_DEX_OLD_UNOWN_B; dexNum <= NATIONAL_DEX_OLD_UNOWN_E; dexNum++)
         count += GetSetPokedexFlag(dexNum, caseID);
 
-    for (dexNum = NATIONAL_DEX_BOB; dexNum <= NATIONAL_DEX_LEGENDARY_MACHINE; dexNum++)
+    for (dexNum = NATIONAL_DEX_BOB; dexNum <= NATIONAL_DEX_CORRUPTED_ONE; dexNum++)
         count += GetSetPokedexFlag(dexNum, caseID);
     return count;
 }

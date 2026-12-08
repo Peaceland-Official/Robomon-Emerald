@@ -467,5 +467,13 @@ const struct MonCoords gMonFrontPicCoords[] =
     [SPECIES_SHADOW_MAW] = { .size = MON_COORDS_SIZE(64, 64), .y_offset = 0 },
     [SPECIES_GHOSTIE] = { .size = MON_COORDS_SIZE(64, 64), .y_offset = 0 },
     [SPECIES_GHOSTKING] = { .size = MON_COORDS_SIZE(64, 64), .y_offset = 0 },
+    [SPECIES_WALKER] = { .size = MON_COORDS_SIZE(64, 64), .y_offset = 0 },
+    [SPECIES_CRAWLER] = { .size = MON_COORDS_SIZE(64, 64), .y_offset = 0 },
+    [SPECIES_HUNTER] = { .size = MON_COORDS_SIZE(64, 64), .y_offset = 0 },
+    [SPECIES_PINCER] = { .size = MON_COORDS_SIZE(64, 64), .y_offset = 0 },
+    [SPECIES_FLYER] = { .size = MON_COORDS_SIZE(64, 64), .y_offset = 0 },
+    [SPECIES_AIR_BITER] = { .size = MON_COORDS_SIZE(64, 64), .y_offset = 0 },
+    [SPECIES_CORRUPTED_SKELETON] = { .size = MON_COORDS_SIZE(64, 64), .y_offset = 0 },
+    [SPECIES_CORRUPTED_ONE] = { .size = MON_COORDS_SIZE(64, 64), .y_offset = 0 },
     [SPECIES_LEGENDARY_MACHINE] = { .size = MON_COORDS_SIZE(64, 64), .y_offset = 0 },
 };
