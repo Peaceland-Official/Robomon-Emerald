@@ -45,7 +45,7 @@
       "x": 10,
       "y": 8,
       "elevation": 3,
-      "var": "VAR_TEMP_1",
+      "var": "VAR_TEMP_2",
       "var_value": "0",
       "script": "RustyRealm_CellGate"
     }

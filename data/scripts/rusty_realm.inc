@@ -59,7 +59,7 @@ RustyRealm_ExitPrison::
     end
 
 RustyRealm_CellGate::
-    goto_if_set FLAG_RUSTY_RESCUED, RustyRealm_End
+    goto_if_set FLAG_RUSTY_RESCUED, RustyRealm_Release
     lockall
     goto_if_unset FLAG_RUSTY_GHOST_CAUGHT, RustyRealm_CellLocked
     setflag FLAG_RUSTY_RESCUED
@@ -84,6 +84,8 @@ RustyRealm_BackFromCell:
 
 RustyRealm_OpenGate::
     setmetatile 10, 8, 523, FALSE
+    @ Deactivate this coordinate trigger while the rescued cell is open.
+    setvar VAR_TEMP_2, 1
     return
 
 RustyRealm_GhostKing::
