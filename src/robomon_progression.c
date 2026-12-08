@@ -282,7 +282,7 @@ static const struct { u16 species; u8 chapter; u8 level; } sTpRoster[] =
     {SPECIES_CHIBISOCK, 4, 38},
     {SPECIES_CHIBIKING_BUILDING, 4, 42},
     {SPECIES_CHIBI_KING, 4, 50},
-    {SPECIES_RITTY, 4, 30},
+    {SPECIES_RITTY, 4, 45},
 };
 
 static bool8 TpOwnsSpecies(u16 species)
@@ -299,6 +299,12 @@ static bool8 TpOwnsSpecies(u16 species)
             if (GetBoxMonDataAt(b, i, MON_DATA_SPECIES) == species)
                 return TRUE;
     return FALSE;
+}
+
+static bool8 TpNeedsStoryMon(u16 species)
+{
+    return !GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_GET_CAUGHT)
+        && !TpOwnsSpecies(species);
 }
 
 static const u16 sTpEttyFlags[] = {
@@ -392,7 +398,8 @@ static void TpApplyRealm(u8 realm)
 {
     u16 i, needed = 0, freeSlots = PARTY_SIZE - CalculatePlayerPartyCount();
     u8 b;
-    u8 chapter = (realm >= 6) ? 4 : realm;
+    // The Void is a hub. Skylands Part 2 and the Underworld come after ChibiVerse.
+    u8 chapter = realm == 6 ? 4 : realm == 7 || realm == 8 ? 5 : realm;
     u16 map = MAP_ETTY;
     s8 x = 14, y = 9;
     struct Pokemon mon;
@@ -412,7 +419,7 @@ static void TpApplyRealm(u8 realm)
     }
 
     for (i = 0; i < ARRAY_COUNT(sTpRoster); i++)
-        if (sTpRoster[i].chapter < chapter && !TpOwnsSpecies(sTpRoster[i].species))
+        if (sTpRoster[i].chapter < chapter && TpNeedsStoryMon(sTpRoster[i].species))
             needed++;
     for (b = 0; b < TOTAL_BOXES_COUNT; b++)
         freeSlots += IN_BOX_COUNT - CountMonsInBox(b);
@@ -430,13 +437,16 @@ static void TpApplyRealm(u8 realm)
     for (i = 0; i < ARRAY_COUNT(sTpRoster); i++)
     {
         u16 species = sTpRoster[i].species;
-        if (sTpRoster[i].chapter >= chapter || TpOwnsSpecies(species))
+        if (sTpRoster[i].chapter >= chapter)
             continue;
-        CreateMon(&mon, species, sTpRoster[i].level, 32, FALSE, 0, OT_ID_PLAYER_ID, 0);
-        if (GiveMonToPlayer(&mon) == MON_CANT_GIVE)
+        if (TpNeedsStoryMon(species))
         {
-            ShowCheatResult(sTpFull);
-            return;
+            CreateMon(&mon, species, sTpRoster[i].level, 32, FALSE, 0, OT_ID_PLAYER_ID, 0);
+            if (GiveMonToPlayer(&mon) == MON_CANT_GIVE)
+            {
+                ShowCheatResult(sTpFull);
+                return;
+            }
         }
         GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_SET_SEEN);
         GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_SET_CAUGHT);

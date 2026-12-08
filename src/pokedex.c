@@ -2224,6 +2224,9 @@ static const u8 sText_SkylandsDesc6[] = _("Flies on cyan wings.");
 static const u8 sText_SkylandsDesc7[] = _("Defends Skylands.");
 static const u8 sText_SkylandsDesc8[] = _("Rules Skylands.");
 
+static const u8 sText_TheController[] = _("The Controller");
+static const u8 sText_Civillian[] = _("Civillian");
+static const u8 sText_Prower[] = _("Prower");
 static const u8 sText_BabyCivillian[] = _("BABY CIVILLIAN");
 static const u8 sText_BabyTricky[] = _("BABY TRICKY");
 static const u8 sText_BabyCivillianDesc[] = _("Wrapped up snugly.");
@@ -2321,6 +2324,9 @@ static const struct
     {NATIONAL_DEX_GHOSTKING, 96, 0, sText_GhostKing, sDexText_GhostKing},
     {NATIONAL_DEX_LEGENDARY_MACHINE, 97, 0, sText_LegendaryMachine, sDexText_LegendaryMachine},
     {NATIONAL_DEX_OLD_UNOWN_B, NATIONAL_DEX_OLD_UNOWN_B, 0, sText_Watcheree, NULL},
+    {NATIONAL_DEX_OLD_UNOWN_C, NATIONAL_DEX_OLD_UNOWN_C, 0, sText_TheController, NULL},
+    {NATIONAL_DEX_OLD_UNOWN_D, NATIONAL_DEX_OLD_UNOWN_D, 0, sText_Civillian, NULL},
+    {NATIONAL_DEX_OLD_UNOWN_E, NATIONAL_DEX_OLD_UNOWN_E, 0, sText_Prower, NULL},
     {NATIONAL_DEX_BOB, NATIONAL_DEX_BOB, 0, sText_DexBOB, NULL},
     {NATIONAL_DEX_BORILLA, NATIONAL_DEX_BORILLA, 0, sText_DexBORILLA, NULL},
     {NATIONAL_DEX_EREE, NATIONAL_DEX_EREE, 0, sText_DexEREE, NULL},
@@ -4675,7 +4681,9 @@ s8 GetSetPokedexFlag(u16 nationalDexNo, u8 caseID)
         return 0;
     }
 
-    if (nationalDexNo == 0 || (nationalDexNo > NATIONAL_DEX_COUNT && nationalDexNo != NATIONAL_DEX_OLD_UNOWN_B))
+    // These legacy ROBOMON IDs fit in the existing saved Pokédex bitfields.
+    if (nationalDexNo == 0
+     || (nationalDexNo > NATIONAL_DEX_OLD_UNOWN_E && nationalDexNo != NATIONAL_DEX_OLD_UNOWN_Z))
         return 0;
 
     nationalDexNo--;
@@ -4732,7 +4740,10 @@ s8 GetSetPokedexFlag(u16 nationalDexNo, u8 caseID)
 static u16 CountStarterEvolutionRecords(u8 caseID)
 {
     u16 dexNum;
-    u16 count = GetSetPokedexFlag(NATIONAL_DEX_OLD_UNOWN_B, caseID);
+    u16 count = GetSetPokedexFlag(NATIONAL_DEX_OLD_UNOWN_Z, caseID);
+
+    for (dexNum = NATIONAL_DEX_OLD_UNOWN_B; dexNum <= NATIONAL_DEX_OLD_UNOWN_E; dexNum++)
+        count += GetSetPokedexFlag(dexNum, caseID);
 
     for (dexNum = NATIONAL_DEX_BOB; dexNum <= NATIONAL_DEX_LEGENDARY_MACHINE; dexNum++)
         count += GetSetPokedexFlag(dexNum, caseID);
