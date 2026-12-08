@@ -4,6 +4,7 @@
 #include "battle_anim.h"
 #include "battle_ai_script_commands.h"
 #include "battle_scripts.h"
+#include "constants/layouts.h"
 #include "item.h"
 #include "util.h"
 #include "pokemon.h"
@@ -3011,6 +3012,20 @@ static void Cmd_tryfaintmon(void)
         if (!(gAbsentBattlerFlags & gBitTable[gActiveBattler])
          && gBattleMons[gActiveBattler].hp == 0)
         {
+#ifdef LAYOUT_ETERNAL_DESERT
+            if (!(gBattleTypeFlags & (BATTLE_TYPE_TRAINER | BATTLE_TYPE_LINK))
+             && GetBattlerSide(gActiveBattler) == B_SIDE_OPPONENT
+             && gMapHeader.mapLayoutId == LAYOUT_ETERNAL_DESERT
+             && gBattleMons[gActiveBattler].species == SPECIES_SANDS_OF_TIME)
+            {
+                gBattleScripting.battler = gActiveBattler;
+                gBattleMoveDamage = -gBattleMons[gActiveBattler].maxHP;
+                gMoveResultFlags &= ~MOVE_RESULT_NO_EFFECT;
+                BattleScriptPush(gBattlescriptCurrInstr + 7);
+                gBattlescriptCurrInstr = BattleScript_SandsRestore;
+                return;
+            }
+#endif
             gHitMarker |= HITMARKER_FAINTED(gActiveBattler);
             BattleScriptPush(gBattlescriptCurrInstr + 7);
             gBattlescriptCurrInstr = BS_ptr;
@@ -9951,7 +9966,9 @@ static void Cmd_handleballthrow(void)
         else
             catchRate = gSpeciesInfo[gBattleMons[gBattlerTarget].species].catchRate;
 
-        if (gLastUsedItem > ITEM_SAFARI_BALL)
+        if (gLastUsedItem == ITEM_MASTER_BALL)
+            ballMultiplier = 10; // Skipped by the catch-bonus table.
+        else if (gLastUsedItem > ITEM_SAFARI_BALL)
         {
             switch (gLastUsedItem)
             {
@@ -10023,7 +10040,8 @@ static void Cmd_handleballthrow(void)
             }
         }
 
-        if (odds > 254) // mon caught
+        if (odds > 254 || gLastUsedItem == ITEM_MASTER_BALL || gBattleMons[gBattlerTarget].species == SPECIES_SAGE)
+            // A Motherboard and any capture device used on Sage are guaranteed catches.
         {
             BtlController_EmitBallThrowAnim(B_COMM_TO_CONTROLLER, BALL_3_SHAKES_SUCCESS);
             MarkBattlerForControllerExec(gActiveBattler);
@@ -10039,13 +10057,10 @@ static void Cmd_handleballthrow(void)
         {
             u8 shakes;
 
-            odds = Sqrt(Sqrt(16711680 / odds));
+            odds = Sqrt(Sqrt(16711680 / max(odds, 1)));
             odds = 1048560 / odds;
 
             for (shakes = 0; shakes < BALL_3_SHAKES_SUCCESS && Random() < odds; shakes++);
-
-            if (gLastUsedItem == ITEM_MASTER_BALL)
-                shakes = BALL_3_SHAKES_SUCCESS; // why calculate the shakes before that check?
 
             BtlController_EmitBallThrowAnim(B_COMM_TO_CONTROLLER, shakes);
             MarkBattlerForControllerExec(gActiveBattler);

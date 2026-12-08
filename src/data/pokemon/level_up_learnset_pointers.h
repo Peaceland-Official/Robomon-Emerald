@@ -443,5 +443,9 @@ const u16 *const gLevelUpLearnsets[NUM_SPECIES] =
     [SPECIES_AIR_BITER] = sAirBiterLearnset,
     [SPECIES_CORRUPTED_SKELETON] = sCorruptedSkeletonLearnset,
     [SPECIES_CORRUPTED_ONE] = sCorruptedOneLearnset,
+    [SPECIES_SAGE] = sSageLearnset,
+    [SPECIES_SAGECLAW] = sSageClawLearnset,
+    [SPECIES_SAGE_REALM] = sSageRealmLearnset,
+    [SPECIES_SANDS_OF_TIME] = sSandsOfTimeLearnset,
     [SPECIES_LEGENDARY_MACHINE] = sLegendaryMachineLearnset,
 };

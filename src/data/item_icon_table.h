@@ -1,3 +1,6 @@
+static const u32 sChickenIcon[] = INCGFX_U32("graphics/robomon/item_icons/chicken.png", ".4bpp.lz");
+static const u32 sChickenIconPal[] = INCGFX_U32("graphics/robomon/item_icons/chicken.pal", ".gbapal.lz");
+
 const u32 *const gItemIconTable[ITEMS_COUNT + 1][2] =
 {
     [ITEM_NONE] = {gItemIcon_QuestionMark, gItemIconPalette_QuestionMark},
@@ -97,7 +100,7 @@ const u32 *const gItemIconTable[ITEMS_COUNT + 1][2] =
     [ITEM_ESCAPE_ROPE] = {gItemIcon_EscapeRope, gItemIconPalette_EscapeRope},
     [ITEM_REPEL] = {gItemIcon_Repel, gItemIconPalette_Repel},
     // ????????
-    [ITEM_057] = {gItemIcon_QuestionMark, gItemIconPalette_QuestionMark},
+    [ITEM_CHICKEN] = {sChickenIcon, sChickenIconPal},
     [ITEM_058] = {gItemIcon_QuestionMark, gItemIconPalette_QuestionMark},
     [ITEM_059] = {gItemIcon_QuestionMark, gItemIconPalette_QuestionMark},
     [ITEM_05A] = {gItemIcon_QuestionMark, gItemIconPalette_QuestionMark},

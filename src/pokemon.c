@@ -415,6 +415,10 @@ static const u16 sSpeciesToHoennPokedexNum[NUM_SPECIES - 1] =
     SPECIES_TO_HOENN(AIR_BITER),
     SPECIES_TO_HOENN(CORRUPTED_SKELETON),
     SPECIES_TO_HOENN(CORRUPTED_ONE),
+    SPECIES_TO_HOENN(SAGE),
+    SPECIES_TO_HOENN(SAGECLAW),
+    SPECIES_TO_HOENN(SAGE_REALM),
+    SPECIES_TO_HOENN(SANDS_OF_TIME),
     SPECIES_TO_HOENN(TREECKO),
     SPECIES_TO_HOENN(GROVYLE),
     SPECIES_TO_HOENN(SCEPTILE),
@@ -863,6 +867,10 @@ static const u16 sSpeciesToNationalPokedexNum[NUM_SPECIES - 1] =
     SPECIES_TO_NATIONAL(AIR_BITER),
     SPECIES_TO_NATIONAL(CORRUPTED_SKELETON),
     SPECIES_TO_NATIONAL(CORRUPTED_ONE),
+    SPECIES_TO_NATIONAL(SAGE),
+    SPECIES_TO_NATIONAL(SAGECLAW),
+    SPECIES_TO_NATIONAL(SAGE_REALM),
+    SPECIES_TO_NATIONAL(SANDS_OF_TIME),
     SPECIES_TO_NATIONAL(TREECKO),
     SPECIES_TO_NATIONAL(GROVYLE),
     SPECIES_TO_NATIONAL(SCEPTILE),
@@ -1446,6 +1454,10 @@ static const u16 sHoennToNationalOrder[NUM_SPECIES - 1] =
     HOENN_TO_NATIONAL(AIR_BITER),
     HOENN_TO_NATIONAL(CORRUPTED_SKELETON),
     HOENN_TO_NATIONAL(CORRUPTED_ONE),
+    HOENN_TO_NATIONAL(SAGE),
+    HOENN_TO_NATIONAL(SAGECLAW),
+    HOENN_TO_NATIONAL(SAGE_REALM),
+    HOENN_TO_NATIONAL(SANDS_OF_TIME),
 };
 
 const struct SpindaSpot gSpindaSpotGraphics[] =
@@ -4746,6 +4758,7 @@ const u8 *GetSpeciesDisplayName(u16 species)
     static const u8 sFullAirBiter[] = _("THE AIR BITER");
     static const u8 sFullCorruptedSkeleton[] = _("SKELETON OF THE CORRUPTED ONE");
     static const u8 sFullCorruptedOne[] = _("THE CORRUPTED ONE");
+    static const u8 sFullSandsOfTime[] = _("SANDS OF TIME");
 
     if (species == SPECIES_WALKER)
         return sFullWalker;
@@ -4763,6 +4776,8 @@ const u8 *GetSpeciesDisplayName(u16 species)
         return sFullCorruptedSkeleton;
     if (species == SPECIES_CORRUPTED_ONE)
         return sFullCorruptedOne;
+    if (species == SPECIES_SANDS_OF_TIME)
+        return sFullSandsOfTime;
 
 
     if (species == SPECIES_LEGENDARY_MACHINE)
@@ -4783,6 +4798,7 @@ const u8 *GetSpeciesDisplayName(u16 species)
 const u8 *GetMonDisplayName(u16 species, const u8 *nickname)
 {
     if ((species == SPECIES_BEAST_PROWER || species == SPECIES_LIGHTNINGCLAW || species == SPECIES_EVIL_PRINCESS || species == SPECIES_BONE_WARDEN || species == SPECIES_LEGENDARY_MACHINE
+      || species == SPECIES_SANDS_OF_TIME
       || (species >= SPECIES_WALKER && species <= SPECIES_CORRUPTED_ONE))
      && StringCompare(nickname, gSpeciesNames[species]) == 0)
         return GetSpeciesDisplayName(species);
@@ -5886,7 +5902,7 @@ bool8 IsRobomonSpecies(u16 species)
         || species == SPECIES_WATERCLAW
         || species == SPECIES_RIARK
         || species == SPECIES_RIGHT
-        || (species >= SPECIES_EVIL_PRINCESS && species <= SPECIES_CORRUPTED_ONE);
+        || (species >= SPECIES_EVIL_PRINCESS && species <= SPECIES_SANDS_OF_TIME);
 }
 
 u16 SpeciesToCryId(u16 species)
@@ -5897,7 +5913,7 @@ u16 SpeciesToCryId(u16 species)
     if (species < SPECIES_TREECKO - 1)
         return SPECIES_UNOWN - 1;
 
-    if (species >= SPECIES_BOB && species <= SPECIES_CORRUPTED_ONE)
+    if (species >= SPECIES_BOB && species <= SPECIES_SANDS_OF_TIME)
         return gSpeciesIdToCryId[SPECIES_TIGERCLAW - (SPECIES_TREECKO - 1)];
 
     return gSpeciesIdToCryId[species - (SPECIES_TREECKO - 1)];

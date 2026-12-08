@@ -1,0 +1,194 @@
+#!/usr/bin/env python3
+"""Rebuild the two Eternal Desert maps and their original GBA tile art."""
+from pathlib import Path
+from random import Random
+import math
+import struct
+from PIL import Image, ImageDraw
+
+root = Path(__file__).resolve().parents[1]
+out = root / 'data/tilesets/secondary/eternal_desert'
+out.mkdir(exist_ok=True)
+palettes = [
+    ('000000','eec481','f4d399','ddb273','cc9760','b67c49','8e603d','523a34','fff0ab','f9df63','edb331','d08f27','9d641f','f5d8aa','d9a56b','a87036'),
+    ('000000','eec481','f4d399','ddb273','cc9760','b67c49','8e603d','523a34','b7ac63','80a653','618440','436840','31513b','a7c96c','e8a064','fff0ab'),
+    ('000000','96a66b','abb479','859b60','627853','7c8860','535e49','343c32','d8ccab','b5a581','a08e72','786e59','594e44','eee3be','988267','d2bf93'),
+]
+for bank, pal in enumerate(palettes,6):
+    rgb = [tuple(bytes.fromhex(c)) for c in pal]
+    (out/f'{bank:02d}.pal').write_text('JASC-PAL\n0100\n16\n'+'\n'.join(' '.join(map(str,c)) for c in rgb)+'\n')
+rng = Random(512)
+tiles=[]
+lookup={}
+metas=[]
+attributes=[]
+
+def tile(bytes_):
+    if bytes_ not in lookup:
+        lookup[bytes_]=len(tiles)
+        tiles.append(bytes_)
+    return lookup[bytes_]+512
+transparent=tile(bytes(64))
+def block(pic,bank=6,attr=0):
+    quads=[pic.crop((x,y,x+8,y+8)).tobytes() for x,y in [(0,0),(8,0),(0,8),(8,8)]]
+    metas.extend([tile(q)|(bank<<12) for q in quads]+[transparent]*4)
+    attributes.append(attr)
+    return 511+len(attributes)
+
+def ground(base=1, n=22):
+    pic=Image.new('P',(16,16),base)
+    draw=ImageDraw.Draw(pic)
+    light, dark = base+1, base+2
+    for i in range(n):
+        x,y=rng.randrange(16),rng.randrange(16)
+        draw.point((x,y),fill=rng.choice([light,dark]))
+        if i%4==0 and x<14: draw.point((x+1,y),fill=light)
+    return pic
+
+variants=[block(ground()) for _ in range(8)]
+tracks=[]
+for n in range(7):
+    p=ground()
+    d=ImageDraw.Draw(p)
+    for j in range(3):
+        y=(n*4+j*5)%17
+        for x in range(16):
+            yy=y+math.floor(1.2*math.sin((x+n)/4))
+            if 0<yy<15:
+                d.point((x,yy),fill=3)
+                if x%4!=1:d.point((x,yy+1),fill=2)
+    tracks.append(block(p,attr=6))
+
+p=ground()
+d=ImageDraw.Draw(p)
+d.ellipse((1,11,14,15),fill=4)
+d.line((8,13,8,3),fill=12,width=5)
+d.line((4,9,8,9),fill=12,width=3)
+d.line((3,8,3,5),fill=12,width=3)
+d.line((9,10,13,10),fill=12,width=3)
+d.line((13,9,13,6),fill=12,width=3)
+d.line((8,11,8,2),fill=10,width=3)
+d.line((7,10,7,3),fill=13)
+d.line((4,5,4,8),fill=9)
+d.line((4,8,6,8),fill=10)
+d.line((12,6,12,9),fill=9)
+d.line((11,9,12,9),fill=10)
+d.point((8,6),fill=11)
+d.point((7,9),fill=11)
+cactus=block(p,7)
+
+p=ground(); d=ImageDraw.Draw(p)
+d.ellipse((2,9,14,14),fill=4)
+d.polygon([(2,10),(4,6),(8,3),(12,5),(14,10),(9,12)],fill=6)
+d.polygon([(3,9),(6,5),(9,4),(11,5),(8,7)],fill=5)
+d.line((9,9,12,9),fill=7)
+rock=block(p)
+
+p=ground(); d=ImageDraw.Draw(p)
+d.ellipse((0,1,15,14),fill=12)
+d.ellipse((1,2,14,13),outline=10,width=2)
+d.ellipse((3,4,12,11),outline=9,width=2)
+d.ellipse((5,6,10,9),fill=8)
+desert_portal=block(p)
+p=ground(); d=ImageDraw.Draw(p)
+d.arc((1,3,14,13),10,352,fill=6,width=1)
+d.arc((3,4,12,11),-80,240,fill=11,width=1)
+d.point((8,8),fill=8)
+swirl=block(p)
+p=ground(); d=ImageDraw.Draw(p)
+d.ellipse((1,1,14,14),fill=6,outline=8)
+d.arc((2,2,13,13),15,341,fill=10,width=2)
+d.arc((4,4,11,11),-80,250,fill=8,width=2)
+storm=block(p)
+gate_grass=[block(ground(),8) for _ in range(4)]
+
+def paving(seed):
+    p=Image.new('P',(16,16),9); d=ImageDraw.Draw(p)
+    for y in [0,8]:
+        off=(seed+y)%7
+        d.line((0,y,15,y),fill=11)
+        d.line((off,y,off,y+7),fill=11)
+        d.line((off+8,y,off+8,y+7),fill=11)
+        d.line((0,y+1,15,y+1),fill=8)
+    return p
+road=[block(paving(q),8) for q in range(3)]
+p=paving(2);d=ImageDraw.Draw(p)
+d.ellipse((0,1,15,14),fill=7)
+d.ellipse((1,2,14,13),outline=10,width=2)
+d.ellipse((3,4,12,11),outline=9,width=2)
+# Tile's portal uses the desert palette deliberately so it reads as yellow.
+gate_portal=block(p,6)
+p=Image.new('P',(16,16),12);d=ImageDraw.Draw(p)
+for y in range(0,16,5):
+    d.rectangle((0,y,15,y+3),fill=10)
+    d.line((0,y,15,y),fill=8)
+    for x in range((y%3)*2,16,8):d.line((x,y+1,x,y+4),fill=11)
+wall=block(p,8)
+arch=[]
+for k in range(3):
+    p=paving(1);d=ImageDraw.Draw(p)
+    if k==1:
+        d.rectangle((0,0,15,4),fill=12);d.line((0,4,15,4),fill=8)
+    else:
+        x=0 if k==0 else 15
+        d.rectangle((min(x,x+ (5 if k==0 else -5)),0,max(x,x+(5 if k==0 else -5)),15),fill=12)
+        d.line((x+(5 if k==0 else -5),0,x+(5 if k==0 else -5),15),fill=10)
+    arch.append(block(p,8))
+
+p=paving(2);d=ImageDraw.Draw(p);d.line((0,13,7,4,15,13),fill=12,width=3);d.line((0,14,7,5,15,14),fill=8)
+arrow=block(p,8)
+
+encode=lambda values:struct.pack('<'+'H'*len(values),*values)
+def save_map(name,rows,border):
+    p=root/'data/layouts'/name;p.mkdir(exist_ok=True)
+    (p/'map.bin').write_bytes(encode(sum(rows,[])))
+    (p/'border.bin').write_bytes(encode(border))
+def mk(m,solid=False):return 0x3000|m|(0xc00 if solid else 0)
+
+# Open sand on an 80x52 map: cactus patches break the horizon without
+# turning the desert into a maze. A safe strip connects the portal + boss.
+width,height=80,52
+desert=[]
+for y in range(height):
+    row=[]
+    for x in range(width):
+        dense=(4<(x+3*(y//8))%19<13 and 2<y%9<7) or (x+2*y)%26<5
+        base=rng.choice(tracks if dense and 17<y<46 else variants)
+        solid=False
+        if 1<x<width-2 and 1<y<height-2 and not(36<=x<=44):
+            if rng.random() < (.035 if y%9<6 else .065):base,solid=cactus,True
+            elif rng.random() < .014:base,solid=rock,True
+        row.append(mk(base,solid))
+    desert.append(row)
+desert[49][40]=mk(desert_portal,True)
+desert[13][40]=mk(swirl,True)
+save_map('EternalDesert',desert,[mk(q) for q in variants[:4]])
+
+# North Gate: a single-tile passage blocks the approach until the guard moves.
+width,height=31,21
+gate=[[mk(rng.choice(gate_grass)) for _ in range(width)] for _ in range(height)]
+for y in range(height):
+    for x in range(13,18):
+        gate[y][x]=mk(road[(x+y)%3])
+for x in range(width):
+    for y in [8,9,10]:
+        gate[y][x]=mk(wall,True)
+for x in (14,15,16):
+    gate[9][x]=mk(arch[x-14],x!=15)
+    gate[8][x]=mk(arch[x-14])
+    gate[10][x]=mk(arch[x-14],x!=15)
+for y in range(12,21):
+    for x in (0,width-1):gate[y][x]=mk(wall,True)
+gate[4][15]=mk(gate_portal,True)
+gate[15][15]=mk(arrow)
+save_map('EttyNorthGate',gate,[mk(wall,True)]*4)
+
+atlas=Image.new('P',(128,256))
+atlas.putpalette([v for c in palettes[0] for v in bytes.fromhex(c)]+[0]*720)
+for i,t in enumerate(tiles):
+    atlas.paste(Image.frombytes('P',(8,8),t),(i%16*8,i//16*8))
+atlas.save(out/'tiles.png')
+(out/'metatiles.bin').write_bytes(encode(metas))
+(out/'metatile_attributes.bin').write_bytes(encode(attributes))
+print('Swirl/Storm metatiles:',swirl,storm,'tiles:',len(tiles))
+assert len(tiles)<=512 and len(attributes)<=512

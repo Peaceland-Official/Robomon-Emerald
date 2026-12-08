@@ -19,7 +19,7 @@ themes = {
 }
 for ind, (name, (base, high, low, light, rim, dark)) in enumerate(themes.items()):
     rng = Random(435 + ind)
-    colors = ['000000','fff5e3' if dark else '202139','fffdf3','221831' if dark else light,
+    colors = ['000000','fff5e3' if dark else '202139','fffdf3' if dark else '251e30','221831' if dark else light,
               '292030', 'ffffff', light, high, base, low, rim, rim, rim, rim, rim, rim]
     palette = [v for rgb in colors for v in bytes.fromhex(rgb)] + [0] * 720
     body = Image.new('P', (80, 24), 8)

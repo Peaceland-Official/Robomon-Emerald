@@ -1,5 +1,5 @@
 Etty_MapScripts::
-    map_script MAP_SCRIPT_ON_TRANSITION, Skylands_SetEttySprits
+    map_script MAP_SCRIPT_ON_TRANSITION, Etty_OnTransition
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, Etty_OnFrame
 	.byte 0
 
@@ -572,3 +572,38 @@ Etty_ChibiMayorText:
 Etty_ChibiMayorDirectionsText:
     .string "Mayor: The Realm Keeper lives\n"
     .string "in the house just east of here.$"
+
+Etty_OnTransition:
+    setflag FLAG_HIDE_ETTY_JADEN
+    goto_if_set FLAG_CORRUPTED_BOSS_CAUGHT, Etty_ShowJaden
+    goto_if_unset FLAG_ETERNAL_NORTH_LEAD, Skylands_SetEttySprits
+Etty_ShowJaden:
+    clearflag FLAG_HIDE_ETTY_JADEN
+    goto Skylands_SetEttySprits
+
+Etty_ToNorthGate::
+    warp MAP_ETTY_NORTH_GATE, 15, 18
+    waitstate
+    end
+
+Etty_TalkJaden::
+    lock
+    faceplayer
+    msgbox Etty_JadenDesertText, MSGBOX_DEFAULT
+    release
+    end
+
+Etty_JadenDesertText:
+    .string "JADEN: Wow, you've almost\n"
+    .string "conquered every known realm!\p"
+    .string "But there's just one left.\p"
+    .string "I heard if you go north from Etty,\n"
+    .string "you'll find a gate.\p"
+    .string "There's a very strong guard.\n"
+    .string "He's notorious for destroying\l"
+    .string "anyone who trespasses to do harm.\p"
+    .string "I don't think he lets anyone\n"
+    .string "through. That realm is very,\l"
+    .string "very dangerous.\p"
+    .string "You can try, but I doubt\n"
+    .string "you'll get through.$"

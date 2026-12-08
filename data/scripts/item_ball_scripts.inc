@@ -511,7 +511,7 @@ MtPyre_Exterior_EventScript_ItemTMSkillSwap::
 	end
 
 AquaHideout_B1F_EventScript_ItemMasterBall::
-	finditem ITEM_MASTER_BALL
+	finditem ITEM_HYPER_POTION
 	end
 
 AquaHideout_B1F_EventScript_ItemNugget::
@@ -527,7 +527,7 @@ AquaHideout_B2F_EventScript_ItemNestBall::
 	end
 
 AquaHideout_B2F_EventScript_ItemMasterBall::
-	finditem ITEM_MASTER_BALL      // Unused
+	finditem ITEM_HYPER_POTION      // Unused
 	end
 
 Route119_EventScript_ItemNugget::

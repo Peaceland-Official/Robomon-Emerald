@@ -5726,5 +5726,9 @@ const union AnimCmd *const *const gMonFrontAnimsPtrTable[] =
     [SPECIES_AIR_BITER] = sAnims_None,
     [SPECIES_CORRUPTED_SKELETON] = sAnims_None,
     [SPECIES_CORRUPTED_ONE] = sAnims_None,
+    [SPECIES_SAGE] = sAnims_None,
+    [SPECIES_SAGECLAW] = sAnims_None,
+    [SPECIES_SAGE_REALM] = sAnims_None,
+    [SPECIES_SANDS_OF_TIME] = sAnims_None,
     [SPECIES_LEGENDARY_MACHINE] = sAnims_None,
 };

@@ -3,6 +3,9 @@ static const u8 sRustedStoneDesc[] = _("A stone with\npatches of rust.");
 static const u8 sMysteriousKeyDesc[] = _("Opens a hidden\npassage in the\nFood Realm.");
 static const u8 sCosmicStoneDesc[] = _("A unique stone that\nevolves Tigerclaw.");
 
+static const u8 sMomChickenDesc[] = _(
+    "A freshly cooked\n"
+    "chicken from Mom.");
 const struct Item gItems[] =
 {
     [ITEM_NONE] =
@@ -1096,13 +1099,13 @@ const struct Item gItems[] =
         .fieldUseFunc = ItemUseOutOfBattle_Repel,
     },
 
-    [ITEM_057] =
+    [ITEM_CHICKEN] =
     {
-        .name = _("????????"),
-        .itemId = ITEM_NONE,
-        .price = 0,
-        .description = sDummyDesc,
-        .pocket = POCKET_ITEMS,
+        .name = _("CHICKEN"),
+        .itemId = ITEM_CHICKEN,
+        .importance = 1,
+        .description = sMomChickenDesc,
+        .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
     },

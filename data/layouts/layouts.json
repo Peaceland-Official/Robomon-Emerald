@@ -4900,6 +4900,26 @@
       "secondary_tileset": "gTileset_RealmVoidHub",
       "border_filepath": "data/layouts/RealmVoidHub/border.bin",
       "blockdata_filepath": "data/layouts/RealmVoidHub/map.bin"
+    },
+    {
+      "id": "LAYOUT_ETTY_NORTH_GATE",
+      "name": "EttyNorthGate_Layout",
+      "width": 31,
+      "height": 21,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_EternalDesert",
+      "border_filepath": "data/layouts/EttyNorthGate/border.bin",
+      "blockdata_filepath": "data/layouts/EttyNorthGate/map.bin"
+    },
+    {
+      "id": "LAYOUT_ETERNAL_DESERT",
+      "name": "EternalDesert_Layout",
+      "width": 80,
+      "height": 52,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_EternalDesert",
+      "border_filepath": "data/layouts/EternalDesert/border.bin",
+      "blockdata_filepath": "data/layouts/EternalDesert/map.bin"
     }
   ]
 }

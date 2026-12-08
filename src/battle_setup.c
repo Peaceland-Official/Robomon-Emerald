@@ -655,6 +655,9 @@ u8 BattleSetup_GetEnvironmentId(void)
     u16 tileBehavior;
     s16 x, y;
 
+    if (gMapHeader.mapLayoutId == LAYOUT_ETERNAL_DESERT)
+        return BATTLE_ENVIRONMENT_SAND;
+
     PlayerGetDestCoords(&x, &y);
     tileBehavior = MapGridGetMetatileBehaviorAt(x, y);
 

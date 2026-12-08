@@ -520,6 +520,10 @@ const u8 *const gMonIconTable[] =
     [SPECIES_AIR_BITER] = gMonIcon_AirBiter,
     [SPECIES_CORRUPTED_SKELETON] = gMonIcon_CorruptedSkeleton,
     [SPECIES_CORRUPTED_ONE] = gMonIcon_CorruptedOne,
+    [SPECIES_SAGE] = gMonIcon_Sage,
+    [SPECIES_SAGECLAW] = gMonIcon_SageClaw,
+    [SPECIES_SAGE_REALM] = gMonIcon_SageRealm,
+    [SPECIES_SANDS_OF_TIME] = gMonIcon_SandsOfTime,
     [SPECIES_LEGENDARY_MACHINE] = gMonIcon_LegendaryMachine,
 };
 
@@ -622,6 +626,10 @@ const u8 gMonIconPaletteIndices[] =
     [SPECIES_AIR_BITER] = 3,
     [SPECIES_CORRUPTED_SKELETON] = 3,
     [SPECIES_CORRUPTED_ONE] = 3,
+    [SPECIES_SAGE] = 0,
+    [SPECIES_SAGECLAW] = 1,
+    [SPECIES_SAGE_REALM] = 0,
+    [SPECIES_SANDS_OF_TIME] = 0,
     [SPECIES_LEGENDARY_MACHINE] = 1,
 };
 

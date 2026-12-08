@@ -1,0 +1,74 @@
+{
+  "id": "MAP_ETERNAL_DESERT",
+  "name": "EternalDesert",
+  "layout": "LAYOUT_ETERNAL_DESERT",
+  "music": "MUS_DUMMY",
+  "region_map_section": "MAPSEC_ROUTE_111",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [],
+  "warp_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 40,
+      "y": 14,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "EternalDesert_Approach"
+    },
+    {
+      "type": "trigger",
+      "x": 39,
+      "y": 13,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "EternalDesert_Approach"
+    },
+    {
+      "type": "trigger",
+      "x": 41,
+      "y": 13,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "EternalDesert_Approach"
+    },
+    {
+      "type": "trigger",
+      "x": 40,
+      "y": 12,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "EternalDesert_Approach"
+    }
+  ],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 40,
+      "y": 13,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "EternalDesert_Challenge"
+    },
+    {
+      "type": "sign",
+      "x": 40,
+      "y": 49,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "EternalDesert_ReturnToNorthGate"
+    }
+  ]
+}

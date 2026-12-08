@@ -1246,15 +1246,15 @@
 #define FLAG_CORRUPTED_DEX_CAUGHT_CORRUPTED_SKELETON 0x4B8
 #define FLAG_CORRUPTED_DEX_CAUGHT_CORRUPTED_ONE 0x4B9
 #define FLAG_CORRUPTED_BOSS_CAUGHT 0x4BA
+#define FLAG_HIDE_ETTY_JADEN 0x4BC
+#define FLAG_ETERNAL_GATE_HUNGRY 0x4BD
+#define FLAG_ETERNAL_GATE_OPEN 0x4BE
+#define FLAG_ETERNAL_CHICKEN_RECEIVED 0x4BF
+#define FLAG_ETERNAL_SANDS_CAUGHT 0x4C0
+#define FLAG_ETERNAL_SANDS_APPEARED 0x4C1
+#define FLAG_HIDE_ETERNAL_GATE_GUARD 0x4C2
+#define FLAG_ETERNAL_NORTH_LEAD 0x4C3
 #define FLAG_CORRUPTED_TP_ACCESS 0x4BB
-#define FLAG_UNUSED_0x4BC                                           0x4BC // Unused Flag
-#define FLAG_UNUSED_0x4BD                                           0x4BD // Unused Flag
-#define FLAG_UNUSED_0x4BE                                           0x4BE // Unused Flag
-#define FLAG_UNUSED_0x4BF                                           0x4BF // Unused Flag
-#define FLAG_UNUSED_0x4C0                                           0x4C0 // Unused Flag
-#define FLAG_UNUSED_0x4C1                                           0x4C1 // Unused Flag
-#define FLAG_UNUSED_0x4C2                                           0x4C2 // Unused Flag
-#define FLAG_UNUSED_0x4C3                                           0x4C3 // Unused Flag
 #define FLAG_UNUSED_0x4C4                                           0x4C4 // Unused Flag
 #define FLAG_UNUSED_0x4C5                                           0x4C5 // Unused Flag
 #define FLAG_UNUSED_0x4C6                                           0x4C6 // Unused Flag
@@ -1267,14 +1267,14 @@
 #define FLAG_UNUSED_0x4CD                                           0x4CD // Unused Flag
 #define FLAG_UNUSED_0x4CE                                           0x4CE // Unused Flag
 #define FLAG_UNUSED_0x4CF                                           0x4CF // Unused Flag
-#define FLAG_UNUSED_0x4D0                                           0x4D0 // Unused Flag
-#define FLAG_UNUSED_0x4D1                                           0x4D1 // Unused Flag
-#define FLAG_UNUSED_0x4D2                                           0x4D2 // Unused Flag
-#define FLAG_UNUSED_0x4D3                                           0x4D3 // Unused Flag
-#define FLAG_UNUSED_0x4D4                                           0x4D4 // Unused Flag
-#define FLAG_UNUSED_0x4D5                                           0x4D5 // Unused Flag
-#define FLAG_UNUSED_0x4D6                                           0x4D6 // Unused Flag
-#define FLAG_UNUSED_0x4D7                                           0x4D7 // Unused Flag
+#define FLAG_DESERT_DEX_SEEN_SAGE                             0x4D0
+#define FLAG_DESERT_DEX_SEEN_SAGECLAW                         0x4D1
+#define FLAG_DESERT_DEX_SEEN_SAGE_REALM                       0x4D2
+#define FLAG_DESERT_DEX_SEEN_SANDS_OF_TIME                    0x4D3
+#define FLAG_DESERT_DEX_CAUGHT_SAGE                             0x4D4
+#define FLAG_DESERT_DEX_CAUGHT_SAGECLAW                         0x4D5
+#define FLAG_DESERT_DEX_CAUGHT_SAGE_REALM                       0x4D6
+#define FLAG_DESERT_DEX_CAUGHT_SANDS_OF_TIME                    0x4D7
 #define FLAG_UNUSED_0x4D8                                           0x4D8 // Unused Flag
 #define FLAG_UNUSED_0x4D9                                           0x4D9 // Unused Flag
 #define FLAG_UNUSED_0x4DA                                           0x4DA // Unused Flag

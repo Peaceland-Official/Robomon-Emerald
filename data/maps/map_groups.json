@@ -156,7 +156,9 @@
     "RustyCastle",
     "RustyThrone",
     "RustyPrison",
-    "CorruptedRealm"
+    "CorruptedRealm",
+    "EttyNorthGate",
+    "EternalDesert"
   ],
   "gMapGroup_IndoorOldale": [
     "OldaleTown_House1",

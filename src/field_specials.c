@@ -4397,3 +4397,10 @@ void SkylandsDaysLater(void)
     PutWindowTilemap(window);
     CopyWindowToVram(window, COPYWIN_FULL);
 }
+
+
+bool8 EternalDesertMomEnteredFromEtty(void)
+{
+    return gLastUsedWarp.mapGroup == MAP_GROUP(MAP_ETTY)
+        && gLastUsedWarp.mapNum == MAP_NUM(MAP_ETTY);
+}

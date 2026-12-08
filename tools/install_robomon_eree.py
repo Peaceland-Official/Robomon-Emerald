@@ -195,6 +195,10 @@ assert not expanded[21 * width + 89] & 0x400
 # opened to the new road; the existing Factory entrance stays at (32,21).
 # Ensure only the new, non-decorative margins were cleaned; the original
 # town's landscaping and every house/lab/facility footprint stay intact.
+# North Gate path runs between the two houses without moving their doors.
+# A coordinate event at the north end, not the Void, leads to the gate.
+for y in range(1, 12):
+    expanded[y * width + 26] = road_paving
 write_map(ROOT / "data/layouts/Etty/map.bin", expanded)
 shutil.copyfile(ROOT / "data/layouts/LittlerootTown/border.bin",
                 ROOT / "data/layouts/Etty/border.bin")

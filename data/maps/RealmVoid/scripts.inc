@@ -54,11 +54,3 @@ RealmVoid_ChibiQuestion:
 RealmVoid_LockedText:
     .string "You can’t go in here yet.\n"
     .string "You are not strong enough.$"
-
-RealmVoid_SandReserved::
-    msgbox RealmVoid_SandReservedText, MSGBOX_SIGN
-    closemessage
-    end
-
-RealmVoid_SandReservedText:
-    .string "The sand realm is not open yet.$"

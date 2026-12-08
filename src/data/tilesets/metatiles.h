@@ -247,3 +247,6 @@ const u16 gMetatileAttributes_CorruptedRealm[] = INCBIN_U16("data/tilesets/secon
 
 const u16 gMetatiles_RealmVoidHub[] = INCBIN_U16("data/tilesets/secondary/realm_void_hub/metatiles.bin");
 const u16 gMetatileAttributes_RealmVoidHub[] = INCBIN_U16("data/tilesets/secondary/realm_void_hub/metatile_attributes.bin");
+
+const u16 gMetatiles_EternalDesert[] = INCBIN_U16("data/tilesets/secondary/eternal_desert/metatiles.bin");
+const u16 gMetatileAttributes_EternalDesert[] = INCBIN_U16("data/tilesets/secondary/eternal_desert/metatile_attributes.bin");

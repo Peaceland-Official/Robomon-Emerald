@@ -427,6 +427,7 @@ enum {
 // Its icon is defined at ITEMS_COUNT as the "return to field" arrow
 #define ITEM_LIST_END 0xFFFF
 
+#define ITEM_CHICKEN ITEM_057
 #define ITEM_MOTHERBOARD ITEM_MASTER_BALL
 #define FIRST_BALL ITEM_MASTER_BALL
 #define LAST_BALL  ITEM_PREMIER_BALL

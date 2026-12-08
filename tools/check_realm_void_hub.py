@@ -36,7 +36,7 @@ e = {(x['x'], x['y']): x['script'] for x in void['bg_events']}
 positions = dict(RustyRealm_Enter=(6,6), Underworld_Enter=(6,20), FoodRealm_Enter=(17,12),
                  RealmVoid_EnterChibi=(27,12), CorruptedRealm_Enter=(37,20),
                  RealmVoid_SandReserved=(38,6), FalsePrincess_EnterRift=(24,22), RealmVoid_Return=(21,25))
-assert e == {p:k for k,p in positions.items()}
+assert e == {p:k for k,p in positions.items() if k != "RealmVoid_SandReserved"}
 walk = {(x,y) for y in range(h) for x in range(w) if blocks[y*w+x] >> 10 == 12}
 spawn = (21,24)
 seen = {spawn}
@@ -95,5 +95,5 @@ for name in list(positions)[:5]:
 assert 'if (gMapHeader.mapLayoutId != LAYOUT_REALM_VOID_HUB)\n        LoadSavedMapView();' in read('src/fieldmap.c')
 assert 'FlagSet(FLAG_CORRUPTED_TP_ACCESS)' in read('src/robomon_progression.c')
 assert 'migrateVoid = gMapHeader.mapLayoutId == LAYOUT_REALM_VOID_HUB' in read('src/overworld.c')
-assert re.search(r'RealmVoid_SandReserved::\s+msgbox RealmVoid_SandReservedText, MSGBOX_SIGN\s+closemessage\s+end', read('data/maps/RealmVoid/scripts.inc'))
+assert 'RealmVoid_SandReserved' not in read('data/maps/RealmVoid/scripts.inc')
 print('PASS: six stations, five coloured portal banks, walkable hub, inert sand station, and separate Rift.')

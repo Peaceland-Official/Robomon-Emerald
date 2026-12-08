@@ -475,6 +475,10 @@ const struct MonCoords gMonBackPicCoords[] =
     [SPECIES_AIR_BITER] = { .size = MON_COORDS_SIZE(64, 64), .y_offset = 0 },
     [SPECIES_CORRUPTED_SKELETON] = { .size = MON_COORDS_SIZE(64, 64), .y_offset = 0 },
     [SPECIES_CORRUPTED_ONE] = { .size = MON_COORDS_SIZE(64, 64), .y_offset = 0 },
+    [SPECIES_SAGE] = { .size = MON_COORDS_SIZE(64, 64), .y_offset = 0 },
+    [SPECIES_SAGECLAW] = { .size = MON_COORDS_SIZE(64, 64), .y_offset = 0 },
+    [SPECIES_SAGE_REALM] = { .size = MON_COORDS_SIZE(64, 64), .y_offset = 0 },
+    [SPECIES_SANDS_OF_TIME] = { .size = MON_COORDS_SIZE(64, 64), .y_offset = 0 },
     [SPECIES_LEGENDARY_MACHINE] = { .size = MON_COORDS_SIZE(64, 64), .y_offset = 0 },
 };
 

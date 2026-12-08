@@ -444,5 +444,9 @@ const u8 *const gMonFootprintTable[] =
     [SPECIES_AIR_BITER] = gMonFootprint_QuestionMark,
     [SPECIES_CORRUPTED_SKELETON] = gMonFootprint_QuestionMark,
     [SPECIES_CORRUPTED_ONE] = gMonFootprint_QuestionMark,
+    [SPECIES_SAGE] = gMonFootprint_QuestionMark,
+    [SPECIES_SAGECLAW] = gMonFootprint_QuestionMark,
+    [SPECIES_SAGE_REALM] = gMonFootprint_QuestionMark,
+    [SPECIES_SANDS_OF_TIME] = gMonFootprint_QuestionMark,
     [SPECIES_LEGENDARY_MACHINE] = gMonFootprint_QuestionMark,
 };

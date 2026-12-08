@@ -553,3 +553,4 @@ gSpecials::
 	def_special SkylandsStartBattle
 	def_special SkylandsAscent
 	def_special SkylandsDaysLater
+	def_special EternalDesertMomEnteredFromEtty

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "constants/metatile_behaviors.h"
 #include "battle_setup.h"
 #include "battle_pike.h"
 #include "battle_pyramid.h"
@@ -676,6 +677,21 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
         if (!IsWildLevelAllowedByRepel(level))
             return FALSE;
         CreateWildMon(wildSpecies[Random() % ARRAY_COUNT(wildSpecies)], level);
+        BattleSetup_StartWildBattle();
+        return TRUE;
+    }
+
+    if (gMapHeader.mapLayoutId == LAYOUT_ETERNAL_DESERT)
+    {
+        u8 level;
+
+        if (gPlayerPartyCount == 0 || curMetatileBehavior != MB_DEEP_SAND
+         || Random() % 100 >= 12)
+            return FALSE;
+        level = 36 + Random() % 4;
+        if (!IsWildLevelAllowedByRepel(level))
+            return FALSE;
+        CreateWildMon(SPECIES_SAGE, level);
         BattleSetup_StartWildBattle();
         return TRUE;
     }

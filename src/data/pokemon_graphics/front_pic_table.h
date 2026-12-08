@@ -490,5 +490,9 @@ const struct CompressedSpriteSheet gMonFrontPicTable[] =
     SPECIES_SPRITE(AIR_BITER, gMonFrontPic_AirBiter),
     SPECIES_SPRITE(CORRUPTED_SKELETON, gMonFrontPic_CorruptedSkeleton),
     SPECIES_SPRITE(CORRUPTED_ONE, gMonFrontPic_CorruptedOne),
+    SPECIES_SPRITE(SAGE, gMonFrontPic_Sage),
+    SPECIES_SPRITE(SAGECLAW, gMonFrontPic_SageClaw),
+    SPECIES_SPRITE(SAGE_REALM, gMonFrontPic_SageRealm),
+    SPECIES_SPRITE(SANDS_OF_TIME, gMonFrontPic_SandsOfTime),
     SPECIES_SPRITE(LEGENDARY_MACHINE, gMonFrontPic_LegendaryMachine),
 };

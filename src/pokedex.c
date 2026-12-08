@@ -2273,6 +2273,10 @@ static const u8 sText_CorruptedFlyer[] = _("The Flyer");
 static const u8 sText_CorruptedAirBiter[] = _("The Air Biter");
 static const u8 sText_CorruptedCorruptedSkeleton[] = _("Skeleton of the Corrupted One");
 static const u8 sText_CorruptedCorruptedOne[] = _("The Corrupted One");
+static const u8 sText_DesertSage[] = _("Sage");
+static const u8 sText_DesertSageClaw[] = _("SageClaw");
+static const u8 sText_DesertSageRealm[] = _("Sage Realm");
+static const u8 sText_DesertSandsOfTime[] = _("Sands of Time");
 static const u8 sText_LegendaryMachine[] = _("Legendary Machine");
 static const u8 sText_Watcheree[] = _("WatchEree");
 static const u8 sText_EvilPrincess[] = _("Evil Princess");
@@ -2338,6 +2342,10 @@ static const struct
     {NATIONAL_DEX_AIR_BITER, 94, 0, sText_CorruptedAirBiter, NULL},
     {NATIONAL_DEX_CORRUPTED_SKELETON, 110, 0, sText_CorruptedCorruptedSkeleton, NULL},
     {NATIONAL_DEX_CORRUPTED_ONE, 113, 0, sText_CorruptedCorruptedOne, NULL},
+    {NATIONAL_DEX_SAGE, 86, 0, sText_DesertSage, sDexText_DesertSage},
+    {NATIONAL_DEX_SAGECLAW, 87, 0, sText_DesertSageClaw, sDexText_DesertSageClaw},
+    {NATIONAL_DEX_SAGE_REALM, 88, 0, sText_DesertSageRealm, sDexText_DesertSageRealm},
+    {NATIONAL_DEX_SANDS_OF_TIME, 115, 0, sText_DesertSandsOfTime, sDexText_DesertSandsOfTime},
     {NATIONAL_DEX_LEGENDARY_MACHINE, 97, 0, sText_LegendaryMachine, sDexText_LegendaryMachine},
     {NATIONAL_DEX_OLD_UNOWN_B, NATIONAL_DEX_OLD_UNOWN_B, 0, sText_Watcheree, NULL},
     {NATIONAL_DEX_OLD_UNOWN_C, NATIONAL_DEX_OLD_UNOWN_C, 0, sText_TheController, NULL},
@@ -4649,6 +4657,21 @@ s8 GetSetPokedexFlag(u16 nationalDexNo, u8 caseID)
         return 0;
     }
 
+    if (nationalDexNo >= NATIONAL_DEX_SAGE && nationalDexNo <= NATIONAL_DEX_SANDS_OF_TIME)
+    {
+        u16 index = nationalDexNo - NATIONAL_DEX_SAGE;
+        u16 seen = FLAG_DESERT_DEX_SEEN_SAGE + index;
+        u16 caught = FLAG_DESERT_DEX_CAUGHT_SAGE + index;
+        switch (caseID)
+        {
+        case FLAG_GET_SEEN: return FlagGet(seen);
+        case FLAG_GET_CAUGHT: return FlagGet(caught);
+        case FLAG_SET_SEEN: FlagSet(seen); break;
+        case FLAG_SET_CAUGHT: FlagSet(seen); FlagSet(caught); break;
+        }
+        return 0;
+    }
+
     if (nationalDexNo >= NATIONAL_DEX_MAW && nationalDexNo <= NATIONAL_DEX_LEGENDARY_MACHINE)
     {
         static const u16 seenFlags[] = {
@@ -4776,7 +4799,7 @@ static u16 CountStarterEvolutionRecords(u8 caseID)
     for (dexNum = NATIONAL_DEX_OLD_UNOWN_B; dexNum <= NATIONAL_DEX_OLD_UNOWN_E; dexNum++)
         count += GetSetPokedexFlag(dexNum, caseID);
 
-    for (dexNum = NATIONAL_DEX_BOB; dexNum <= NATIONAL_DEX_CORRUPTED_ONE; dexNum++)
+    for (dexNum = NATIONAL_DEX_BOB; dexNum <= NATIONAL_DEX_SANDS_OF_TIME; dexNum++)
         count += GetSetPokedexFlag(dexNum, caseID);
     return count;
 }

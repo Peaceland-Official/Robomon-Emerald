@@ -35,7 +35,12 @@ static const u8 sDexText_GhostKing[] = _("It once seized the\nrealm from its gua
 
 static const u8 sDexText_LegendaryMachine[] = _("The legendary guardian\nof the Rusty Realm.");
 
-const struct PokedexEntry gPokedexEntries[NATIONAL_DEX_CORRUPTED_ONE + 1] =
+static const u8 sDexText_DesertSage[] = _("It rolls across the dunes,\nriding the smallest gusts.");
+static const u8 sDexText_DesertSageClaw[] = _("Its branching claws dig in\nwhen a sandstorm sweeps past.");
+static const u8 sDexText_DesertSageRealm[] = _("It keeps its balance even\nin the strongest desert winds.");
+static const u8 sDexText_DesertSandsOfTime[] = _("The living sand of the Eternal\nDesert. The dunes restore it.");
+
+const struct PokedexEntry gPokedexEntries[NATIONAL_DEX_SANDS_OF_TIME + 1] =
 {
     [NATIONAL_DEX_NONE ... NATIONAL_DEX_COUNT] =
     {
@@ -233,6 +238,10 @@ const struct PokedexEntry gPokedexEntries[NATIONAL_DEX_CORRUPTED_ONE + 1] =
     [NATIONAL_DEX_AIR_BITER] = { .categoryName = _("CORRUPTED"), .height = 10, .weight = 100, .description = gDummyPokedexText, .pokemonScale = 256, .trainerScale = 256 },
     [NATIONAL_DEX_CORRUPTED_SKELETON] = { .categoryName = _("CORRUPTED"), .height = 10, .weight = 100, .description = gDummyPokedexText, .pokemonScale = 256, .trainerScale = 256 },
     [NATIONAL_DEX_CORRUPTED_ONE] = { .categoryName = _("CORRUPTED"), .height = 10, .weight = 100, .description = gDummyPokedexText, .pokemonScale = 256, .trainerScale = 256 },
+    [NATIONAL_DEX_SAGE] = { .categoryName = _("DRIFTER"), .height = 10, .weight = 100, .description = sDexText_DesertSage, .pokemonScale = 256, .trainerScale = 256 },
+    [NATIONAL_DEX_SAGECLAW] = { .categoryName = _("DUNE CLAW"), .height = 10, .weight = 100, .description = sDexText_DesertSageClaw, .pokemonScale = 256, .trainerScale = 256 },
+    [NATIONAL_DEX_SAGE_REALM] = { .categoryName = _("SAND ORBIT"), .height = 10, .weight = 100, .description = sDexText_DesertSageRealm, .pokemonScale = 256, .trainerScale = 256 },
+    [NATIONAL_DEX_SANDS_OF_TIME] = { .categoryName = _("LIVING SAND"), .height = 10, .weight = 100, .description = sDexText_DesertSandsOfTime, .pokemonScale = 256, .trainerScale = 256 },
     [NATIONAL_DEX_LEGENDARY_MACHINE] =
     {
         .categoryName = _("ROBOT"), .description = sDexText_LegendaryMachine,

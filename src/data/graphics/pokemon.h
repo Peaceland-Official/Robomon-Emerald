@@ -738,3 +738,28 @@ const u32 gMonBackPic_CorruptedOne[] = INCGFX_U32("graphics/pokemon/corrupted_co
 const u32 gMonPalette_CorruptedOne[] = INCGFX_U32("graphics/pokemon/corrupted_corrupted_one/normal.pal", ".gbapal.lz");
 const u32 gMonShinyPalette_CorruptedOne[] = INCGFX_U32("graphics/pokemon/corrupted_corrupted_one/shiny.pal", ".gbapal.lz");
 const u8 gMonIcon_CorruptedOne[] = INCGFX_U8("graphics/pokemon/corrupted_corrupted_one/icon.png", ".4bpp");
+
+const u32 gMonFrontPic_Sage[] = INCGFX_U32("graphics/pokemon/sage/front.png", ".4bpp.lz");
+const u32 gMonFrontPic_SageClaw[] = INCGFX_U32("graphics/pokemon/sageclaw/front.png", ".4bpp.lz");
+const u32 gMonFrontPic_SageRealm[] = INCGFX_U32("graphics/pokemon/sage_realm/front.png", ".4bpp.lz");
+const u32 gMonFrontPic_SandsOfTime[] = INCGFX_U32("graphics/pokemon/sands_of_time/front.png", ".4bpp.lz");
+
+const u32 gMonBackPic_Sage[] = INCGFX_U32("graphics/pokemon/sage/back.png", ".4bpp.lz");
+const u32 gMonBackPic_SageClaw[] = INCGFX_U32("graphics/pokemon/sageclaw/back.png", ".4bpp.lz");
+const u32 gMonBackPic_SageRealm[] = INCGFX_U32("graphics/pokemon/sage_realm/back.png", ".4bpp.lz");
+const u32 gMonBackPic_SandsOfTime[] = INCGFX_U32("graphics/pokemon/sands_of_time/back.png", ".4bpp.lz");
+
+const u32 gMonPalette_Sage[] = INCGFX_U32("graphics/pokemon/sage/normal.pal", ".gbapal.lz");
+const u32 gMonPalette_SageClaw[] = INCGFX_U32("graphics/pokemon/sageclaw/normal.pal", ".gbapal.lz");
+const u32 gMonPalette_SageRealm[] = INCGFX_U32("graphics/pokemon/sage_realm/normal.pal", ".gbapal.lz");
+const u32 gMonPalette_SandsOfTime[] = INCGFX_U32("graphics/pokemon/sands_of_time/normal.pal", ".gbapal.lz");
+
+const u32 gMonShinyPalette_Sage[] = INCGFX_U32("graphics/pokemon/sage/shiny.pal", ".gbapal.lz");
+const u32 gMonShinyPalette_SageClaw[] = INCGFX_U32("graphics/pokemon/sageclaw/shiny.pal", ".gbapal.lz");
+const u32 gMonShinyPalette_SageRealm[] = INCGFX_U32("graphics/pokemon/sage_realm/shiny.pal", ".gbapal.lz");
+const u32 gMonShinyPalette_SandsOfTime[] = INCGFX_U32("graphics/pokemon/sands_of_time/shiny.pal", ".gbapal.lz");
+
+const u8 gMonIcon_Sage[] = INCGFX_U8("graphics/pokemon/sage/icon.png", ".4bpp");
+const u8 gMonIcon_SageClaw[] = INCGFX_U8("graphics/pokemon/sageclaw/icon.png", ".4bpp");
+const u8 gMonIcon_SageRealm[] = INCGFX_U8("graphics/pokemon/sage_realm/icon.png", ".4bpp");
+const u8 gMonIcon_SandsOfTime[] = INCGFX_U8("graphics/pokemon/sands_of_time/icon.png", ".4bpp");

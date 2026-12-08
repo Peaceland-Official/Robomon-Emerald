@@ -1741,3 +1741,11 @@ const u16 gTilesetPalettes_RealmVoidHub[16][16] =
     [11] = INCGFX_U16("data/tilesets/secondary/realm_void_hub/11.pal", ".gbapal"),
     [12] = INCGFX_U16("data/tilesets/secondary/realm_void_hub/12.pal", ".gbapal"),
 };
+
+const u32 gTilesetTiles_EternalDesert[] = INCGFX_U32("data/tilesets/secondary/eternal_desert/tiles.png", ".4bpp.lz");
+const u16 gTilesetPalettes_EternalDesert[16][16] =
+{
+    [6] = INCGFX_U16("data/tilesets/secondary/eternal_desert/06.pal", ".gbapal"),
+    [7] = INCGFX_U16("data/tilesets/secondary/eternal_desert/07.pal", ".gbapal"),
+    [8] = INCGFX_U16("data/tilesets/secondary/eternal_desert/08.pal", ".gbapal"),
+};

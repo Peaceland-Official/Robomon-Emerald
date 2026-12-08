@@ -12165,4 +12165,48 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .eggGroups = {EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED},
         .abilities = {ABILITY_NONE, ABILITY_NONE},
     },
+    [SPECIES_SAGE] =
+    {
+        .baseHP = 52, .baseAttack = 58, .baseDefense = 46,
+        .baseSpeed = 68, .baseSpAttack = 36, .baseSpDefense = 47,
+        .types = {TYPE_NORMAL, TYPE_NORMAL},
+        .catchRate = 255, .expYield = 74,
+        .genderRatio = MON_GENDERLESS, .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP, .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = {EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED},
+        .abilities = {ABILITY_NONE, ABILITY_NONE},
+    },
+    [SPECIES_SAGECLAW] =
+    {
+        .baseHP = 73, .baseAttack = 91, .baseDefense = 70,
+        .baseSpeed = 86, .baseSpAttack = 51, .baseSpDefense = 67,
+        .types = {TYPE_NORMAL, TYPE_FIGHTING},
+        .catchRate = 80, .expYield = 148,
+        .genderRatio = MON_GENDERLESS, .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP, .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = {EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED},
+        .abilities = {ABILITY_NONE, ABILITY_NONE},
+    },
+    [SPECIES_SAGE_REALM] =
+    {
+        .baseHP = 93, .baseAttack = 111, .baseDefense = 93,
+        .baseSpeed = 102, .baseSpAttack = 113, .baseSpDefense = 98,
+        .types = {TYPE_PSYCHIC, TYPE_FIGHTING},
+        .catchRate = 35, .expYield = 216,
+        .genderRatio = MON_GENDERLESS, .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP, .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = {EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED},
+        .abilities = {ABILITY_NONE, ABILITY_NONE},
+    },
+    [SPECIES_SANDS_OF_TIME] =
+    {
+        .baseHP = 154, .baseAttack = 144, .baseDefense = 131,
+        .baseSpeed = 101, .baseSpAttack = 151, .baseSpDefense = 135,
+        .types = {TYPE_GROUND, TYPE_PSYCHIC},
+        .catchRate = 3, .expYield = 250,
+        .genderRatio = MON_GENDERLESS, .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP, .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = {EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED},
+        .abilities = {ABILITY_NONE, ABILITY_NONE},
+    },
 };

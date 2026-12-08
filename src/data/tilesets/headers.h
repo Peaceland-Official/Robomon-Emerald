@@ -971,3 +971,10 @@ const struct Tileset gTileset_RealmVoidHub =
     .metatileAttributes = gMetatileAttributes_RealmVoidHub,
     .callback = InitTilesetAnim_RealmVoidHub,
 };
+
+const struct Tileset gTileset_EternalDesert =
+{
+    .isCompressed = TRUE, .isSecondary = TRUE,
+    .tiles = gTilesetTiles_EternalDesert, .palettes = gTilesetPalettes_EternalDesert,
+    .metatiles = gMetatiles_EternalDesert, .metatileAttributes = gMetatileAttributes_EternalDesert,
+};

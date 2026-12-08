@@ -68,7 +68,8 @@ def portal_frame(pulse=False,closed=False,key=None):
  return original_frame('portal_pulse.png' if pulse else 'portal_idle.png',{1:3,11:10,12:8,13:9,15:11})
 for k,((x,y),bank) in portal_names.items():
  im.paste(portal_frame(closed=k in ('RUSTY','CORRUPTED','SAND','RIFT'),key=k),(x*16,y*16))
- walk.discard((x,y))
+ # The desert is only reached from Etty; the old reserve is plain walkable Void.
+ if k != "SAND":walk.discard((x,y))
 # The first four adjacent (row-major) tiles are a reserved animation slot.
 def quads(pic):return [pic.crop((x,y,x+8,y+8)).tobytes() for x,y in [(0,0),(8,0),(0,8),(8,8)]]
 tiles=quads(portal_frame())
