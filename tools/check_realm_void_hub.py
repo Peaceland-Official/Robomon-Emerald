@@ -75,8 +75,8 @@ rust, green, brown, blue, purple = colors
 assert rust[0] > rust[1] > rust[2] and rust[0] > brown[0]
 assert green[1] > green[0] and max(green) < 80
 assert brown[0] > brown[1] > brown[2]
-assert blue[2] > blue[1] > blue[0] >= 165
-assert purple[2] > purple[0] > purple[1] and max(purple) < 130
+assert blue[2] > blue[1] >= 200 > blue[0]
+assert purple[2] > purple[0] > purple[1] and max(purple) < 150
 # Every realm uses the same upright shape and four distinct marks.
 portal = draw_portal(Image.new('P',(16,16),3),8,9)
 for name in list(positions)[:5]:

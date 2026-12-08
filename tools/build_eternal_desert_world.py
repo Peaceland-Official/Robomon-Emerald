@@ -16,7 +16,7 @@ palettes = [
     ('000000','96a66b','abb479','859b60','627853','7c8860','535e49','343c32','d8ccab','b5a581','a08e72','786e59','594e44','eee3be','988267','d2bf93'),
 ]
 # Dedicated portal palette banks leave the existing terrain colours untouched.
-yellow, yellow_mark = 'ffeb00', 'ded572'
+yellow, yellow_mark = 'ffeb00', 'e3d969'
 palettes += (
     palettes[0][:8] + (yellow, yellow_mark) + palettes[0][10:],
     palettes[2][:4] + (yellow, yellow_mark) + palettes[2][6:],
