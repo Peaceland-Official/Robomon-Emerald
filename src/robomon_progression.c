@@ -254,6 +254,7 @@ static const u8 sTpFood[] = _("FOOD REALM");
 static const u8 sTpVoid[] = _("VOID");
 static const u8 sTpUnderworld[] = _("UNDERWORLD");
 static const u8 sTpRustyRealm[] = _("RUSTY REALM");
+static const u8 sTpCorruptedRealm[] = _("CORRUPTED REALM");
 static const u8 sTpSkyPart1[] = _("Part 1 - Bothanie & Leo");
 static const u8 sTpSkyPart2[] = _("Part 2 - Evil Princess");
 static const u8 sTpSkyCancel[] = _("Cancel");
@@ -269,7 +270,7 @@ static const struct ListMenuItem sTpRealms[] =
 {
     {sTpEtty, 0}, {sTpMining, 1}, {sTpKritty, 2},
     {sTpSkylands, 3}, {sTpChibi, 4}, {sTpFood, 5}, {sTpVoid, 6},
-    {sTpUnderworld, 8}, {sTpRustyRealm, 9},
+    {sTpUnderworld, 8}, {sTpRustyRealm, 9}, {sTpCorruptedRealm, 10},
 };
 
 // Only story encounters and progression-required ROBOMON are granted.
@@ -419,8 +420,8 @@ static void TpApplyRealm(u8 realm)
         ShowCheatResult(sTpFull);
         return;
     }
-    // Rusty Realm grants the missing roster but does not advance quests or grant items.
-    if (realm != 9 && !TpGrantStoryItems(chapter))
+    // The late-realm shortcuts grant the missing roster without advancing quests or granting items.
+    if (realm != 9 && realm != 10 && !TpGrantStoryItems(chapter))
     {
         ShowCheatResult(sTpItemsFull);
         return;
@@ -442,12 +443,16 @@ static void TpApplyRealm(u8 realm)
         GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_SET_SEEN);
         GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_SET_CAUGHT);
     }
-    if (realm == 9)
+    if (realm == 9 || realm == 10)
     {
-        // Unlock portal travel without completing the Underworld or Rusty Realm.
+        // Restore hub travel without marking Legendary Machine or the Corrupted One caught.
         FlagSet(FLAG_RUSTY_UNLOCKED);
-        SetWarpDestination(MAP_GROUP(MAP_RUSTY_REALM), MAP_NUM(MAP_RUSTY_REALM),
-                           WARP_ID_NONE, RUSTY_ARRIVAL_X, RUSTY_ARRIVAL_Y);
+        if (realm == 10)
+            SetWarpDestination(MAP_GROUP(MAP_CORRUPTED_REALM), MAP_NUM(MAP_CORRUPTED_REALM),
+                               WARP_ID_NONE, 10, 12);
+        else
+            SetWarpDestination(MAP_GROUP(MAP_RUSTY_REALM), MAP_NUM(MAP_RUSTY_REALM),
+                               WARP_ID_NONE, RUSTY_ARRIVAL_X, RUSTY_ARRIVAL_Y);
         DoWarp();
         return;
     }
@@ -514,7 +519,7 @@ static void Task_SelectTpRealm(u8 taskId)
     DestroyTask(taskId);
     if (choice == 3)
         OpenTpSkyMenu();
-    else if ((choice >= 0 && choice <= 6) || choice == 8 || choice == 9)
+    else if ((choice >= 0 && choice <= 6) || choice == 8 || choice == 9 || choice == 10)
         TpApplyRealm(choice);
     else
         OpenRobomonCheatEntry();
