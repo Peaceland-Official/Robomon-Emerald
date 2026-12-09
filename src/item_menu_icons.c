@@ -575,6 +575,12 @@ void AddBagItemIconSprite(u16 itemId, u8 id)
             // y=84 for Roboboard and Normal Oil. y=78 clipped Normal Oil's
             // top opaque pixels above the 32x32 preview frame.
             gSprites[iconSpriteId].y2 = (itemId == ITEM_POKE_BALL || itemId == ITEM_POTION) ? 83 : (IsItemIcon32x32(itemId) ? 80 : 88);
+            // The chicken artwork is inset differently from the other 32x32 icons.
+            if (itemId == ITEM_CHICKEN)
+            {
+                gSprites[iconSpriteId].x2 += 4;
+                gSprites[iconSpriteId].y2 += 8;
+            }
             // The Bag's BG1 has priority 0. Full-size ROBOMON previews
             // must draw above its opaque frame, just as they do in Buy.
             // Keep the original layering for standard 24x24 item icons.
