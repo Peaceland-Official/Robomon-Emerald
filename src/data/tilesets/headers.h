@@ -1109,3 +1109,13 @@ const struct Tileset gTileset_ForceFinale =
     .metatiles = gMetatiles_ForceFinale,
     .metatileAttributes = gMetatileAttributes_ForceFinale,
 };
+
+const struct Tileset gTileset_LeeCitadel =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_LeeCitadel,
+    .palettes = gTilesetPalettes_LeeCitadel,
+    .metatiles = gMetatiles_LeeCitadel,
+    .metatileAttributes = gMetatileAttributes_LeeCitadel,
+};

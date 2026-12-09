@@ -82,7 +82,7 @@ LeeThrone_GoHome:
     msgbox LeeThrone_TravelText, MSGBOX_YESNO
     goto_if_ne VAR_RESULT, YES, ForceStadium_Release
     closemessage
-    warp MAP_ETTY, 8, 10
+    warp MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB, 9, 2
     waitstate
     end
 
@@ -111,7 +111,7 @@ LeeThrone_Loss:
 
 LeeThrone_ReturnToEntrance::
     lockall
-    warp MAP_LEE_CASTLE_ENTRANCE, 12, 16
+    warp MAP_LEE_CASTLE_ENTRANCE, 4, 5
     waitstate
     end
 
@@ -179,7 +179,8 @@ LeeThrone_ForceRiftText:
     .string "We will give you something$"
 LeeThrone_TravelText:
     .string "The Forces opened up a Time Rift\n"
-    .string "next to your house!\p"
+    .string "at the back door of Prof. Wem's\l"
+    .string "lab!\p"
     .string "Travel there now?$"
 LeeThrone_BagFullText:
     .string "Your Key Items pocket is full.\n"

@@ -1765,6 +1765,7 @@ void CB2_ContinueSavedGame(void)
     u8 trainerHillMapId;
     bool8 migrateVoid;
     bool8 migrateLab;
+    bool8 migrateLeeCastle;
 
     FieldClearVBlankHBlankCallbacks();
     StopMapMusic();
@@ -1778,6 +1779,11 @@ void CB2_ContinueSavedGame(void)
     // Bring saves from any earlier version to the one-screen hub entrance.
     migrateVoid = gMapHeader.mapLayoutId == LAYOUT_REALM_VOID_SCREEN
                && gSaveBlock1Ptr->mapLayoutId != LAYOUT_REALM_VOID_SCREEN;
+    // The original castle used Prower's layouts. Old coordinates can now be
+    // outside the new hall, so move those saves to a safe entrance tile.
+    migrateLeeCastle = (gMapHeader.mapLayoutId == LAYOUT_LEE_CASTLE_ENTRANCE
+                     || gMapHeader.mapLayoutId == LAYOUT_LEE_THRONE)
+                    && gSaveBlock1Ptr->mapLayoutId != gMapHeader.mapLayoutId;
     // Older saves inside Wem's lab can still have the removed rival and the
     // old starter-board object IDs. Rebuild the objects at the saved tile.
     migrateLab = gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB)
@@ -1790,6 +1796,14 @@ void CB2_ContinueSavedGame(void)
         WarpIntoMap();
         memset(gSaveBlock1Ptr->mapView, 0, sizeof(gSaveBlock1Ptr->mapView));
     }
+    if (migrateLeeCastle)
+    {
+        bool8 inThrone = gMapHeader.mapLayoutId == LAYOUT_LEE_THRONE;
+        SetWarpDestination(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum,
+                           WARP_ID_NONE, inThrone ? 6 : 14, inThrone ? 10 : 14);
+        WarpIntoMap();
+        memset(gSaveBlock1Ptr->mapView, 0, sizeof(gSaveBlock1Ptr->mapView));
+    }
     if (migrateLab)
     {
         SetWarpDestination(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum,
@@ -1799,7 +1813,7 @@ void CB2_ContinueSavedGame(void)
     }
     ClearDiveAndHoleWarps();
     trainerHillMapId = GetCurrentTrainerHillMapId();
-    if (migrateLab)
+    if (migrateLab || migrateLeeCastle)
         LoadObjEventTemplatesFromHeader();
     else if (gMapHeader.mapLayoutId == LAYOUT_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR)
         LoadBattlePyramidFloorObjectEventScripts();
@@ -1822,7 +1836,7 @@ void CB2_ContinueSavedGame(void)
     ScriptContext_Init();
     UnlockPlayerFieldControls();
     InitMatchCallCounters();
-    if (migrateVoid || migrateLab)
+    if (migrateVoid || migrateLab || migrateLeeCastle)
     {
         ClearContinueGameWarpStatus();
         TryPutTodaysRivalTrainerOnAir();

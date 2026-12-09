@@ -8,18 +8,18 @@ TimeRift_CheckAccess:
 
 TimeRift_ValidateSave:
     setvar VAR_TEMP_0, 1
-    goto_if_set FLAG_FORCE_RIFT_FROM_ETTY, TimeRift_ValidateForcesEntrance
+    goto_if_set FLAG_FORCE_RIFT_FROM_WEM_LAB, TimeRift_ValidateForcesEntrance
     goto_if_unset FLAG_SYS_GAME_CLEAR, FalsePrincess_ExitRift
     goto_if_unset FLAG_FALSE_DONE, FalsePrincess_ExitRift
     end
 
 TimeRift_ValidateForcesEntrance:
-    goto_if_unset FLAG_FORCE_TIME_RIFT_OPEN, TimeRift_ExitToEtty
+    goto_if_unset FLAG_FORCE_TIME_RIFT_OPEN, TimeRift_ExitToWemLab
     end
 
-TimeRift_ExitToEtty::
+TimeRift_ExitToWemLab::
     lockall
-    clearflag FLAG_FORCE_RIFT_FROM_ETTY
-    warp MAP_ETTY, 8, 10
+    clearflag FLAG_FORCE_RIFT_FROM_WEM_LAB
+    warp MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB, 9, 2
     waitstate
     end

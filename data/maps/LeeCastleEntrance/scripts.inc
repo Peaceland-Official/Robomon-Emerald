@@ -17,7 +17,7 @@ LeeCastle_TravelPrompt:
     msgbox LeeCastle_TravelText, MSGBOX_YESNO
     goto_if_ne VAR_RESULT, YES, ForceStadium_Release
     closemessage
-    warp MAP_LEE_CASTLE_ENTRANCE, 32, 27
+    warp MAP_LEE_CASTLE_ENTRANCE, 14, 14
     waitstate
     end
 

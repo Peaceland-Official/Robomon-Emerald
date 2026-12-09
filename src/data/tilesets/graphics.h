@@ -1850,3 +1850,9 @@ const u16 gTilesetPalettes_ForceFinale[16][16] =
     [11] = INCGFX_U16("data/tilesets/secondary/force_finale/circle_05.pal", ".gbapal"),
     [12] = INCGFX_U16("data/tilesets/secondary/force_finale/circle_06.pal", ".gbapal"),
 };
+
+const u32 gTilesetTiles_LeeCitadel[] = INCGFX_U32("data/tilesets/secondary/lee_citadel/tiles.png", ".4bpp.lz");
+const u16 gTilesetPalettes_LeeCitadel[16][16] =
+{
+    [6] = INCGFX_U16("data/tilesets/secondary/lee_citadel/citadel.pal", ".gbapal"),
+};

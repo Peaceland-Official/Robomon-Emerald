@@ -34,7 +34,18 @@ Postgame_WemReminder:
 
 Postgame_LabDoorOnLoad::
     call_if_set FLAG_POSTGAME_WEM_BRIEFED, Postgame_DrawDoor
+    call_if_set FLAG_FORCE_TIME_RIFT_OPEN, Postgame_DrawTimeRift
     end
+
+Postgame_DrawTimeRift:
+    setmetatile 8, 0, 673, TRUE
+    setmetatile 9, 0, 674, TRUE
+    setmetatile 10, 0, 675, TRUE
+    setmetatile 8, 1, 676, TRUE
+    setmetatile 9, 1, 677, TRUE
+    setmetatile 10, 1, 678, TRUE
+    setmetatile 9, 2, 514, FALSE
+    return
 
 Postgame_DrawDoor:
     setmetatile 9, 0, POSTGAME_DOOR_TOP, TRUE
@@ -43,7 +54,27 @@ Postgame_DrawDoor:
     return
 
 Postgame_BackDoor::
+    goto_if_set FLAG_FORCE_TIME_RIFT_OPEN, Postgame_ChooseBackDoor
+    goto Postgame_OpenResearch
+
+Postgame_ChooseBackDoor:
+    lockall
+    multichoice 12, 3, MULTI_WEM_BACK_DOOR, FALSE
+    switch VAR_RESULT
+    case 0, Postgame_OpenTimeRift
+    case 1, Postgame_EnterResearch
+    releaseall
+    end
+
+Postgame_OpenTimeRift:
+    setflag FLAG_FORCE_RIFT_FROM_WEM_LAB
+    warp MAP_TIME_RIFT, 9, 11
+    waitstate
+    end
+
+Postgame_OpenResearch:
     goto_if_unset FLAG_POSTGAME_WEM_BRIEFED, Postgame_BackDoorInactive
+Postgame_EnterResearch:
     lockall
     warp MAP_WEM_RESEARCH, 6, 11
     waitstate

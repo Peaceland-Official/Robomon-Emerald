@@ -1,6 +1,5 @@
 Etty_MapScripts::
     map_script MAP_SCRIPT_ON_TRANSITION, Etty_OnTransition
-    map_script MAP_SCRIPT_ON_LOAD, Etty_LoadForceRift
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, Etty_OnFrame
 	.byte 0
 
@@ -598,12 +597,6 @@ Etty_ShowForceWelcome:
     clearflag FLAG_FORCE_WELCOME_HIDDEN
     return
 
-Etty_LoadForceRift:
-    goto_if_unset FLAG_FORCE_TIME_RIFT_OPEN, Etty_ForceWelcomeEnd
-    setmetatile 8, 7, 0x2B1, FALSE
-    setmetatile 8, 8, 0x2B2, TRUE
-    end
-
 Etty_ForceWelcomeOnFrame:
     setvar VAR_TEMP_0, 1
     goto_if_unset FLAG_LEE_DEFEATED, Etty_ForceWelcomeEnd
@@ -629,20 +622,6 @@ Etty_ForceWelcomeJumpUp:
 Etty_ForceWelcomeJumpLeft:
     jump_in_place_left
     step_end
-
-Etty_TouchForceRift::
-    goto_if_unset FLAG_FORCE_TIME_RIFT_OPEN, Etty_ForceWelcomeEnd
-    lockall
-    msgbox Etty_EnterForceRiftText, MSGBOX_YESNO
-    goto_if_ne VAR_RESULT, YES, ForceStadium_Release
-    closemessage
-    setflag FLAG_FORCE_RIFT_FROM_ETTY
-    warp MAP_TIME_RIFT, 9, 11
-    waitstate
-    end
-
-Etty_EnterForceRiftText:
-    .string "Enter the Time Rift?$"
 
 Etty_ForceWelcome_MOM::
     lock

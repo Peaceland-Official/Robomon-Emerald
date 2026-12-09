@@ -5080,6 +5080,26 @@
       "secondary_tileset": "gTileset_ForceFinale",
       "border_filepath": "data/layouts/LeeBlackout/border.bin",
       "blockdata_filepath": "data/layouts/LeeBlackout/map.bin"
+    },
+    {
+      "id": "LAYOUT_LEE_CASTLE_ENTRANCE",
+      "name": "LeeCastleEntrance_Layout",
+      "width": 19,
+      "height": 17,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_LeeCitadel",
+      "border_filepath": "data/layouts/LeeCastleEntrance/border.bin",
+      "blockdata_filepath": "data/layouts/LeeCastleEntrance/map.bin"
+    },
+    {
+      "id": "LAYOUT_LEE_THRONE",
+      "name": "LeeThrone_Layout",
+      "width": 13,
+      "height": 13,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_LeeCitadel",
+      "border_filepath": "data/layouts/LeeThrone/border.bin",
+      "blockdata_filepath": "data/layouts/LeeThrone/map.bin"
     }
   ]
 }

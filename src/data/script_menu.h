@@ -857,10 +857,21 @@ static const struct MenuAction MultichoiceList_LeeRetry[] =
     {sText_LeeCastleEntrance},
 };
 
+static const u8 sText_WemTimeRift[] = _("Time Rift");
+static const u8 sText_WemResearchRoom[] = _("Research room");
+static const u8 sText_WemBackDoorCancel[] = _("Cancel");
+static const struct MenuAction MultichoiceList_WemBackDoor[] =
+{
+    {sText_WemTimeRift},
+    {sText_WemResearchRoom},
+    {sText_WemBackDoorCancel},
+};
+
 static const struct MultichoiceListStruct sMultichoiceLists[] =
 {
     [MULTI_UNDERWORLD_CROWN] = MULTICHOICE(MultichoiceList_UnderworldCrown),
     [MULTI_LEE_RETRY] = MULTICHOICE(MultichoiceList_LeeRetry),
+    [MULTI_WEM_BACK_DOOR] = MULTICHOICE(MultichoiceList_WemBackDoor),
     [MULTI_BRINEY_ON_DEWFORD]          = MULTICHOICE(MultichoiceList_BrineyOnDewford),
     [MULTI_PC]                         = MULTICHOICE(MultichoiceList_Exit),
     [MULTI_ENTERINFO]                  = MULTICHOICE(MultichoiceList_EnterInfo),

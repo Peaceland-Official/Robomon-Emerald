@@ -16,7 +16,7 @@ LeeBlackout_Choice:
     special ResetLeeBattle
     special HealPlayerParty
     clearflag FLAG_LEE_RETRY
-    warp MAP_LEE_CASTLE_ENTRANCE, 32, 27
+    warp MAP_LEE_CASTLE_ENTRANCE, 14, 14
     waitstate
     end
 LeeBlackout_GetUp:
