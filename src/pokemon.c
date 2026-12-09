@@ -5975,6 +5975,10 @@ u16 HoennToNationalOrder(u16 hoennNum)
 
 bool8 IsRobomonSpecies(u16 species)
 {
+    // The skeleton is scenery, not a collectible; retain its reserved ID.
+    if (species == SPECIES_CORRUPTED_SKELETON)
+        return FALSE;
+
     // Preserve the numeric IDs used in existing party, PC and training data.
     return (species >= SPECIES_WATCHEREE && species <= SPECIES_CHIBI_KING)
         || (species >= SPECIES_CHIBIBUILD && species <= SPECIES_CHIBIKING_BUILDING)

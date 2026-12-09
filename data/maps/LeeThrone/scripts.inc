@@ -63,21 +63,13 @@ LeeThrone_Result:
     setflag FLAG_HIDE_LEE_REVEALED
     msgbox LeeThrone_RanAwayText, MSGBOX_DEFAULT
     closemessage
-    fadescreen FADE_TO_BLACK
-    delay 20
-    fadescreen FADE_FROM_BLACK
-    goto LeeThrone_ClaimAfterVictory
+    goto ForceFinale_Enter
 
 LeeThrone_ClaimAfterVictory::
     lockall
     goto_if_unset FLAG_LEE_DEFEATED, ForceStadium_Release
-    goto_if_set FLAG_FORCE_TIME_RIFT_OPEN, LeeThrone_GoHome
-    goto_if_set FLAG_FORCE_FINALE_GOT_CHARM, LeeThrone_RevealRift
     call LeeThrone_ClaimCharm
-    goto_if_unset FLAG_FORCE_FINALE_GOT_CHARM, ForceStadium_Release
-LeeThrone_RevealRift:
-    msgbox LeeThrone_ForceRiftText, MSGBOX_DEFAULT
-    setflag FLAG_FORCE_TIME_RIFT_OPEN
+    goto_if_unset FLAG_FORCE_TIME_RIFT_OPEN, ForceFinale_Enter
 LeeThrone_GoHome:
     msgbox LeeThrone_TravelText, MSGBOX_YESNO
     goto_if_ne VAR_RESULT, YES, ForceStadium_Release
@@ -172,12 +164,12 @@ LeeThrone_ThreatText:
     .string "to how I want it to be$"
 LeeThrone_RanAwayText:
     .string "Lee ran away.$"
-LeeThrone_ForceRiftText:
+LeeThrone_ForceRiftText::
     .string "Light: You have done something\n"
     .string "for all realms in need.\p"
     .string "Yet you do not have all ROBOMON.\n"
     .string "We will give you something$"
-LeeThrone_TravelText:
+LeeThrone_TravelText::
     .string "The Forces opened up a Time Rift\n"
     .string "in the scientists' room behind\l"
     .string "Prof. Wem's lab!\p"

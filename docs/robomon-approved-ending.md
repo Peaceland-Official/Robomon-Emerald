@@ -1,6 +1,6 @@
 # ROBOMON — Approved Ending: The Betrayal of Lee
 
-Status: **User-approved story canon, not yet implemented or gameplay-tested**. Approved November 7, 2026. Preserve dialogue wording; wrap lines only for GBA textboxes. Lee's six-member ROBOMON team is confirmed below; do not invent moves, abilities, held items, Force roster, character artwork, or unspecified NPC dialogue.
+Status: **User-approved story canon**, with the victory sequence clarified December 9, 2026. Preserve dialogue wording; wrap lines only for GBA textboxes. Lee's six-member ROBOMON team is confirmed below; do not invent moves, abilities, held items, Force roster, character artwork, or unspecified NPC dialogue.
 
 ## Jaden, secretly Lee
 After the player saves MiningVille, they first meet Jaden. Jaden appears friendly, offers occasional useful journey items at selected locations, and does **not** follow the player. His identity as Lee must remain secret until the castle reveal.
@@ -16,7 +16,7 @@ The WORLD MAP cursor must navigate freely between **every world-map location** i
 After the player returns from catching all Forces, Jaden is waiting:
 > Jaden: “Hey! I can’t believe you actually did it! You should go fight Lee now! Here’s the map to his castle!”
 
-He gives the player a map to **Lee's Castle**. Exact meeting location still to be determined from existing story context.
+He gives the player a map to **Lee's Castle** in Etty. Catching Death fades to black and returns the player to Etty to meet Jaden; the Forces’ circle and Time Rift are not unlocked yet.
 
 ## Lee's Castle — throne-room betrayal
 When the player enters, **Jaden faces away from the player toward his throne, wearing his Jaden outfit**. He speaks without turning:
@@ -56,13 +56,15 @@ Lee continues:
 Then:
 > “Lee ran away”
 
-Animate Lee running away, followed by the classic fade-out/fade-in transition. Lee remains a potential future antagonist.
+Animate Lee running away. After defeating Lee, fade to black and show all ten Forces standing in a circle around the player. Light and Nature address the player. The Forces open the gold Time Rift in the separate scientists’ room reached through the small back door in Prof. Wem’s lab. Offer Yes/No travel: Yes goes directly to the scientists’ room; No returns to the castle and leaves the Rift open.
+
+Defeating Lee completes the main story. Robodex completion and optional shiny hunting are postgame activities. A reward for collecting every ROBOMON is planned but undecided; do not grant a placeholder reward.
 
 ## Return to Etty — celebration
 After defeating Lee, when the player returns to **Etty**, everyone is waiting in the town square to celebrate. **Professor Wem, Mom, and other relevant story characters** are present, each with distinct congratulatory dialogue, in the spirit of:
 > “WELL DONE! YOU DID IT! YOU SAVED US ALL!”
 
-**Male player Riku:** Yuto appears. **Female player Mei:** Yuna appears. **Never both** for this conditional slot. Exact individual NPC lines and cast beyond those named remain to be decided.
+The townspeople have different congratulatory lines and should leave the paths open.
 
 ## Implementation safeguards
-This is a **saved design specification**, not a claim that the ROM already contains the ending. Preserve existing Etty/MiningVille/Factory/Controller content, approved user art, and ROBOMON's no-music, no-magic, no-romance rules. Use CircleCI, not GitHub Actions; verify gameplay in mGBA before marking features complete.
+Preserve existing Etty/MiningVille/Factory/Controller content, approved user art, and ROBOMON's no-music, no-magic, no-romance rules. Use GitHub Actions for repository builds, and verify gameplay in mGBA before marking features complete.

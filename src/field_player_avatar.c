@@ -27,6 +27,7 @@
 #include "constants/field_effects.h"
 #include "constants/items.h"
 #include "constants/layouts.h"
+#include "constants/map_types.h"
 #include "pokemon.h"
 #include "constants/moves.h"
 #include "constants/songs.h"
@@ -607,6 +608,45 @@ static void PlayerNotOnBikeTurningInPlace(u8 direction, u16 heldKeys)
     PlayerTurnInPlace(direction);
 }
 
+static bool8 IsMetalFootstepTile(u16 tile)
+{
+    switch (gMapHeader.mapLayoutId)
+    {
+    case LAYOUT_ETTY_FACTORY:
+    case LAYOUT_FORCE_TECHNOLOGY_STADIUM:
+        return TRUE;
+    case LAYOUT_WEM_RESEARCH_ANNEX:
+        return tile == 683 || tile == 689;
+    case LAYOUT_LEE_CASTLE_ENTRANCE:
+    case LAYOUT_LEE_THRONE:
+        return tile >= 514 && tile <= 517;
+    default:
+        return FALSE;
+    }
+}
+
+static void PlayPlayerFootstep(u8 direction)
+{
+    const struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
+    s16 x = player->currentCoords.x;
+    s16 y = player->currentCoords.y;
+    u16 song;
+
+    MoveCoords(direction, &x, &y);
+    // Native splash and log effects already play their own footsteps.
+    if (MetatileBehavior_IsPuddle(MapGridGetMetatileBehaviorAt(x, y))
+     || MetatileBehavior_IsPacifidlogLog(MapGridGetMetatileBehaviorAt(x, y)))
+        return;
+    if (IsMetalFootstepTile(MapGridGetMetatileIdAt(x, y)))
+        song = SE_ROBOMON_STEP_METAL_A + ((x + y) & 1);
+    else if (gMapHeader.mapType == MAP_TYPE_INDOOR)
+        song = SE_ROBOMON_STEP_WOOD_A + ((x + y) & 1);
+    else
+        song = SE_ROBOMON_STEP_GROUND_A + ((x + y) & 1);
+
+    PlaySE(song);
+}
+
 static void PlayerNotOnBikeMoving(u8 direction, u16 heldKeys)
 {
     u8 collision = CheckForPlayerAvatarCollision(direction);
@@ -659,6 +699,8 @@ static void PlayerNotOnBikeMoving(u8 direction, u16 heldKeys)
 
     // Robomon: walking-only player movement. Holding B does not run.
     gPlayerAvatar.flags &= ~PLAYER_AVATAR_FLAG_DASH;
+    if (gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_ON_FOOT)
+        PlayPlayerFootstep(direction);
     PlayerWalkNormal(direction);
 }
 

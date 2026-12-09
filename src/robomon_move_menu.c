@@ -82,6 +82,17 @@ static void AddUnlockedMove(u16 move)
     sMoveMenu.moves[sMoveMenu.count++] = move;
 }
 
+#include "data/pokemon/robomon_bonus_moves.h"
+
+static void AddBonusMoves(const struct RobomonBonusMove *pool, u8 count, u8 level)
+{
+    u8 i;
+
+    for (i = 0; i < count; i++)
+        if (pool[i].level <= level)
+            AddUnlockedMove(pool[i].move);
+}
+
 static void AddSpeciesMoves(u16 species, u16 maxLevel, u8 *visited)
 {
     const u16 *entry;
@@ -110,10 +121,26 @@ static void GetUnlockedMoves(void)
 {
     struct Pokemon *mon = &gPlayerParty[sMoveMenu.partySlot];
     u8 visited[NUM_SPECIES] = {0};
+    u16 species = GetMonData(mon, MON_DATA_SPECIES_OR_EGG);
+    u8 level = GetMonData(mon, MON_DATA_LEVEL);
     u8 slot;
 
     sMoveMenu.count = 0;
-    AddSpeciesMoves(GetMonData(mon, MON_DATA_SPECIES), GetMonData(mon, MON_DATA_LEVEL), visited);
+    if (species == SPECIES_NONE || species == SPECIES_EGG || species >= NUM_SPECIES)
+        return;
+
+    AddSpeciesMoves(species, level, visited);
+    if (IsRobomonSpecies(species))
+    {
+        u8 type1 = gSpeciesInfo[species].types[0];
+        u8 type2 = gSpeciesInfo[species].types[1];
+
+        if (type1 < NUMBER_OF_MON_TYPES)
+            AddBonusMoves(sRobomonTypeMoves[type1], ARRAY_COUNT(sRobomonTypeMoves[0]), level);
+        if (type2 != type1 && type2 < NUMBER_OF_MON_TYPES)
+            AddBonusMoves(sRobomonTypeMoves[type2], ARRAY_COUNT(sRobomonTypeMoves[0]), level);
+        AddBonusMoves(sRobomonUtilityMoves, ARRAY_COUNT(sRobomonUtilityMoves), level);
+    }
 
     for (slot = 0; slot < MAX_MON_MOVES; slot++)
         AddUnlockedMove(GetMonData(mon, MON_DATA_MOVE1 + slot));

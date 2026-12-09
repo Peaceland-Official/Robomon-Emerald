@@ -2273,7 +2273,6 @@ static const u8 sText_CorruptedHunter[] = _("The Hunter");
 static const u8 sText_CorruptedPincer[] = _("The Pincer");
 static const u8 sText_CorruptedFlyer[] = _("The Flyer");
 static const u8 sText_CorruptedAirBiter[] = _("The Air Biter");
-static const u8 sText_CorruptedCorruptedSkeleton[] = _("Skeleton of the Corrupted One");
 static const u8 sText_CorruptedCorruptedOne[] = _("The Corrupted One");
 static const u8 sText_DesertSage[] = _("Sage");
 static const u8 sText_DesertSageClaw[] = _("SageClaw");
@@ -2352,7 +2351,6 @@ static const struct
     {NATIONAL_DEX_PINCER, 92, 0, sText_CorruptedPincer, NULL},
     {NATIONAL_DEX_FLYER, 93, 0, sText_CorruptedFlyer, NULL},
     {NATIONAL_DEX_AIR_BITER, 94, 0, sText_CorruptedAirBiter, NULL},
-    {NATIONAL_DEX_CORRUPTED_SKELETON, 110, 0, sText_CorruptedCorruptedSkeleton, NULL},
     {NATIONAL_DEX_CORRUPTED_ONE, 113, 0, sText_CorruptedCorruptedOne, NULL},
     {NATIONAL_DEX_SAGE, 86, 0, sText_DesertSage, sDexText_DesertSage},
     {NATIONAL_DEX_SAGECLAW, 87, 0, sText_DesertSageClaw, sDexText_DesertSageClaw},

@@ -14,7 +14,6 @@ CorruptedRealm_Exit::
 
 CorruptedRealm_Inspect::
     lockall
-    setflag FLAG_CORRUPTED_DEX_SEEN_CORRUPTED_SKELETON
     goto_if_set FLAG_CORRUPTED_BOSS_CAUGHT, CorruptedRealm_Caught
     goto_if_unset FLAG_CORRUPTED_DEX_CAUGHT_WALKER, CorruptedRealm_NotReady
     goto_if_unset FLAG_CORRUPTED_DEX_CAUGHT_CRAWLER, CorruptedRealm_NotReady

@@ -89,7 +89,7 @@ static const u8 sCheatInvalidMon[] = _("Choose a ROBOMON below Lv100.");
 
 static const u8 sCheatCorruptedWrongRealm[] = _("Use this cheat only in the\nCorrupted Realm.");
 static const u8 sCheatCorruptedReceived[] = _("Corrupted ROBOMON received!\nCheck your party and Box.");
-static const u8 sCheatCorruptedAlreadyOwned[] = _("You already have all eight\nCorrupted ROBOMON.");
+static const u8 sCheatCorruptedAlreadyOwned[] = _("You already have all six\nCorrupted ROBOMON.");
 static const u8 sCheatCorruptedStorageFull[] = _("Free up space in your party\nor Box first.");
 static const u8 sCheatCorruptedGiveFailed[] = _("Couldn't give every ROBOMON.\nCheck your party and Box.");
 
@@ -371,7 +371,6 @@ static bool8 TpOwnsSpecies(u16 species)
 
 static void GiveCorruptedRoster(void)
 {
-    enum { CORRUPTED_WILD_COUNT = 6 };
     static const struct { u16 species; u8 level; } roster[] =
     {
         {SPECIES_WALKER, 60},
@@ -380,8 +379,6 @@ static void GiveCorruptedRoster(void)
         {SPECIES_PINCER, 60},
         {SPECIES_FLYER, 60},
         {SPECIES_AIR_BITER, 60},
-        {SPECIES_CORRUPTED_SKELETON, 60},
-        {SPECIES_CORRUPTED_ONE, 90},
     };
     bool8 missing[ARRAY_COUNT(roster)] = {0};
     u8 i, needed = 0;
@@ -435,7 +432,7 @@ static void GiveCorruptedRoster(void)
     // Register only the six normal Corrupted wild species required by the
     // challenge. This also repairs an earlier cheat grant on re-use, but
     // never awards the boss capture or alters portal/story flags.
-    for (i = 0; i < CORRUPTED_WILD_COUNT; i++)
+    for (i = 0; i < ARRAY_COUNT(roster); i++)
         GetSetPokedexFlag(SpeciesToNationalPokedexNum(roster[i].species), FLAG_SET_CAUGHT);
     ShowCheatResult(needed ? sCheatCorruptedReceived : sCheatCorruptedAlreadyOwned);
 }
@@ -693,7 +690,7 @@ static void Task_SelectTpRealm(u8 taskId)
 
 static void OpenTpRealmMenu(void)
 {
-    struct WindowTemplate window = {0, 2, 1, 17, 18, 15, 0x139};
+    struct WindowTemplate window = {0, 2, 1, 17, 18, 15, 1};
     struct ListMenuTemplate list = {0};
     u8 taskId = CreateTask(Task_SelectTpRealm, 80);
     u8 windowId = AddWindow(&window);
@@ -778,7 +775,7 @@ static void Task_SelectRobomonCheat(u8 taskId)
     if (choice == LIST_NOTHING_CHOSEN)
         return;
     DestroyListMenuTask(gTasks[taskId].data[0], NULL, NULL);
-    ClearStdWindowAndFrame(gTasks[taskId].data[1], TRUE);
+    ClearStdWindowAndFrameToTransparent(gTasks[taskId].data[1], FALSE);
     RemoveWindow(gTasks[taskId].data[1]);
     DestroyTask(taskId);
     if (choice == CHEAT_TPANYWHERE)
@@ -816,7 +813,7 @@ static void Task_SelectRobomonCheat(u8 taskId)
 
 void OpenRobomonCheatEntry(void)
 {
-    struct WindowTemplate window = {0, 2, 1, 17, 18, 15, 0x139};
+    struct WindowTemplate window = {0, 2, 1, 17, 18, 15, 1};
     struct ListMenuTemplate list = {0};
     u8 taskId = CreateTask(Task_SelectRobomonCheat, 80);
     u8 windowId = AddWindow(&window);

@@ -1,5 +1,25 @@
 ForceCreationStadium_MapScripts::
+    map_script MAP_SCRIPT_ON_LOAD, ForceCreation_RestoreCaptured
     .byte 0
+
+ForceCreation_RestoreCaptured:
+    call_if_set FLAG_FORCE_STADIUM_CAUGHT_CREATION, ForceCreation_DrawCaptured
+    end
+
+@ Captured tiles installed by tools/build_force_capture_portals.py.
+ForceCreation_DrawCaptured:
+    setmetatile 8, 0, 534, TRUE
+    setmetatile 9, 0, 535, TRUE
+    setmetatile 7, 1, 536, FALSE
+    setmetatile 8, 1, 537, FALSE
+    setmetatile 9, 1, 538, FALSE
+    setmetatile 7, 2, 539, FALSE
+    setmetatile 8, 2, 540, FALSE
+    setmetatile 9, 2, 541, FALSE
+    setmetatile 7, 3, 542, FALSE
+    setmetatile 8, 3, 543, TRUE
+    setmetatile 9, 3, 544, FALSE
+    return
 
 ForceCreation_Encounter::
     lockall
@@ -8,7 +28,7 @@ ForceCreation_Encounter::
     msgbox ForceStadium_Challenge, MSGBOX_YESNO
     goto_if_ne VAR_RESULT, YES, ForceStadium_Release
     closemessage
-    setwildbattle SPECIES_FORCE_CREATION, 97, ITEM_NONE
+    setwildbattle SPECIES_FORCE_CREATION, 100, ITEM_NONE
     dowildbattle
     specialvar VAR_RESULT, GetBattleOutcome
     goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, ForceCreation_Caught
@@ -19,6 +39,8 @@ ForceCreation_Encounter::
 
 ForceCreation_Caught:
     setflag FLAG_FORCE_STADIUM_CAUGHT_CREATION
+    call ForceCreation_DrawCaptured
+    special DrawWholeMapView
     msgbox ForceStadium_PathOpenText, MSGBOX_DEFAULT
     goto ForceStadium_Release
 

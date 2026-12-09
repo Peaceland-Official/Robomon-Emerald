@@ -575,7 +575,9 @@ void PlayBGM(u16 songNum)
 
 void PlaySE(u16 songNum)
 {
-    m4aSongNumStart(songNum);
+    // Keep the red HP bar, but do not start the looping low-health alarm.
+    if (songNum != SE_LOW_HEALTH)
+        m4aSongNumStart(songNum);
 }
 
 void PlaySE12WithPanning(u16 songNum, s8 pan)

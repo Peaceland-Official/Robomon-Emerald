@@ -109,6 +109,9 @@ void m4aSoundMain(void)
 // the ordinary sound effects. Some cutscenes play those songs via PlaySE.
 static u16 GetAudibleSong(u16 song)
 {
+    // ROBOMON's footsteps are appended after the original song table.
+    if (song >= SE_ROBOMON_STEP_GROUND_A && song <= SE_ROBOMON_STEP_WOOD_B)
+        return song;
     return song >= MUS_LITTLEROOT_TEST ? MUS_DUMMY : song;
 }
 

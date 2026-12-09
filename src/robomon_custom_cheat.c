@@ -217,7 +217,9 @@ static void ShowPage(struct Task *task, u8 page)
 static void CloseCustomWindow(u8 taskId)
 {
     u8 window = gTasks[taskId].tWindow;
-    ClearStdWindowAndFrame(window, TRUE);
+    // The next screen uploads its own tilemap. Do not queue a copy
+    // from pixels that RemoveWindow frees immediately.
+    ClearStdWindowAndFrameToTransparent(window, FALSE);
     RemoveWindow(window);
     Free(sSpeciesItems);
     sSpeciesItems = NULL;
@@ -344,7 +346,8 @@ static void Task_CustomRobomon(u8 taskId)
 
 void OpenRobomonCustomCheat(void)
 {
-    struct WindowTemplate window = {0, 1, 1, 28, 18, 15, 0x139};
+    // Keep menu tiles below the dialogue window and BG1/BG2 tilemaps.
+    struct WindowTemplate window = {0, 1, 1, 24, 16, 15, 1};
     u8 taskId;
     struct Task *task;
     if (!BuildSpeciesMenu())

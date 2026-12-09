@@ -1,5 +1,26 @@
 ForceLifeStadium_MapScripts::
+    map_script MAP_SCRIPT_ON_LOAD, ForceLife_RestoreCaptured
     .byte 0
+
+ForceLife_RestoreCaptured:
+    call_if_set FLAG_FORCE_STADIUM_CAUGHT_LIFE, ForceLife_DrawCaptured
+    end
+
+@ Captured tiles installed by tools/build_force_capture_portals.py.
+ForceLife_DrawCaptured:
+    setmetatile 6, 1, 540, FALSE
+    setmetatile 7, 1, 541, FALSE
+    setmetatile 8, 1, 542, FALSE
+    setmetatile 9, 1, 543, FALSE
+    setmetatile 10, 1, 540, FALSE
+    setmetatile 7, 2, 544, FALSE
+    setmetatile 8, 2, 545, FALSE
+    setmetatile 9, 2, 546, FALSE
+    setmetatile 10, 2, 540, FALSE
+    setmetatile 7, 3, 547, FALSE
+    setmetatile 8, 3, 548, TRUE
+    setmetatile 9, 3, 549, FALSE
+    return
 
 ForceLife_Encounter::
     lockall
@@ -11,7 +32,7 @@ ForceLife_Encounter::
     msgbox ForceStadium_Challenge, MSGBOX_YESNO
     goto_if_ne VAR_RESULT, YES, ForceStadium_Release
     closemessage
-    setwildbattle SPECIES_FORCE_LIFE, 99, ITEM_NONE
+    setwildbattle SPECIES_FORCE_LIFE, 100, ITEM_NONE
     dowildbattle
     specialvar VAR_RESULT, GetBattleOutcome
     goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, ForceLife_Caught
@@ -22,6 +43,8 @@ ForceLife_Encounter::
 
 ForceLife_Caught:
     setflag FLAG_FORCE_STADIUM_CAUGHT_LIFE
+    call ForceLife_DrawCaptured
+    special DrawWholeMapView
     msgbox ForceStadium_PathOpenText, MSGBOX_DEFAULT
     goto ForceStadium_Release
 
