@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
-"""Rebuild the native Force stadium maps from the user's numbered PNGs."""
+"""Build the Force stadiums from reusable 16x16 GBA terrain tiles."""
 from pathlib import Path
 from PIL import Image, ImageDraw
 import argparse, json, random, struct
-import numpy as np
-from scipy import ndimage
 
 ROOT=Path(__file__).resolve().parents[1]
 STAGES=('Light','Darkness','Nature','Technology','Chaos','Peace','Creation','Destruction','Life','Death')
@@ -43,123 +41,193 @@ def make_palette(theme):
             blend(mark,(5,4,8),0.58),mark,blend(mark,(255,255,255),0.40),(15,11,18),
             portal,blend(portal,(8,3,12),0.60),pa,blend(pa,(255,255,255),0.58)]
 
-def artwork(path,canvas,index,pal):
-    # Isolate connected hand-drawn marks and retain their orientation and
-    # relative position. Flood-fill enclosed spaces to add pixel-art color
-    # without altering the silhouettes supplied by the author.
-    source=np.array(Image.open(path).convert('RGB').resize((256,256),Image.Resampling.LANCZOS))
-    black=source.min(axis=2)<160
-    labels,_=ndimage.label(black,structure=np.ones((3,3)))
-    zones=ndimage.find_objects(labels)
-    centered=[]
-    for j,s in enumerate(zones,1):
-        if s is None: continue
-        count=int((labels[s]==j).sum())
-        cx=(s[1].start+s[1].stop)/2
-        if 90<cx<152 and s[0].start<28 and s[0].stop-s[0].start>35:
-            centered.append((count,j,s))
-    assert centered, f'No original portal in {path}'
-    _,p_id,portal=max(centered)
-    for j,s in enumerate(zones,1):
-        if s is None or j==p_id:continue
-        outline=(labels[s]==j)
-        count=outline.sum()
-        if count<38: continue
-        # Preserve internal markings (Technology digits, Chaos's face,
-        # Creation's doors and Death's eye sockets) enclosed by this mark.
-        enclosed=ndimage.binary_fill_holes(outline)
-        mark=np.zeros(outline.shape,dtype=np.uint8)
-        mark[enclosed]=9
-        mark[black[s] & enclosed]=8
-        mark[outline]=8
-        if index==3:
-            mark[:]=0
-            mark[outline]=10
-        w=s[1].stop-s[1].start
-        h=s[0].stop-s[0].start
-        scale=0.61
-        dest=(max(3,round(w*scale)),max(3,round(h*scale)))
-        mask_img=Image.fromarray(mark,'P').resize(dest,Image.Resampling.NEAREST)
-        mid_x=(s[1].start+s[1].stop)/2
-        mid_y=(s[0].start+s[0].stop)/2
-        x=round(22+mid_x*0.89-dest[0]/2)
-        y=round(21+mid_y*0.63-dest[1]/2)
-        # Keep the reach point and center walking lane comfortably readable.
-        if x<CENTER*16+21 and x+dest[0]>(CENTER-1)*16+6:
-            x = min(x,(CENTER-1)*16+4-dest[0]) if mid_x<128 else max(x,(CENTER+1)*16+5)
-        mask_img.putpalette(canvas.getpalette())
-        coverage=Image.fromarray((np.asarray(mask_img)!=0).astype(np.uint8)*255,'L')
-        canvas.paste(mask_img,(x,y),coverage)
+# These are tile placements, not paths traced from raster sketches.
+# Repeated motifs retain each stadium's landmarks and keep the center lane clear.
+MOTIFS=(
+    ((3,3,'slab'),(13,4,'slab'),(4,6,'spark'),(3,9,'spire'),(13,9,'slab'),(11,10,'lamp')),
+    ((3,3,'spire'),(5,3,'spire'),(12,4,'hook'),(14,3,'spire'),(3,8,'spire'),(5,9,'spire'),(13,8,'crystal')),
+    ((3,3,'bush'),(13,3,'bush'),(3,7,'tree'),(13,8,'tree'),(5,10,'root'),(11,10,'root')),
+    ((3,3,'one'),(13,3,'zero'),(3,8,'zero'),(13,7,'one'),(5,10,'one'),(13,10,'zero')),
+    ((3,3,'vent'),(13,3,'horn'),(3,7,'horn'),(4,8,'horn'),(12,9,'horn'),(13,9,'horn')),
+    ((3,3,'tree'),(13,4,'crystal'),(12,5,'crystal'),(3,8,'crystal'),(12,9,'crystal')),
+    ((3,3,'house'),(13,3,'house'),(3,6,'house'),(13,6,'house'),(3,9,'house'),(13,9,'house')),
+    ((3,3,'ruin'),(13,4,'hook'),(3,8,'slab'),(13,8,'ruin'),(5,10,'rubble'),(14,10,'rubble')),
+    ((3,3,'tree'),(13,3,'bush'),(3,7,'bush'),(13,7,'tree'),(4,10,'flower'),(11,9,'flower')),
+    ((3,4,'rubble'),(13,3,'bone'),(13,6,'skull'),(3,7,'horn'),(4,9,'bone'),(13,10,'bone')),
+)
 
-    # Convert the actual oval/marks, rather than replacing all ten portals
-    # with a recolored common sprite. Lowest palette values form outlines.
-    src=source[portal]
-    mask=ndimage.binary_fill_holes(labels[portal]==p_id)
-    mark=np.zeros(mask.shape,dtype=np.uint8)
-    raw=np.int32(src)
-    candidates=np.int32([pal[i] for i in (11,12,13,14,15)])
-    closest=np.argmin(((raw[:,:,None,:]-candidates[None,None,:,:])**2).sum(axis=3),axis=2)
-    mark[mask]=np.array([11,12,13,14,15],dtype=np.uint8)[closest[mask]]
-    # Restrict expression width/height to the originally tall slim ovals.
-    ratio=(portal[1].stop-portal[1].start)/(portal[0].stop-portal[0].start)
-    portal_size=(max(10,min(21,round(45*ratio))),39)
-    portal_img=Image.fromarray(mark,'P').resize(portal_size,Image.Resampling.NEAREST)
-    x=CENTER*16+8-portal_size[0]//2
-    y=20
-    d=ImageDraw.Draw(canvas)
-    d.ellipse((CENTER*16-8,55,CENTER*16+23,66),fill=7,outline=5)
-    d.ellipse((CENTER*16-2,57,CENTER*16+17,63),fill=6)
-    portal_img.putpalette(canvas.getpalette())
-    coverage=Image.fromarray((np.asarray(portal_img)!=0).astype(np.uint8)*255,'L')
-    canvas.paste(portal_img,(x,y),coverage)
+def terrain(tile, index, variant):
+    d=ImageDraw.Draw(tile)
+    stroke=d.line
+    fill=d.rectangle
+    poly=d.polygon
+    if index==3:  # Circuit flooring
+        stroke([(0,4),(5,4),(8,7),(15,7)],fill=3)
+        stroke([(3,0),(3,3),(5,5)],fill=8)
+        fill((10,10,11,11),fill=2)
+    elif index in (2,8):  # Small tufts and pebbles
+        for x,y in ((2,4),(10,8),(6,13)):
+            x=(x+variant*3)%14
+            stroke([(x,y),(x+1,y+1),(x+2,y-1)],fill=2)
+            d.point((x+1,y+2),fill=3)
+    elif index in (1,4,7,9):
+        x=2+3*variant
+        stroke([(x,5),(x+2,6),(x+2,9),(x+5,12)],fill=3)
+        d.point((x+5,11),fill=2)
+        if index==4 and variant==2: d.point((x+2,8),fill=8)
+    else:
+        stroke([(0,7),(7,7),(7,0)],fill=3)
+        stroke([(0,15),(12,15),(12,8)],fill=3)
+        stroke([(1,8),(5,8)],fill=2)
+        d.point((10,4),fill=2)
 
-def build(index,stage,source):
+def prop(tile, kind, half=0):
+    d=ImageDraw.Draw(tile)
+    r=d.rectangle
+    l=d.line
+    p=d.polygon
+    e=d.ellipse
+    if kind in ('spire','crystal','horn','hook'):
+        pts={'spire':[(2,13),(5,8),(6,3),(8,6),(9,1),(13,10),(14,13)],
+             'crystal':[(3,12),(5,5),(9,1),(13,6),(12,12),(8,14)],
+             'horn':[(1,13),(4,9),(5,2),(8,9),(11,7),(13,2),(14,13)],
+             'hook':[(2,13),(7,10),(9,6),(7,4),(5,5),(6,2),(11,2),(14,5),(12,11),(8,14)]}[kind]
+        p([(2,14),(5,11),(13,11),(15,14),(12,15),(4,15)],fill=7)
+        p(pts, fill=8, outline=4)
+        l(pts[:3],fill=9)
+        p([(7,12),(9,4),(11,9),(10,12)],fill=5)
+        l([(8,10),(9,7)],fill=10)
+    elif kind in ('bush','tree','root','flower'):
+        e((1,12,14,15),fill=7)
+        if kind in ('tree','root'):
+            p([(5,14),(7,6),(9,6),(11,14),(8,12),(6,14)],fill=4)
+            l([(7,13),(8,8)],fill=6)
+        if kind in ('tree','bush'):
+            y=1 if kind=='tree' else 5
+            p([(1,y+5),(3,y+2),(5,y+2),(7,y),(11,y+1),(12,y+3),(14,y+5),(13,y+8),(4,y+9),(2,y+8)],fill=5,outline=4)
+            l([(3,y+5),(5,y+3),(8,y+3),(9,y+1)],fill=9)
+            l([(5,y+7),(9,y+7),(11,y+5)],fill=6)
+        if kind=='flower':
+            l([(7,13),(8,6)],fill=5)
+            p([(4,12),(3,9),(7,10)],fill=9)
+            for x,y in ((8,3),(5,6),(11,6),(8,8)):
+                r((x-1,y-1,x+1,y+1),fill=10)
+            r((7,5,9,7),fill=14)
+    elif kind in ('slab','ruin','rubble','house'):
+        if kind=='house':
+            r((3,9,12,14),fill=8,outline=4)
+            p([(1,9),(6,3),(11,3),(14,9),(12,10),(2,10)],fill=5,outline=4)
+            l([(3,8),(7,4),(10,4)],fill=10)
+            r((7,10,9,14),fill=11); d.point((8,12),fill=14)
+        elif kind=='rubble':
+            for x,y in ((4,10),(10,7),(11,12)):
+                p([(x-2,y),(x,y-2),(x+2,y),(x+1,y+1),(x-2,y+1)],fill=5)
+                d.point((x,y-1),fill=10)
+        else:
+            shape=[(1,12),(3,6),(10,4),(14,5),(13,12),(10,14),(3,14)]
+            p(shape,fill=8,outline=4)
+            p(shape[:5]+[(9,11),(2,11)],fill=5,outline=4)
+            l([(3,8),(4,7),(10,5),(12,6)],fill=9)
+            l([(7,7),(8,8),(10,8),(11,10)],fill=8)
+            if kind=='ruin': r((5,9,6,12),fill=11)
+    elif kind in ('zero','one','vent','skull','bone'):
+        if kind in ('zero','one','vent'):
+            r((2,3,13,13),fill=4,outline=8)
+            r((3,4,12,11),fill=11,outline=5)
+            if kind=='zero':
+                r((6,5,9,10),outline=14)
+                d.point((7,5),fill=15)
+            elif kind=='one':
+                l([(6,7),(8,5),(8,10)],fill=14)
+                l([(6,10),(10,10)],fill=14)
+            else:
+                for x,y in ((5,6),(9,6),(6,9)):
+                    l([(x,y),(x+1,y)],fill=9)
+        elif kind=='bone':
+            l([(4,11),(11,5)],fill=4,width=5)
+            l([(4,11),(11,5)],fill=9,width=2)
+            e((2,9,5,13),fill=10,outline=8)
+            e((10,3,13,7),fill=10,outline=8)
+        else:
+            p([(2,6),(4,3),(10,2),(13,5),(13,9),(10,11),(10,14),(5,14),(5,11),(2,9)],fill=9,outline=4)
+            l([(4,5),(5,4),(9,3)],fill=10)
+            r((4,7,6,9),fill=11);r((9,7,11,9),fill=11)
+            l([(7,12),(7,14)],fill=8)
+    elif kind in ('spark','lamp'):
+        if kind=='lamp':
+            r((3,12,12,14),fill=4)
+            r((6,6,9,12),fill=5)
+        p([(8,2),(9,5),(12,6),(9,7),(8,11),(7,7),(4,6),(7,5)],fill=14)
+        d.point((8,6),fill=15)
+
+def build(index,stage):
     pal=make_palette(THEMES[index])
-    rng=random.Random(3421+index)
     img=Image.new('P',(WIDTH*16,HEIGHT*16),1)
     im_palette=[channel for pixel in pal for channel in pixel]
     img.putpalette(im_palette+[0]*(768-len(im_palette)))
-    draw=ImageDraw.Draw(img)
-    # Repeat a few small stone patterns. Keep final atlas inside GBA limits.
-    patches=[]
-    for k in range(4):
-        patch=Image.new('P',(16,16),1);pd=ImageDraw.Draw(patch)
-        for i in range(8):
-            x,y=rng.randrange(16),rng.randrange(16)
-            pd.point((x,y),fill=2)
-            if i%3==0 and x<15:pd.point((x+1,y),fill=2)
-        pd.line((0,15,15,15),fill=3)
-        patches.append(patch)
+    def tile(kind,x,y):
+        t=Image.new('P',(16,16),1)
+        t.putpalette(img.getpalette())
+        d=ImageDraw.Draw(t)
+        stone=kind in ('wall','pillar','edge')
+        terrain(t,index,0 if kind!='field' else (x+2*y+x*y)%4)
+        if stone:
+            d.rectangle((0,0,15,15),fill=7)
+            d.rectangle((1,1,14,13),fill=4)
+            d.line((1,1,14,1),fill=6)
+            d.line((2,12,13,12),fill=5)
+            d.line((0,14,15,14),fill=11)
+            if kind=='pillar':
+                d.rectangle((4,2,11,11),fill=5,outline=8)
+                d.line((5,3,5,10),fill=6)
+                d.rectangle((6,4,9,8),fill=12,outline=8)
+                d.point((7,5),fill=14)
+        if kind=='lane':
+            d.rectangle((0,0,15,15),fill=2)
+            if x==7 or x==9:
+                b=0 if x==7 else 15
+                d.line((b,0,b,15),fill=4)
+                b=1 if x==7 else 14
+                d.line((b,0,b,15),fill=6)
+            d.line((2,15,13,15),fill=1)
+            if x==8 and y%2==0:
+                d.polygon([(8,5),(10,8),(8,11),(6,8)],fill=5)
+        if kind=='seats':
+            d.rectangle((0,1,15,13),fill=7)
+            d.rectangle((1,2,14,6),fill=5,outline=4)
+            d.rectangle((2,8,13,12),fill=8,outline=4)
+            d.line((2,2,13,2),fill=6)
+            d.line((3,8,12,8),fill=5)
+        img.paste(t,(x*16,y*16))
+    # Reusable wall, ring bleacher, floor, and runner metatiles.
     for y in range(HEIGHT):
         for x in range(WIDTH):
-            img.paste(patches[(x+3*y+(x*y)%7)%4],(x*16,y*16))
-    # Decorative architecture: sub-tile border relief evokes a stadium
-    # courtyard without breaking the paths up to the Force or back home.
-    draw.rectangle((0,0,271,207),outline=7,width=7)
-    draw.rectangle((7,7,264,200),outline=5,width=2)
-    draw.rectangle((10,10,261,197),outline=4,width=2)
-    draw.rectangle((14,14,257,193),outline=6,width=1)
-    for y in (1,4,7,10):
-        for x in (0,WIDTH-1):
-            px,py=x*16,y*16
-            draw.rectangle((px+4,py+2,px+11,py+13),fill=4,outline=5)
-            draw.line((px+6,py+3,px+6,py+12),fill=6)
-    for x in range(3,WIDTH-2,3):
-        draw.line((x*16+1,8,x*16+14,8),fill=6)
-        draw.line((x*16+1,199,x*16+14,199),fill=6)
-    # Subtle center runner, with an unobstructed route of at least three tiles.
-    draw.line((111,68,111,184),fill=4)
-    draw.line((160,68,160,184),fill=4)
-    for y in range(74,181,14):
-        draw.line((113,y,116,y+3,113,y+6),fill=5)
-        draw.line((158,y,155,y+3,158,y+6),fill=5)
-    artwork(source,img,index,pal)
-    # A doorway back to the hub is distinct from the original challenge oval.
-    cx=WIDTH*8
-    draw.rectangle((cx-8,190,cx+8,205),fill=4,outline=5)
-    draw.ellipse((cx-6,191,cx+6,205),fill=7,outline=14,width=2)
-    draw.ellipse((cx-3,194,cx+3,202),fill=13,outline=5)
-    draw.point((cx,198),fill=15)
+            rim=x in (0,WIDTH-1) or y in (0,HEIGHT-1)
+            kind=('pillar' if (x+y)%3==0 else 'wall') if rim else 'seats' if ((y==1 or y==11) and 2<=x<=14 and not 6<=x<=10) else 'lane' if 7<=x<=9 and y>=4 else 'field'
+            tile(kind,x,y)
+    prop_positions={(x,y) for x,y,kind in MOTIFS[index] if kind not in ('spark','root','rubble','flower','zero','one')}
+    for x,y,kind in MOTIFS[index]:
+        t=img.crop((x*16,y*16,x*16+16,y*16+16))
+        prop(t,kind)
+        img.paste(t,(x*16,y*16))
+    # Pixel-built portal, consistent teleporter silhouette and ten distinct cores.
+    d=ImageDraw.Draw(img)
+    cx=CENTER*16+8
+    d.rectangle((cx-20,45,cx+19,57),fill=4,outline=5)
+    d.rectangle((cx-15,54,cx+14,59),fill=5,outline=8)
+    d.line((cx-13,55,cx+12,55),fill=6)
+    d.polygon([(cx-10,50),(cx-10,34),(cx-7,27),(cx-3,24),(cx+3,24),(cx+7,27),(cx+10,34),(cx+10,50),(cx+6,53),(cx-6,53)],fill=11,outline=9)
+    d.polygon([(cx-6,48),(cx-6,35),(cx-3,29),(cx+2,28),(cx+6,34),(cx+6,48),(cx+3,50),(cx-3,50)],fill=13,outline=14)
+    d.line([(cx-3,46),(cx+2,42),(cx-2,39),(cx+2,34)],fill=12,width=2)
+    for xx,yy in ((-3,34),(2,39),(-2,44),(3,47)):
+        if index==3: d.rectangle((cx+xx,yy,cx+xx+1,yy+1),fill=14)
+        else: d.point((cx+xx,yy),fill=15)
+    if index in (6,7):
+        d.line([(cx-4,34),(cx+4,38),(cx-4,44),(cx+3,48)],fill=15)
+    # Hub return is also tiled, and separate from the Force portal.
+    d.rectangle((cx-8,191,cx+7,207),fill=4,outline=6)
+    d.polygon([(cx-4,196),(cx+3,196),(cx+6,200),(cx+6,204),(cx-7,204),(cx-7,200)],fill=13,outline=14)
+    d.line((cx-4,201,cx+3,201),fill=15)
 
     where=ROOT/'data/tilesets/secondary'/f'force_{stage.lower()}'
     where.mkdir(parents=True,exist_ok=True)
@@ -186,7 +254,8 @@ def build(index,stage,source):
                 metatile_codes[combo]=len(attrs)
                 metatiles.extend(combo + (TRANSPARENT_TILE,)*4)
                 attrs.append(0)
-            solid=x in (0,WIDTH-1) or y in (0,HEIGHT-1) or (x,y)==NODE
+            solid=(x in (0,WIDTH-1) or y in (0,HEIGHT-1) or (x,y)==NODE or (x,y) in prop_positions
+                   or (y in (1,11) and x in (2,3,4,5,11,12,13,14)))
             map_tiles.append(0x3000|(0x0c00 if solid else 0)|512|metatile_codes[combo])
     atlas.crop((0,0,128,max(8,8*((len(tile_codes)+15)//16)))).save(where/'tiles.png',bits=4)
     savewords(where/'metatiles.bin',metatiles)
@@ -200,14 +269,11 @@ def build(index,stage,source):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
-    parser.add_argument('--originals',type=Path,required=True,help='Path to numbered stadium art folders (01–10)')
     parser.add_argument('--preview',type=Path)
     args=parser.parse_args()
     stages=[]
     for index,stage in enumerate(STAGES):
-        pages=list((args.originals/f'{index+1:02d}').glob('*.png'))
-        assert len(pages)==1,(stage,pages)
-        stages.append(build(index,stage,pages[0]))
+        stages.append(build(index,stage))
     if args.preview:
         w,h=WIDTH*16,HEIGHT*16
         contact=Image.new('RGB',(w*5,h*2))

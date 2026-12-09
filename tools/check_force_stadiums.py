@@ -67,6 +67,8 @@ for i,name in enumerate(STAGES):
     attr=W(art+'metatile_attributes.bin')
     metas=W(art+'metatiles.bin')
     assert len(metas)==8*len(attr)
+    assert len(attr)<=40, (name, 'expected reusable terrain metatiles',len(attr))
+    assert len(cells)>100, (name, 'arena no longer broadly walkable')
     assert max((cell&0x3ff)-512 for cell in mapdata)<len(attr)
     assert all((v&0x3ff)>=512 and v>>12==6 for v in metas)
 assert len(used)==len(set(used))

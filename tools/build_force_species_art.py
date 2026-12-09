@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
-"""Convert the 20 original Force drawings to indexed GBA assets.
+"""Create indexed, shaded GBA sprites for the 20 original Force designs.
 
 Pass a folder containing base/01/*.png .. base/10/*.png and the same
-numbered subfolders under galactic/. No source art is synthesized.
+numbered subfolders under galactic/. Preserve silhouettes, props and colors.
 """
 from collections import Counter
 from pathlib import Path
 import sys
 from PIL import Image, ImageDraw, ImageOps
+import numpy as np
+from scipy import ndimage
 
 FORCES = ('light darkness nature technology chaos peace creation destruction life death').split()
 ROOT = Path(__file__).resolve().parents[1] / 'graphics/pokemon'
@@ -95,6 +97,75 @@ def indexed(art, pal):
     return im
 
 
+def shade_color(color, tone):
+    # Compact, deliberately stepped GBA ramps. Preserve the design colors
+    # rather than applying an all-over filter or a dither pattern.
+    shade = (21, 15, 39)
+    light = (255, 253, 244)
+    if max(color) < 22:
+        return ((26,23,38),(42,37,56),(76,68,90))[tone]
+    dest = shade if tone == 0 else light
+    alpha = (0.37, 0.0, 0.56)[tone]
+    return gba(tuple(round(c*(1-alpha)+d*alpha) for c,d in zip(color,dest)))
+
+
+def pixel_sprite(art, seed, pal=None):
+    # Treat flat paint islands separately: the sword, potion, binary digits,
+    # eyes, etc. should not acquire the shading pattern of the Force body.
+    src=np.asarray(indexed(art, seed), dtype=np.uint8)
+    result=src.copy()
+    general_edge=ndimage.distance_transform_edt(np.pad(src!=0,1))[1:-1,1:-1]
+    ramps={}
+    final=list(seed) if pal is None else list(pal)
+    interior_ink=(src==1)&(general_edge>3.2)
+    ink_labels, nk=ndimage.label(interior_ink)
+    ink_large=np.zeros(src.shape,dtype=bool)
+    for i in range(1,nk+1):
+        if np.count_nonzero(ink_labels==i)>=85:
+            ink_large|=ink_labels==i
+    regions=[ink_large if i==1 else src==i for i in range(1,len(seed))]
+    order=sorted(range(1,len(seed)),key=lambda i:-regions[i-1].sum())
+    for i in order:
+        if regions[i-1].sum()<38: continue
+        available=[]
+        for tone in range(3):
+            target=shade_color(seed[i],tone)
+            if target==seed[i] and i!=1:
+                available.append(i);continue
+            if target in final:
+                available.append(final.index(target));continue
+            if pal is None and len(final)<16:
+                final.append(target)
+            available.append(min(range(1,len(final)),key=lambda n:dist(target,final[n])))
+        ramps[i]=available
+    yy,xx=np.indices(src.shape)
+    for i,(shadow,mid,highlight) in ramps.items():
+        mask=regions[i-1]
+        labels,n=ndimage.label(mask)
+        for j in range(1,n+1):
+            piece=(labels==j)
+            if piece.sum()<27: continue
+            ys,xs=np.where(piece)
+            top,bottom=ys.min(),ys.max(); left,right=xs.min(),xs.max()
+            if right-left<4 or bottom-top<4: continue
+            u=(xx-left)/max(1,right-left);v=(yy-top)/max(1,bottom-top)
+            depth=ndimage.distance_transform_edt(np.pad(piece,1))[1:-1,1:-1]
+            direction=0.68*np.sqrt((u-.23)**2+((v-.27)*.82)**2)+0.32*(u+v)/2
+            result[piece]=mid
+            result[piece & ((direction>0.60)|((direction>0.49)&(depth<1.6)))]=shadow
+            result[piece & (direction<0.34)&(depth>=1.4)&((u>0.08)|(v>0.18))]=highlight
+            # One compact inset specular glint on the main form.
+            if piece.sum()>300 and len(final)<16 and pal is None:
+                glint=gba(tuple(round(c*.28+t*.72) for c,t in zip(seed[i],(255,255,242))))
+                if glint not in final: final.append(glint)
+                bright=final.index(glint)
+                mask_glint=piece & (depth>2.0) & ((u-.25)**2+((v-.31)*.65)**2<.010)
+                result[mask_glint]=bright
+    out=Image.new('P',art.size)
+    out.putdata(result.ravel())
+    return out,final
+
+
 def padded(pal):
     return pal + [INK]*(16-len(pal))
 
@@ -126,13 +197,15 @@ for family,prefix in [('base','force'),('galactic','galactic')]:
         target = ROOT / f'{prefix}_{force}'
         target.mkdir(exist_ok=True)
         art = scaled(obj,62)
-        pal = palette(art)
+        seed = palette(art)
+        front_sprite,pal = pixel_sprite(art,seed)
         front = Image.new('P',(64,128))
-        frame(front,indexed(art,pal),64,62,0)
-        frame(front,indexed(art,pal),64,63,64)
+        frame(front,front_sprite,64,62,0)
+        frame(front,front_sprite,64,63,64)
         save_png(front,target/'front.png',pal)
         back = Image.new('P',(64,64))
-        frame(back,indexed(ImageOps.mirror(art),pal),64,64,0)
+        back_sprite,_ = pixel_sprite(ImageOps.mirror(art),seed,pal)
+        frame(back,back_sprite,64,64,0)
         save_png(back,target/'back.png',pal)
         write_pal(target/'normal.pal',pal)
         # No distinct shiny art was supplied; do not recolor the official designs.
