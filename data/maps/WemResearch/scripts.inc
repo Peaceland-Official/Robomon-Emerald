@@ -1,5 +1,4 @@
-    .equ POSTGAME_DOOR_TOP, 670
-    .equ POSTGAME_DOOR_BOTTOM, 671
+    .equ POSTGAME_SMALL_HATCH, 679
     .equ POSTGAME_RIFT_TILE, 672
 
 Postgame_Jaden::
@@ -56,8 +55,8 @@ Postgame_DrawTimeRift:
     return
 
 Postgame_DrawDoor:
-    setmetatile 9, 0, POSTGAME_DOOR_TOP, TRUE
-    setmetatile 9, 1, POSTGAME_DOOR_BOTTOM, TRUE
+    setmetatile 9, 0, 0x208, TRUE
+    setmetatile 9, 1, POSTGAME_SMALL_HATCH, TRUE
     setmetatile 9, 2, 514, FALSE
     return
 

@@ -5100,6 +5100,16 @@
       "secondary_tileset": "gTileset_LeeCitadel",
       "border_filepath": "data/layouts/LeeThrone/border.bin",
       "blockdata_filepath": "data/layouts/LeeThrone/map.bin"
+    },
+    {
+      "id": "LAYOUT_WEM_RESEARCH_ANNEX",
+      "name": "WemResearchAnnex_Layout",
+      "width": 13,
+      "height": 13,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_Lab",
+      "border_filepath": "data/layouts/WemResearchAnnex/border.bin",
+      "blockdata_filepath": "data/layouts/WemResearchAnnex/map.bin"
     }
   ]
 }

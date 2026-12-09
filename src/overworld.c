@@ -1766,6 +1766,7 @@ void CB2_ContinueSavedGame(void)
     bool8 migrateVoid;
     bool8 migrateLab;
     bool8 migrateLeeCastle;
+    bool8 migrateWemAnnex;
 
     FieldClearVBlankHBlankCallbacks();
     StopMapMusic();
@@ -1784,6 +1785,8 @@ void CB2_ContinueSavedGame(void)
     migrateLeeCastle = (gMapHeader.mapLayoutId == LAYOUT_LEE_CASTLE_ENTRANCE
                      || gMapHeader.mapLayoutId == LAYOUT_LEE_THRONE)
                     && gSaveBlock1Ptr->mapLayoutId != gMapHeader.mapLayoutId;
+    migrateWemAnnex = gMapHeader.mapLayoutId == LAYOUT_WEM_RESEARCH_ANNEX
+                   && gSaveBlock1Ptr->mapLayoutId != LAYOUT_WEM_RESEARCH_ANNEX;
     // Older saves inside Wem's lab can still have the removed rival and the
     // old starter-board object IDs. Rebuild the objects at the saved tile.
     migrateLab = gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB)
@@ -1793,6 +1796,13 @@ void CB2_ContinueSavedGame(void)
     {
         SetWarpDestination(MAP_GROUP(MAP_REALM_VOID), MAP_NUM(MAP_REALM_VOID),
                            WARP_ID_NONE, VOID_SPAWN_X, VOID_SPAWN_Y);
+        WarpIntoMap();
+        memset(gSaveBlock1Ptr->mapView, 0, sizeof(gSaveBlock1Ptr->mapView));
+    }
+    if (migrateWemAnnex)
+    {
+        SetWarpDestination(MAP_GROUP(MAP_WEM_RESEARCH), MAP_NUM(MAP_WEM_RESEARCH),
+                           WARP_ID_NONE, 6, 11);
         WarpIntoMap();
         memset(gSaveBlock1Ptr->mapView, 0, sizeof(gSaveBlock1Ptr->mapView));
     }
@@ -1813,7 +1823,7 @@ void CB2_ContinueSavedGame(void)
     }
     ClearDiveAndHoleWarps();
     trainerHillMapId = GetCurrentTrainerHillMapId();
-    if (migrateLab || migrateLeeCastle)
+    if (migrateLab || migrateLeeCastle || migrateWemAnnex)
         LoadObjEventTemplatesFromHeader();
     else if (gMapHeader.mapLayoutId == LAYOUT_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR)
         LoadBattlePyramidFloorObjectEventScripts();
@@ -1836,7 +1846,7 @@ void CB2_ContinueSavedGame(void)
     ScriptContext_Init();
     UnlockPlayerFieldControls();
     InitMatchCallCounters();
-    if (migrateVoid || migrateLab || migrateLeeCastle)
+    if (migrateVoid || migrateLab || migrateLeeCastle || migrateWemAnnex)
     {
         ClearContinueGameWarpStatus();
         TryPutTodaysRivalTrainerOnAir();
