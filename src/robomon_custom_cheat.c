@@ -55,71 +55,12 @@ static void Task_CustomRobomon(u8 taskId);
 
 static const u8 *CustomSpeciesName(u16 species)
 {
-    // Full player-facing names for records whose saved names are shortened.
-    switch (species)
-    {
-    case SPECIES_THE_CONTROLLER:
-    {
-        static const u8 name[] = _("THE CONTROLLER");
-        return name;
-    }
-    case SPECIES_NOBLE_SPRIT:
-    {
-        static const u8 name[] = _("NOBLE SPRIT");
-        return name;
-    }
-    case SPECIES_BABY_CIVILLIAN:
-    {
-        static const u8 name[] = _("BABY CIVILLIAN");
-        return name;
-    }
-    case SPECIES_BABY_TRICKY:
-    {
-        static const u8 name[] = _("BABY TRICKY");
-        return name;
-    }
-    case SPECIES_SPOILED_CHIBI_KID:
-    {
-        static const u8 name[] = _("SPOILED CHIBIKID");
-        return name;
-    }
-    case SPECIES_CHIBIKING_BUILDING:
-    {
-        static const u8 name[] = _("CHIBIKING BUILDING");
-        return name;
-    }
-    case SPECIES_MAD_SCIENTIST:
+    if (species == SPECIES_MAD_SCIENTIST)
     {
         static const u8 name[] = _("RIOT / THE MAD SCIENTIST");
         return name;
     }
-    case SPECIES_DONUT_POLICE:
-    {
-        static const u8 name[] = _("DONUT POLICE");
-        return name;
-    }
-    case SPECIES_PIZZA_STUDENT:
-    {
-        static const u8 name[] = _("PIZZA STUDENT");
-        return name;
-    }
-    case SPECIES_PIZZA_JUDGE:
-    {
-        static const u8 name[] = _("PIZZA JUDGE");
-        return name;
-    }
-    case SPECIES_CRIME_STEAK:
-    {
-        static const u8 name[] = _("CRIME STEAK");
-        return name;
-    }
-    case SPECIES_CRIMINAL_STEAK:
-    {
-        static const u8 name[] = _("CRIMINAL STEAK");
-        return name;
-    }
-    default: return GetSpeciesDisplayName(species);
-    }
+    return GetSpeciesDisplayName(species);
 }
 
 static bool8 BuildSpeciesMenu(void)

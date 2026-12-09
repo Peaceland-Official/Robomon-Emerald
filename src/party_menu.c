@@ -1,4 +1,5 @@
 #include "global.h"
+#include "robomon_name_fit.h"
 #include "malloc.h"
 #include "battle.h"
 #include "battle_anim.h"
@@ -2324,7 +2325,14 @@ static void DisplayPartyPokemonNickname(struct Pokemon *mon, struct PartyMenuBox
         if (c == 1)
             menuBox->infoRects->blitFunc(menuBox->windowId, menuBox->infoRects->dimensions[0] >> 3, menuBox->infoRects->dimensions[1] >> 3, menuBox->infoRects->dimensions[2] >> 3, menuBox->infoRects->dimensions[3] >> 3, FALSE);
         GetMonNickname(mon, nickname);
-        DisplayPartyPokemonBarDetail(menuBox->windowId, species == SPECIES_SANDS_OF_TIME ? nickname : GetMonDisplayName(species, nickname), 0, menuBox->infoRects->dimensions);
+        const u8 *align = menuBox->infoRects->dimensions;
+        const u8 *name = GetMonDisplayName(species, nickname);
+        bool8 leftColumn = menuBox->infoRects == &sPartyBoxInfoRects[PARTY_BOX_LEFT_COLUMN];
+        // Keep the upper row below the box's border and both rows clear of HP.
+        if (GetStringWidth(FONT_SMALL, name, 0) > (leftColumn ? 55 : 51))
+            DrawCompactRobomonName(menuBox->windowId, name, align[0] - (leftColumn ? 0 : 4), align[1] + 1, 55, sFontColorTable[0][1]);
+        else
+            DisplayPartyPokemonBarDetail(menuBox->windowId, name, 0, align);
     }
 }
 

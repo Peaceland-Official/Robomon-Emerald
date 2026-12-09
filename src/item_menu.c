@@ -820,12 +820,22 @@ static bool8 LoadBagMenu_Graphics(void)
         }
         break;
     case 2:
+    {
+        u16 roboboardPalette[16];
         if (!IsWallysBag() && gSaveBlock2Ptr->playerGender != MALE)
             LoadCompressedPalette(gBagScreenFemale_Pal, BG_PLTT_ID(0), 2 * PLTT_SIZE_4BPP);
         else
             LoadCompressedPalette(gBagScreenMale_Pal, BG_PLTT_ID(0), 2 * PLTT_SIZE_4BPP);
+        // The four badge tiles use palette 2, keeping the board blue and red
+        // while retaining the original frame colors in both Bag themes.
+        memcpy(roboboardPalette, gPlttBufferUnfaded, sizeof(roboboardPalette));
+        roboboardPalette[1] = RGB(19, 19, 19);
+        roboboardPalette[2] = RGB(0, 21, 31);
+        roboboardPalette[3] = RGB(31, 0, 0);
+        LoadPalette(roboboardPalette, BG_PLTT_ID(2), sizeof(roboboardPalette));
         gBagMenu->graphicsLoadState++;
         break;
+    }
     case 3:
         if (IsWallysBag() == TRUE || gSaveBlock2Ptr->playerGender == MALE)
             LoadCompressedSpriteSheet(&gBagMaleSpriteSheet);

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "robomon_name_fit.h"
 #include "battle.h"
 #include "pokemon.h"
 #include "battle_controllers.h"
@@ -1963,7 +1964,10 @@ static void DrawControllerHealthboxName(u8 *tiles)
 
 static void UpdateNickInHealthbox(u8 healthboxSpriteId, struct Pokemon *mon)
 {
-    static const u8 sCompactBeastPrower[] = _("BEAST{SHIFT_RIGHT 26}PROWER");
+    static const u8 sBlankName[] = _("");
+    const u8 *displayName;
+    u8 nameWidth;
+    bool8 isPlayer;
     u8 nickname[POKEMON_NAME_LENGTH + 1];
     void *ptr;
     u32 windowId, spriteTileNum;
@@ -1976,27 +1980,29 @@ static void UpdateNickInHealthbox(u8 healthboxSpriteId, struct Pokemon *mon)
     StringGet_Nickname(nickname);
     gender = GetMonGender(mon);
     species = GetMonData(mon, MON_DATA_SPECIES);
-    if (species == SPECIES_BEAST_PROWER && GetMonDisplayName(species, nickname) != nickname)
-        ptr = StringAppend(gDisplayedStringBattle, sCompactBeastPrower);
-    else
-        ptr = StringAppend(gDisplayedStringBattle, nickname);
-
-    if (species == SPECIES_THE_CONTROLLER
-     && GetBattlerSide(gSprites[healthboxSpriteId].data[6]) == B_SIDE_OPPONENT)
+    isPlayer = GetBattlerSide(gSprites[healthboxSpriteId].data[6]) == B_SIDE_PLAYER;
+    displayName = GetMonDisplayName(species, nickname);
+    nameWidth = (gender == MON_MALE || gender == MON_FEMALE) ? 48 : 55;
+    if ((species == SPECIES_NIDORAN_F || species == SPECIES_NIDORAN_M) && StringCompare(nickname, gSpeciesNames[species]) == 0)
     {
-        // The name is deliberately not stored in MON_DATA_NICKNAME: that
-        // buffer and the species table remain the original 10 characters.
-        static const u8 sBlankName[] = _("");
+        gender = MON_GENDERLESS;
+        nameWidth = 55;
+    }
+    if (species == SPECIES_THE_CONTROLLER && !isPlayer)
+    {
         windowTileData = AddTextPrinterAndCreateWindowOnHealthbox(sBlankName, 0, 3, 2, &windowId);
         DrawControllerHealthboxName(windowTileData);
-        spriteTileNum = gSprites[healthboxSpriteId].oam.tileNum * TILE_SIZE_4BPP;
-        TextIntoHealthboxObject((void *)(OBJ_VRAM0 + 0x20 + spriteTileNum), windowTileData, 7);
-        RemoveWindowOnHealthbox(windowId);
-        return;
+        goto copyName;
     }
-
-    if ((species == SPECIES_NIDORAN_F || species == SPECIES_NIDORAN_M) && StringCompare(nickname, gSpeciesNames[species]) == 0)
-        gender = 100;
+    if (GetStringWidth(FONT_SMALL, displayName, 0) > nameWidth)
+    {
+        const u8 *symbol = gender == MON_MALE ? gText_HealthboxGender_Male
+                         : gender == MON_FEMALE ? gText_HealthboxGender_Female : sBlankName;
+        windowTileData = AddTextPrinterAndCreateWindowOnHealthbox(symbol, 48, 3, 2, &windowId);
+        DrawCompactRobomonName(windowId, displayName, 0, 5, nameWidth, 1);
+        goto copyName;
+    }
+    ptr = StringAppend(gDisplayedStringBattle, displayName);
 
     // AddTextPrinterAndCreateWindowOnHealthbox's arguments are the same in all 3 cases.
     // It's possible they may have been different in early development phases.
@@ -2016,6 +2022,7 @@ static void UpdateNickInHealthbox(u8 healthboxSpriteId, struct Pokemon *mon)
         break;
     }
 
+copyName:
     spriteTileNum = gSprites[healthboxSpriteId].oam.tileNum * TILE_SIZE_4BPP;
 
     if (GetBattlerSide(gSprites[healthboxSpriteId].data[6]) == B_SIDE_PLAYER)

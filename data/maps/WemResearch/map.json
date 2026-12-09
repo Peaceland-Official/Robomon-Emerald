@@ -15,7 +15,7 @@
   "connections": null,
   "object_events": [
     {
-      "local_id": "LOCALID_POSTGAME_WEM",
+      "local_id": "LOCALID_POSTGAME_WEM_LEGACY",
       "graphics_id": "OBJ_EVENT_GFX_PROF_BIRCH",
       "x": 8,
       "y": 6,
@@ -25,8 +25,8 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "Postgame_ResearchWem",
-      "flag": "0"
+      "script": "0x0",
+      "flag": "FLAG_HIDE_WEM_RESEARCH_LEGACY"
     },
     {
       "local_id": "LOCALID_POSTGAME_LEAD",

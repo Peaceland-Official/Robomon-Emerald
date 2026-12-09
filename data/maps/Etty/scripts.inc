@@ -1,5 +1,6 @@
 Etty_MapScripts::
     map_script MAP_SCRIPT_ON_TRANSITION, Etty_OnTransition
+    map_script MAP_SCRIPT_ON_RESUME, Etty_ForceWelcomeOnResume
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, Etty_OnFrame
 	.byte 0
 
@@ -556,7 +557,7 @@ Etty_ChibiMayorDirectionsText:
 
 Etty_OnTransition:
     setflag FLAG_FORCE_WELCOME_HIDDEN
-    call_if_set FLAG_LEE_DEFEATED, Etty_ShowForceWelcome
+    call Etty_ForceWelcomeVisibility
     setflag FLAG_HIDE_ETTY_JADEN
     goto_if_set FLAG_LEE_DEFEATED, Skylands_SetEttySprits
     goto_if_set FLAG_FORCE_FINALE_SEEN, Etty_ShowJaden
@@ -593,27 +594,140 @@ Etty_JadenDesertText:
     .string "You can try, but I doubt\n"
     .string "you'll get through.$"
 
-Etty_ShowForceWelcome:
+@ Persist disbanding separately from the old one-time jump flag. Players
+@ who already saw the old greeting can still see this new farewell.
+Etty_ForceWelcomeVisibility:
+    clearflag FLAG_FORCE_WELCOME_WORKERS_AWAY
+    goto_if_unset FLAG_LEE_DEFEATED, Etty_ForceWelcomeHide
+    goto_if_set FLAG_FORCE_WELCOME_FINISHED, Etty_ForceWelcomeHide
+    setflag FLAG_FORCE_WELCOME_WORKERS_AWAY
+    setvar VAR_TEMP_2, 0
     clearflag FLAG_FORCE_WELCOME_HIDDEN
     return
 
+Etty_ForceWelcomeHide:
+    setvar VAR_TEMP_2, 1
+    setflag FLAG_FORCE_WELCOME_HIDDEN
+    return
+
+Etty_ForceWelcomeOnResume:
+    call Etty_ForceWelcomeVisibility
+    end
+
 Etty_ForceWelcomeOnFrame:
     setvar VAR_TEMP_0, 1
-    goto_if_unset FLAG_LEE_DEFEATED, Etty_ForceWelcomeEnd
-    goto_if_set FLAG_FORCE_WELCOME_SEEN, Etty_ForceWelcomeEnd
     getplayerxy VAR_0x8004, VAR_0x8005
-    goto_if_ge VAR_0x8004, 13, Etty_ForceWelcomeEnd
-    goto_if_ge VAR_0x8005, 13, Etty_ForceWelcomeEnd
-    setflag FLAG_FORCE_WELCOME_SEEN
+    goto_if_lt VAR_0x8004, 5, Etty_ForceWelcomeEnd
+    goto_if_gt VAR_0x8004, 8, Etty_ForceWelcomeEnd
+    goto_if_eq VAR_0x8005, 10, Etty_ForceWelcomeTrigger
+    goto_if_eq VAR_0x8004, 5, Etty_ForceWelcomeEnd
+    goto_if_ne VAR_0x8005, 9, Etty_ForceWelcomeEnd
+
+Etty_ForceWelcomeTrigger::
+    goto_if_unset FLAG_LEE_DEFEATED, Etty_ForceWelcomeEnd
+    goto_if_set FLAG_FORCE_WELCOME_FINISHED, Etty_ForceWelcomeEnd
     lockall
     playse SE_PIN
     applymovement LOCALID_FORCE_WELCOME_NEIGHBOR, Etty_ForceWelcomeJumpUp
     applymovement LOCALID_FORCE_WELCOME_WEM, Etty_ForceWelcomeJumpLeft
     applymovement LOCALID_FORCE_WELCOME_GIRL, Etty_ForceWelcomeJumpLeft
     delay 26
+    msgbox Etty_ForceWelcomeTogether, MSGBOX_DEFAULT
+    closemessage
+
+    @ Mom's steps go to the house; Wem heads south toward the lab.
+    @ The other four peel away from the plaza before hiding the extras.
+    applymovement LOCALID_FORCE_WELCOME_MOM, Etty_ForceWelcomeMomHome
+    applymovement LOCALID_FORCE_WELCOME_NEIGHBOR, Etty_ForceWelcomeNeighborHome
+    applymovement LOCALID_FORCE_WELCOME_WEM, Etty_ForceWelcomeWemLab
+    applymovement LOCALID_FORCE_WELCOME_GIRL, Etty_ForceWelcomeGirlTown
+    applymovement LOCALID_FORCE_WELCOME_BOY, Etty_ForceWelcomeBoyTown
+    applymovement LOCALID_FORCE_WELCOME_SAILOR, Etty_ForceWelcomeSailorDock
+    waitmovement LOCALID_FORCE_WELCOME_MOM
+    removeobject LOCALID_FORCE_WELCOME_MOM
+    waitmovement LOCALID_FORCE_WELCOME_WEM
+    removeobject LOCALID_FORCE_WELCOME_WEM
+    waitmovement LOCALID_FORCE_WELCOME_NEIGHBOR
+    waitmovement LOCALID_FORCE_WELCOME_GIRL
+    waitmovement LOCALID_FORCE_WELCOME_BOY
+    waitmovement LOCALID_FORCE_WELCOME_SAILOR
+    removeobject LOCALID_FORCE_WELCOME_NEIGHBOR
+    removeobject LOCALID_FORCE_WELCOME_GIRL
+    removeobject LOCALID_FORCE_WELCOME_BOY
+    removeobject LOCALID_FORCE_WELCOME_SAILOR
+    setflag FLAG_FORCE_WELCOME_SEEN
+    setflag FLAG_FORCE_WELCOME_FINISHED
+    setvar VAR_TEMP_2, 1
+    setflag FLAG_FORCE_WELCOME_HIDDEN
+    clearflag FLAG_FORCE_WELCOME_WORKERS_AWAY
     releaseall
 Etty_ForceWelcomeEnd:
     end
+
+Etty_ForceWelcomeTogether:
+    .string "WELL DONE {PLAYER}\n"
+    .string "WE KNEW WE COULD COUNT ON YOU {COLOR RED}{EMOJI_HEART}{EMOJI_HEART}$"
+
+Etty_ForceWelcomeMomHome:
+    walk_right
+    walk_right
+    walk_up
+    step_end
+
+Etty_ForceWelcomeNeighborHome:
+    walk_left
+    walk_left
+    walk_left
+    walk_left
+    walk_left
+    step_end
+
+Etty_ForceWelcomeWemLab:
+    walk_down
+    walk_left
+    walk_down
+    walk_down
+    .byte MOVEMENT_ACTION_WALK_NORMAL_DIAGONAL_DOWN_RIGHT @ Past the mayor, not through him.
+    walk_down
+    walk_down
+    walk_down
+    walk_down
+    walk_left
+    walk_left
+    walk_left
+    walk_up
+    step_end
+
+Etty_ForceWelcomeGirlTown:
+    walk_right
+    walk_right
+    walk_right
+    walk_right
+    walk_right
+    step_end
+
+Etty_ForceWelcomeBoyTown:
+    walk_up
+    walk_up
+    walk_up
+    walk_right
+    walk_right
+    walk_right
+    step_end
+
+Etty_ForceWelcomeSailorDock:
+    walk_down
+    walk_right
+    walk_right
+    walk_right
+    walk_right
+    walk_right
+    walk_right
+    walk_right
+    walk_right
+    walk_right
+    walk_right
+    step_end
 
 Etty_ForceWelcomeJumpUp:
     jump_in_place_up

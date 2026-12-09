@@ -1,4 +1,5 @@
 #include "global.h"
+#include "robomon_name_fit.h"
 #include "constants/items.h"
 #include "battle_main.h"
 #include "bg.h"
@@ -2273,7 +2274,7 @@ static const u8 sText_CorruptedHunter[] = _("The Hunter");
 static const u8 sText_CorruptedPincer[] = _("The Pincer");
 static const u8 sText_CorruptedFlyer[] = _("The Flyer");
 static const u8 sText_CorruptedAirBiter[] = _("The Air Biter");
-static const u8 sText_CorruptedCorruptedOne[] = _("The Corrupted One");
+static const u8 sText_CorruptedCorruptedOne[] = _("Skeleton of The Corrupted One");
 static const u8 sText_DesertSage[] = _("Sage");
 static const u8 sText_DesertSageClaw[] = _("SageClaw");
 static const u8 sText_DesertSageRealm[] = _("Sage Realm");
@@ -2731,9 +2732,12 @@ static u8 CreateMonName(u16 num, u8 left, u8 top)
     else
     {
         num = NationalPokedexNumToSpecies(num);
-        str = num ? gSpeciesNames[num] : sText_TenDashes;
+        str = num ? GetSpeciesDisplayName(num) : sText_TenDashes;
     }
-    PrintMonDexNumAndName(0, record >= 0 ? FONT_SMALL_NARROW : FONT_NARROW, str, left, top);
+    if (GetStringWidth(record >= 0 ? FONT_SMALL_NARROW : FONT_NARROW, str, 0) > 56)
+        DrawCompactRobomonName(0, str, left * 8, top * 8 + 2, 56, TEXT_DYNAMIC_COLOR_6);
+    else
+        PrintMonDexNumAndName(0, record >= 0 ? FONT_SMALL_NARROW : FONT_NARROW, str, left, top);
     return StringLength(str);
 }
 
@@ -4408,7 +4412,10 @@ static void PrintChapterRecord(u16 dexId, u8 record)
 
     ConvertIntToDecimalStringN(StringCopy(text, gText_NumberClear01), sChapterRecords[record].displayNumber, STR_CONV_MODE_LEADING_ZEROS, 3);
     PrintInfoScreenText(text, 96, 25);
-    PrintInfoScreenText(sChapterRecords[record].name, 128, 25);
+    if (GetStringWidth(FONT_NORMAL, sChapterRecords[record].name, 0) > 104)
+        DrawCompactRobomonName(WIN_INFO, sChapterRecords[record].name, 128, 27, 104, TEXT_DYNAMIC_COLOR_6);
+    else
+        PrintInfoScreenText(sChapterRecords[record].name, 128, 25);
 
     end = StringCopy(text, gTypeNames[info->types[0]]);
     if (info->types[0] != info->types[1])

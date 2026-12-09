@@ -1,5 +1,6 @@
 Etty_PlayerHouse_1F_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, Etty_PlayerHouse_1F_OnTransition
+	map_script MAP_SCRIPT_ON_RESUME, Etty_PlayerHouse_1F_MomOnResume
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, Etty_PlayerHouse_1F_OnFrame
 	.byte 0
 
@@ -10,6 +11,8 @@ Etty_PlayerHouse_1F_OnFrame:
 @ Etty is the player's hometown. Never white out into the original Littleroot map.
 Etty_PlayerHouse_1F_OnTransition:
 	setrespawn HEAL_LOCATION_ETTY_PLAYER_HOUSE_2F
+	call Etty_PlayerHouse_1F_MomVisibility
+	goto_if_set FLAG_LEE_DEFEATED, Etty_PlayerHouse_1F_TransitionDone
 	@ After the TOWN MAP gift, Mom stays at the kitchen counter on re-entry.
 	goto_if_ge VAR_LITTLEROOT_INTRO_STATE, 8, Etty_PlayerHouse_1F_MomAtKitchen
 	end
@@ -25,6 +28,30 @@ Etty_PlayerHouse_1F_MomAtKitchen:
 	setvar VAR_TEMP_1, 1
 Etty_PlayerHouse_1F_TransitionDone:
 	end
+
+Etty_PlayerHouse_1F_MomOnResume:
+	call Etty_PlayerHouse_1F_MomVisibility
+	end
+
+Etty_PlayerHouse_1F_MomVisibility:
+	setflag FLAG_HIDE_ETTY_MOM_SEATED
+	clearflag FLAG_HIDE_ETTY_MOM_STANDING
+	goto_if_unset FLAG_LEE_DEFEATED, Etty_PlayerHouse_1F_MomVisibleDone
+	setflag FLAG_HIDE_ETTY_MOM_STANDING
+	goto_if_unset FLAG_FORCE_WELCOME_FINISHED, Etty_PlayerHouse_1F_MomVisibleDone
+	clearflag FLAG_HIDE_ETTY_MOM_SEATED
+Etty_PlayerHouse_1F_MomVisibleDone:
+	return
+
+Etty_PlayerHouse_1F_SeatedMom::
+	lock
+	msgbox Etty_PlayerHouse_1F_Text_SeatedMom, MSGBOX_DEFAULT
+	release
+	end
+
+Etty_PlayerHouse_1F_Text_SeatedMom:
+	.string "MOM: Welcome home, {PLAYER}!\n"
+	.string "Come and sit with me a while.$"
 
 @ Opening: Mom gives the Town Map once. The gate guard unlocks the chicken later.
 Etty_PlayerHouse_1F_EventScript_Mom::

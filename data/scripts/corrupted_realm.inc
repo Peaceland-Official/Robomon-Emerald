@@ -48,12 +48,13 @@ CorruptedRealm_Release:
     end
 
 CorruptedRealm_ChallengeText:
-    .string "The Corrupted One seems to be\n"
-    .string "impressed at you collecting every\l"
+    .string "The Skeleton of The Corrupted\n"
+    .string "One seems impressed you collected\l"
     .string "Corrupted Realm ROBOMON.\p"
     .string "It seems you might be a worthy\n"
     .string "opponent…\p"
-    .string "Challenge The Corrupted One?$"
+    .string "Challenge the Skeleton of\l"
+    .string "The Corrupted One?$"
 
 CorruptedRealm_RetryText:
     .string "Don’t kill them! Catch them!$"
@@ -64,5 +65,5 @@ CorruptedRealm_NotReadyText:
     .string "Realm ROBOMON to awaken it.$"
 
 CorruptedRealm_CaughtText:
-    .string "The Corrupted One has accepted\n"
-    .string "your challenge.$"
+    .string "The Skeleton of The Corrupted\n"
+    .string "One has accepted your challenge.$"

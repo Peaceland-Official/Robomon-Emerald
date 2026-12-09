@@ -1,4 +1,5 @@
 #include "global.h"
+#include "robomon_name_fit.h"
 #include "naming_screen.h"
 #include "malloc.h"
 #include "palette.h"
@@ -1466,6 +1467,12 @@ static bool8 HandleKeyboardEvent(void)
     }
     else if (input == INPUT_START)
     {
+        if (sNamingScreen->templateNum == NAMING_SCREEN_PLAYER && sNamingScreen->textBuffer[0] == EOS)
+        {
+            StringCopy(sNamingScreen->textBuffer, sNamingScreen->destBuffer);
+            DrawTextEntry();
+            CopyBgTilemapBufferToVram(3);
+        }
         MoveCursorToOKButton();
         return FALSE;
     }
@@ -1712,13 +1719,17 @@ static void DrawNormalTextEntryBox(void)
 
 static void DrawMonTextEntryBox(void)
 {
-    u8 buffer[32];
+    u8 buffer[52];
+    u8 window = sNamingScreen->windows[WIN_TEXT_ENTRY_BOX];
 
-    StringCopy(buffer, gSpeciesNames[sNamingScreen->monSpecies]);
+    StringCopy(buffer, GetSpeciesDisplayName(sNamingScreen->monSpecies));
     StringAppendN(buffer, sNamingScreen->template->title, 15);
-    FillWindowPixelBuffer(sNamingScreen->windows[WIN_TEXT_ENTRY_BOX], PIXEL_FILL(1));
-    AddTextPrinterParameterized(sNamingScreen->windows[WIN_TEXT_ENTRY_BOX], FONT_NORMAL, buffer, GetStringCenterAlignXOffset(FONT_NORMAL, buffer, 144), 1, 0, 0);
-    PutWindowTilemap(sNamingScreen->windows[WIN_TEXT_ENTRY_BOX]);
+    FillWindowPixelBuffer(window, PIXEL_FILL(1));
+    if (GetStringWidth(FONT_NORMAL, buffer, 0) > 142)
+        DrawCompactRobomonName(window, buffer, 1, 2, 142, TEXT_COLOR_DARK_GRAY);
+    else
+        AddTextPrinterParameterized(window, FONT_NORMAL, buffer, GetStringCenterAlignXOffset(FONT_NORMAL, buffer, 144), 1, 0, 0);
+    PutWindowTilemap(window);
 }
 
 static void (*const sDrawTextEntryBoxFuncs[])(void) =

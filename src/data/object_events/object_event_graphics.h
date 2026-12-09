@@ -183,6 +183,7 @@ const u32 gObjectEventPic_Azumarill[] = INCGFX_U32("graphics/object_events/pics/
 const u32 gObjectEventPic_Wingull[] = INCGFX_U32("graphics/object_events/pics/pokemon/wingull.png", ".4bpp", "-mwidth 2 -mheight 2");
 const u32 gObjectEventPic_TuberMSwimming[] = INCGFX_U32("graphics/object_events/pics/people/tuber_m_swimming.png", ".4bpp", "-mwidth 2 -mheight 2");
 const u32 gObjectEventPic_Azurill[] = INCGFX_U32("graphics/object_events/pics/pokemon/azurill.png", ".4bpp", "-mwidth 2 -mheight 2");
+const u32 gObjectEventPic_EttyMomSeated[] = INCGFX_U32("graphics/object_events/pics/people/etty_mom_seated.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_Mom[] = INCGFX_U32("graphics/object_events/pics/people/mom.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_Kyogre[] = INCGFX_U16("graphics/object_events/palettes/kyogre.pal", ".gbapal");
 const u16 gObjectEventPal_KyogreReflection[] = INCGFX_U16("graphics/object_events/palettes/kyogre_reflection.pal", ".gbapal");

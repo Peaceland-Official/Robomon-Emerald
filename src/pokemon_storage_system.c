@@ -1,4 +1,5 @@
 #include "global.h"
+#include "robomon_name_fit.h"
 #include "malloc.h"
 #include "bg.h"
 #include "data.h"
@@ -4015,16 +4016,28 @@ static void PrintDisplayMonInfo(void)
     FillWindowPixelBuffer(WIN_DISPLAY_INFO, PIXEL_FILL(1));
     if (sStorage->boxOption != OPTION_MOVE_ITEMS)
     {
-        AddTextPrinterParameterized(WIN_DISPLAY_INFO, FONT_NORMAL, sStorage->displayMonNameText, 6, 0, TEXT_SKIP_DRAW, NULL);
-        AddTextPrinterParameterized(WIN_DISPLAY_INFO, FONT_SHORT, sStorage->displayMonSpeciesName, 6, 15, TEXT_SKIP_DRAW, NULL);
+        if (GetStringWidth(FONT_NORMAL, sStorage->displayMonNameText, 0) > 64)
+            DrawCompactRobomonName(WIN_DISPLAY_INFO, sStorage->displayMonNameText, 6, 1, 64, TEXT_COLOR_DARK_GRAY);
+        else
+            AddTextPrinterParameterized(WIN_DISPLAY_INFO, FONT_NORMAL, sStorage->displayMonNameText, 6, 0, TEXT_SKIP_DRAW, NULL);
+        if (GetStringWidth(FONT_SHORT, sStorage->displayMonSpeciesName, 0) > 64)
+            DrawCompactRobomonName(WIN_DISPLAY_INFO, sStorage->displayMonSpeciesName, 6, 16, 64, TEXT_COLOR_DARK_GRAY);
+        else
+            AddTextPrinterParameterized(WIN_DISPLAY_INFO, FONT_SHORT, sStorage->displayMonSpeciesName, 6, 15, TEXT_SKIP_DRAW, NULL);
         AddTextPrinterParameterized(WIN_DISPLAY_INFO, FONT_SHORT, sStorage->displayMonGenderLvlText, 10, 29, TEXT_SKIP_DRAW, NULL);
         AddTextPrinterParameterized(WIN_DISPLAY_INFO, FONT_SMALL, sStorage->displayMonItemName, 6, 43, TEXT_SKIP_DRAW, NULL);
     }
     else
     {
         AddTextPrinterParameterized(WIN_DISPLAY_INFO, FONT_SMALL, sStorage->displayMonItemName, 6, 0, TEXT_SKIP_DRAW, NULL);
-        AddTextPrinterParameterized(WIN_DISPLAY_INFO, FONT_NORMAL, sStorage->displayMonNameText, 6, 13, TEXT_SKIP_DRAW, NULL);
-        AddTextPrinterParameterized(WIN_DISPLAY_INFO, FONT_SHORT, sStorage->displayMonSpeciesName, 6, 28, TEXT_SKIP_DRAW, NULL);
+        if (GetStringWidth(FONT_NORMAL, sStorage->displayMonNameText, 0) > 64)
+            DrawCompactRobomonName(WIN_DISPLAY_INFO, sStorage->displayMonNameText, 6, 14, 64, TEXT_COLOR_DARK_GRAY);
+        else
+            AddTextPrinterParameterized(WIN_DISPLAY_INFO, FONT_NORMAL, sStorage->displayMonNameText, 6, 13, TEXT_SKIP_DRAW, NULL);
+        if (GetStringWidth(FONT_SHORT, sStorage->displayMonSpeciesName, 0) > 64)
+            DrawCompactRobomonName(WIN_DISPLAY_INFO, sStorage->displayMonSpeciesName, 6, 29, 64, TEXT_COLOR_DARK_GRAY);
+        else
+            AddTextPrinterParameterized(WIN_DISPLAY_INFO, FONT_SHORT, sStorage->displayMonSpeciesName, 6, 28, TEXT_SKIP_DRAW, NULL);
         AddTextPrinterParameterized(WIN_DISPLAY_INFO, FONT_SHORT, sStorage->displayMonGenderLvlText, 10, 42, TEXT_SKIP_DRAW, NULL);
     }
 
@@ -7041,11 +7054,11 @@ static void SetDisplayMonData(void *pokemon, u8 mode)
         if (sStorage->displayMonSpecies == SPECIES_NIDORAN_F || sStorage->displayMonSpecies == SPECIES_NIDORAN_M)
             gender = MON_GENDERLESS;
 
-        StringCopyPadded(sStorage->displayMonNameText, sStorage->displayMonName, CHAR_SPACE, 5);
+        StringCopyPadded(sStorage->displayMonNameText, GetMonDisplayName(sStorage->displayMonSpecies, sStorage->displayMonName), CHAR_SPACE, 5);
 
         txtPtr = sStorage->displayMonSpeciesName;
         *(txtPtr)++ = CHAR_SLASH;
-        StringCopyPadded(txtPtr, gSpeciesNames[sStorage->displayMonSpecies], CHAR_SPACE, 5);
+        StringCopyPadded(txtPtr, GetSpeciesDisplayName(sStorage->displayMonSpecies), CHAR_SPACE, 5);
 
         txtPtr = sStorage->displayMonGenderLvlText;
         *(txtPtr)++ = EXT_CTRL_CODE_BEGIN;

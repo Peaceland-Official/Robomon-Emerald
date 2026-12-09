@@ -1255,11 +1255,11 @@
 #define FLAG_HIDE_ETERNAL_GATE_GUARD 0x4C2
 #define FLAG_ETERNAL_NORTH_LEAD 0x4C3
 #define FLAG_CORRUPTED_TP_ACCESS 0x4BB
-#define FLAG_UNUSED_0x4C4                                           0x4C4 // Unused Flag
-#define FLAG_UNUSED_0x4C5                                           0x4C5 // Unused Flag
-#define FLAG_UNUSED_0x4C6                                           0x4C6 // Unused Flag
-#define FLAG_UNUSED_0x4C7                                           0x4C7 // Unused Flag
-#define FLAG_UNUSED_0x4C8                                           0x4C8 // Unused Flag
+#define FLAG_FORCE_WELCOME_FINISHED 0x4C4
+#define FLAG_FORCE_WELCOME_WORKERS_AWAY 0x4C5
+#define FLAG_HIDE_ETTY_MOM_STANDING 0x4C6
+#define FLAG_HIDE_ETTY_MOM_SEATED 0x4C7
+#define FLAG_HIDE_WEM_RESEARCH_LEGACY 0x4C8
 #define FLAG_UNUSED_0x4C9                                           0x4C9 // Unused Flag
 #define FLAG_UNUSED_0x4CA                                           0x4CA // Unused Flag
 #define FLAG_UNUSED_0x4CB                                           0x4CB // Unused Flag

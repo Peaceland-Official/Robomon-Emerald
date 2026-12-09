@@ -1,4 +1,5 @@
 #include "global.h"
+#include "robomon_name_fit.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_controllers.h"
@@ -3016,6 +3017,42 @@ void BattlePutTextOnWindow(const u8 *text, u8 windowId)
         u32 width = GetBattleWindowTemplatePixelWidth(gBattleScripting.windowsType, windowId);
         s32 alignX = GetStringCenterAlignXOffsetWithLetterSpacing(printerTemplate.fontId, printerTemplate.currentChar, width, printerTemplate.letterSpacing);
         printerTemplate.x = printerTemplate.currentX = alignX;
+    }
+
+    if (windowId == B_WIN_MSG || windowId == B_WIN_ACTION_PROMPT)
+    {
+        u8 measured[sizeof(gDisplayedStringBattle)];
+        u16 i;
+        u32 width = GetBattleWindowTemplatePixelWidth(gBattleScripting.windowsType, windowId);
+        for (i = 0; i < sizeof(measured) - 1 && text[i] != EOS; i++)
+            measured[i] = (text[i] == CHAR_PROMPT_SCROLL || text[i] == CHAR_PROMPT_CLEAR) ? CHAR_NEWLINE : text[i];
+        measured[i] = EOS;
+        if (GetStringWidth(printerTemplate.fontId, measured, printerTemplate.letterSpacing) > width - printerTemplate.x - 1)
+        {
+            if (GetStringWidth(FONT_NARROW, measured, printerTemplate.letterSpacing) <= width - printerTemplate.x - 1 || windowId == B_WIN_MSG)
+                printerTemplate.fontId = FONT_NARROW;
+            else
+            {
+                // The action prompt has a fixed-width box beside the command menu.
+                // Keep its short first line, then fit the battler's full name below it.
+                for (i = 0; measured[i] != EOS && measured[i] != CHAR_NEWLINE; i++)
+                    ;
+                if (measured[i] == CHAR_NEWLINE)
+                {
+                    const u8 colors[] = {printerTemplate.bgColor, printerTemplate.fgColor, printerTemplate.shadowColor};
+                    measured[i] = EOS;
+                    AddTextPrinterParameterized4(windowId, FONT_SMALL, 1, 1, 0, 0, colors, TEXT_SKIP_DRAW, measured);
+                    DrawCompactRobomonName(windowId, text + i + 1, 1, 15, width - 2, printerTemplate.fgColor);
+                    if (copyToVram)
+                    {
+                        PutWindowTilemap(windowId);
+                        CopyWindowToVram(windowId, COPYWIN_FULL);
+                    }
+                    return;
+                }
+                printerTemplate.fontId = FONT_NARROW;
+            }
+        }
     }
 
     if (windowId == ARENA_WIN_JUDGMENT_TEXT)

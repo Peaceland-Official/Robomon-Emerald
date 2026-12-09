@@ -1760,6 +1760,30 @@ static void MigrateEttyJadenGraphics(void)
     }
 }
 
+// Legacy saves cache object templates. Reload only the maps with changed
+// celebration actors, preserving the saved map and player coordinates.
+static bool8 NeedsEttyCelebrationObjectMigration(void)
+{
+    const struct ObjectEventTemplate *templates = gSaveBlock1Ptr->objectEventTemplates;
+    const struct WarpData *location = &gSaveBlock1Ptr->location;
+    if (UseContinueGameWarp())
+        return FALSE;
+
+    if (location->mapGroup == MAP_GROUP(MAP_ETTY)
+     && location->mapNum == MAP_NUM(MAP_ETTY))
+        return templates[2].flagId != FLAG_FORCE_WELCOME_WORKERS_AWAY;
+    if (location->mapGroup == MAP_GROUP(MAP_ETTY_PLAYER_HOUSE_1F)
+     && location->mapNum == MAP_NUM(MAP_ETTY_PLAYER_HOUSE_1F))
+        return templates[0].flagId != FLAG_HIDE_ETTY_MOM_STANDING;
+    if (location->mapGroup == MAP_GROUP(MAP_WEM_RESEARCH)
+     && location->mapNum == MAP_NUM(MAP_WEM_RESEARCH))
+        return templates[0].flagId != FLAG_HIDE_WEM_RESEARCH_LEGACY;
+    if (location->mapGroup == MAP_GROUP(MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB)
+     && location->mapNum == MAP_NUM(MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB))
+        return templates[1].flagId != FLAG_FORCE_WELCOME_WORKERS_AWAY;
+    return FALSE;
+}
+
 void CB2_ContinueSavedGame(void)
 {
     u8 trainerHillMapId;
@@ -1767,6 +1791,7 @@ void CB2_ContinueSavedGame(void)
     bool8 migrateLab;
     bool8 migrateLeeCastle;
     bool8 migrateWemAnnex;
+    bool8 migrateCelebrationObjects;
 
     FieldClearVBlankHBlankCallbacks();
     StopMapMusic();
@@ -1789,6 +1814,7 @@ void CB2_ContinueSavedGame(void)
                    && gSaveBlock1Ptr->mapLayoutId != LAYOUT_WEM_RESEARCH_ANNEX;
     // Older saves inside Wem's lab can still have the removed rival and the
     // old starter-board object IDs. Rebuild the objects at the saved tile.
+    migrateCelebrationObjects = NeedsEttyCelebrationObjectMigration();
     migrateLab = gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB)
               && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB)
               && gSaveBlock1Ptr->objectEventTemplates[2].flagId == FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_RIVAL;
@@ -1814,7 +1840,7 @@ void CB2_ContinueSavedGame(void)
         WarpIntoMap();
         memset(gSaveBlock1Ptr->mapView, 0, sizeof(gSaveBlock1Ptr->mapView));
     }
-    if (migrateLab)
+    if (migrateLab || migrateCelebrationObjects)
     {
         SetWarpDestination(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum,
                            WARP_ID_NONE, gSaveBlock1Ptr->pos.x, gSaveBlock1Ptr->pos.y);
@@ -1823,7 +1849,7 @@ void CB2_ContinueSavedGame(void)
     }
     ClearDiveAndHoleWarps();
     trainerHillMapId = GetCurrentTrainerHillMapId();
-    if (migrateLab || migrateLeeCastle || migrateWemAnnex)
+    if (migrateLab || migrateLeeCastle || migrateWemAnnex || migrateCelebrationObjects)
         LoadObjEventTemplatesFromHeader();
     else if (gMapHeader.mapLayoutId == LAYOUT_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR)
         LoadBattlePyramidFloorObjectEventScripts();
@@ -1846,7 +1872,7 @@ void CB2_ContinueSavedGame(void)
     ScriptContext_Init();
     UnlockPlayerFieldControls();
     InitMatchCallCounters();
-    if (migrateVoid || migrateLab || migrateLeeCastle || migrateWemAnnex)
+    if (migrateVoid || migrateLab || migrateLeeCastle || migrateWemAnnex || migrateCelebrationObjects)
     {
         ClearContinueGameWarpStatus();
         TryPutTodaysRivalTrainerOnAir();

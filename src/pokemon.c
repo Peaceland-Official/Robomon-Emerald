@@ -4824,8 +4824,10 @@ const u8 *GetSpeciesDisplayName(u16 species)
     static const u8 sFullFlyer[] = _("THE FLYER");
     static const u8 sFullAirBiter[] = _("THE AIR BITER");
     static const u8 sFullCorruptedSkeleton[] = _("SKELETON OF THE CORRUPTED ONE");
-    static const u8 sFullCorruptedOne[] = _("THE CORRUPTED ONE");
+
     static const u8 sFullSandsOfTime[] = _("SANDS OF TIME");
+    static const u8 sFullCivillian[] = _("CIVILLIAN");
+    static const u8 sFullSacredMaw[] = _("SACRED MAW");
 
     static const u8 sFullForceDestruction[] = _("DESTRUCTION");
     static const u8 sFullGalacticLight[] = _("GALACTIC LIGHT");
@@ -4853,6 +4855,10 @@ const u8 *GetSpeciesDisplayName(u16 species)
 
     if (species >= SPECIES_GALACTIC_LIGHT && species <= SPECIES_GALACTIC_DEATH)
         return sFullGalacticNames[species - SPECIES_GALACTIC_LIGHT];
+    if (species == SPECIES_CIVILLIAN)
+        return sFullCivillian;
+    if (species == SPECIES_SACRED_MAW)
+        return sFullSacredMaw;
     if (species == SPECIES_FORCE_DESTRUCTION)
         return sFullForceDestruction;
 
@@ -4868,10 +4874,8 @@ const u8 *GetSpeciesDisplayName(u16 species)
         return sFullFlyer;
     if (species == SPECIES_AIR_BITER)
         return sFullAirBiter;
-    if (species == SPECIES_CORRUPTED_SKELETON)
+    if (species == SPECIES_CORRUPTED_SKELETON || species == SPECIES_CORRUPTED_ONE)
         return sFullCorruptedSkeleton;
-    if (species == SPECIES_CORRUPTED_ONE)
-        return sFullCorruptedOne;
     if (species == SPECIES_SANDS_OF_TIME)
         return sFullSandsOfTime;
 
@@ -4888,15 +4892,76 @@ const u8 *GetSpeciesDisplayName(u16 species)
 
     if (species == SPECIES_BEAST_PROWER)
         return sBeastPrower;
-    return gSpeciesNames[species];
+    switch (species)
+    {
+    case SPECIES_THE_CONTROLLER:
+    {
+        static const u8 name[] = _("THE CONTROLLER");
+        return name;
+    }
+    case SPECIES_NOBLE_SPRIT:
+    {
+        static const u8 name[] = _("NOBLE SPRIT");
+        return name;
+    }
+    case SPECIES_BABY_CIVILLIAN:
+    {
+        static const u8 name[] = _("BABY CIVILLIAN");
+        return name;
+    }
+    case SPECIES_BABY_TRICKY:
+    {
+        static const u8 name[] = _("BABY TRICKY");
+        return name;
+    }
+    case SPECIES_SPOILED_CHIBI_KID:
+    {
+        static const u8 name[] = _("SPOILED CHIBIKID");
+        return name;
+    }
+    case SPECIES_CHIBIKING_BUILDING:
+    {
+        static const u8 name[] = _("CHIBIKING BUILDING");
+        return name;
+    }
+    case SPECIES_MAD_SCIENTIST:
+    {
+        static const u8 name[] = _("THE MAD SCIENTIST");
+        return name;
+    }
+    case SPECIES_DONUT_POLICE:
+    {
+        static const u8 name[] = _("DONUT POLICE");
+        return name;
+    }
+    case SPECIES_PIZZA_STUDENT:
+    {
+        static const u8 name[] = _("PIZZA STUDENT");
+        return name;
+    }
+    case SPECIES_PIZZA_JUDGE:
+    {
+        static const u8 name[] = _("PIZZA JUDGE");
+        return name;
+    }
+    case SPECIES_CRIME_STEAK:
+    {
+        static const u8 name[] = _("CRIME STEAK");
+        return name;
+    }
+    case SPECIES_CRIMINAL_STEAK:
+    {
+        static const u8 name[] = _("CRIMINAL STEAK");
+        return name;
+    }
+    default: break;
+    }
+    return species < NUM_SPECIES ? gSpeciesNames[species] : gSpeciesNames[SPECIES_NONE];
 }
 
 const u8 *GetMonDisplayName(u16 species, const u8 *nickname)
 {
-    if ((species == SPECIES_BEAST_PROWER || species == SPECIES_LIGHTNINGCLAW || species == SPECIES_EVIL_PRINCESS || species == SPECIES_BONE_WARDEN || species == SPECIES_LEGENDARY_MACHINE
-      || species == SPECIES_SANDS_OF_TIME
-      || (species >= SPECIES_WALKER && species <= SPECIES_CORRUPTED_ONE))
-     && StringCompare(nickname, gSpeciesNames[species]) == 0)
+    if (species < NUM_SPECIES && StringCompare(nickname, gSpeciesNames[species]) == 0)
         return GetSpeciesDisplayName(species);
     return nickname;
 }

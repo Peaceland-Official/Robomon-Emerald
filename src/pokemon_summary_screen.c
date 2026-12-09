@@ -1,4 +1,5 @@
 #include "global.h"
+#include "robomon_name_fit.h"
 #include "main.h"
 #include "battle.h"
 #include "battle_anim.h"
@@ -2761,7 +2762,7 @@ static void PrintMonInfo(void)
 
 static void PrintNotEggInfo(void)
 {
-    u8 strArray[16];
+    u8 strArray[36];
     struct Pokemon *mon = &sMonSummaryScreen->currentMon;
     struct PokeSummary *summary = &sMonSummaryScreen->summary;
     u16 dexNum = SpeciesToPokedexNum(summary->species);
@@ -2796,16 +2797,24 @@ static void PrintNotEggInfo(void)
     StringAppend(gStringVar1, gStringVar2);
     PrintTextOnWindow(PSS_LABEL_WINDOW_PORTRAIT_SPECIES, gStringVar1, 24, 17, 0, 1);
     GetMonNickname(mon, gStringVar1);
-    PrintTextOnWindow(PSS_LABEL_WINDOW_PORTRAIT_NICKNAME, GetMonDisplayName(summary->species2, gStringVar1), 0, 1, 0, 1);
+    const u8 *name = GetMonDisplayName(summary->species2, gStringVar1);
+    if (GetStringWidth(FONT_NORMAL, name, 0) > 70)
+        DrawCompactRobomonName(PSS_LABEL_WINDOW_PORTRAIT_NICKNAME, name, 0, 2, 70, sTextColors[1][1]);
+    else
+        PrintTextOnWindow(PSS_LABEL_WINDOW_PORTRAIT_NICKNAME, name, 0, 1, 0, 1);
     strArray[0] = CHAR_SLASH;
     StringCopy(&strArray[1], GetSpeciesDisplayName(summary->species2));
-    if (summary->species2 == SPECIES_BEAST_PROWER)
-        AddTextPrinterParameterized4(PSS_LABEL_WINDOW_PORTRAIT_SPECIES, FONT_SMALL, 0, 1, 0, 0, sTextColors[1], 0, strArray);
-    else
+    if (GetStringWidth(FONT_NORMAL, strArray, 0) <= 70)
         PrintTextOnWindow(PSS_LABEL_WINDOW_PORTRAIT_SPECIES, strArray, 0, 1, 0, 1);
+    else if (GetStringWidth(FONT_SMALL, strArray, 0) <= 70)
+        AddTextPrinterParameterized4(PSS_LABEL_WINDOW_PORTRAIT_SPECIES, FONT_SMALL, 0, 1, 0, 0, sTextColors[1], TEXT_SKIP_DRAW, strArray);
+    else
+        DrawCompactRobomonName(PSS_LABEL_WINDOW_PORTRAIT_SPECIES, strArray, 0, 2, 70, sTextColors[1][1]);
     PrintGenderSymbol(mon, summary->species2);
     PutWindowTilemap(PSS_LABEL_WINDOW_PORTRAIT_NICKNAME);
     PutWindowTilemap(PSS_LABEL_WINDOW_PORTRAIT_SPECIES);
+    CopyWindowToVram(PSS_LABEL_WINDOW_PORTRAIT_NICKNAME, COPYWIN_GFX);
+    CopyWindowToVram(PSS_LABEL_WINDOW_PORTRAIT_SPECIES, COPYWIN_GFX);
 }
 
 static void PrintEggInfo(void)

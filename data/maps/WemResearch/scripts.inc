@@ -90,6 +90,7 @@ Postgame_BackDoorInactive:
 WemResearch_MapScripts::
     map_script MAP_SCRIPT_ON_LOAD, Postgame_ResearchOnLoad
     map_script MAP_SCRIPT_ON_TRANSITION, Postgame_ResearchOnTransition
+    map_script MAP_SCRIPT_ON_RESUME, Postgame_ResearchWemHidden
     .byte 0
 
 Postgame_ResearchOnLoad:
@@ -107,6 +108,7 @@ Postgame_RemoveForcesRift:
     end
 
 Postgame_ResearchOnTransition:
+    setflag FLAG_HIDE_WEM_RESEARCH_LEGACY
     goto_if_unset FLAG_POSTGAME_RIFT_OPEN, Postgame_ResearchLoadDone
     setobjectxyperm LOCALID_POSTGAME_TECH, 4, 4
     end
@@ -117,19 +119,8 @@ Postgame_ExitResearch::
     waitstate
     end
 
-Postgame_ResearchWem::
-    lock
-    faceplayer
-    call ForceFinale_CheckAllCaught
-    goto_if_eq VAR_RESULT, TRUE, Postgame_ForcesRiftClosedDialogue
-    goto_if_set FLAG_POSTGAME_RIFT_OPEN, Postgame_WemAfterOpening
-    msgbox Postgame_AskScientistText, MSGBOX_DEFAULT
-    release
-    end
-
-Postgame_WemAfterOpening:
-    msgbox Postgame_RiftIsReadyText, MSGBOX_DEFAULT
-    release
+Postgame_ResearchWemHidden:
+    setflag FLAG_HIDE_WEM_RESEARCH_LEGACY
     end
 
 Postgame_LabBriefing::
@@ -150,11 +141,10 @@ Postgame_LabBriefing::
     setmetatile 7, 4, POSTGAME_RIFT_TILE, TRUE
     special DrawWholeMapView
     delay 40
-    msgbox Postgame_WemRiftText, MSGBOX_DEFAULT
+    msgbox Postgame_LeadRiftText, MSGBOX_DEFAULT
     closemessage
     applymovement LOCALID_POSTGAME_LEAD, Postgame_FacePlayer
-    applymovement LOCALID_POSTGAME_TECH, Postgame_FacePlayer
-    applywaitmovement LOCALID_POSTGAME_WEM, Postgame_FacePlayer
+    applywaitmovement LOCALID_POSTGAME_TECH, Postgame_FacePlayer
     delay 30
     setflag FLAG_POSTGAME_RIFT_OPEN
     setobjectxyperm LOCALID_POSTGAME_TECH, 4, 4
@@ -218,10 +208,6 @@ Postgame_WemReminderText:
     .string "PROF. WEM: The scientists are\n"
     .string "through the back door.$"
 
-Postgame_AskScientistText:
-    .string "PROF. WEM: Go on. Ask the\n"
-    .string "scientists what they found.$"
-
 Postgame_ReadingsText:
     .string "SCIENTIST: We think we've found\n"
     .string "another realm with more ROBOMON.\p"
@@ -232,13 +218,9 @@ Postgame_DiscoveryText:
     .string "SCIENTIST: Guys, I think I found\n"
     .string "something!$"
 
-Postgame_WemRiftText:
-    .string "PROF. WEM: Well, guys, I think\n"
-    .string "we all know who should go inside.$"
-
-Postgame_RiftIsReadyText:
-    .string "PROF. WEM: Go in when you're\n"
-    .string "ready, {PLAYER}.$"
+Postgame_LeadRiftText:
+    .string "SCIENTIST: I think we all know\n"
+    .string "who should go inside.$"
 
 Postgame_ResearchRepeatText:
     .string "SCIENTIST: The portal is holding.\n"
