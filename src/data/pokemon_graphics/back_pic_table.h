@@ -514,5 +514,6 @@ const struct CompressedSpriteSheet gMonBackPicTable[] =
     SPECIES_SPRITE(GALACTIC_DESTRUCTION, gMonBackPic_GalacticDestruction),
     SPECIES_SPRITE(GALACTIC_LIFE, gMonBackPic_GalacticLife),
     SPECIES_SPRITE(GALACTIC_DEATH, gMonBackPic_GalacticDeath),
+    SPECIES_SPRITE(PROWSTAFF, gMonBackPic_Prowstaff),
     SPECIES_SPRITE(LEGENDARY_MACHINE, gMonBackPic_LegendaryMachine),
 };

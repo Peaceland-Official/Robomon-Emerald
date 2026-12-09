@@ -849,9 +849,18 @@ static const struct MenuAction MultichoiceList_UnderworldCrown[] =
     {sText_UnderworldChoiceQueen},
 };
 
+static const u8 sText_LeeGetBackUp[] = _("Get back up");
+static const u8 sText_LeeCastleEntrance[] = _("Castle entrance");
+static const struct MenuAction MultichoiceList_LeeRetry[] =
+{
+    {sText_LeeGetBackUp},
+    {sText_LeeCastleEntrance},
+};
+
 static const struct MultichoiceListStruct sMultichoiceLists[] =
 {
     [MULTI_UNDERWORLD_CROWN] = MULTICHOICE(MultichoiceList_UnderworldCrown),
+    [MULTI_LEE_RETRY] = MULTICHOICE(MultichoiceList_LeeRetry),
     [MULTI_BRINEY_ON_DEWFORD]          = MULTICHOICE(MultichoiceList_BrineyOnDewford),
     [MULTI_PC]                         = MULTICHOICE(MultichoiceList_Exit),
     [MULTI_ENTERINFO]                  = MULTICHOICE(MultichoiceList_EnterInfo),

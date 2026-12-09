@@ -5060,6 +5060,26 @@
       "secondary_tileset": "gTileset_ForceDeathStadium",
       "border_filepath": "data/layouts/ForceDeathStadium/border.bin",
       "blockdata_filepath": "data/layouts/ForceDeathStadium/map.bin"
+    },
+    {
+      "id": "LAYOUT_FORCE_FINALE",
+      "name": "ForceFinale_Layout",
+      "width": 15,
+      "height": 10,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_ForceFinale",
+      "border_filepath": "data/layouts/ForceFinale/border.bin",
+      "blockdata_filepath": "data/layouts/ForceFinale/map.bin"
+    },
+    {
+      "id": "LAYOUT_LEE_BLACKOUT",
+      "name": "LeeBlackout_Layout",
+      "width": 15,
+      "height": 10,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_ForceFinale",
+      "border_filepath": "data/layouts/LeeBlackout/border.bin",
+      "blockdata_filepath": "data/layouts/LeeBlackout/map.bin"
     }
   ]
 }

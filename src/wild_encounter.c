@@ -7,6 +7,7 @@
 #include "fieldmap.h"
 #include "field_player_avatar.h"
 #include "link.h"
+#include "item.h"
 #include "metatile_behavior.h"
 #include "overworld.h"
 #include "pokeblock.h"
@@ -384,6 +385,7 @@ static u8 PickWildMonNature(void)
 static void CreateWildMon(u16 species, u8 level)
 {
     bool32 checkCuteCharm;
+    u8 nature, rolls;
 
     ZeroEnemyPartyMons();
     if (FlagGet(FLAG_ROBOMON_CHEAT_SHINY))
@@ -396,6 +398,7 @@ static void CreateWildMon(u16 species, u8 level)
         return;
     }
 
+    rolls = CheckBagHasItem(ITEM_SHINY_CHARM, 1) ? 3 : 1;
     checkCuteCharm = TRUE;
 
     switch (gSpeciesInfo[species].genderRatio)
@@ -422,11 +425,19 @@ static void CreateWildMon(u16 species, u8 level)
         else
             gender = MON_FEMALE;
 
-        CreateMonWithGenderNatureLetter(&gEnemyParty[0], species, level, USE_RANDOM_IVS, gender, PickWildMonNature(), 0);
+        nature = PickWildMonNature();
+        do
+        {
+            CreateMonWithGenderNatureLetter(&gEnemyParty[0], species, level, USE_RANDOM_IVS, gender, nature, 0);
+        } while (--rolls != 0 && !IsMonShiny(&gEnemyParty[0]));
         return;
     }
 
-    CreateMonWithNature(&gEnemyParty[0], species, level, USE_RANDOM_IVS, PickWildMonNature());
+    nature = PickWildMonNature();
+    do
+    {
+        CreateMonWithNature(&gEnemyParty[0], species, level, USE_RANDOM_IVS, nature);
+    } while (--rolls != 0 && !IsMonShiny(&gEnemyParty[0]));
 }
 #ifdef BUGFIX
 #define TRY_GET_ABILITY_INFLUENCED_WILD_MON_INDEX(wildPokemon, type, ability, ptr, count) TryGetAbilityInfluencedWildMonIndex(wildPokemon, type, ability, ptr, count)
@@ -583,7 +594,8 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
             SPECIES_EVIL_PRINCESS, SPECIES_TIGERCLAW, SPECIES_RITTY, SPECIES_LILY, SPECIES_MAD_SCIENTIST,
         };
         u8 level = 53 + Random() % 7;
-        if (!FlagGet(FLAG_SYS_GAME_CLEAR) || !FlagGet(FLAG_FALSE_DONE)
+        if ((!(FlagGet(FLAG_FORCE_TIME_RIFT_OPEN) && FlagGet(FLAG_FORCE_RIFT_FROM_ETTY))
+             && (!FlagGet(FLAG_SYS_GAME_CLEAR) || !FlagGet(FLAG_FALSE_DONE)))
          || gPlayerPartyCount == 0 || Random() % 100 >= 12
          || !IsWildLevelAllowedByRepel(level))
             return FALSE;

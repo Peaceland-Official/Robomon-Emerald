@@ -495,5 +495,6 @@ const struct CompressedSpritePalette gMonPaletteTable[] =
     SPECIES_PAL(GALACTIC_DESTRUCTION, gMonPalette_GalacticDestruction),
     SPECIES_PAL(GALACTIC_LIFE, gMonPalette_GalacticLife),
     SPECIES_PAL(GALACTIC_DEATH, gMonPalette_GalacticDeath),
+    SPECIES_PAL(PROWSTAFF, gMonPalette_Prowstaff),
     SPECIES_PAL(LEGENDARY_MACHINE, gMonPalette_LegendaryMachine),
 };

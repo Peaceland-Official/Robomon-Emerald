@@ -130,6 +130,7 @@
 #define MULTI_KRITTY_TRAINING              118
 #define MULTI_MININGVILLE_BOAT             119
 #define MULTI_UNDERWORLD_CROWN              120
+#define MULTI_LEE_RETRY                     121
 
 // Lilycove SS Tidal Multichoice Selections
 #define SSTIDAL_SELECTION_SLATEPORT        0

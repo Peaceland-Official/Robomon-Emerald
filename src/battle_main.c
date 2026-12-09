@@ -711,6 +711,8 @@ static void CB2_InitBattleInternal(void)
                 CreateMon(mon, SPECIES_CIVILLIAN, level, USE_RANDOM_IVS, FALSE, 0, OT_ID_RANDOM_NO_SHINY, 0);
             }
         }
+        if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+            ApplyLeeRematchHP();
         SetWildMonHeldItem();
     }
 

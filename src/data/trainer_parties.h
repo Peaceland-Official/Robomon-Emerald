@@ -12515,3 +12515,12 @@ static const struct TrainerMonNoItemDefaultMoves sParty_RustyGhostKing[] =
     { .iv = 120, .lvl = 40, .species = SPECIES_GHOSTIE },
     { .iv = 175, .lvl = 80, .species = SPECIES_GHOSTKING },
 };
+static const struct TrainerMonNoItemDefaultMoves sParty_TraitorLee[] =
+{
+    {.iv = 200, .lvl = 100, .species = SPECIES_LEON},
+    {.iv = 200, .lvl = 100, .species = SPECIES_BOQUEEN},
+    {.iv = 200, .lvl = 100, .species = SPECIES_SHADOW_MAW},
+    {.iv = 200, .lvl = 100, .species = SPECIES_PROWSTAFF},
+    {.iv = 200, .lvl = 100, .species = SPECIES_CORRUPTED_ONE},
+    {.iv = 200, .lvl = 100, .species = SPECIES_SANDS_OF_TIME},
+};

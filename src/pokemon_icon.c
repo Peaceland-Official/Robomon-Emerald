@@ -544,6 +544,7 @@ const u8 *const gMonIconTable[] =
     [SPECIES_GALACTIC_DESTRUCTION] = gMonIcon_GalacticDestruction,
     [SPECIES_GALACTIC_LIFE] = gMonIcon_GalacticLife,
     [SPECIES_GALACTIC_DEATH] = gMonIcon_GalacticDeath,
+    [SPECIES_PROWSTAFF] = gMonIcon_Prowstaff,
     [SPECIES_LEGENDARY_MACHINE] = gMonIcon_LegendaryMachine,
 };
 
@@ -670,6 +671,7 @@ const u8 gMonIconPaletteIndices[] =
     [SPECIES_GALACTIC_DESTRUCTION] = 2,
     [SPECIES_GALACTIC_LIFE] = 1,
     [SPECIES_GALACTIC_DEATH] = 0,
+    [SPECIES_PROWSTAFF] = 2,
     [SPECIES_LEGENDARY_MACHINE] = 1,
 };
 

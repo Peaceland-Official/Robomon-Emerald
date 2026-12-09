@@ -7,6 +7,8 @@ static const u8 sMomChickenDesc[] = _(
     "A freshly cooked\n"
     "chicken from Mom.");
 static const u8 sForceOrbDesc[] = _("Galactic to Force.\nDefense up, attack\ndown. Reusable.");
+static const u8 sLeeCastleMapDesc[] = _("Jaden gave you\nthis map to Lee's\nCastle.");
+static const u8 sShinyCharmDesc[] = _("Makes shiny wild\nROBOMON more likely.\nWorks from the Bag.");
 static const u8 sGalacticOrbDesc[] = _("Force to Galactic.\nAttack up, defense\ndown. Reusable.");
 const struct Item gItems[] =
 {
@@ -4609,6 +4611,28 @@ const struct Item gItems[] =
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_ForceOrb,
+    },
+
+    [ITEM_LEE_CASTLE_MAP] =
+    {
+        .name = _("LEE'S MAP"),
+        .itemId = ITEM_LEE_CASTLE_MAP,
+        .description = sLeeCastleMapDesc,
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+    },
+
+    [ITEM_SHINY_CHARM] =
+    {
+        .name = _("SHINY CHARM"),
+        .itemId = ITEM_SHINY_CHARM,
+        .description = sShinyCharmDesc,
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
     },
 
     [ITEM_OLD_SEA_MAP] =

@@ -3,6 +3,8 @@ static const u32 sChickenIconPal[] = INCGFX_U32("graphics/robomon/item_icons/chi
 
 static const u32 sForceOrbIcon[] = INCGFX_U32("graphics/robomon/item_icons/force_orb.png", ".4bpp.lz");
 static const u32 sForceOrbIconPal[] = INCGFX_U32("graphics/robomon/item_icons/force_orb.pal", ".gbapal.lz");
+static const u32 sShinyCharmIcon[] = INCGFX_U32("graphics/robomon/item_icons/shiny_charm.png", ".4bpp.lz");
+static const u32 sShinyCharmIconPal[] = INCGFX_U32("graphics/robomon/item_icons/shiny_charm.pal", ".gbapal.lz");
 static const u32 sGalacticOrbIcon[] = INCGFX_U32("graphics/robomon/item_icons/galactic_orb.png", ".4bpp.lz");
 static const u32 sGalacticOrbIconPal[] = INCGFX_U32("graphics/robomon/item_icons/galactic_orb.pal", ".gbapal.lz");
 
@@ -108,6 +110,7 @@ const u32 *const gItemIconTable[ITEMS_COUNT + 1][2] =
     [ITEM_CHICKEN] = {sChickenIcon, sChickenIconPal},
     [ITEM_FORCE_ORB] = {sForceOrbIcon, sForceOrbIconPal},
     [ITEM_GALACTIC_ORB] = {sGalacticOrbIcon, sGalacticOrbIconPal},
+    [ITEM_SHINY_CHARM] = {sShinyCharmIcon, sShinyCharmIconPal},
     [ITEM_058] = {gItemIcon_QuestionMark, gItemIconPalette_QuestionMark},
     [ITEM_059] = {gItemIcon_QuestionMark, gItemIconPalette_QuestionMark},
     [ITEM_05A] = {gItemIcon_QuestionMark, gItemIconPalette_QuestionMark},
@@ -396,6 +399,7 @@ const u32 *const gItemIconTable[ITEMS_COUNT + 1][2] =
     [ITEM_SILPH_SCOPE] = {gItemIcon_SilphScope, gItemIconPalette_SilphScope},
     [ITEM_BICYCLE] = {gItemIcon_Bicycle, gItemIconPalette_Bicycle},
     [ITEM_TOWN_MAP] = {gItemIcon_TownMap, gItemIconPalette_TownMap},
+    [ITEM_LEE_CASTLE_MAP] = {gItemIcon_TownMap, gItemIconPalette_TownMap},
     [ITEM_VS_SEEKER] = {gItemIcon_VSSeeker, gItemIconPalette_VSSeeker},
     [ITEM_FAME_CHECKER] = {gItemIcon_FameChecker, gItemIconPalette_FameChecker},
     [ITEM_TM_CASE] = {gItemIcon_TMCase, gItemIconPalette_TMCase},

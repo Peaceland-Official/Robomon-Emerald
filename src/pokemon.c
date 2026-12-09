@@ -439,6 +439,7 @@ static const u16 sSpeciesToHoennPokedexNum[NUM_SPECIES - 1] =
     [SPECIES_GALACTIC_DESTRUCTION - 1] = HOENN_DEX_FORCE_DESTRUCTION,
     [SPECIES_GALACTIC_LIFE - 1] = HOENN_DEX_FORCE_LIFE,
     [SPECIES_GALACTIC_DEATH - 1] = HOENN_DEX_FORCE_DEATH,
+    SPECIES_TO_HOENN(PROWSTAFF),
     SPECIES_TO_HOENN(TREECKO),
     SPECIES_TO_HOENN(GROVYLE),
     SPECIES_TO_HOENN(SCEPTILE),
@@ -911,6 +912,7 @@ static const u16 sSpeciesToNationalPokedexNum[NUM_SPECIES - 1] =
     [SPECIES_GALACTIC_DESTRUCTION - 1] = NATIONAL_DEX_FORCE_DESTRUCTION,
     [SPECIES_GALACTIC_LIFE - 1] = NATIONAL_DEX_FORCE_LIFE,
     [SPECIES_GALACTIC_DEATH - 1] = NATIONAL_DEX_FORCE_DEATH,
+    SPECIES_TO_NATIONAL(PROWSTAFF),
     SPECIES_TO_NATIONAL(TREECKO),
     SPECIES_TO_NATIONAL(GROVYLE),
     SPECIES_TO_NATIONAL(SCEPTILE),
@@ -1508,6 +1510,7 @@ static const u16 sHoennToNationalOrder[NUM_SPECIES - 1] =
     HOENN_TO_NATIONAL(FORCE_DESTRUCTION),
     HOENN_TO_NATIONAL(FORCE_LIFE),
     HOENN_TO_NATIONAL(FORCE_DEATH),
+    HOENN_TO_NATIONAL(PROWSTAFF),
 };
 
 const struct SpindaSpot gSpindaSpotGraphics[] =
@@ -5995,7 +5998,7 @@ bool8 IsRobomonSpecies(u16 species)
         || species == SPECIES_WATERCLAW
         || species == SPECIES_RIARK
         || species == SPECIES_RIGHT
-        || (species >= SPECIES_EVIL_PRINCESS && species <= SPECIES_GALACTIC_DEATH);
+        || (species >= SPECIES_EVIL_PRINCESS && species <= SPECIES_PROWSTAFF);
 }
 
 u16 SpeciesToCryId(u16 species)
@@ -6006,7 +6009,7 @@ u16 SpeciesToCryId(u16 species)
     if (species < SPECIES_TREECKO - 1)
         return SPECIES_UNOWN - 1;
 
-    if (species >= SPECIES_BOB && species <= SPECIES_GALACTIC_DEATH)
+    if (species >= SPECIES_BOB && species <= SPECIES_PROWSTAFF)
         return gSpeciesIdToCryId[SPECIES_TIGERCLAW - (SPECIES_TREECKO - 1)];
 
     return gSpeciesIdToCryId[species - (SPECIES_TREECKO - 1)];

@@ -50,7 +50,9 @@ static const u8 sDexText_ForceDestruction[] = _("Its orb crackles\nwith raw powe
 static const u8 sDexText_ForceLife[] = _("This force gives\nlife room to grow.");
 static const u8 sDexText_ForceDeath[] = _("It takes a skeletal\nGalactic form.");
 
-const struct PokedexEntry gPokedexEntries[NATIONAL_DEX_FORCE_DEATH + 1] =
+static const u8 sDexText_Prowstaff[] = _("A Dark and Psychic robot.");
+
+const struct PokedexEntry gPokedexEntries[NATIONAL_DEX_PROWSTAFF + 1] =
 {
     [NATIONAL_DEX_NONE ... NATIONAL_DEX_COUNT] =
     {
@@ -261,6 +263,7 @@ const struct PokedexEntry gPokedexEntries[NATIONAL_DEX_FORCE_DEATH + 1] =
     [NATIONAL_DEX_FORCE_CREATION] = { .categoryName = _("FORCE"), .height = 18, .weight = 100, .description = sDexText_ForceCreation, .pokemonScale = 256, .trainerScale = 256 },
     [NATIONAL_DEX_FORCE_DESTRUCTION] = { .categoryName = _("FORCE"), .height = 18, .weight = 100, .description = sDexText_ForceDestruction, .pokemonScale = 256, .trainerScale = 256 },
     [NATIONAL_DEX_FORCE_LIFE] = { .categoryName = _("FORCE"), .height = 18, .weight = 100, .description = sDexText_ForceLife, .pokemonScale = 256, .trainerScale = 256 },
+    [NATIONAL_DEX_PROWSTAFF] = { .categoryName = _("ROBOT"), .height = 15, .weight = 760, .description = sDexText_Prowstaff, .pokemonScale = 256, .trainerScale = 256 },
     [NATIONAL_DEX_FORCE_DEATH] = { .categoryName = _("FORCE"), .height = 18, .weight = 100, .description = sDexText_ForceDeath, .pokemonScale = 256, .trainerScale = 256 },
     [NATIONAL_DEX_LEGENDARY_MACHINE] =
     {

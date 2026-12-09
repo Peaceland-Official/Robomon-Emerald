@@ -495,5 +495,6 @@ const struct CompressedSpritePalette gMonShinyPaletteTable[] =
     SPECIES_SHINY_PAL(GALACTIC_DESTRUCTION, gMonShinyPalette_GalacticDestruction),
     SPECIES_SHINY_PAL(GALACTIC_LIFE, gMonShinyPalette_GalacticLife),
     SPECIES_SHINY_PAL(GALACTIC_DEATH, gMonShinyPalette_GalacticDeath),
+    SPECIES_SHINY_PAL(PROWSTAFF, gMonShinyPalette_Prowstaff),
     SPECIES_SHINY_PAL(LEGENDARY_MACHINE, gMonPalette_LegendaryMachine),
 };

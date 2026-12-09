@@ -10359,6 +10359,15 @@ const struct Trainer gTrainers[] = {
         .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE | AI_SCRIPT_TRY_TO_FAINT,
         .party = NO_ITEM_DEFAULT_MOVES(sParty_ChibiKing),
     },
+    [TRAINER_TRAITOR_LEE] =
+    {
+        .trainerClass = TRAINER_CLASS_TRAITOR,
+        .encounterMusic_gender = TRAINER_ENCOUNTER_MUSIC_MALE,
+        .trainerPic = TRAINER_PIC_MAGMA_LEADER_MAXIE, // Existing stand-in until Lee's final art is supplied.
+        .trainerName = _("LEE"),
+        .aiFlags = AI_SCRIPT_CHECK_BAD_MOVE,
+        .party = NO_ITEM_DEFAULT_MOVES(sParty_TraitorLee),
+    },
     [TRAINER_RUSTY_GHOSTKING] =
     {
         .trainerClass = TRAINER_CLASS_PKMN_TRAINER_1,

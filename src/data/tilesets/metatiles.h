@@ -283,3 +283,6 @@ const u16 gMetatileAttributes_ForceLifeStadium[] = INCBIN_U16("data/tilesets/sec
 
 const u16 gMetatiles_ForceDeathStadium[] = INCBIN_U16("data/tilesets/secondary/force_death/metatiles.bin");
 const u16 gMetatileAttributes_ForceDeathStadium[] = INCBIN_U16("data/tilesets/secondary/force_death/metatile_attributes.bin");
+
+const u16 gMetatiles_ForceFinale[] = INCBIN_U16("data/tilesets/secondary/force_finale/metatiles.bin");
+const u16 gMetatileAttributes_ForceFinale[] = INCBIN_U16("data/tilesets/secondary/force_finale/metatile_attributes.bin");

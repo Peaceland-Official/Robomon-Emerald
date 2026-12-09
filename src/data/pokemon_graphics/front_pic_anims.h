@@ -5750,5 +5750,6 @@ const union AnimCmd *const *const gMonFrontAnimsPtrTable[] =
     [SPECIES_GALACTIC_DESTRUCTION] = sAnims_None,
     [SPECIES_GALACTIC_LIFE] = sAnims_None,
     [SPECIES_GALACTIC_DEATH] = sAnims_None,
+    [SPECIES_PROWSTAFF] = sAnims_None,
     [SPECIES_LEGENDARY_MACHINE] = sAnims_None,
 };

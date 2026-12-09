@@ -6196,3 +6196,12 @@ static const u16 sForceDeathLearnset[] = {
     LEVEL_UP_MOVE(60, MOVE_PAIN_SPLIT),
     LEVEL_UP_END
 };
+
+static const u16 sProwstaffLearnset[] = {
+    LEVEL_UP_MOVE(1, MOVE_CONFUSION),
+    LEVEL_UP_MOVE(1, MOVE_BITE),
+    LEVEL_UP_MOVE(32, MOVE_PSYBEAM),
+    LEVEL_UP_MOVE(48, MOVE_CRUNCH),
+    LEVEL_UP_MOVE(65, MOVE_PSYCHIC),
+    LEVEL_UP_END
+};

@@ -22,8 +22,7 @@ Forces_LightPresence::
     goto_if_unset FLAG_FORCE_STADIUM_CAUGHT_DESTRUCTION, Forces_EnterDestruction
     goto_if_unset FLAG_FORCE_STADIUM_CAUGHT_LIFE, Forces_EnterLife
     goto_if_unset FLAG_FORCE_STADIUM_CAUGHT_DEATH, Forces_EnterDeath
-    msgbox ForceStadium_AllCaughtText, MSGBOX_DEFAULT
-    goto ForceStadium_Release
+    goto ForceFinale_Offer
 
 Forces_EnterLight:
     warp MAP_FORCE_LIGHT_STADIUM, 8, 11

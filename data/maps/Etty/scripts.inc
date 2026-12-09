@@ -1,10 +1,12 @@
 Etty_MapScripts::
     map_script MAP_SCRIPT_ON_TRANSITION, Etty_OnTransition
+    map_script MAP_SCRIPT_ON_LOAD, Etty_LoadForceRift
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, Etty_OnFrame
 	.byte 0
 
 Etty_OnFrame:
 	map_script_2 VAR_LITTLEROOT_INTRO_STATE, 6, Etty_EventScript_WemWelcome
+    map_script_2 VAR_TEMP_0, 0, Etty_ForceWelcomeOnFrame
 	.2byte 0
 
 Etty_PlayersHouseSign::
@@ -554,7 +556,11 @@ Etty_ChibiMayorDirectionsText:
     .string "in the house just east of here.$"
 
 Etty_OnTransition:
+    setflag FLAG_FORCE_WELCOME_HIDDEN
+    call_if_set FLAG_LEE_DEFEATED, Etty_ShowForceWelcome
     setflag FLAG_HIDE_ETTY_JADEN
+    goto_if_set FLAG_LEE_DEFEATED, Skylands_SetEttySprits
+    goto_if_set FLAG_FORCE_FINALE_SEEN, Etty_ShowJaden
     goto_if_set FLAG_POSTGAME_JADEN_FAREWELL, Skylands_SetEttySprits
     goto_if_set FLAG_ETERNAL_SANDS_CAUGHT, Etty_ShowJaden
     goto_if_set FLAG_CORRUPTED_BOSS_CAUGHT, Etty_ShowJaden
@@ -567,6 +573,7 @@ Etty_ShowJaden:
 Etty_TalkJaden::
     lock
     faceplayer
+    goto_if_set FLAG_FORCE_FINALE_SEEN, LeeCastle_JadenMap
     goto_if_set FLAG_ETERNAL_SANDS_CAUGHT, Postgame_Jaden
     msgbox Etty_JadenDesertText, MSGBOX_DEFAULT
     release
@@ -586,3 +593,113 @@ Etty_JadenDesertText:
     .string "very dangerous.\p"
     .string "You can try, but I doubt\n"
     .string "you'll get through.$"
+
+Etty_ShowForceWelcome:
+    clearflag FLAG_FORCE_WELCOME_HIDDEN
+    return
+
+Etty_LoadForceRift:
+    goto_if_unset FLAG_FORCE_TIME_RIFT_OPEN, Etty_ForceWelcomeEnd
+    setmetatile 8, 7, 0x2B1, FALSE
+    setmetatile 8, 8, 0x2B2, TRUE
+    end
+
+Etty_ForceWelcomeOnFrame:
+    setvar VAR_TEMP_0, 1
+    goto_if_unset FLAG_LEE_DEFEATED, Etty_ForceWelcomeEnd
+    goto_if_set FLAG_FORCE_WELCOME_SEEN, Etty_ForceWelcomeEnd
+    getplayerxy VAR_0x8004, VAR_0x8005
+    goto_if_ge VAR_0x8004, 13, Etty_ForceWelcomeEnd
+    goto_if_ge VAR_0x8005, 13, Etty_ForceWelcomeEnd
+    setflag FLAG_FORCE_WELCOME_SEEN
+    lockall
+    playse SE_PIN
+    applymovement LOCALID_FORCE_WELCOME_NEIGHBOR, Etty_ForceWelcomeJumpUp
+    applymovement LOCALID_FORCE_WELCOME_WEM, Etty_ForceWelcomeJumpLeft
+    applymovement LOCALID_FORCE_WELCOME_GIRL, Etty_ForceWelcomeJumpLeft
+    delay 26
+    releaseall
+Etty_ForceWelcomeEnd:
+    end
+
+Etty_ForceWelcomeJumpUp:
+    jump_in_place_up
+    step_end
+
+Etty_ForceWelcomeJumpLeft:
+    jump_in_place_left
+    step_end
+
+Etty_TouchForceRift::
+    goto_if_unset FLAG_FORCE_TIME_RIFT_OPEN, Etty_ForceWelcomeEnd
+    lockall
+    msgbox Etty_EnterForceRiftText, MSGBOX_YESNO
+    goto_if_ne VAR_RESULT, YES, ForceStadium_Release
+    closemessage
+    setflag FLAG_FORCE_RIFT_FROM_ETTY
+    warp MAP_TIME_RIFT, 9, 11
+    waitstate
+    end
+
+Etty_EnterForceRiftText:
+    .string "Enter the Time Rift?$"
+
+Etty_ForceWelcome_MOM::
+    lock
+    faceplayer
+    msgbox Etty_ForceWelcomeText_MOM, MSGBOX_DEFAULT
+    release
+    end
+
+Etty_ForceWelcomeText_MOM:
+    .string "Mom: Welcome home, {PLAYER}!\nI knew you could do it!$"
+
+Etty_ForceWelcome_NEIGHBOR::
+    lock
+    faceplayer
+    msgbox Etty_ForceWelcomeText_NEIGHBOR, MSGBOX_DEFAULT
+    release
+    end
+
+Etty_ForceWelcomeText_NEIGHBOR:
+    .string "You stopped Lee, {PLAYER}!\nEtty is proud of you.$"
+
+Etty_ForceWelcome_WEM::
+    lock
+    faceplayer
+    msgbox Etty_ForceWelcomeText_WEM, MSGBOX_DEFAULT
+    release
+    end
+
+Etty_ForceWelcomeText_WEM:
+    .string "Prof. Wem: Incredible work,\n{PLAYER}. All ten Forces!$"
+
+Etty_ForceWelcome_GIRL::
+    lock
+    faceplayer
+    msgbox Etty_ForceWelcomeText_GIRL, MSGBOX_DEFAULT
+    release
+    end
+
+Etty_ForceWelcomeText_GIRL:
+    .string "Thank you, {PLAYER}!\nYou're our hero!$"
+
+Etty_ForceWelcome_BOY::
+    lock
+    faceplayer
+    msgbox Etty_ForceWelcomeText_BOY, MSGBOX_DEFAULT
+    release
+    end
+
+Etty_ForceWelcomeText_BOY:
+    .string "That's {PLAYER}!\nEtty's very own champion!$"
+
+Etty_ForceWelcome_SAILOR::
+    lock
+    faceplayer
+    msgbox Etty_ForceWelcomeText_SAILOR, MSGBOX_DEFAULT
+    release
+    end
+
+Etty_ForceWelcomeText_SAILOR:
+    .string "Three cheers for {PLAYER}!\nWord of what you did has reached\levery last dock.$"

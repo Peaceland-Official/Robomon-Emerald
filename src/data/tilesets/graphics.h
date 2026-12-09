@@ -1838,3 +1838,15 @@ const u16 gTilesetPalettes_ForceDeathStadium[16][16] =
     [6] = INCGFX_U16("data/tilesets/secondary/force_death/arena.pal", ".gbapal"),
     [7] = INCGFX_U16("data/tilesets/secondary/force_death/encounter.pal", ".gbapal"),
 };
+
+const u32 gTilesetTiles_ForceFinale[] = INCGFX_U32("data/tilesets/secondary/force_finale/tiles.png", ".4bpp.lz");
+const u16 gTilesetPalettes_ForceFinale[16][16] =
+{
+    [6] = INCGFX_U16("data/tilesets/secondary/force_finale/circle_00.pal", ".gbapal"),
+    [7] = INCGFX_U16("data/tilesets/secondary/force_finale/circle_01.pal", ".gbapal"),
+    [8] = INCGFX_U16("data/tilesets/secondary/force_finale/circle_02.pal", ".gbapal"),
+    [9] = INCGFX_U16("data/tilesets/secondary/force_finale/circle_03.pal", ".gbapal"),
+    [10] = INCGFX_U16("data/tilesets/secondary/force_finale/circle_04.pal", ".gbapal"),
+    [11] = INCGFX_U16("data/tilesets/secondary/force_finale/circle_05.pal", ".gbapal"),
+    [12] = INCGFX_U16("data/tilesets/secondary/force_finale/circle_06.pal", ".gbapal"),
+};

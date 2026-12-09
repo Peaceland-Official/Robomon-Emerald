@@ -1290,15 +1290,15 @@
 #define FLAG_FORCE_STADIUM_CAUGHT_DEATH 0x4E4
 #define FLAG_FORCE_STADIUM_GOT_FORCE_ORB 0x4E5
 #define FLAG_FORCE_STADIUM_GOT_GALACTIC_ORB 0x4E6
-#define FLAG_UNUSED_0x4E7                                           0x4E7 // Unused Flag
-#define FLAG_UNUSED_0x4E8                                           0x4E8 // Unused Flag
-#define FLAG_UNUSED_0x4E9                                           0x4E9 // Unused Flag
-#define FLAG_UNUSED_0x4EA                                           0x4EA // Unused Flag
-#define FLAG_UNUSED_0x4EB                                           0x4EB // Unused Flag
-#define FLAG_UNUSED_0x4EC                                           0x4EC // Unused Flag
-#define FLAG_UNUSED_0x4ED                                           0x4ED // Unused Flag
-#define FLAG_UNUSED_0x4EE                                           0x4EE // Unused Flag
-#define FLAG_UNUSED_0x4EF                                           0x4EF // Unused Flag
+#define FLAG_FORCE_FINALE_SEEN 0x4E7
+#define FLAG_FORCE_FINALE_GOT_CHARM 0x4E8
+#define FLAG_FORCE_TIME_RIFT_OPEN 0x4E9
+#define FLAG_FORCE_RIFT_FROM_ETTY 0x4EA
+#define FLAG_FORCE_WELCOME_HIDDEN 0x4EB
+#define FLAG_FORCE_WELCOME_SEEN 0x4EC
+#define FLAG_LEE_CASTLE_MAP 0x4ED
+#define FLAG_LEE_DEFEATED 0x4EE
+#define FLAG_LEE_TRAINER_WON 0x4EF
 
 #define FLAG_DEFEATED_RUSTBORO_GYM                                  0x4F0
 #define FLAG_DEFEATED_DEWFORD_GYM                                   0x4F1
@@ -1310,15 +1310,15 @@
 #define FLAG_DEFEATED_SOOTOPOLIS_GYM                                0x4F7
 #define FLAG_DEFEATED_METEOR_FALLS_STEVEN                           0x4F8
 
-#define FLAG_UNUSED_0x4F9                                           0x4F9 // Unused Flag
-#define FLAG_UNUSED_0x4FA                                           0x4FA // Unused Flag
+#define FLAG_LEE_RETRY 0x4F9
+#define FLAG_HIDE_LEE_REVEALED 0x4FA
 
 #define FLAG_DEFEATED_ELITE_4_SIDNEY                                0x4FB
 #define FLAG_DEFEATED_ELITE_4_PHOEBE                                0x4FC
 #define FLAG_DEFEATED_ELITE_4_GLACIA                                0x4FD
 #define FLAG_DEFEATED_ELITE_4_DRAKE                                 0x4FE
 
-#define FLAG_UNUSED_0x4FF                                           0x4FF // Unused Flag
+#define FLAG_HIDE_LEE_JADEN 0x4FF
 
 // Trainer Flags
 // Trainer flags occupy 0x500 - 0x85F, the last 9 of which are unused
@@ -1512,8 +1512,8 @@
 #define FLAG_FORCE_DEX_CAUGHT_DESTRUCTION 0x8F8
 #define FLAG_FORCE_DEX_CAUGHT_LIFE 0x8F9
 #define FLAG_FORCE_DEX_CAUGHT_DEATH 0x8FA
-#define FLAG_UNUSED_0x8FB                           (SYSTEM_FLAGS + 0x9B) // Unused Flag
-#define FLAG_UNUSED_0x8FC                           (SYSTEM_FLAGS + 0x9C) // Unused Flag
+#define FLAG_PROWSTAFF_SEEN (SYSTEM_FLAGS + 0x9B)
+#define FLAG_PROWSTAFF_CAUGHT (SYSTEM_FLAGS + 0x9C)
 #define FLAG_UNUSED_0x8FD                           (SYSTEM_FLAGS + 0x9D) // Unused Flag
 #define FLAG_UNUSED_0x8FE                           (SYSTEM_FLAGS + 0x9E) // Unused Flag
 #define FLAG_UNUSED_0x8FF                           (SYSTEM_FLAGS + 0x9F) // Unused Flag

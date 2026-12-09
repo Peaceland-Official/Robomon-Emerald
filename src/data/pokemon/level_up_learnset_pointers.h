@@ -467,5 +467,6 @@ const u16 *const gLevelUpLearnsets[NUM_SPECIES] =
     [SPECIES_GALACTIC_DESTRUCTION] = sForceDestructionLearnset,
     [SPECIES_GALACTIC_LIFE] = sForceLifeLearnset,
     [SPECIES_GALACTIC_DEATH] = sForceDeathLearnset,
+    [SPECIES_PROWSTAFF] = sProwstaffLearnset,
     [SPECIES_LEGENDARY_MACHINE] = sLegendaryMachineLearnset,
 };

@@ -499,6 +499,7 @@ const struct MonCoords gMonBackPicCoords[] =
     [SPECIES_GALACTIC_DESTRUCTION] = { .size = MON_COORDS_SIZE(64, 64), .y_offset = 0 },
     [SPECIES_GALACTIC_LIFE] = { .size = MON_COORDS_SIZE(64, 64), .y_offset = 0 },
     [SPECIES_GALACTIC_DEATH] = { .size = MON_COORDS_SIZE(64, 64), .y_offset = 0 },
+    [SPECIES_PROWSTAFF] = { .size = MON_COORDS_SIZE(64, 64), .y_offset = 0 },
     [SPECIES_LEGENDARY_MACHINE] = { .size = MON_COORDS_SIZE(64, 64), .y_offset = 0 },
 };
 

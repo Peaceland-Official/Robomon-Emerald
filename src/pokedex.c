@@ -2227,6 +2227,7 @@ static const u8 sText_SkylandsDesc8[] = _("Rules Skylands.");
 
 static const u8 sText_TheController[] = _("The Controller");
 static const u8 sText_Civillian[] = _("Civillian");
+static const u8 sText_Prowstaff[] = _("Prowstaff");
 static const u8 sText_Prower[] = _("Prower");
 static const u8 sText_BabyCivillian[] = _("BABY CIVILLIAN");
 static const u8 sText_BabyTricky[] = _("BABY TRICKY");
@@ -2371,6 +2372,7 @@ static const struct
     {NATIONAL_DEX_OLD_UNOWN_B, NATIONAL_DEX_OLD_UNOWN_B, 0, sText_Watcheree, NULL},
     {NATIONAL_DEX_OLD_UNOWN_C, NATIONAL_DEX_OLD_UNOWN_C, 0, sText_TheController, NULL},
     {NATIONAL_DEX_OLD_UNOWN_D, NATIONAL_DEX_OLD_UNOWN_D, 0, sText_Civillian, NULL},
+    {NATIONAL_DEX_PROWSTAFF, 51, 0, sText_Prowstaff, NULL},
     {NATIONAL_DEX_OLD_UNOWN_E, NATIONAL_DEX_OLD_UNOWN_E, 0, sText_Prower, NULL},
     {NATIONAL_DEX_BOB, NATIONAL_DEX_BOB, 0, sText_DexBOB, NULL},
     {NATIONAL_DEX_BORILLA, NATIONAL_DEX_BORILLA, 0, sText_DexBORILLA, NULL},
@@ -4680,6 +4682,18 @@ s8 GetSetPokedexFlag(u16 nationalDexNo, u8 caseID)
         return 0;
     }
 
+    if (nationalDexNo == NATIONAL_DEX_PROWSTAFF)
+    {
+        switch (caseID)
+        {
+        case FLAG_GET_SEEN: return FlagGet(FLAG_PROWSTAFF_SEEN);
+        case FLAG_GET_CAUGHT: return FlagGet(FLAG_PROWSTAFF_CAUGHT);
+        case FLAG_SET_SEEN: FlagSet(FLAG_PROWSTAFF_SEEN); break;
+        case FLAG_SET_CAUGHT: FlagSet(FLAG_PROWSTAFF_SEEN); FlagSet(FLAG_PROWSTAFF_CAUGHT); break;
+        }
+        return 0;
+    }
+
     if (nationalDexNo >= NATIONAL_DEX_FORCE_LIGHT && nationalDexNo <= NATIONAL_DEX_FORCE_DEATH)
     {
         u16 index = nationalDexNo - NATIONAL_DEX_FORCE_LIGHT;
@@ -4837,7 +4851,7 @@ static u16 CountStarterEvolutionRecords(u8 caseID)
     for (dexNum = NATIONAL_DEX_OLD_UNOWN_B; dexNum <= NATIONAL_DEX_OLD_UNOWN_E; dexNum++)
         count += GetSetPokedexFlag(dexNum, caseID);
 
-    for (dexNum = NATIONAL_DEX_BOB; dexNum <= NATIONAL_DEX_FORCE_DEATH; dexNum++)
+    for (dexNum = NATIONAL_DEX_BOB; dexNum <= NATIONAL_DEX_PROWSTAFF; dexNum++)
         count += GetSetPokedexFlag(dexNum, caseID);
     return count;
 }

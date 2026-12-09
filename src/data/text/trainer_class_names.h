@@ -1,4 +1,5 @@
 const u8 gTrainerClassNames[][13] = {
+    [TRAINER_CLASS_TRAITOR] = _("TRAITOR"),
     [TRAINER_CLASS_PKMN_TRAINER_1] = _("TRAINER"),
     [TRAINER_CLASS_PKMN_TRAINER_2] = _("TRAINER"),
     [TRAINER_CLASS_HIKER] = _("HIKER"),

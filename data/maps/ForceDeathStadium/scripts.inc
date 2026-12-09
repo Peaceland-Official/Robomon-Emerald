@@ -19,12 +19,10 @@ ForceDeath_Encounter::
 
 ForceDeath_Caught:
     setflag FLAG_FORCE_STADIUM_CAUGHT_DEATH
-    msgbox ForceStadium_AllCaughtText, MSGBOX_DEFAULT
-    goto ForceStadium_Release
+    goto ForceFinale_Offer
 
 ForceDeath_AfterCatch:
-    msgbox ForceStadium_AllCaughtText, MSGBOX_DEFAULT
-    goto ForceStadium_Release
+    goto ForceFinale_Offer
 
 ForceDeath_Speech:
     .string "Welcome, {PLAYER}. I've watched\n"

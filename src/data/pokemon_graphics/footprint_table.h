@@ -468,5 +468,6 @@ const u8 *const gMonFootprintTable[] =
     [SPECIES_GALACTIC_DESTRUCTION] = gMonFootprint_QuestionMark,
     [SPECIES_GALACTIC_LIFE] = gMonFootprint_QuestionMark,
     [SPECIES_GALACTIC_DEATH] = gMonFootprint_QuestionMark,
+    [SPECIES_PROWSTAFF] = gMonFootprint_QuestionMark,
     [SPECIES_LEGENDARY_MACHINE] = gMonFootprint_QuestionMark,
 };

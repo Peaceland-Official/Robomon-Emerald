@@ -170,7 +170,11 @@
     "ForceCreationStadium",
     "ForceDestructionStadium",
     "ForceLifeStadium",
-    "ForceDeathStadium"
+    "ForceDeathStadium",
+    "ForceFinale",
+    "LeeCastleEntrance",
+    "LeeThrone",
+    "LeeBlackout"
   ],
   "gMapGroup_IndoorOldale": [
     "OldaleTown_House1",

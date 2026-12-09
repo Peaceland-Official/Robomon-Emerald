@@ -298,6 +298,7 @@ FalsePrincess_EnterRift::
     goto_if_unset FLAG_FALSE_DONE, FalsePrincess_RiftLocked
     msgbox FalsePrincess_RiftText, MSGBOX_YESNO
     goto_if_ne VAR_RESULT, YES, FalsePrincess_Release
+    clearflag FLAG_FORCE_RIFT_FROM_ETTY
     warp MAP_TIME_RIFT, 9, 11
     waitstate
     end
@@ -306,6 +307,7 @@ FalsePrincess_RiftLocked:
     goto FalsePrincess_Release
 FalsePrincess_ExitRift::
     lockall
+    goto_if_set FLAG_FORCE_RIFT_FROM_ETTY, TimeRift_ExitToEtty
     warp MAP_REALM_VOID, VOID_RIFT_X, VOID_RIFT_RETURN_Y
     waitstate
     end

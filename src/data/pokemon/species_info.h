@@ -12418,6 +12418,17 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .eggGroups = {EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED},
         .abilities = {ABILITY_NONE, ABILITY_NONE},
     },
+    [SPECIES_PROWSTAFF] =
+    {
+        .baseHP = 103, .baseAttack = 109, .baseDefense = 105,
+        .baseSpeed = 100, .baseSpAttack = 131, .baseSpDefense = 118,
+        .types = {TYPE_DARK, TYPE_PSYCHIC},
+        .catchRate = 3, .expYield = 220,
+        .genderRatio = MON_GENDERLESS, .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP, .growthRate = GROWTH_SLOW,
+        .eggGroups = {EGG_GROUP_NO_EGGS_DISCOVERED, EGG_GROUP_NO_EGGS_DISCOVERED},
+        .abilities = {ABILITY_NONE, ABILITY_NONE},
+    },
     [SPECIES_GALACTIC_DEATH] =
     {
         .baseHP = 130, .baseAttack = 183, .baseDefense = 93,

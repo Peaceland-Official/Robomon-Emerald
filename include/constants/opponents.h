@@ -873,7 +873,8 @@
 #define TRAINER_CHIBI_KING 864
 #define TRAINER_CRIME_STEAK 865
 #define TRAINER_RUSTY_GHOSTKING              866
-#define TRAINERS_COUNT                      867
+#define TRAINER_TRAITOR_LEE                  867
+#define TRAINERS_COUNT                      868
 #define MAX_TRAINERS_COUNT                  864
 
 #endif  // GUARD_CONSTANTS_OPPONENTS_H

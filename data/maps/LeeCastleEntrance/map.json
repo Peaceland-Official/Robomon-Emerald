@@ -1,0 +1,56 @@
+{
+  "id": "MAP_LEE_CASTLE_ENTRANCE",
+  "name": "LeeCastleEntrance",
+  "layout": "LAYOUT_MININGVILLE_CASTLE_HALL",
+  "music": "MUS_NONE",
+  "region_map_section": "MAPSEC_LITTLEROOT_TOWN",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [],
+  "warp_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 12,
+      "y": 15,
+      "elevation": 0,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "LeeCastle_EnterThrone"
+    },
+    {
+      "type": "trigger",
+      "x": 32,
+      "y": 29,
+      "elevation": 0,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "LeeCastle_ExitToEtty"
+    }
+  ],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 12,
+      "y": 15,
+      "elevation": 3,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "LeeCastle_EnterThrone"
+    },
+    {
+      "type": "sign",
+      "x": 32,
+      "y": 29,
+      "elevation": 3,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "LeeCastle_ExitToEtty"
+    }
+  ]
+}

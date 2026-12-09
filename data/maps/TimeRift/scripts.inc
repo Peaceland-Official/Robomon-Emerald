@@ -8,6 +8,18 @@ TimeRift_CheckAccess:
 
 TimeRift_ValidateSave:
     setvar VAR_TEMP_0, 1
+    goto_if_set FLAG_FORCE_RIFT_FROM_ETTY, TimeRift_ValidateForcesEntrance
     goto_if_unset FLAG_SYS_GAME_CLEAR, FalsePrincess_ExitRift
     goto_if_unset FLAG_FALSE_DONE, FalsePrincess_ExitRift
+    end
+
+TimeRift_ValidateForcesEntrance:
+    goto_if_unset FLAG_FORCE_TIME_RIFT_OPEN, TimeRift_ExitToEtty
+    end
+
+TimeRift_ExitToEtty::
+    lockall
+    clearflag FLAG_FORCE_RIFT_FROM_ETTY
+    warp MAP_ETTY, 8, 10
+    waitstate
     end

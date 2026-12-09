@@ -763,6 +763,7 @@ const u32 gMonFrontPic_GalacticCreation[] = INCGFX_U32("graphics/pokemon/galacti
 const u32 gMonFrontPic_GalacticDestruction[] = INCGFX_U32("graphics/pokemon/galactic_destruction/front.png", ".4bpp.lz");
 const u32 gMonFrontPic_GalacticLife[] = INCGFX_U32("graphics/pokemon/galactic_life/front.png", ".4bpp.lz");
 const u32 gMonFrontPic_GalacticDeath[] = INCGFX_U32("graphics/pokemon/galactic_death/front.png", ".4bpp.lz");
+const u32 gMonFrontPic_Prowstaff[] = INCGFX_U32("graphics/pokemon/prowstaff/front.png", ".4bpp.lz");
 
 const u32 gMonBackPic_Sage[] = INCGFX_U32("graphics/pokemon/sage/back.png", ".4bpp.lz");
 const u32 gMonBackPic_SageClaw[] = INCGFX_U32("graphics/pokemon/sageclaw/back.png", ".4bpp.lz");
@@ -788,6 +789,7 @@ const u32 gMonBackPic_GalacticCreation[] = INCGFX_U32("graphics/pokemon/galactic
 const u32 gMonBackPic_GalacticDestruction[] = INCGFX_U32("graphics/pokemon/galactic_destruction/back.png", ".4bpp.lz");
 const u32 gMonBackPic_GalacticLife[] = INCGFX_U32("graphics/pokemon/galactic_life/back.png", ".4bpp.lz");
 const u32 gMonBackPic_GalacticDeath[] = INCGFX_U32("graphics/pokemon/galactic_death/back.png", ".4bpp.lz");
+const u32 gMonBackPic_Prowstaff[] = INCGFX_U32("graphics/pokemon/prowstaff/back.png", ".4bpp.lz");
 
 const u32 gMonPalette_Sage[] = INCGFX_U32("graphics/pokemon/sage/normal.pal", ".gbapal.lz");
 const u32 gMonPalette_SageClaw[] = INCGFX_U32("graphics/pokemon/sageclaw/normal.pal", ".gbapal.lz");
@@ -813,6 +815,7 @@ const u32 gMonPalette_GalacticCreation[] = INCGFX_U32("graphics/pokemon/galactic
 const u32 gMonPalette_GalacticDestruction[] = INCGFX_U32("graphics/pokemon/galactic_destruction/normal.pal", ".gbapal.lz");
 const u32 gMonPalette_GalacticLife[] = INCGFX_U32("graphics/pokemon/galactic_life/normal.pal", ".gbapal.lz");
 const u32 gMonPalette_GalacticDeath[] = INCGFX_U32("graphics/pokemon/galactic_death/normal.pal", ".gbapal.lz");
+const u32 gMonPalette_Prowstaff[] = INCGFX_U32("graphics/pokemon/prowstaff/normal.pal", ".gbapal.lz");
 
 const u32 gMonShinyPalette_Sage[] = INCGFX_U32("graphics/pokemon/sage/shiny.pal", ".gbapal.lz");
 const u32 gMonShinyPalette_SageClaw[] = INCGFX_U32("graphics/pokemon/sageclaw/shiny.pal", ".gbapal.lz");
@@ -838,6 +841,7 @@ const u32 gMonShinyPalette_GalacticCreation[] = INCGFX_U32("graphics/pokemon/gal
 const u32 gMonShinyPalette_GalacticDestruction[] = INCGFX_U32("graphics/pokemon/galactic_destruction/shiny.pal", ".gbapal.lz");
 const u32 gMonShinyPalette_GalacticLife[] = INCGFX_U32("graphics/pokemon/galactic_life/shiny.pal", ".gbapal.lz");
 const u32 gMonShinyPalette_GalacticDeath[] = INCGFX_U32("graphics/pokemon/galactic_death/shiny.pal", ".gbapal.lz");
+const u32 gMonShinyPalette_Prowstaff[] = INCGFX_U32("graphics/pokemon/prowstaff/shiny.pal", ".gbapal.lz");
 
 const u8 gMonIcon_Sage[] = INCGFX_U8("graphics/pokemon/sage/icon.png", ".4bpp");
 const u8 gMonIcon_SageClaw[] = INCGFX_U8("graphics/pokemon/sageclaw/icon.png", ".4bpp");
@@ -863,3 +867,4 @@ const u8 gMonIcon_GalacticCreation[] = INCGFX_U8("graphics/pokemon/galactic_crea
 const u8 gMonIcon_GalacticDestruction[] = INCGFX_U8("graphics/pokemon/galactic_destruction/icon.png", ".4bpp");
 const u8 gMonIcon_GalacticLife[] = INCGFX_U8("graphics/pokemon/galactic_life/icon.png", ".4bpp");
 const u8 gMonIcon_GalacticDeath[] = INCGFX_U8("graphics/pokemon/galactic_death/icon.png", ".4bpp");
+const u8 gMonIcon_Prowstaff[] = INCGFX_U8("graphics/pokemon/prowstaff/icon.png", ".4bpp");

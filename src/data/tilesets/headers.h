@@ -1099,3 +1099,13 @@ const struct Tileset gTileset_ForceDeathStadium =
     .metatiles = gMetatiles_ForceDeathStadium,
     .metatileAttributes = gMetatileAttributes_ForceDeathStadium,
 };
+
+const struct Tileset gTileset_ForceFinale =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_ForceFinale,
+    .palettes = gTilesetPalettes_ForceFinale,
+    .metatiles = gMetatiles_ForceFinale,
+    .metatileAttributes = gMetatileAttributes_ForceFinale,
+};

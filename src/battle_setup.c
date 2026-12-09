@@ -1013,6 +1013,8 @@ static u16 TrainerIdToFlag(u16 trainerId)
         return FLAG_FOOD_TRAINER_WON;
     if (trainerId == TRAINER_RUSTY_GHOSTKING)
         return FLAG_RUSTY_GHOST_PARTY;
+    if (trainerId == TRAINER_TRAITOR_LEE)
+        return FLAG_LEE_TRAINER_WON;
     return TRAINER_FLAGS_START + trainerId;
 }
 
@@ -1359,8 +1361,40 @@ void BattleSetup_StartTrainerBattle(void)
     ScriptContext_Stop();
 }
 
+// Rematches are immediate and cannot be saved mid-scene. Keep only HP,
+ // rather than copying a live battle party or allocating new save data.
+static EWRAM_DATA u16 sLeeRemainingHP[PARTY_SIZE] = {};
+static EWRAM_DATA bool8 sLeeHasRematchHP = FALSE;
+
+void ResetLeeBattle(void)
+{
+    sLeeHasRematchHP = FALSE;
+}
+
+void ApplyLeeRematchHP(void)
+{
+    u8 slot;
+    if (gTrainerBattleOpponent_A != TRAINER_TRAITOR_LEE || !sLeeHasRematchHP)
+        return;
+    for (slot = 0; slot < PARTY_SIZE; slot++)
+    {
+        u16 maxHP = GetMonData(&gEnemyParty[slot], MON_DATA_MAX_HP);
+        u16 hp = min(maxHP, sLeeRemainingHP[slot]);
+        SetMonData(&gEnemyParty[slot], MON_DATA_HP, &hp);
+    }
+}
+
 static void CB2_EndTrainerBattle(void)
 {
+    if (gTrainerBattleOpponent_A == TRAINER_TRAITOR_LEE && IsPlayerDefeated(gBattleOutcome))
+    {
+        u8 slot;
+        for (slot = 0; slot < PARTY_SIZE; slot++)
+            sLeeRemainingHP[slot] = GetMonData(&gEnemyParty[slot], MON_DATA_HP);
+        sLeeHasRematchHP = TRUE;
+        SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
+        return;
+    }
     if (gTrainerBattleOpponent_A == TRAINER_SECRET_BASE
      || ((gTrainerBattleOpponent_A == TRAINER_MININGVILLE_PROWER
           || gTrainerBattleOpponent_A == TRAINER_KRITTY_JULIET

@@ -554,3 +554,4 @@ gSpecials::
 	def_special SkylandsAscent
 	def_special SkylandsDaysLater
 	def_special EternalDesertMomEnteredFromEtty
+	def_special ResetLeeBattle

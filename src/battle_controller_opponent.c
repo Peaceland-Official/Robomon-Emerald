@@ -1622,7 +1622,17 @@ static void OpponentHandleChoosePokemon(void)
 {
     s32 chosenMonId;
 
-    if (*(gBattleStruct->AI_monToSwitchIntoId + gActiveBattler) == PARTY_SIZE)
+    if (gTrainerBattleOpponent_A == TRAINER_TRAITOR_LEE)
+    {
+        for (chosenMonId = 0; chosenMonId < PARTY_SIZE; chosenMonId++)
+        {
+            if (chosenMonId != gBattlerPartyIndexes[gActiveBattler]
+                && GetMonData(&gEnemyParty[chosenMonId], MON_DATA_HP) != 0)
+                break;
+        }
+        *(gBattleStruct->AI_monToSwitchIntoId + gActiveBattler) = PARTY_SIZE;
+    }
+    else if (*(gBattleStruct->AI_monToSwitchIntoId + gActiveBattler) == PARTY_SIZE)
     {
         chosenMonId = GetMostSuitableMonToSwitchInto();
 
