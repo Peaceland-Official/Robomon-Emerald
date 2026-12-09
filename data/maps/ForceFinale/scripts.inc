@@ -8,16 +8,8 @@ ForceFinale_OnFrame:
 
 @ Both Death and the hub can start the ceremony for older completed saves.
 ForceFinale_Offer::
-    goto_if_unset FLAG_FORCE_STADIUM_CAUGHT_LIGHT, ForceStadium_Release
-    goto_if_unset FLAG_FORCE_STADIUM_CAUGHT_DARKNESS, ForceStadium_Release
-    goto_if_unset FLAG_FORCE_STADIUM_CAUGHT_NATURE, ForceStadium_Release
-    goto_if_unset FLAG_FORCE_STADIUM_CAUGHT_TECHNOLOGY, ForceStadium_Release
-    goto_if_unset FLAG_FORCE_STADIUM_CAUGHT_CHAOS, ForceStadium_Release
-    goto_if_unset FLAG_FORCE_STADIUM_CAUGHT_PEACE, ForceStadium_Release
-    goto_if_unset FLAG_FORCE_STADIUM_CAUGHT_CREATION, ForceStadium_Release
-    goto_if_unset FLAG_FORCE_STADIUM_CAUGHT_DESTRUCTION, ForceStadium_Release
-    goto_if_unset FLAG_FORCE_STADIUM_CAUGHT_LIFE, ForceStadium_Release
-    goto_if_unset FLAG_FORCE_STADIUM_CAUGHT_DEATH, ForceStadium_Release
+    call ForceFinale_CheckAllCaught
+    goto_if_ne VAR_RESULT, TRUE, ForceStadium_Release
     goto_if_unset FLAG_FORCE_FINALE_SEEN, ForceFinale_Enter
     goto_if_set FLAG_LEE_DEFEATED, ForceFinale_AllDone
     msgbox ForceFinale_JadenHint, MSGBOX_DEFAULT
@@ -25,6 +17,24 @@ ForceFinale_Offer::
 ForceFinale_AllDone:
     msgbox ForceStadium_AllCaughtText, MSGBOX_DEFAULT
     goto ForceStadium_Release
+
+@ Use the actual stadium results, not the ceremony or Lee's victory.
+ForceFinale_CheckAllCaught::
+    goto_if_unset FLAG_FORCE_STADIUM_CAUGHT_LIGHT, ForceFinale_NotAllCaught
+    goto_if_unset FLAG_FORCE_STADIUM_CAUGHT_DARKNESS, ForceFinale_NotAllCaught
+    goto_if_unset FLAG_FORCE_STADIUM_CAUGHT_NATURE, ForceFinale_NotAllCaught
+    goto_if_unset FLAG_FORCE_STADIUM_CAUGHT_TECHNOLOGY, ForceFinale_NotAllCaught
+    goto_if_unset FLAG_FORCE_STADIUM_CAUGHT_CHAOS, ForceFinale_NotAllCaught
+    goto_if_unset FLAG_FORCE_STADIUM_CAUGHT_PEACE, ForceFinale_NotAllCaught
+    goto_if_unset FLAG_FORCE_STADIUM_CAUGHT_CREATION, ForceFinale_NotAllCaught
+    goto_if_unset FLAG_FORCE_STADIUM_CAUGHT_DESTRUCTION, ForceFinale_NotAllCaught
+    goto_if_unset FLAG_FORCE_STADIUM_CAUGHT_LIFE, ForceFinale_NotAllCaught
+    goto_if_unset FLAG_FORCE_STADIUM_CAUGHT_DEATH, ForceFinale_NotAllCaught
+    setvar VAR_RESULT, TRUE
+    return
+ForceFinale_NotAllCaught:
+    setvar VAR_RESULT, FALSE
+    return
 
 ForceFinale_Enter:
     closemessage

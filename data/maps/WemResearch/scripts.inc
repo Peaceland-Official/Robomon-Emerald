@@ -1,5 +1,6 @@
     .equ POSTGAME_SMALL_HATCH, 679
     .equ POSTGAME_RIFT_TILE, 672
+    .equ POSTGAME_RIFT_CLOSED_FLOOR, 689
 
 Postgame_Jaden::
     msgbox Postgame_JadenFarewellText, MSGBOX_DEFAULT
@@ -93,9 +94,16 @@ WemResearch_MapScripts::
 
 Postgame_ResearchOnLoad:
     call_if_set FLAG_FORCE_TIME_RIFT_OPEN, Postgame_DrawTimeRift
+    call ForceFinale_CheckAllCaught
+    goto_if_eq VAR_RESULT, TRUE, Postgame_RemoveForcesRift
     goto_if_unset FLAG_POSTGAME_RIFT_OPEN, Postgame_ResearchLoadDone
     setmetatile 7, 4, POSTGAME_RIFT_TILE, TRUE
 Postgame_ResearchLoadDone:
+    end
+
+Postgame_RemoveForcesRift:
+    @ Overwrite the old rift and its collision on continued saves too.
+    setmetatile 7, 4, POSTGAME_RIFT_CLOSED_FLOOR, FALSE
     end
 
 Postgame_ResearchOnTransition:
@@ -112,6 +120,8 @@ Postgame_ExitResearch::
 Postgame_ResearchWem::
     lock
     faceplayer
+    call ForceFinale_CheckAllCaught
+    goto_if_eq VAR_RESULT, TRUE, Postgame_ForcesRiftClosedDialogue
     goto_if_set FLAG_POSTGAME_RIFT_OPEN, Postgame_WemAfterOpening
     msgbox Postgame_AskScientistText, MSGBOX_DEFAULT
     release
@@ -125,6 +135,8 @@ Postgame_WemAfterOpening:
 Postgame_LabBriefing::
     lockall
     applywaitmovement LOCALID_POSTGAME_LEAD, Postgame_FacePlayer
+    call ForceFinale_CheckAllCaught
+    goto_if_eq VAR_RESULT, TRUE, Postgame_ForcesRiftClosedDialogue
     goto_if_set FLAG_POSTGAME_RIFT_OPEN, Postgame_ResearchRepeat
     msgbox Postgame_ReadingsText, MSGBOX_DEFAULT
     closemessage
@@ -154,7 +166,14 @@ Postgame_ResearchRepeat:
     releaseall
     end
 
+Postgame_ForcesRiftClosedDialogue:
+    msgbox Postgame_ForcesRiftClosedText, MSGBOX_DEFAULT
+    releaseall
+    end
+
 Postgame_EnterRift::
+    call ForceFinale_CheckAllCaught
+    goto_if_eq VAR_RESULT, TRUE, Postgame_BackDoorInactive
     goto_if_unset FLAG_POSTGAME_RIFT_OPEN, Postgame_BackDoorInactive
     lockall
     warp MAP_REALM_OF_FORCES, 11, 17
@@ -229,6 +248,8 @@ Postgame_ResearchRepeatText:
 Postgame_Tech::
     lock
     faceplayer
+    call ForceFinale_CheckAllCaught
+    goto_if_eq VAR_RESULT, TRUE, Postgame_ForcesRiftClosedDialogue
     goto_if_set FLAG_POSTGAME_RIFT_OPEN, Postgame_TechAfterRift
     msgbox Postgame_TechText, MSGBOX_DEFAULT
     release
@@ -242,3 +263,6 @@ Postgame_TechAfterRift:
 Postgame_TechText:
     .string "SCIENTIST: I'm checking the signal.\n"
     .string "My colleague can fill you in.$"
+
+Postgame_ForcesRiftClosedText:
+    .string "You caught all ten Forces.\nThe portal to their realm closed.$"
