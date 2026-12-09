@@ -13,7 +13,6 @@ from scipy import ndimage
 
 FORCES = ('light darkness nature technology chaos peace creation destruction life death').split()
 ROOT = Path(__file__).resolve().parents[1] / 'graphics/pokemon'
-SRC = Path(sys.argv[1])
 BKG = (248, 0, 248)
 INK = (0, 0, 0)
 WHITE = (248, 248, 248)
@@ -188,34 +187,39 @@ def load_party_palette(i):
     return [tuple(map(int,line.split())) for line in p.read_text().splitlines()[3:]]
 
 
-icon_palettes = [load_party_palette(i) for i in range(3)]
-print('Party icon palette bank assignments:')
-for family,prefix in [('base','force'),('galactic','galactic')]:
-    for n, force in enumerate(FORCES, 1):
-        [path] = list((SRC / family / f'{n:02}').glob('*.png'))
-        obj = cutout(path)
-        target = ROOT / f'{prefix}_{force}'
-        target.mkdir(exist_ok=True)
-        art = scaled(obj,62)
-        seed = palette(art)
-        front_sprite,pal = pixel_sprite(art,seed)
-        front = Image.new('P',(64,128))
-        frame(front,front_sprite,64,62,0)
-        frame(front,front_sprite,64,63,64)
-        save_png(front,target/'front.png',pal)
-        back = Image.new('P',(64,64))
-        back_sprite,_ = pixel_sprite(ImageOps.mirror(art),seed,pal)
-        frame(back,back_sprite,64,64,0)
-        save_png(back,target/'back.png',pal)
-        write_pal(target/'normal.pal',pal)
-        # No distinct shiny art was supplied; do not recolor the official designs.
-        write_pal(target/'shiny.pal',pal)
-        icon_art = scaled(obj,26)
-        active = Counter((r,g,b) for r,g,b,a in icon_art.getdata() if a >= 128)
-        bank = min(range(3),key=lambda i:sum(n*min(dist(c,p) for p in icon_palettes[i][1:]) for c,n in active.items()))
-        icon_pal = icon_palettes[bank]
-        icon = Image.new('P',(32,64))
-        frame(icon,indexed(icon_art,icon_pal),32,29,0)
-        frame(icon,indexed(icon_art,icon_pal),32,28,32)
-        save_png(icon,target/'icon.png',icon_pal)
-        print(f'{prefix}_{force} {bank}')
+def build_all(src):
+    icon_palettes = [load_party_palette(i) for i in range(3)]
+    print('Party icon palette bank assignments:')
+    for family,prefix in [('base','force'),('galactic','galactic')]:
+        for n, force in enumerate(FORCES, 1):
+            [path] = list((src / family / f'{n:02}').glob('*.png'))
+            obj = cutout(path)
+            target = ROOT / f'{prefix}_{force}'
+            target.mkdir(exist_ok=True)
+            art = scaled(obj,62)
+            seed = palette(art)
+            front_sprite,pal = pixel_sprite(art,seed)
+            front = Image.new('P',(64,128))
+            frame(front,front_sprite,64,62,0)
+            frame(front,front_sprite,64,63,64)
+            save_png(front,target/'front.png',pal)
+            back = Image.new('P',(64,64))
+            back_sprite,_ = pixel_sprite(ImageOps.mirror(art),seed,pal)
+            frame(back,back_sprite,64,64,0)
+            save_png(back,target/'back.png',pal)
+            write_pal(target/'normal.pal',pal)
+            # No distinct shiny art was supplied; do not recolor the official designs.
+            write_pal(target/'shiny.pal',pal)
+            icon_art = scaled(obj,26)
+            active = Counter((r,g,b) for r,g,b,a in icon_art.getdata() if a >= 128)
+            bank = min(range(3),key=lambda i:sum(n*min(dist(c,p) for p in icon_palettes[i][1:]) for c,n in active.items()))
+            icon_pal = icon_palettes[bank]
+            icon = Image.new('P',(32,64))
+            frame(icon,indexed(icon_art,icon_pal),32,29,0)
+            frame(icon,indexed(icon_art,icon_pal),32,28,32)
+            save_png(icon,target/'icon.png',icon_pal)
+            print(f'{prefix}_{force} {bank}')
+
+
+if __name__ == '__main__':
+    build_all(Path(sys.argv[1]))

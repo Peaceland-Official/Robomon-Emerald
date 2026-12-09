@@ -2,6 +2,7 @@
 """Build the Force stadiums from reusable 16x16 GBA terrain tiles."""
 from pathlib import Path
 from PIL import Image, ImageDraw
+from build_force_species_art import cutout, scaled, palette, indexed, padded, write_pal
 import argparse, json, random, struct
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -24,7 +25,6 @@ CENTER=WIDTH//2
 NODE=(CENTER,3)
 EXIT=(CENTER,HEIGHT-1)
 ENTRY=(CENTER,HEIGHT-2)
-TRANSPARENT_TILE=(6<<12)|512
 def savewords(path,words):
     path.write_bytes(struct.pack('<'+'H'*len(words),*words))
 
@@ -160,7 +160,7 @@ def prop(tile, kind, half=0):
         p([(8,2),(9,5),(12,6),(9,7),(8,11),(7,7),(4,6),(7,5)],fill=14)
         d.point((8,6),fill=15)
 
-def build(index,stage):
+def build(index,stage,original):
     pal=make_palette(THEMES[index])
     img=Image.new('P',(WIDTH*16,HEIGHT*16),1)
     im_palette=[channel for pixel in pal for channel in pixel]
@@ -210,21 +210,18 @@ def build(index,stage):
         t=img.crop((x*16,y*16,x*16+16,y*16+16))
         prop(t,kind)
         img.paste(t,(x*16,y*16))
-    # Pixel-built portal, consistent teleporter silhouette and ten distinct cores.
+    # Show the artist's actual unshaded Force at the encounter point;
+    # the separate south portal still returns the player to the hub.
     d=ImageDraw.Draw(img)
     cx=CENTER*16+8
-    d.rectangle((cx-20,45,cx+19,57),fill=4,outline=5)
-    d.rectangle((cx-15,54,cx+14,59),fill=5,outline=8)
-    d.line((cx-13,55,cx+12,55),fill=6)
-    d.polygon([(cx-10,50),(cx-10,34),(cx-7,27),(cx-3,24),(cx+3,24),(cx+7,27),(cx+10,34),(cx+10,50),(cx+6,53),(cx-6,53)],fill=11,outline=9)
-    d.polygon([(cx-6,48),(cx-6,35),(cx-3,29),(cx+2,28),(cx+6,34),(cx+6,48),(cx+3,50),(cx-3,50)],fill=13,outline=14)
-    d.line([(cx-3,46),(cx+2,42),(cx-2,39),(cx+2,34)],fill=12,width=2)
-    for xx,yy in ((-3,34),(2,39),(-2,44),(3,47)):
-        if index==3: d.rectangle((cx+xx,yy,cx+xx+1,yy+1),fill=14)
-        else: d.point((cx+xx,yy),fill=15)
-    if index in (6,7):
-        d.line([(cx-4,34),(cx+4,38),(cx-4,44),(cx+3,48)],fill=15)
-    # Hub return is also tiled, and separate from the Force portal.
+    d.ellipse((cx-23,49,cx+23,63),fill=7,outline=4)
+    d.ellipse((cx-19,49,cx+19,60),fill=5,outline=6)
+    d.ellipse((cx-15,51,cx+15,57),fill=4)
+    original=scaled(cutout(original),50)
+    force_palette=palette(original)
+    force=indexed(original,force_palette)
+    overlay=Image.new('P',img.size,0)
+    overlay.paste(force,(cx-force.width//2,61-force.height))
     d.rectangle((cx-8,191,cx+7,207),fill=4,outline=6)
     d.polygon([(cx-4,196),(cx+3,196),(cx+6,200),(cx+6,204),(cx-7,204),(cx-7,200)],fill=13,outline=14)
     d.line((cx-4,201,cx+3,201),fill=15)
@@ -232,27 +229,28 @@ def build(index,stage):
     where=ROOT/'data/tilesets/secondary'/f'force_{stage.lower()}'
     where.mkdir(parents=True,exist_ok=True)
     (where/'arena.pal').write_text('JASC-PAL\n0100\n16\n'+'\n'.join(' '.join(map(str,c)) for c in pal)+'\n')
+    write_pal(where/'encounter.pal',force_palette)
     atlas=Image.new('P',(128,256))
     atlas.putpalette(img.getpalette())
     coords=((0,0),(8,0),(0,8),(8,8))
     tile_codes={bytes(64):0}; metatile_codes={}; metatiles=[]; attrs=[]; map_tiles=[]
+    def encode(tile,bank):
+        key=tile.tobytes()
+        if key not in tile_codes:
+            i=len(tile_codes)
+            assert i<512,(stage,i)
+            tile_codes[key]=i
+            atlas.paste(tile,(i%16*8,i//16*8))
+        return (bank<<12)|(512+tile_codes[key])
     for y in range(HEIGHT):
         for x in range(WIDTH):
-            combo=[]
-            for dx,dy in coords:
-                xx,yy=x*16+dx,y*16+dy
-                tile=img.crop((xx,yy,xx+8,yy+8))
-                key=tile.tobytes()
-                if key not in tile_codes:
-                    i=len(tile_codes)
-                    assert i<512,(stage,i)
-                    tile_codes[key]=i
-                    atlas.paste(tile,(i%16*8,i//16*8))
-                combo.append((6<<12)|(512+tile_codes[key]))
-            combo=tuple(combo)
+            positions=[(x*16+dx,y*16+dy,x*16+dx+8,y*16+dy+8) for dx,dy in coords]
+            bg=[encode(img.crop(box),6) for box in positions]
+            fg=[encode(overlay.crop(box),7) for box in positions]
+            combo=tuple(bg+fg)
             if combo not in metatile_codes:
                 metatile_codes[combo]=len(attrs)
-                metatiles.extend(combo + (TRANSPARENT_TILE,)*4)
+                metatiles.extend(combo)
                 attrs.append(0)
             solid=(x in (0,WIDTH-1) or y in (0,HEIGHT-1) or (x,y)==NODE or (x,y) in prop_positions
                    or (y in (1,11) and x in (2,3,4,5,11,12,13,14)))
@@ -265,15 +263,20 @@ def build(index,stage):
     savewords(layout/'map.bin',map_tiles)
     savewords(layout/'border.bin',[map_tiles[0]]*4)
     print(stage,len(tile_codes),'8x8 tiles',len(attrs),'metatiles')
-    return img
+    composite=img.convert('RGB')
+    overlay.putpalette([c for rgb in padded(force_palette) for c in rgb])
+    composite.paste(overlay.convert('RGB'),mask=overlay.point(lambda i: 255 if i else 0).convert('L'))
+    return composite
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
+    parser.add_argument('--originals',type=Path,required=True,help='Original base Force PNGs in numbered 01–10 folders')
     parser.add_argument('--preview',type=Path)
     args=parser.parse_args()
     stages=[]
     for index,stage in enumerate(STAGES):
-        stages.append(build(index,stage))
+        [original]=(args.originals/f'{index+1:02d}').glob('*.png')
+        stages.append(build(index,stage,original))
     if args.preview:
         w,h=WIDTH*16,HEIGHT*16
         contact=Image.new('RGB',(w*5,h*2))

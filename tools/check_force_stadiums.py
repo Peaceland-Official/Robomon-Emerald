@@ -67,10 +67,13 @@ for i,name in enumerate(STAGES):
     attr=W(art+'metatile_attributes.bin')
     metas=W(art+'metatiles.bin')
     assert len(metas)==8*len(attr)
-    assert len(attr)<=40, (name, 'expected reusable terrain metatiles',len(attr))
+    assert len(attr)<=56, (name, 'expected reusable terrain metatiles',len(attr))
     assert len(cells)>100, (name, 'arena no longer broadly walkable')
     assert max((cell&0x3ff)-512 for cell in mapdata)<len(attr)
-    assert all((v&0x3ff)>=512 and v>>12==6 for v in metas)
+    assert all((v&0x3ff)>=512 and v>>12==(6 if i%8<4 else 7) for i,v in enumerate(metas))
+    encounter=mapdata[NODE[1]*w+NODE[0]]&0x3ff
+    assert any(tile&0x3ff != 512 for tile in metas[(encounter-512)*8+4:(encounter-511)*8])
+    assert len({v&0x3ff for v in metas if v>>12==7})>10
 assert len(used)==len(set(used))
 assert 'goto_if_unset FLAG_FORCE_STADIUM_CAUGHT_LIGHT, ForceStadium_PrizeReturn' in hub
 for ticket in ('FORCE_ORB','GALACTIC_ORB'):
